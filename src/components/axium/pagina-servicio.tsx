@@ -752,7 +752,7 @@ function Flujo({
  * sola con un selector de dos pestañas encima (el acordeón numerado de elsewhen.com, 2026-10-23),
  * para que la sección no sean dos bloques de texto seguidos.
  */
-function RetoHecho({
+export function RetoHecho({
   partes,
 }: { partes: { titulo: string; texto: string }[] }) {
   const [activa, setActiva] = useState(0);

@@ -1333,7 +1333,7 @@
         },
         {
           "titulo": "Create the brand",
-          "texto": "We present visual directions, choose one with you and develop the identity and its guidelines.",
+          "texto": "We present visual directions, choose one with you and develop the identity and its guidelines. If you already have a brand, we start from it.",
           "entrega": "the identity and guidelines, editable"
         },
         {
@@ -1396,7 +1396,7 @@
         },
         {
           "q": "How is marketing billed?",
-          "a": "With a monthly plan in tiers. In each tier you choose the modules —social media, ads or SEO—, with a three-month minimum and the option to switch them from one month to the next."
+          "a": "With a monthly plan in tiers. In each tier you choose the modules (social media, ads or SEO), with a three-month minimum and the option to switch them from one month to the next."
         },
         {
           "q": "Is ad spend included?",
@@ -1409,7 +1409,7 @@
       ],
       "detalle": {
         "titulo": "Alyer: a brand that reads from thirty meters away, in motion.",
-        "reto": "A heavy-haulage brand is read from thirty metres away, side on and moving. And it had to sign two businesses —the fleet and the workshop that builds the units— without splitting into two logos.",
+        "reto": "A heavy-haulage brand is read from thirty metres away, side on and moving. And it had to sign two businesses, the fleet and the workshop that builds the units, without splitting into two logos.",
         "hicimos": "A symbol built on Alyer’s «A» that reads as both movement and machined part, inside a short system: black, red, four greys and two typefaces. Both lines share symbol and colour, only the descriptor changes, and a 35-page manual fixes it all.",
         "incluyo": [
           "Brand identity",
@@ -1476,6 +1476,91 @@
         "proceso": "How we work",
         "stack": "Tools and deliverables",
         "mas": "More brands and sites"
+      },
+      "v2": {
+        "identidadTabs": "Pick a brand",
+        "lanzamiento": {
+          "etiquetas": ["Brand", "Store", "Social"],
+          "nota": "Aurore: its brand, its store and its Instagram posts."
+        },
+        "videoAlt": "A phone on a stone table scrolls an Instagram feed with posts we designed for Aurore, Rematch and Axium.",
+        "redesAlt": "Six posts from the Rematch feed, side by side.",
+        "mas": "More brands we've made",
+        "casosExtra": [
+          {
+            "categoria": "Brand and store",
+            "titulo": "The identity of a personalized gift shop and its online store",
+            "incluyo": ["Logo", "Brand manual", "Stationery", "Online store"]
+          },
+          {
+            "categoria": "Brand and website",
+            "titulo": "The branding of an equipment rental and construction company, applied to its uniforms and its website",
+            "incluyo": [
+              "Logo",
+              "Visual identity",
+              "Uniforms",
+              "Informational website"
+            ]
+          }
+        ],
+        "herramientasBajada": "What we design, publish and measure with.",
+        "procesoBajada": "Four steps, and at each one you know what you take away.",
+        "entregables": {
+          "nombre": "Deliverables",
+          "items": [
+            "Logo in AI, EPS and SVG",
+            "Brand guidelines",
+            "Print files in PDF and InDesign",
+            "Ad accounts in your name"
+          ]
+        },
+        "entradas": [
+          {
+            "titulo": "I need a brand",
+            "texto": "Identity, guidelines and assets, per project."
+          },
+          {
+            "titulo": "I have a brand and want customers",
+            "texto": "Social media, ads and SEO, every month."
+          }
+        ],
+        "grupos": {
+          "proyecto": {
+            "titulo": "Per project",
+            "texto": "To create your brand or redo it, with its guidelines and assets."
+          },
+          "mes": {
+            "titulo": "Every month",
+            "texto": "A monthly plan in tiers: you choose the modules (social media, ads or SEO), with a three-month minimum. Before launching campaigns we check that your website tracks visits and leads properly."
+          }
+        },
+        "informe": {
+          "titulo": "Monthly report",
+          "fuentes": "Measured on your website and your system with",
+          "partes": [
+            {
+              "titulo": "What worked",
+              "texto": "The posts, campaigns and searches that brought visits and leads."
+            },
+            {
+              "titulo": "What we adjust",
+              "texto": "The posts and campaigns corrected for the next month."
+            },
+            {
+              "titulo": "The plan's modules",
+              "texto": "When it makes sense, which ones change from one month to the next."
+            }
+          ]
+        },
+        "publicidadAlt": [
+          "Axium post: «Less notebook. More business.»",
+          "Axium post: «A system that warns you before it runs out.»",
+          "Axium post: «Your online store, connected to your shop.»"
+        ],
+        "notaMes": "The posts are from Rematch and Axium, two brands of our own.",
+        "ctaProyecto": "Get a quote for your brand",
+        "ctaMes": "Build your monthly plan",
+        "ctaLanzamiento": "Get a quote for your launch"
       }
     },
     "iot": {

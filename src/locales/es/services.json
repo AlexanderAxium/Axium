@@ -1545,7 +1545,7 @@
         },
         {
           "titulo": "Crear la marca",
-          "texto": "Presentamos direcciones visuales, elegimos una contigo y desarrollamos la identidad y su manual.",
+          "texto": "Presentamos direcciones visuales, elegimos una contigo y desarrollamos la identidad y su manual. Si ya tienes marca, partimos de ella.",
           "entrega": "la identidad y el manual, editables"
         },
         {
@@ -1688,6 +1688,96 @@
         "proceso": "Cómo trabajamos",
         "stack": "Herramientas y entregables",
         "mas": "Más marcas y sitios"
+      },
+      "v2": {
+        "identidadTabs": "Elige una marca",
+        "lanzamiento": {
+          "etiquetas": ["Marca", "Tienda", "Redes"],
+          "nota": "Aurore: su marca, su tienda y sus piezas para Instagram."
+        },
+        "videoAlt": "Un celular sobre una mesa de piedra recorre un feed de Instagram con piezas que diseñamos para Aurore, Rematch y Axium.",
+        "redesAlt": "Seis piezas del feed de Rematch, una junto a otra.",
+        "mas": "Más marcas que hicimos",
+        "casosExtra": [
+          {
+            "categoria": "Marca y tienda",
+            "titulo": "La identidad de una tienda de regalos personalizados y su tienda online",
+            "incluyo": [
+              "Logo",
+              "Manual de marca",
+              "Papelería",
+              "Tienda virtual"
+            ]
+          },
+          {
+            "categoria": "Marca y sitio web",
+            "titulo": "El branding de una empresa de alquiler de equipos y obras, aplicado en sus uniformes y en su web",
+            "incluyo": [
+              "Logo",
+              "Identidad visual",
+              "Uniformes",
+              "Web informativa"
+            ]
+          }
+        ],
+        "herramientasBajada": "Con lo que diseñamos, publicamos y medimos.",
+        "procesoBajada": "Cuatro pasos, y en cada uno sabes qué te llevas.",
+        "entregables": {
+          "nombre": "Entregables",
+          "items": [
+            "Logo en AI, EPS y SVG",
+            "Manual de marca",
+            "Impresos en PDF e InDesign",
+            "Cuentas de publicidad a tu nombre"
+          ]
+        },
+        "entradas": [
+          {
+            "titulo": "Necesito una marca",
+            "texto": "Identidad, manual y piezas, por proyecto."
+          },
+          {
+            "titulo": "Ya tengo marca y quiero clientes",
+            "texto": "Redes, publicidad y SEO, cada mes."
+          }
+        ],
+        "grupos": {
+          "proyecto": {
+            "titulo": "Por proyecto",
+            "texto": "Para crear tu marca o rehacerla, con su manual y sus piezas."
+          },
+          "mes": {
+            "titulo": "Cada mes",
+            "texto": "Un plan mensual por niveles: eliges los módulos (redes, publicidad o SEO), con un mínimo de tres meses. Antes de lanzar campañas revisamos que tu web mida bien las visitas y los contactos."
+          }
+        },
+        "informe": {
+          "titulo": "Informe del mes",
+          "fuentes": "Medido en tu web y en tu sistema con",
+          "partes": [
+            {
+              "titulo": "Lo que funcionó",
+              "texto": "Las piezas, campañas y búsquedas que trajeron visitas y contactos."
+            },
+            {
+              "titulo": "Lo que ajustamos",
+              "texto": "Las piezas y campañas que se corrigen para el mes siguiente."
+            },
+            {
+              "titulo": "Los módulos del plan",
+              "texto": "Si conviene, cuáles cambian de un mes a otro."
+            }
+          ]
+        },
+        "publicidadAlt": [
+          "Pieza de Axium: «Menos cuaderno. Más negocio.»",
+          "Pieza de Axium: «Un sistema que te avisa antes de que se acabe.»",
+          "Pieza de Axium: «Tu tienda en línea, conectada a tu local.»"
+        ],
+        "notaMes": "Las piezas son de Rematch y de Axium, dos marcas nuestras.",
+        "ctaProyecto": "Cotiza tu marca",
+        "ctaMes": "Arma tu plan mensual",
+        "ctaLanzamiento": "Cotiza tu lanzamiento"
       }
     },
     "iot": {

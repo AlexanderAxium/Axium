@@ -1336,7 +1336,7 @@
         },
         {
           "titulo": "Criar a marca",
-          "texto": "Apresentamos direções visuais, escolhemos uma com você e desenvolvemos a identidade e o seu manual.",
+          "texto": "Apresentamos direções visuais, escolhemos uma com você e desenvolvemos a identidade e o seu manual. Se você já tem marca, partimos dela.",
           "entrega": "a identidade e o manual, editáveis"
         },
         {
@@ -1399,7 +1399,7 @@
         },
         {
           "q": "Como o marketing é cobrado?",
-          "a": "Com um plano mensal por níveis. Em cada nível você escolhe os módulos —redes sociais, anúncios ou SEO—, com mínimo de três meses e a opção de trocá-los de um mês para o outro."
+          "a": "Com um plano mensal por níveis. Em cada nível você escolhe os módulos (redes sociais, anúncios ou SEO), com mínimo de três meses e a opção de trocá-los de um mês para o outro."
         },
         {
           "q": "O investimento em anúncios está incluído?",
@@ -1412,7 +1412,7 @@
       ],
       "detalle": {
         "titulo": "Alyer: uma marca que se lê a trinta metros, em movimento.",
-        "reto": "Uma marca de transporte pesado se lê a trinta metros, de perfil e em movimento. E precisava assinar dois negócios —a frota e a oficina que fabrica as unidades— sem se partir em dois logotipos.",
+        "reto": "Uma marca de transporte pesado se lê a trinta metros, de perfil e em movimento. E precisava assinar dois negócios, a frota e a oficina que fabrica as unidades, sem se partir em dois logotipos.",
         "hicimos": "Um símbolo construído sobre o «A» de Alyer, que se lê como movimento e como peça mecânica, num sistema curto: preto, vermelho, quatro cinzas e duas tipografias. As duas linhas compartilham símbolo e cor, só muda o descritor, e um manual de 35 lâminas fixa tudo.",
         "incluyo": [
           "Identidade de marca",
@@ -1479,6 +1479,91 @@
         "proceso": "Como trabalhamos",
         "stack": "Ferramentas e entregáveis",
         "mas": "Mais marcas e sites"
+      },
+      "v2": {
+        "identidadTabs": "Escolha uma marca",
+        "lanzamiento": {
+          "etiquetas": ["Marca", "Loja", "Redes"],
+          "nota": "Aurore: a marca, a loja e as peças para o Instagram."
+        },
+        "videoAlt": "Um celular sobre uma mesa de pedra percorre um feed do Instagram com peças que criamos para Aurore, Rematch e Axium.",
+        "redesAlt": "Seis peças do feed da Rematch, lado a lado.",
+        "mas": "Mais marcas que criamos",
+        "casosExtra": [
+          {
+            "categoria": "Marca e loja",
+            "titulo": "A identidade de uma loja de presentes personalizados e a sua loja online",
+            "incluyo": ["Logo", "Manual de marca", "Papelaria", "Loja virtual"]
+          },
+          {
+            "categoria": "Marca e site",
+            "titulo": "O branding de uma empresa de aluguel de equipamentos e obras, aplicado aos uniformes e ao site",
+            "incluyo": [
+              "Logo",
+              "Identidade visual",
+              "Uniformes",
+              "Site institucional"
+            ]
+          }
+        ],
+        "herramientasBajada": "Com o que criamos, publicamos e medimos.",
+        "procesoBajada": "Quatro etapas, e em cada uma você sabe o que leva.",
+        "entregables": {
+          "nombre": "Entregáveis",
+          "items": [
+            "Logo em AI, EPS e SVG",
+            "Manual de marca",
+            "Impressos em PDF e InDesign",
+            "Contas de anúncios no seu nome"
+          ]
+        },
+        "entradas": [
+          {
+            "titulo": "Preciso de uma marca",
+            "texto": "Identidade, manual e peças, por projeto."
+          },
+          {
+            "titulo": "Já tenho marca e quero clientes",
+            "texto": "Redes, anúncios e SEO, todo mês."
+          }
+        ],
+        "grupos": {
+          "proyecto": {
+            "titulo": "Por projeto",
+            "texto": "Para criar a sua marca ou refazê-la, com o manual e as peças."
+          },
+          "mes": {
+            "titulo": "Todo mês",
+            "texto": "Um plano mensal por níveis: você escolhe os módulos (redes, anúncios ou SEO), com mínimo de três meses. Antes de lançar campanhas verificamos se o seu site mede bem as visitas e os contatos."
+          }
+        },
+        "informe": {
+          "titulo": "Relatório do mês",
+          "fuentes": "Medido no seu site e no seu sistema com",
+          "partes": [
+            {
+              "titulo": "O que funcionou",
+              "texto": "As peças, campanhas e buscas que trouxeram visitas e contatos."
+            },
+            {
+              "titulo": "O que ajustamos",
+              "texto": "As peças e campanhas corrigidas para o mês seguinte."
+            },
+            {
+              "titulo": "Os módulos do plano",
+              "texto": "Se fizer sentido, quais mudam de um mês para o outro."
+            }
+          ]
+        },
+        "publicidadAlt": [
+          "Peça da Axium: «Menos caderno. Mais negócio.»",
+          "Peça da Axium: «Um sistema que avisa antes que acabe.»",
+          "Peça da Axium: «Sua loja online, conectada à sua loja física.»"
+        ],
+        "notaMes": "As peças são da Rematch e da Axium, duas marcas nossas.",
+        "ctaProyecto": "Peça um orçamento da sua marca",
+        "ctaMes": "Monte seu plano mensal",
+        "ctaLanzamiento": "Peça um orçamento do lançamento"
       }
     },
     "iot": {
