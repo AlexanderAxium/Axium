@@ -1608,7 +1608,7 @@
         },
         {
           "q": "¿Cómo se cobra el marketing?",
-          "a": "Con dos planes al mes: el Plan Básico, de S/ 400, y el Plan con Meta Ads, de S/ 650. La inversión en anuncios va aparte, según tu presupuesto."
+          "a": "Con un plan al mes: el Plan Básico o el Plan con Meta Ads. La inversión en anuncios va aparte, según tu presupuesto."
         },
         {
           "q": "¿La inversión en publicidad está incluida?",
@@ -1616,7 +1616,7 @@
         },
         {
           "q": "¿Entregan archivos editables?",
-          "a": "Sí, siempre. Entregamos todo en formatos editables: AI, EPS y SVG para el logo; Figma para el diseño de producto; PDF e InDesign para materiales impresos."
+          "a": "Sí, siempre. Entregamos todo en formatos editables: AI, EPS y SVG para el logo; PDF e InDesign para materiales impresos."
         }
       ],
       "detalle": {
@@ -1689,24 +1689,58 @@
         "stack": "Herramientas y entregables",
         "mas": "Más marcas y sitios"
       },
-      "v3": {
-        "bajada": "Branding por proyecto y redes sociales cada mes: reels, diseños e historias para Facebook e Instagram, y campañas en Meta Ads.",
-        "verPlanes": "Ver los planes",
+      "v4": {
+        "bajada": "Identidad de marca por proyecto y redes sociales cada mes: reels, diseños e historias para Facebook e Instagram, y campañas en Meta Ads.",
         "heroeAlt": "Una jugadora de pádel muestra en su celular una publicación de Rematch en Instagram",
-        "redes": {
-          "titulo": "Tus redes, al día y con tu marca.",
-          "texto": "Cada mes preparamos tus reels, diseños para el feed e historias, con sus textos y su calendario, y los publicamos en Facebook e Instagram.",
-          "nota": "Piezas que diseñamos para Rematch y Axium, dos marcas nuestras.",
-          "videoAlt": "Un celular sobre una mesa de piedra recorre un feed de Instagram con piezas que diseñamos para Aurore, Rematch y Axium."
+        "cta": {
+          "plan": "Cotiza tu plan",
+          "ver": "Ver qué hacemos"
+        },
+        "interes": {
+          "plan": "Quiero cotizar un plan de redes.",
+          "redes": "Quiero tener mis redes al día.",
+          "meta": "Quiero cotizar campañas en Meta Ads.",
+          "reels": "Quiero reels para mis redes.",
+          "marca": "Quiero hacer la identidad de mi marca.",
+          "basico": "Quiero cotizar el Plan Básico.",
+          "conMeta": "Quiero cotizar el Plan con Meta Ads."
+        },
+        "servicios": {
+          "titulo": "Qué hacemos.",
+          "redes": {
+            "titulo": "Contenido para redes",
+            "texto": "Diseños para el feed, historias, textos y calendario, publicados en Facebook e Instagram.",
+            "cta": "Cotiza tus redes",
+            "alt": "Un celular apoyado en un sillón muestra una publicación de Aurore en Instagram"
+          },
+          "meta": {
+            "titulo": "Campañas en Meta Ads",
+            "texto": "Gestión de campañas y su optimización, con un reporte básico de resultados. La inversión va aparte, según tu presupuesto.",
+            "cta": "Cotiza tu campaña en Meta Ads"
+          },
+          "reels": {
+            "titulo": "Video y reels",
+            "texto": "Reels editados cada mes para tu feed y tus historias.",
+            "cta": "Cotiza tus reels",
+            "alt": "Un celular sobre un sillón de terciopelo azul muestra una publicación animada de Rematch en Instagram"
+          },
+          "marca": {
+            "titulo": "Identidad de marca",
+            "texto": "Logotipo, símbolo, paleta y tipografía, con su manual y sus aplicaciones. Por proyecto.",
+            "hicimos": "La hicimos para",
+            "cta": "Cotiza tu marca"
+          }
+        },
+        "piezas": {
+          "titulo": "Así se ven.",
+          "texto": "Piezas que diseñamos para Rematch y Axium, dos marcas nuestras.",
+          "cta": "Ver qué incluye"
         },
         "planes": {
-          "titulo": "Dos planes al mes.",
-          "texto": "Con o sin campañas en Meta Ads.",
-          "alMes": "al mes",
-          "cta": "Cotiza ahora",
+          "titulo": "Qué incluye cada plan.",
+          "texto": "Dos planes al mes, con o sin campañas en Meta Ads.",
           "basico": {
             "nombre": "Plan Básico",
-            "precio": "S/ 400",
             "items": [
               "4 reels editados al mes",
               "4 diseños para feed",
@@ -1716,11 +1750,11 @@
               "Publicación en Facebook e Instagram",
               "Coordinación mensual"
             ],
-            "nota": "Sin Meta Ads: no incluye campañas publicitarias."
+            "nota": "Sin Meta Ads: no incluye campañas publicitarias.",
+            "cta": "Cotiza el Plan Básico"
           },
           "meta": {
             "nombre": "Plan con Meta Ads",
-            "precio": "S/ 650",
             "items": [
               "4 reels editados al mes",
               "4 diseños para feed",
@@ -1731,22 +1765,18 @@
               "Gestión de campañas en Meta Ads y optimización",
               "Reporte básico de resultados"
             ],
-            "nota": "Inversión publicitaria aparte, según tu presupuesto."
+            "nota": "Inversión publicitaria aparte, según tu presupuesto.",
+            "cta": "Cotiza el Plan con Meta Ads"
           }
         },
-        "branding": {
-          "titulo": "Branding por proyecto.",
-          "texto": "Logotipo, símbolo, paleta y tipografía, su manual y sus aplicaciones: papelería, uniformes, brochures y señalética.",
-          "alyer": "Un símbolo sobre la «A» de Alyer, un sistema corto de color y tipografía, y un manual de 35 láminas.",
-          "lanzamiento": "¿Empiezas de cero? El Paquete Lanzamiento junta marca, web y el primer mes de marketing a precio cerrado.",
-          "ctaLanzamiento": "Cotiza tu lanzamiento",
-          "rubros": {
-            "maintech": "Formación técnica",
-            "rematch": "Clubes deportivos",
-            "aurore": "Perfumería",
-            "happyart": "Regalos personalizados",
-            "villacer": "Construcción y equipos"
-          }
+        "empezar": {
+          "titulo": "Cómo empezar.",
+          "pasos": [
+            "Nos escribes y eliges tu plan o tu proyecto de marca.",
+            "Armamos el calendario de contenido del mes o, si es tu marca, te presentamos direcciones visuales.",
+            "Publicamos en Facebook e Instagram, o te entregamos la identidad y su manual."
+          ],
+          "cta": "Cotiza tu plan"
         }
       }
     },

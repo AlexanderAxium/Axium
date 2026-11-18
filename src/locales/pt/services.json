@@ -1399,7 +1399,7 @@
         },
         {
           "q": "Como o marketing é cobrado?",
-          "a": "Com dois planos mensais: o Plano Básico, de S/ 400, e o Plano com Meta Ads, de S/ 650. O investimento em anúncios fica à parte, conforme o seu orçamento."
+          "a": "Com um plano mensal: o Plano Básico ou o Plano com Meta Ads. O investimento em anúncios fica à parte, conforme o seu orçamento."
         },
         {
           "q": "O investimento em anúncios está incluído?",
@@ -1407,7 +1407,7 @@
         },
         {
           "q": "Vocês entregam arquivos editáveis?",
-          "a": "Sempre. Entregamos tudo em formatos editáveis: AI, EPS e SVG para o logo; Figma para design de produto; PDF e InDesign para materiais impressos."
+          "a": "Sempre. Entregamos tudo em formatos editáveis: AI, EPS e SVG para o logo; PDF e InDesign para materiais impressos."
         }
       ],
       "detalle": {
@@ -1480,24 +1480,58 @@
         "stack": "Ferramentas e entregáveis",
         "mas": "Mais marcas e sites"
       },
-      "v3": {
-        "bajada": "Branding por projeto e redes sociais todo mês: reels, designs e stories para Facebook e Instagram, e campanhas no Meta Ads.",
-        "verPlanes": "Ver os planos",
+      "v4": {
+        "bajada": "Identidade de marca por projeto e redes sociais todo mês: reels, designs e stories para Facebook e Instagram, e campanhas no Meta Ads.",
         "heroeAlt": "Uma jogadora de padel mostra no celular uma publicação da Rematch no Instagram",
-        "redes": {
-          "titulo": "Suas redes em dia e com a sua marca.",
-          "texto": "Todo mês preparamos seus reels, designs para o feed e stories, com as legendas e o calendário, e publicamos no Facebook e no Instagram.",
-          "nota": "Peças que criamos para a Rematch e a Axium, duas marcas nossas.",
-          "videoAlt": "Um celular sobre uma mesa de pedra percorre um feed do Instagram com peças que criamos para Aurore, Rematch e Axium."
+        "cta": {
+          "plan": "Peça um orçamento do seu plano",
+          "ver": "Ver o que fazemos"
+        },
+        "interes": {
+          "plan": "Quero um orçamento de um plano de redes.",
+          "redes": "Quero minhas redes em dia.",
+          "meta": "Quero um orçamento de campanhas no Meta Ads.",
+          "reels": "Quero reels para as minhas redes.",
+          "marca": "Quero criar a identidade da minha marca.",
+          "basico": "Quero um orçamento do Plano Básico.",
+          "conMeta": "Quero um orçamento do Plano com Meta Ads."
+        },
+        "servicios": {
+          "titulo": "O que fazemos.",
+          "redes": {
+            "titulo": "Conteúdo para redes",
+            "texto": "Designs para o feed, stories, legendas e calendário, publicados no Facebook e no Instagram.",
+            "cta": "Peça um orçamento das suas redes",
+            "alt": "Um celular apoiado num sofá mostra uma publicação da Aurore no Instagram"
+          },
+          "meta": {
+            "titulo": "Campanhas no Meta Ads",
+            "texto": "Gestão de campanhas e otimização, com um relatório básico de resultados. O investimento fica à parte, conforme o seu orçamento.",
+            "cta": "Peça um orçamento da sua campanha no Meta Ads"
+          },
+          "reels": {
+            "titulo": "Vídeo e reels",
+            "texto": "Reels editados todo mês para o seu feed e os seus stories.",
+            "cta": "Peça um orçamento dos seus reels",
+            "alt": "Um celular sobre um sofá de veludo azul mostra uma publicação animada da Rematch no Instagram"
+          },
+          "marca": {
+            "titulo": "Identidade de marca",
+            "texto": "Logotipo, símbolo, paleta e tipografia, com o manual e as aplicações. Por projeto.",
+            "hicimos": "Fizemos para",
+            "cta": "Peça um orçamento da sua marca"
+          }
+        },
+        "piezas": {
+          "titulo": "Assim ficam.",
+          "texto": "Peças que criamos para a Rematch e a Axium, duas marcas nossas.",
+          "cta": "Ver o que inclui"
         },
         "planes": {
-          "titulo": "Dois planos mensais.",
-          "texto": "Com ou sem campanhas no Meta Ads.",
-          "alMes": "por mês",
-          "cta": "Peça um orçamento",
+          "titulo": "O que cada plano inclui.",
+          "texto": "Dois planos mensais, com ou sem campanhas no Meta Ads.",
           "basico": {
             "nombre": "Plano Básico",
-            "precio": "S/ 400",
             "items": [
               "4 reels editados por mês",
               "4 designs para o feed",
@@ -1507,11 +1541,11 @@
               "Publicação no Facebook e no Instagram",
               "Coordenação mensal"
             ],
-            "nota": "Sem Meta Ads: não inclui campanhas publicitárias."
+            "nota": "Sem Meta Ads: não inclui campanhas publicitárias.",
+            "cta": "Peça um orçamento do Plano Básico"
           },
           "meta": {
             "nombre": "Plano com Meta Ads",
-            "precio": "S/ 650",
             "items": [
               "4 reels editados por mês",
               "4 designs para o feed",
@@ -1522,22 +1556,18 @@
               "Gestão de campanhas no Meta Ads e otimização",
               "Relatório básico de resultados"
             ],
-            "nota": "Investimento em anúncios à parte, conforme o seu orçamento."
+            "nota": "Investimento em anúncios à parte, conforme o seu orçamento.",
+            "cta": "Peça um orçamento do Plano com Meta Ads"
           }
         },
-        "branding": {
-          "titulo": "Branding por projeto.",
-          "texto": "Logotipo, símbolo, paleta e tipografia, o manual e as aplicações: papelaria, uniformes, brochures e sinalização.",
-          "alyer": "Um símbolo sobre o «A» da Alyer, um sistema curto de cor e tipografia, e um manual de 35 lâminas.",
-          "lanzamiento": "Começando do zero? O Pacote Lançamento junta marca, site e o primeiro mês de marketing a preço fechado.",
-          "ctaLanzamiento": "Peça um orçamento do lançamento",
-          "rubros": {
-            "maintech": "Formação técnica",
-            "rematch": "Clubes esportivos",
-            "aurore": "Perfumaria",
-            "happyart": "Presentes personalizados",
-            "villacer": "Construção e equipamentos"
-          }
+        "empezar": {
+          "titulo": "Como começar.",
+          "pasos": [
+            "Você nos escreve e escolhe o seu plano ou o seu projeto de marca.",
+            "Montamos o calendário de conteúdo do mês ou, se for a sua marca, apresentamos direções visuais.",
+            "Publicamos no Facebook e no Instagram, ou entregamos a identidade e o seu manual."
+          ],
+          "cta": "Peça um orçamento do seu plano"
         }
       }
     },

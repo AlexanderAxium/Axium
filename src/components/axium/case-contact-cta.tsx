@@ -87,6 +87,26 @@ export function CaseContactCTA() {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const honeypotRef = useRef<HTMLInputElement>(null);
 
+  // Un botón de la página puede decir qué servicio o plan eligió la persona (2026-11-17, Marca y
+  // crecimiento): dispara `axium:interes` con el texto y lo pone en el mensaje.
+  // Cada botón reescribe lo que puso el anterior, pero nunca lo que escribió la persona.
+  const ultimoInteres = useRef("");
+  useEffect(() => {
+    const alElegir = (e: Event) => {
+      const texto = (e as CustomEvent<string>).detail;
+      if (typeof texto !== "string" || !texto) return;
+      setFormData((prev) => {
+        const propio =
+          prev.message.trim() !== "" && prev.message !== ultimoInteres.current;
+        if (propio) return prev;
+        ultimoInteres.current = texto;
+        return { ...prev, message: texto };
+      });
+    };
+    window.addEventListener("axium:interes", alElegir);
+    return () => window.removeEventListener("axium:interes", alElegir);
+  }, []);
+
   const mensajeDeError = (codigo?: string) =>
     t(MENSAJE_DE_ERROR[codigo ?? ""] ?? "home.contactCta.form.errorGeneric", {
       email: contactData.ceo.email,

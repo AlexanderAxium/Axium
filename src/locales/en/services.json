@@ -1396,7 +1396,7 @@
         },
         {
           "q": "How is marketing billed?",
-          "a": "With two monthly plans: the Basic Plan, at S/ 400, and the Plan with Meta Ads, at S/ 650. Ad spend is separate, based on your budget."
+          "a": "With a monthly plan: the Basic Plan or the Plan with Meta Ads. Ad spend is separate, based on your budget."
         },
         {
           "q": "Is ad spend included?",
@@ -1404,7 +1404,7 @@
         },
         {
           "q": "Do you hand over editable files?",
-          "a": "Always. We deliver everything in editable formats: AI, EPS and SVG for the logo; Figma for product design; PDF and InDesign for print materials."
+          "a": "Always. We deliver everything in editable formats: AI, EPS and SVG for the logo; PDF and InDesign for print materials."
         }
       ],
       "detalle": {
@@ -1477,24 +1477,58 @@
         "stack": "Tools and deliverables",
         "mas": "More brands and sites"
       },
-      "v3": {
-        "bajada": "Branding per project and social media every month: Reels, designs and stories for Facebook and Instagram, and Meta Ads campaigns.",
-        "verPlanes": "See the plans",
+      "v4": {
+        "bajada": "Brand identity per project and social media every month: Reels, designs and stories for Facebook and Instagram, and Meta Ads campaigns.",
         "heroeAlt": "A padel player shows a Rematch Instagram post on her phone",
-        "redes": {
-          "titulo": "Your social media, up to date and on brand.",
-          "texto": "Every month we prepare your Reels, feed designs and stories, with their copy and calendar, and publish them on Facebook and Instagram.",
-          "nota": "Posts we designed for Rematch and Axium, two brands of our own.",
-          "videoAlt": "A phone on a stone table scrolls an Instagram feed with posts we designed for Aurore, Rematch and Axium."
+        "cta": {
+          "plan": "Get a quote for your plan",
+          "ver": "See what we do"
+        },
+        "interes": {
+          "plan": "I'd like a quote for a social media plan.",
+          "redes": "I want my social media up to date.",
+          "meta": "I'd like a quote for Meta Ads campaigns.",
+          "reels": "I want Reels for my social media.",
+          "marca": "I want to create my brand identity.",
+          "basico": "I'd like a quote for the Basic Plan.",
+          "conMeta": "I'd like a quote for the Plan with Meta Ads."
+        },
+        "servicios": {
+          "titulo": "What we do.",
+          "redes": {
+            "titulo": "Social media content",
+            "texto": "Feed designs, stories, copy and a calendar, published on Facebook and Instagram.",
+            "cta": "Get a quote for your social media",
+            "alt": "A phone leaning on a sofa shows an Aurore Instagram post"
+          },
+          "meta": {
+            "titulo": "Meta Ads campaigns",
+            "texto": "Campaign management and optimization, with a basic results report. Ad spend is separate, based on your budget.",
+            "cta": "Get a quote for your Meta Ads campaign"
+          },
+          "reels": {
+            "titulo": "Video and Reels",
+            "texto": "Reels edited every month for your feed and your stories.",
+            "cta": "Get a quote for your Reels",
+            "alt": "A phone on a navy velvet sofa shows an animated Rematch post on Instagram"
+          },
+          "marca": {
+            "titulo": "Brand identity",
+            "texto": "Logo, symbol, palette and typography, with their guidelines and applications. Per project.",
+            "hicimos": "We made it for",
+            "cta": "Get a quote for your brand"
+          }
+        },
+        "piezas": {
+          "titulo": "This is how they look.",
+          "texto": "Posts we designed for Rematch and Axium, two brands of our own.",
+          "cta": "See what's included"
         },
         "planes": {
-          "titulo": "Two monthly plans.",
-          "texto": "With or without Meta Ads campaigns.",
-          "alMes": "a month",
-          "cta": "Get a quote",
+          "titulo": "What each plan includes.",
+          "texto": "Two monthly plans, with or without Meta Ads campaigns.",
           "basico": {
             "nombre": "Basic Plan",
-            "precio": "S/ 400",
             "items": [
               "4 edited Reels a month",
               "4 feed designs",
@@ -1504,11 +1538,11 @@
               "Publishing on Facebook and Instagram",
               "Monthly coordination"
             ],
-            "nota": "No Meta Ads: ad campaigns not included."
+            "nota": "No Meta Ads: ad campaigns not included.",
+            "cta": "Get a quote for the Basic Plan"
           },
           "meta": {
             "nombre": "Plan with Meta Ads",
-            "precio": "S/ 650",
             "items": [
               "4 edited Reels a month",
               "4 feed designs",
@@ -1519,22 +1553,18 @@
               "Meta Ads campaign management and optimization",
               "Basic results report"
             ],
-            "nota": "Ad spend is separate, based on your budget."
+            "nota": "Ad spend is separate, based on your budget.",
+            "cta": "Get a quote for the Plan with Meta Ads"
           }
         },
-        "branding": {
-          "titulo": "Branding per project.",
-          "texto": "Logo, symbol, palette and typography, their guidelines and applications: stationery, uniforms, brochures and signage.",
-          "alyer": "A symbol built on Alyer's A, a short colour and type system, and a 35-page manual.",
-          "lanzamiento": "Starting from scratch? The Launch Package brings together brand, website and the first month of marketing at a fixed price.",
-          "ctaLanzamiento": "Get a quote for your launch",
-          "rubros": {
-            "maintech": "Technical training",
-            "rematch": "Sports clubs",
-            "aurore": "Perfumery",
-            "happyart": "Personalized gifts",
-            "villacer": "Construction and equipment"
-          }
+        "empezar": {
+          "titulo": "How to start.",
+          "pasos": [
+            "You write to us and choose your plan or your brand project.",
+            "We put together the month's content calendar or, for your brand, present visual directions.",
+            "We publish on Facebook and Instagram, or deliver the identity and its guidelines."
+          ],
+          "cta": "Get a quote for your plan"
         }
       }
     },

@@ -39,40 +39,19 @@ export const VIDEO_MARCA = {
   poster: "/images/servicios/marca-celular/marca-celular-poster.jpg",
 };
 
-/** Piezas reales de redes: el feed v5 de Rematch (sin las de montos de ejemplo) y posts publicados de @axiumsac */
+/**
+ * Contenido para redes: un celular apoyado en un sillón con la publicación c09-1 de Aurore («Tu perfume,
+ * según el momento») en una pantalla de Instagram armada con sus piezas reales. Escena: OpenAI,
+ * gpt-image-2.5-flare con la pantalla como referencia (sillon-aurore.txt, opción 1, textos revisados a
+ * tamaño real), en ~/Documents/CLAUDE/marketing/web-heroes/marca/.
+ */
+export const SILLON = "/images/servicios/marca/redes-sillon-aurore.webp";
+
+/**
+ * Así se ven: piezas reales sin montos ni precios: del feed v5 de Rematch y posts publicados de
+ * @axiumsac. No va la del vídeo (Rematch 02), ni la del héroe (Rematch 08), ni las tres de Meta Ads.
+ */
 export const PIEZAS_REDES: { src: string; alt: AltPorIdioma }[] = [
-  {
-    src: "/images/servicios/marca/rematch-02.jpg",
-    alt: {
-      es: "Pieza de Rematch: «Tus jugadores reservan solos.»",
-      en: "Rematch post: «Your players book on their own.»",
-      pt: "Peça da Rematch: «Seus jogadores reservam sozinhos.»",
-    },
-  },
-  {
-    src: "/images/servicios/marca/axium-01.jpg",
-    alt: {
-      es: "Pieza de Axium: «Menos cuaderno. Más negocio.»",
-      en: "Axium post: «Less notebook. More business.»",
-      pt: "Peça da Axium: «Menos caderno. Mais negócio.»",
-    },
-  },
-  {
-    src: "/images/servicios/marca/rematch-11.jpg",
-    alt: {
-      es: "Pieza de Rematch: «Empieza gratis con una cancha.»",
-      en: "Rematch post: «Start free with one court.»",
-      pt: "Peça da Rematch: «Comece grátis com uma quadra.»",
-    },
-  },
-  {
-    src: "/images/servicios/marca/axium-08.jpg",
-    alt: {
-      es: "Pieza de Axium: «Un sistema que te avisa antes de que se acabe.»",
-      en: "Axium post: «A system that warns you before it runs out.»",
-      pt: "Peça da Axium: «Um sistema que avisa antes que acabe.»",
-    },
-  },
   {
     src: "/images/servicios/marca/rematch-05.jpg",
     alt: {
@@ -82,38 +61,73 @@ export const PIEZAS_REDES: { src: string; alt: AltPorIdioma }[] = [
     },
   },
   {
-    src: "/images/servicios/marca/axium-11.jpg",
+    src: "/images/servicios/marca/axium-05.jpg",
     alt: {
-      es: "Pieza de Axium: «Tu tienda en línea, conectada a tu local.»",
-      en: "Axium post: «Your online store, connected to your shop.»",
-      pt: "Peça da Axium: «Sua loja online, conectada à sua loja física.»",
+      es: "Pieza de Axium: «5 errores que te descuadran la caja»",
+      en: "Axium post: «5 mistakes that throw off your till»",
+      pt: "Peça da Axium: «5 erros que desequilibram o caixa»",
+    },
+  },
+  {
+    src: "/images/servicios/marca/rematch-06.jpg",
+    alt: {
+      es: "Pieza de Rematch: «Dos jugadores, la misma hora.»",
+      en: "Rematch post: «Two players, the same time slot.»",
+      pt: "Peça da Rematch: «Dois jogadores, o mesmo horário.»",
+    },
+  },
+  {
+    src: "/images/servicios/marca/axium-04.jpg",
+    alt: {
+      es: "Pieza de Axium: «3 formas de que tus clientes no falten a su cita»",
+      en: "Axium post: «3 ways to keep your clients from missing their appointment»",
+      pt: "Peça da Axium: «3 formas de seus clientes não faltarem ao horário»",
+    },
+  },
+  {
+    src: "/images/servicios/marca/rematch-09.jpg",
+    alt: {
+      es: "Pieza de Rematch: «Hora valle»",
+      en: "Rematch post: «Off-peak hour»",
+      pt: "Peça da Rematch: «Horário vale»",
+    },
+  },
+  {
+    src: "/images/servicios/marca/axium-07.jpg",
+    alt: {
+      es: "Pieza de Axium: «6 cosas que tu negocio debe dejar listas antes de las fiestas»",
+      en: "Axium post: «6 things your business should have ready before the holidays»",
+      pt: "Peça da Axium: «6 coisas que seu negócio deve deixar prontas antes das festas»",
     },
   },
 ];
 
-/** Branding por proyecto: Alyer en grande y cinco marcas más, cada una a su caso */
-export const ALYER = {
-  slug: "alyer",
-  src: "/images/proyects/alyer/al-camion.jpg",
-  alt: {
-    es: "Tractocamión y semirremolque con la rotulación de Alyer Transportes",
-    en: "Tractor unit and semi-trailer with Alyer Transportes livery",
-    pt: "Cavalo mecânico e semirreboque com a plotagem da Alyer Transportes",
-  } satisfies AltPorIdioma,
-};
+/** Meta Ads: tres posts publicados de Axium flotando en fila sobre el azul, como una tanda de anuncios */
+export const PIEZAS_META = [
+  "/images/servicios/marca/axium-08.jpg",
+  "/images/servicios/marca/axium-10.jpg",
+  "/images/servicios/marca/axium-11.jpg",
+];
 
-export const MARCAS: {
-  slug: "maintech" | "rematch" | "aurore" | "happyart" | "villacer";
-  cliente: string;
-  src: string;
-  /** el logotipo sobre un color plano, sin recortar */
-  fondo?: string;
-  encuadre?: string;
-  alt: AltPorIdioma;
-}[] = [
+/** Identidad de marca: tres piezas reales en una retícula (Alyer con su nombre, Rematch y MainTech) */
+export const LAMINAS_MARCA: { src: string; alt: AltPorIdioma }[] = [
   {
-    slug: "maintech",
-    cliente: "MainTech",
+    src: "/images/proyects/alyer/al-portada.jpg",
+    alt: {
+      es: "El logotipo de Alyer: el símbolo rojo y la palabra ALYER sobre negro",
+      en: "Alyer's logo: the red symbol and the word ALYER on black",
+      pt: "O logotipo da Alyer: o símbolo vermelho e a palavra ALYER sobre preto",
+    },
+  },
+  {
+    src: "/images/proyects/rematch/rm-manual-logo.jpg",
+    alt: {
+      es: "Lámina del manual de Rematch con su logotipo principal, el secundario y el ícono",
+      en: "A Rematch manual page with its main logo, secondary logo and icon",
+      pt: "Lâmina do manual da Rematch com o logotipo principal, o secundário e o ícone",
+    },
+  },
+  {
     src: "/images/proyects/maintech/mt-casco-banco.jpg",
     alt: {
       es: "Un casco de seguridad con la marca de MainTech",
@@ -121,47 +135,14 @@ export const MARCAS: {
       pt: "Um capacete de segurança com a marca da MainTech",
     },
   },
-  {
-    slug: "rematch",
-    cliente: "Rematch",
-    src: "/images/proyects/rematch/rm-apl-fachada.jpg",
-    encuadre: "40% center",
-    alt: {
-      es: "El logotipo de Rematch en la fachada de un edificio",
-      en: "The Rematch logo on a building façade",
-      pt: "O logotipo da Rematch na fachada de um edifício",
-    },
-  },
-  {
-    slug: "aurore",
-    cliente: "Aurore",
-    src: "/images/proyects/aurore/av-logo.png",
-    fondo: "#F1EBE1",
-    alt: {
-      es: "El logotipo de Aurore: el monograma «A» sobre la palabra AURORE",
-      en: "Aurore's logotype: the «A» monogram over the word AURORE",
-      pt: "O logotipo da Aurore: o monograma «A» sobre a palavra AURORE",
-    },
-  },
-  {
-    slug: "happyart",
-    cliente: "Happy Art",
-    src: "/images/proyects/happyart/happyart-desktop.jpg",
-    alt: {
-      es: "La tienda de Happy Art en una laptop, con su catálogo de regalos",
-      en: "The Happy Art store on a laptop, with its gift catalogue",
-      pt: "A loja da Happy Art num notebook, com o catálogo de presentes",
-    },
-  },
-  {
-    slug: "villacer",
-    cliente: "Villacer",
-    src: "/images/proyects/villacer/villacer-mobile.jpg",
-    encuadre: "center 30%",
-    alt: {
-      es: "La web de Villacer en un celular, con su logotipo arriba",
-      en: "The Villacer website on a phone, with its logo at the top",
-      pt: "O site da Villacer num celular, com o logotipo no topo",
-    },
-  },
+];
+
+/** Las marcas que hicimos, cada una a su caso (Happy Art y Villacer solo como enlace: no hay piezas de marca para mostrar) */
+export const MARCAS = [
+  { slug: "alyer", cliente: "Alyer" },
+  { slug: "maintech", cliente: "MainTech" },
+  { slug: "aurore", cliente: "Aurore" },
+  { slug: "rematch", cliente: "Rematch" },
+  { slug: "happyart", cliente: "Happy Art" },
+  { slug: "villacer", cliente: "Villacer" },
 ];
