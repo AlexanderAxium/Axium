@@ -1,18 +1,36 @@
 /**
- * La página de Marca y crecimiento rediseñada (2026-11-17) con superside.com/social-media-creative de
- * referencia (Alexander: «me gusta mucho»). Lo que no se traduce: cada imagen con su alt por idioma.
- * Todo es trabajo real de Axium: láminas de los manuales entregados (Alyer, MainTech, Aurore, Rematch),
- * aplicaciones de marca, piezas de los feeds de Instagram que diseñamos (Rematch, Aurore, Axium) y los
- * casos publicados. Lo único generado con IA es la escena del vídeo del héroe (la piedra y la luz). Los
- * textos visibles van en
- * locales/<l>/services.json → paginas.marca (y su bloque v2).
+ * Marca y crecimiento, versión corta (2026-11-17, segunda ronda). Alexander: «muy grande y enredado»;
+ * pidió algo más corto, creativo sin exagerar y profesional, con las páginas de servicio de Superside
+ * (social media creative, ad creative y branding services) de referencia y los dos planes de redes de
+ * su flyer. Lo que no se traduce va aquí: rutas y alt por idioma. Los textos visibles van en
+ * locales/<l>/services.json → paginas.marca.v3 (y las preguntas en paginas.marca.faqs).
  */
 
 import type { AltPorIdioma } from "~/lib/alt";
 
-type Img = { src: string; alt: AltPorIdioma; encuadre?: string };
+/**
+ * El héroe a fondo completo. La foto (OpenAI, gpt-image-2.5-flare) lleva en el celular el post 08 de
+ * Rematch tal cual; la de escritorio es apaisada (texto a la izquierda, sobre un degradado navy) y la
+ * del teléfono, vertical (foto arriba y texto abajo). Fuentes en
+ * ~/Documents/CLAUDE/marketing/web-heroes/marca/ (padel-derecha-2.png y padel-vertical-3.png).
+ */
+export const HEROE = {
+  escritorio: {
+    src: "/images/servicios/marca/heroe-padel.webp",
+    ancho: 3200,
+    alto: 1333,
+  },
+  telefono: {
+    src: "/images/servicios/marca/heroe-padel-movil.webp",
+    ancho: 1440,
+    alto: 1920,
+  },
+};
 
-/** El vídeo del héroe: un celular sobre piedra que recorre piezas reales de tres marcas (10 s, en bucle) */
+/**
+ * El vídeo del celular de la sección de redes. El editor de vídeo lo está rehaciendo más parecido al
+ * de Superside: el archivo nuevo llega con el mismo nombre y reemplaza a este.
+ */
 export const VIDEO_MARCA = {
   mp4: "/images/servicios/marca-celular/marca-celular.mp4",
   webm: "/images/servicios/marca-celular/marca-celular.webm",
@@ -21,121 +39,81 @@ export const VIDEO_MARCA = {
   poster: "/images/servicios/marca-celular/marca-celular-poster.jpg",
 };
 
-/** Identidad visual: dos láminas del manual de cada marca (en Alyer, su símbolo; en las otras, paleta y tipografía) */
-export const IDENTIDADES: {
-  marca: string;
-  caso?: string;
-  laminas: [Img, Img];
-}[] = [
+/** Piezas reales de redes: el feed v5 de Rematch (sin las de montos de ejemplo) y posts publicados de @axiumsac */
+export const PIEZAS_REDES: { src: string; alt: AltPorIdioma }[] = [
   {
-    marca: "Alyer",
-    caso: "alyer",
-    laminas: [
-      {
-        src: "/images/proyects/alyer/al-simbolo-origen.jpg",
-        alt: {
-          es: "El origen del símbolo de Alyer: de la «A» a la «A» fragmentada y orientada a la derecha",
-          en: "The origin of Alyer's symbol: from the A to the fragmented A facing right",
-          pt: "A origem do símbolo da Alyer: do «A» ao «A» fragmentado e orientado à direita",
-        },
-      },
-      {
-        src: "/images/proyects/alyer/al-variantes.jpg",
-        alt: {
-          es: "Las variantes de color del logotipo y del símbolo de Alyer",
-          en: "The colour variants of Alyer's logotype and symbol",
-          pt: "As variantes de cor do logotipo e do símbolo da Alyer",
-        },
-      },
-    ],
+    src: "/images/servicios/marca/rematch-02.jpg",
+    alt: {
+      es: "Pieza de Rematch: «Tus jugadores reservan solos.»",
+      en: "Rematch post: «Your players book on their own.»",
+      pt: "Peça da Rematch: «Seus jogadores reservam sozinhos.»",
+    },
   },
   {
-    marca: "MainTech",
-    caso: "maintech",
-    laminas: [
-      {
-        src: "/images/proyects/maintech/mt-paleta.jpg",
-        alt: {
-          es: "La paleta de MainTech: índigo, cian, rosa, tinta y su degradado de marca",
-          en: "MainTech's palette: indigo, cyan, pink, ink and its brand gradient",
-          pt: "A paleta da MainTech: índigo, ciano, rosa, tinta e o degradê da marca",
-        },
-      },
-      {
-        src: "/images/proyects/maintech/mt-tipografia.jpg",
-        alt: {
-          es: "La tipografía de MainTech: Orbitron para titulares y Poppins para el texto",
-          en: "MainTech's typography: Orbitron for headings and Poppins for text",
-          pt: "A tipografia da MainTech: Orbitron para títulos e Poppins para o texto",
-        },
-      },
-    ],
+    src: "/images/servicios/marca/axium-01.jpg",
+    alt: {
+      es: "Pieza de Axium: «Menos cuaderno. Más negocio.»",
+      en: "Axium post: «Less notebook. More business.»",
+      pt: "Peça da Axium: «Menos caderno. Mais negócio.»",
+    },
   },
   {
-    marca: "Aurore",
-    caso: "aurore",
-    laminas: [
-      {
-        src: "/images/proyects/aurore/av-paleta.jpg",
-        alt: {
-          es: "La paleta de Aurore y los cuatro colores de las puertas de su catálogo",
-          en: "Aurore's palette and the four colours of its catalogue doors",
-          pt: "A paleta da Aurore e as quatro cores das portas do catálogo",
-        },
-      },
-      {
-        src: "/images/proyects/aurore/av-tipografia.jpg",
-        alt: {
-          es: "La tipografía de Aurore: Sainte Colombe y Avenir",
-          en: "Aurore's typography: Sainte Colombe and Avenir",
-          pt: "A tipografia da Aurore: Sainte Colombe e Avenir",
-        },
-      },
-    ],
+    src: "/images/servicios/marca/rematch-11.jpg",
+    alt: {
+      es: "Pieza de Rematch: «Empieza gratis con una cancha.»",
+      en: "Rematch post: «Start free with one court.»",
+      pt: "Peça da Rematch: «Comece grátis com uma quadra.»",
+    },
   },
   {
-    marca: "Rematch",
-    caso: "rematch",
-    laminas: [
-      {
-        src: "/images/proyects/rematch/rm-manual-paleta.jpg",
-        alt: {
-          es: "La paleta del manual de Rematch: lima limón, azul prusia, azul marino, blanco y lima oscuro",
-          en: "The Rematch manual palette: lime, Prussian blue, navy, white and dark lime",
-          pt: "A paleta do manual da Rematch: lima-limão, azul-prússia, azul-marinho, branco e lima-escuro",
-        },
-      },
-      {
-        src: "/images/proyects/rematch/rm-manual-tipografia.jpg",
-        alt: {
-          es: "La tipografía del manual de Rematch: Loos Condensed y Halyard Display",
-          en: "The Rematch manual typography: Loos Condensed and Halyard Display",
-          pt: "A tipografia do manual da Rematch: Loos Condensed e Halyard Display",
-        },
-      },
-    ],
+    src: "/images/servicios/marca/axium-08.jpg",
+    alt: {
+      es: "Pieza de Axium: «Un sistema que te avisa antes de que se acabe.»",
+      en: "Axium post: «A system that warns you before it runs out.»",
+      pt: "Peça da Axium: «Um sistema que avisa antes que acabe.»",
+    },
+  },
+  {
+    src: "/images/servicios/marca/rematch-05.jpg",
+    alt: {
+      es: "Pieza de Rematch: «Asistencia con un escaneo.»",
+      en: "Rematch post: «Attendance with one scan.»",
+      pt: "Peça da Rematch: «Presença com um escaneamento.»",
+    },
+  },
+  {
+    src: "/images/servicios/marca/axium-11.jpg",
+    alt: {
+      es: "Pieza de Axium: «Tu tienda en línea, conectada a tu local.»",
+      en: "Axium post: «Your online store, connected to your shop.»",
+      pt: "Peça da Axium: «Sua loja online, conectada à sua loja física.»",
+    },
   },
 ];
 
-/** Manual y piezas: aplicaciones reales de tres marcas */
-export const PIEZAS: Img[] = [
+/** Branding por proyecto: Alyer en grande y cinco marcas más, cada una a su caso */
+export const ALYER = {
+  slug: "alyer",
+  src: "/images/proyects/alyer/al-camion.jpg",
+  alt: {
+    es: "Tractocamión y semirremolque con la rotulación de Alyer Transportes",
+    en: "Tractor unit and semi-trailer with Alyer Transportes livery",
+    pt: "Cavalo mecânico e semirreboque com a plotagem da Alyer Transportes",
+  } satisfies AltPorIdioma,
+};
+
+export const MARCAS: {
+  slug: "maintech" | "rematch" | "aurore" | "happyart" | "villacer";
+  cliente: string;
+  src: string;
+  /** el logotipo sobre un color plano, sin recortar */
+  fondo?: string;
+  encuadre?: string;
+  alt: AltPorIdioma;
+}[] = [
   {
-    src: "/images/proyects/alyer/al-chaleco-plano.jpg",
-    alt: {
-      es: "El chaleco reflectivo de Alyer con su logotipo",
-      en: "Alyer's hi-vis vest with its logotype",
-      pt: "O colete refletivo da Alyer com o logotipo",
-    },
-  },
-  {
-    src: "/images/proyects/rematch/rm-apl-papeleria.jpg",
-    alt: {
-      es: "La papelería de Rematch junto a una laptop y una pelota",
-      en: "Rematch stationery next to a laptop and a ball",
-      pt: "A papelaria da Rematch ao lado de um notebook e uma bola",
-    },
-  },
-  {
+    slug: "maintech",
+    cliente: "MainTech",
     src: "/images/proyects/maintech/mt-casco-banco.jpg",
     alt: {
       es: "Un casco de seguridad con la marca de MainTech",
@@ -143,25 +121,22 @@ export const PIEZAS: Img[] = [
       pt: "Um capacete de segurança com a marca da MainTech",
     },
   },
-];
-
-/** Redes y contenido: seis piezas del feed de Rematch (v5), ninguna con montos de ejemplo */
-export const FEED_REMATCH = ["12", "11", "09", "08", "05", "01"].map(
-  (n) => `/images/servicios/marca/rematch-${n}.jpg`
-);
-
-/** Publicidad: tres piezas publicadas en el Instagram de Axium (@axiumsac), cada una con su objetivo y su llamado */
-export const PIEZAS_AXIUM = ["01", "08", "11"].map(
-  (n) => `/images/servicios/marca/axium-${n}.jpg`
-);
-
-/** Paquete Lanzamiento: la marca, la tienda y una pieza de redes de Aurore */
-export const LANZAMIENTO: (Img & { contener?: string; logo?: boolean })[] = [
   {
+    slug: "rematch",
+    cliente: "Rematch",
+    src: "/images/proyects/rematch/rm-apl-fachada.jpg",
+    encuadre: "40% center",
+    alt: {
+      es: "El logotipo de Rematch en la fachada de un edificio",
+      en: "The Rematch logo on a building façade",
+      pt: "O logotipo da Rematch na fachada de um edifício",
+    },
+  },
+  {
+    slug: "aurore",
+    cliente: "Aurore",
     src: "/images/proyects/aurore/av-logo.png",
-    // el logotipo sobre el crema de su paleta, sin recortar
-    contener: "#F1EBE1",
-    logo: true,
+    fondo: "#F1EBE1",
     alt: {
       es: "El logotipo de Aurore: el monograma «A» sobre la palabra AURORE",
       en: "Aurore's logotype: the «A» monogram over the word AURORE",
@@ -169,123 +144,24 @@ export const LANZAMIENTO: (Img & { contener?: string; logo?: boolean })[] = [
     },
   },
   {
-    src: "/images/proyects/aurore/av-buscar-tableta.jpg",
-    encuadre: "42% center",
-    alt: {
-      es: "La tienda de Aurore abierta en una tableta, sobre un sillón de lino",
-      en: "Aurore's store open on a tablet, on a linen armchair",
-      pt: "A loja da Aurore aberta num tablet, sobre uma poltrona de linho",
-    },
-  },
-  {
-    src: "/images/servicios/marca/aurore-c09-1.jpg",
-    // la pieza entera, con su titular: sobre el mismo crema de su fondo
-    contener: "#EEE7DC",
-    alt: {
-      es: "Una pieza del Instagram de Aurore: «Tu perfume, según el momento»",
-      en: "An Aurore Instagram post: «Your perfume, for the moment»",
-      pt: "Uma peça do Instagram da Aurore: «Seu perfume, conforme o momento»",
-    },
-  },
-];
-
-/** Las miniaturas de las dos entradas bajo el héroe: una marca por hacer y el feed de cada mes */
-export const MINIATURAS = [
-  "/images/proyects/alyer/al-simbolo-marca.jpg",
-  "/images/servicios/marca/axium-01.jpg",
-];
-
-/** Más marcas: los casos publicados con branding (cada texto sale de su ficha) */
-export const MAS_MARCAS: {
-  slug: string;
-  cliente: string;
-  portada: string;
-  encuadre?: string;
-  /** de dónde sale el texto: los casos que ya tenía la página o los nuevos (v2.casosExtra) */
-  textos: { clave: "casos" | "v2.casosExtra"; i: number };
-}[] = [
-  {
-    slug: "maintech",
-    cliente: "MainTech",
-    portada: "/images/proyects/maintech/mt-rotulo.jpg",
-    textos: { clave: "casos", i: 0 },
-  },
-  {
-    slug: "aurore",
-    cliente: "Aurore",
-    // un creativo de su tienda (hecho por Axium), sin la sombra de hojas que ya lleva el vídeo del héroe
-    portada: "/images/proyects/aurore/av-portada-argos.jpg",
-    textos: { clave: "casos", i: 1 },
-  },
-  {
     slug: "happyart",
     cliente: "Happy Art",
-    portada: "/images/proyects/happyart/happyart-home.jpg",
-    textos: { clave: "v2.casosExtra", i: 0 },
+    src: "/images/proyects/happyart/happyart-desktop.jpg",
+    alt: {
+      es: "La tienda de Happy Art en una laptop, con su catálogo de regalos",
+      en: "The Happy Art store on a laptop, with its gift catalogue",
+      pt: "A loja da Happy Art num notebook, com o catálogo de presentes",
+    },
   },
   {
     slug: "villacer",
     cliente: "Villacer",
-    // la web en la tableta: en la foto del uniforme, el descriptor bajo el logo salía ilegible
-    portada: "/images/proyects/villacer/villacer-equipos.jpg",
-    encuadre: "28% center",
-    textos: { clave: "v2.casosExtra", i: 1 },
-  },
-];
-
-/**
- * El caso Alyer abre con su camión rotulado (el titular promete una marca que se lee a treinta metros) y
- * el mosaico sigue con el manual, el símbolo, el chaleco, el brochure y las dos líneas de la marca.
- */
-export const ALYER_FOTO = {
-  src: "/images/proyects/alyer/al-camion.jpg",
-  encuadre: "60% center",
-};
-
-export const ALYER_MOSAICO: (Img & { ancho: 1 | 2 })[] = [
-  {
-    src: "/images/proyects/alyer/al-manual.jpg",
-    ancho: 2,
+    src: "/images/proyects/villacer/villacer-mobile.jpg",
+    encuadre: "center 30%",
     alt: {
-      es: "Quince láminas del manual de marca de Alyer Transportes",
-      en: "Fifteen pages of the Alyer Transportes brand manual",
-      pt: "Quinze lâminas do manual de marca da Alyer Transportes",
-    },
-  },
-  {
-    src: "/images/proyects/alyer/al-simbolo-marca.jpg",
-    ancho: 1,
-    alt: {
-      es: "El símbolo de Alyer en blanco y rojo: la «A» fragmentada y orientada a la derecha",
-      en: "Alyer's symbol in white and red: the fragmented A, facing right",
-      pt: "O símbolo da Alyer em branco e vermelho: o «A» fragmentado e orientado à direita",
-    },
-  },
-  {
-    src: "/images/proyects/alyer/al-chaleco-espalda.jpg",
-    ancho: 1,
-    alt: {
-      es: "Un trabajador de espaldas con el chaleco reflectivo de Alyer y la dirección web bajo el logotipo",
-      en: "A worker seen from behind in the Alyer hi-vis vest, with the web address under the logotype",
-      pt: "Um trabalhador de costas com o colete refletivo da Alyer e o endereço web sob o logotipo",
-    },
-  },
-  {
-    src: "/images/proyects/alyer/al-brochure.jpg",
-    ancho: 2,
-    alt: {
-      es: "Páginas del brochure comercial de Alyer Producción",
-      en: "Pages of the Alyer Producción commercial brochure",
-      pt: "Páginas do brochure comercial da Alyer Producción",
-    },
-  },
-  {
-    src: "/images/proyects/alyer/al-marcas.jpg",
-    ancho: 2,
-    alt: {
-      es: "Los logotipos de las dos líneas de Alyer, con el mismo símbolo y solo el descriptor distinto",
-      en: "The logotypes of Alyer's two lines, with the same symbol and only the descriptor changing",
-      pt: "Os logotipos das duas linhas da Alyer, com o mesmo símbolo e só o descritor diferente",
+      es: "La web de Villacer en un celular, con su logotipo arriba",
+      en: "The Villacer website on a phone, with its logo at the top",
+      pt: "O site da Villacer num celular, com o logotipo no topo",
     },
   },
 ];

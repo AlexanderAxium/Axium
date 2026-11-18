@@ -1396,11 +1396,11 @@
         },
         {
           "q": "How is marketing billed?",
-          "a": "With a monthly plan in tiers. In each tier you choose the modules (social media, ads or SEO), with a three-month minimum and the option to switch them from one month to the next."
+          "a": "With two monthly plans: the Basic Plan, at S/ 400, and the Plan with Meta Ads, at S/ 650. Ad spend is separate, based on your budget."
         },
         {
           "q": "Is ad spend included?",
-          "a": "No. Ads are paid directly to Meta or Google with your company card, and the accounts are in your name. We charge for management and creatives, so you see exactly how much is invested."
+          "a": "No. Ads are paid directly to Meta with your company card, and the accounts are in your name. We charge for management and creatives, so you see exactly how much is invested."
         },
         {
           "q": "Do you hand over editable files?",
@@ -1477,90 +1477,65 @@
         "stack": "Tools and deliverables",
         "mas": "More brands and sites"
       },
-      "v2": {
-        "identidadTabs": "Pick a brand",
-        "lanzamiento": {
-          "etiquetas": ["Brand", "Store", "Social"],
-          "nota": "Aurore: its brand, its store and its Instagram posts."
+      "v3": {
+        "bajada": "Branding per project and social media every month: Reels, designs and stories for Facebook and Instagram, and Meta Ads campaigns.",
+        "verPlanes": "See the plans",
+        "heroeAlt": "A padel player shows a Rematch Instagram post on her phone",
+        "redes": {
+          "titulo": "Your social media, up to date and on brand.",
+          "texto": "Every month we prepare your Reels, feed designs and stories, with their copy and calendar, and publish them on Facebook and Instagram.",
+          "nota": "Posts we designed for Rematch and Axium, two brands of our own.",
+          "videoAlt": "A phone on a stone table scrolls an Instagram feed with posts we designed for Aurore, Rematch and Axium."
         },
-        "videoAlt": "A phone on a stone table scrolls an Instagram feed with posts we designed for Aurore, Rematch and Axium.",
-        "redesAlt": "Six posts from the Rematch feed, side by side.",
-        "mas": "More brands we've made",
-        "casosExtra": [
-          {
-            "categoria": "Brand and store",
-            "titulo": "The identity of a personalized gift shop and its online store",
-            "incluyo": ["Logo", "Brand manual", "Stationery", "Online store"]
+        "planes": {
+          "titulo": "Two monthly plans.",
+          "texto": "With or without Meta Ads campaigns.",
+          "alMes": "a month",
+          "cta": "Get a quote",
+          "basico": {
+            "nombre": "Basic Plan",
+            "precio": "S/ 400",
+            "items": [
+              "4 edited Reels a month",
+              "4 feed designs",
+              "4 stories",
+              "Copywriting",
+              "Content calendar",
+              "Publishing on Facebook and Instagram",
+              "Monthly coordination"
+            ],
+            "nota": "No Meta Ads: ad campaigns not included."
           },
-          {
-            "categoria": "Brand and website",
-            "titulo": "The branding of an equipment rental and construction company, applied to its uniforms and its website",
-            "incluyo": [
-              "Logo",
-              "Visual identity",
-              "Uniforms",
-              "Informational website"
-            ]
-          }
-        ],
-        "herramientasBajada": "What we design, publish and measure with.",
-        "procesoBajada": "Four steps, and at each one you know what you take away.",
-        "entregables": {
-          "nombre": "Deliverables",
-          "items": [
-            "Logo in AI, EPS and SVG",
-            "Brand guidelines",
-            "Print files in PDF and InDesign",
-            "Ad accounts in your name"
-          ]
-        },
-        "entradas": [
-          {
-            "titulo": "I need a brand",
-            "texto": "Identity, guidelines and assets, per project."
-          },
-          {
-            "titulo": "I have a brand and want customers",
-            "texto": "Social media, ads and SEO, every month."
-          }
-        ],
-        "grupos": {
-          "proyecto": {
-            "titulo": "Per project",
-            "texto": "To create your brand or redo it, with its guidelines and assets."
-          },
-          "mes": {
-            "titulo": "Every month",
-            "texto": "A monthly plan in tiers: you choose the modules (social media, ads or SEO), with a three-month minimum. Before launching campaigns we check that your website tracks visits and leads properly."
+          "meta": {
+            "nombre": "Plan with Meta Ads",
+            "precio": "S/ 650",
+            "items": [
+              "4 edited Reels a month",
+              "4 feed designs",
+              "4 stories",
+              "Copywriting",
+              "Content calendar",
+              "Publishing on Facebook and Instagram",
+              "Meta Ads campaign management and optimization",
+              "Basic results report"
+            ],
+            "nota": "Ad spend is separate, based on your budget."
           }
         },
-        "informe": {
-          "titulo": "Monthly report",
-          "fuentes": "Measured on your website and your system with",
-          "partes": [
-            {
-              "titulo": "What worked",
-              "texto": "The posts, campaigns and searches that brought visits and leads."
-            },
-            {
-              "titulo": "What we adjust",
-              "texto": "The posts and campaigns corrected for the next month."
-            },
-            {
-              "titulo": "The plan's modules",
-              "texto": "When it makes sense, which ones change from one month to the next."
-            }
-          ]
-        },
-        "publicidadAlt": [
-          "Axium post: «Less notebook. More business.»",
-          "Axium post: «A system that warns you before it runs out.»",
-          "Axium post: «Your online store, connected to your shop.»"
-        ],
-        "notaMes": "The posts are from Rematch and Axium, two brands of our own.",
-        "ctaProyecto": "Get a quote for your brand",
-        "ctaMes": "Build your monthly plan",
-        "ctaLanzamiento": "Get a quote for your launch"
+        "branding": {
+          "titulo": "Branding per project.",
+          "texto": "Logo, symbol, palette and typography, their guidelines and applications: stationery, uniforms, brochures and signage.",
+          "alyer": "A symbol built on Alyer's A, a short colour and type system, and a 35-page manual.",
+          "lanzamiento": "Starting from scratch? The Launch Package brings together brand, website and the first month of marketing at a fixed price.",
+          "ctaLanzamiento": "Get a quote for your launch",
+          "rubros": {
+            "maintech": "Technical training",
+            "rematch": "Sports clubs",
+            "aurore": "Perfumery",
+            "happyart": "Personalized gifts",
+            "villacer": "Construction and equipment"
+          }
+        }
       }
     },
     "iot": {

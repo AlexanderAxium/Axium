@@ -1608,11 +1608,11 @@
         },
         {
           "q": "¿Cómo se cobra el marketing?",
-          "a": "Con un plan mensual por niveles. En cada nivel eliges los módulos (redes, publicidad o SEO), con un mínimo de tres meses y la opción de cambiarlos de un mes a otro."
+          "a": "Con dos planes al mes: el Plan Básico, de S/ 400, y el Plan con Meta Ads, de S/ 650. La inversión en anuncios va aparte, según tu presupuesto."
         },
         {
           "q": "¿La inversión en publicidad está incluida?",
-          "a": "No. Los anuncios se pagan directo a Meta o a Google con la tarjeta de tu empresa y las cuentas quedan a tu nombre. Nosotros cobramos la gestión y las piezas, así ves exactamente cuánto se invierte."
+          "a": "No. Los anuncios se pagan directo a Meta con la tarjeta de tu empresa y las cuentas quedan a tu nombre. Nosotros cobramos la gestión y las piezas, así ves exactamente cuánto se invierte."
         },
         {
           "q": "¿Entregan archivos editables?",
@@ -1689,95 +1689,65 @@
         "stack": "Herramientas y entregables",
         "mas": "Más marcas y sitios"
       },
-      "v2": {
-        "identidadTabs": "Elige una marca",
-        "lanzamiento": {
-          "etiquetas": ["Marca", "Tienda", "Redes"],
-          "nota": "Aurore: su marca, su tienda y sus piezas para Instagram."
+      "v3": {
+        "bajada": "Branding por proyecto y redes sociales cada mes: reels, diseños e historias para Facebook e Instagram, y campañas en Meta Ads.",
+        "verPlanes": "Ver los planes",
+        "heroeAlt": "Una jugadora de pádel muestra en su celular una publicación de Rematch en Instagram",
+        "redes": {
+          "titulo": "Tus redes, al día y con tu marca.",
+          "texto": "Cada mes preparamos tus reels, diseños para el feed e historias, con sus textos y su calendario, y los publicamos en Facebook e Instagram.",
+          "nota": "Piezas que diseñamos para Rematch y Axium, dos marcas nuestras.",
+          "videoAlt": "Un celular sobre una mesa de piedra recorre un feed de Instagram con piezas que diseñamos para Aurore, Rematch y Axium."
         },
-        "videoAlt": "Un celular sobre una mesa de piedra recorre un feed de Instagram con piezas que diseñamos para Aurore, Rematch y Axium.",
-        "redesAlt": "Seis piezas del feed de Rematch, una junto a otra.",
-        "mas": "Más marcas que hicimos",
-        "casosExtra": [
-          {
-            "categoria": "Marca y tienda",
-            "titulo": "La identidad de una tienda de regalos personalizados y su tienda online",
-            "incluyo": [
-              "Logo",
-              "Manual de marca",
-              "Papelería",
-              "Tienda virtual"
-            ]
+        "planes": {
+          "titulo": "Dos planes al mes.",
+          "texto": "Con o sin campañas en Meta Ads.",
+          "alMes": "al mes",
+          "cta": "Cotiza ahora",
+          "basico": {
+            "nombre": "Plan Básico",
+            "precio": "S/ 400",
+            "items": [
+              "4 reels editados al mes",
+              "4 diseños para feed",
+              "4 historias",
+              "Redacción de copies",
+              "Calendario de contenido",
+              "Publicación en Facebook e Instagram",
+              "Coordinación mensual"
+            ],
+            "nota": "Sin Meta Ads: no incluye campañas publicitarias."
           },
-          {
-            "categoria": "Marca y sitio web",
-            "titulo": "El branding de una empresa de alquiler de equipos y obras, aplicado en sus uniformes y en su web",
-            "incluyo": [
-              "Logo",
-              "Identidad visual",
-              "Uniformes",
-              "Web informativa"
-            ]
-          }
-        ],
-        "herramientasBajada": "Con lo que diseñamos, publicamos y medimos.",
-        "procesoBajada": "Cuatro pasos, y en cada uno sabes qué te llevas.",
-        "entregables": {
-          "nombre": "Entregables",
-          "items": [
-            "Logo en AI, EPS y SVG",
-            "Manual de marca",
-            "Impresos en PDF e InDesign",
-            "Cuentas de publicidad a tu nombre"
-          ]
-        },
-        "entradas": [
-          {
-            "titulo": "Necesito una marca",
-            "texto": "Identidad, manual y piezas, por proyecto."
-          },
-          {
-            "titulo": "Ya tengo marca y quiero clientes",
-            "texto": "Redes, publicidad y SEO, cada mes."
-          }
-        ],
-        "grupos": {
-          "proyecto": {
-            "titulo": "Por proyecto",
-            "texto": "Para crear tu marca o rehacerla, con su manual y sus piezas."
-          },
-          "mes": {
-            "titulo": "Cada mes",
-            "texto": "Un plan mensual por niveles: eliges los módulos (redes, publicidad o SEO), con un mínimo de tres meses. Antes de lanzar campañas revisamos que tu web mida bien las visitas y los contactos."
+          "meta": {
+            "nombre": "Plan con Meta Ads",
+            "precio": "S/ 650",
+            "items": [
+              "4 reels editados al mes",
+              "4 diseños para feed",
+              "4 historias",
+              "Redacción de copies",
+              "Calendario de contenido",
+              "Publicación en Facebook e Instagram",
+              "Gestión de campañas en Meta Ads y optimización",
+              "Reporte básico de resultados"
+            ],
+            "nota": "Inversión publicitaria aparte, según tu presupuesto."
           }
         },
-        "informe": {
-          "titulo": "Informe del mes",
-          "fuentes": "Medido en tu web y en tu sistema con",
-          "partes": [
-            {
-              "titulo": "Lo que funcionó",
-              "texto": "Las piezas, campañas y búsquedas que trajeron visitas y contactos."
-            },
-            {
-              "titulo": "Lo que ajustamos",
-              "texto": "Las piezas y campañas que se corrigen para el mes siguiente."
-            },
-            {
-              "titulo": "Los módulos del plan",
-              "texto": "Si conviene, cuáles cambian de un mes a otro."
-            }
-          ]
-        },
-        "publicidadAlt": [
-          "Pieza de Axium: «Menos cuaderno. Más negocio.»",
-          "Pieza de Axium: «Un sistema que te avisa antes de que se acabe.»",
-          "Pieza de Axium: «Tu tienda en línea, conectada a tu local.»"
-        ],
-        "notaMes": "Las piezas son de Rematch y de Axium, dos marcas nuestras.",
-        "ctaProyecto": "Cotiza tu marca",
-        "ctaMes": "Arma tu plan mensual",
-        "ctaLanzamiento": "Cotiza tu lanzamiento"
+        "branding": {
+          "titulo": "Branding por proyecto.",
+          "texto": "Logotipo, símbolo, paleta y tipografía, su manual y sus aplicaciones: papelería, uniformes, brochures y señalética.",
+          "alyer": "Un símbolo sobre la «A» de Alyer, un sistema corto de color y tipografía, y un manual de 35 láminas.",
+          "lanzamiento": "¿Empiezas de cero? El Paquete Lanzamiento junta marca, web y el primer mes de marketing a precio cerrado.",
+          "ctaLanzamiento": "Cotiza tu lanzamiento",
+          "rubros": {
+            "maintech": "Formación técnica",
+            "rematch": "Clubes deportivos",
+            "aurore": "Perfumería",
+            "happyart": "Regalos personalizados",
+            "villacer": "Construcción y equipos"
+          }
+        }
       }
     },
     "iot": {
