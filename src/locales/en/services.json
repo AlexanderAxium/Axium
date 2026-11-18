@@ -1396,7 +1396,7 @@
         },
         {
           "q": "How is marketing billed?",
-          "a": "With a monthly plan: the Basic Plan or the Plan with Meta Ads. Ad spend is separate, based on your budget."
+          "a": "Depending on what you need: we quote your brand project and the social media, video or ads services, separately or combined. Ad spend is separate, based on your budget."
         },
         {
           "q": "Is ad spend included?",
@@ -1477,94 +1477,78 @@
         "stack": "Tools and deliverables",
         "mas": "More brands and sites"
       },
-      "v4": {
-        "bajada": "Brand identity per project and social media every month: Reels, designs and stories for Facebook and Instagram, and Meta Ads campaigns.",
+      "v5": {
+        "bajada": "We design your brand identity and, when you need it, take it to your social media: content, video and Meta ads.",
         "heroeAlt": "A padel player shows a Rematch Instagram post on her phone",
         "cta": {
-          "plan": "Get a quote for your plan",
-          "ver": "See what we do"
+          "marca": "Get a quote for your brand",
+          "ver": "See where to start",
+          "caso": "Tell us about your case",
+          "trabajo": "See our work"
         },
         "interes": {
-          "plan": "I'd like a quote for a social media plan.",
-          "redes": "I want my social media up to date.",
-          "meta": "I'd like a quote for Meta Ads campaigns.",
-          "reels": "I want Reels for my social media.",
           "marca": "I want to create my brand identity.",
-          "basico": "I'd like a quote for the Basic Plan.",
-          "conMeta": "I'd like a quote for the Plan with Meta Ads."
+          "redes": "I want my social media up to date.",
+          "reels": "I want Reels for my social media.",
+          "meta": "I'd like a quote for Meta Ads campaigns.",
+          "caso": "I'd like advice on where to start."
         },
-        "servicios": {
-          "titulo": "What we do.",
+        "marca": {
+          "titulo": "Your brand shows up everywhere. Make it look the same everywhere.",
+          "texto": "In your shop, on your website, on a uniform and in every post. We design the identity with its guidelines and take it to every piece with the same criteria.",
+          "tambien": "We also made the brand for",
+          "verCaso": "See the case",
+          "rubros": {
+            "maintech": "Technical training",
+            "aurore": "Perfumery",
+            "villacer": "Construction and equipment",
+            "happyart": "Personalized gifts"
+          },
+          "items": {
+            "maintech": "A symbol built from a grid of blocks in indigo, cyan and pink, locked up with the wordmark and its descriptor.",
+            "aurore": "Monogram, type pairing (Sainte Colombe and Avenir) and a five-colour palette, plus four editorial colours for its catalogue.",
+            "villacer": "Its logo and identity, with the tagline that goes with it: «Equipamos tu visión, construimos tu futuro».",
+            "happyart": "Its brand identity: the one-line butterfly over the name Happy Art."
+          }
+        },
+        "apoyo": {
+          "titulo": "Then, your brand in motion.",
+          "texto": "Once the identity is ready, we take it to your social media.",
           "redes": {
             "titulo": "Social media content",
-            "texto": "Feed designs, stories, copy and a calendar, published on Facebook and Instagram.",
-            "cta": "Get a quote for your social media",
-            "alt": "A phone leaning on a sofa shows an Aurore Instagram post"
+            "texto": "Feed designs, stories, Reels and copy, with a calendar and publishing on Facebook and Instagram.",
+            "cta": "Get a quote for your social media"
+          },
+          "reels": {
+            "titulo": "Video and Reels",
+            "texto": "Reels edited for your feed and your stories.",
+            "cta": "Get a quote for your Reels",
+            "alt": "A phone on a navy velvet sofa shows an animated Rematch post on Instagram"
           },
           "meta": {
             "titulo": "Meta Ads campaigns",
             "texto": "Campaign management and optimization, with a basic results report. Ad spend is separate, based on your budget.",
-            "cta": "Get a quote for your Meta Ads campaign"
-          },
-          "reels": {
-            "titulo": "Video and Reels",
-            "texto": "Reels edited every month for your feed and your stories.",
-            "cta": "Get a quote for your Reels",
-            "alt": "A phone on a navy velvet sofa shows an animated Rematch post on Instagram"
-          },
-          "marca": {
-            "titulo": "Brand identity",
-            "texto": "Logo, symbol, palette and typography, with their guidelines and applications. Per project.",
-            "hicimos": "We made it for",
-            "cta": "Get a quote for your brand"
+            "cta": "Get a quote for your Meta Ads campaign",
+            "alt": "Axium post: «A system that warns you before it runs out.»"
           }
         },
-        "piezas": {
-          "titulo": "This is how they look.",
-          "texto": "Posts we designed for Rematch and Axium, two brands of our own.",
-          "cta": "See what's included"
-        },
-        "planes": {
-          "titulo": "What each plan includes.",
-          "texto": "Two monthly plans, with or without Meta Ads campaigns.",
-          "basico": {
-            "nombre": "Basic Plan",
-            "items": [
-              "4 edited Reels a month",
-              "4 feed designs",
-              "4 stories",
-              "Copywriting",
-              "Content calendar",
-              "Publishing on Facebook and Instagram",
-              "Monthly coordination"
-            ],
-            "nota": "No Meta Ads: ad campaigns not included.",
-            "cta": "Get a quote for the Basic Plan"
-          },
-          "meta": {
-            "nombre": "Plan with Meta Ads",
-            "items": [
-              "4 edited Reels a month",
-              "4 feed designs",
-              "4 stories",
-              "Copywriting",
-              "Content calendar",
-              "Publishing on Facebook and Instagram",
-              "Meta Ads campaign management and optimization",
-              "Basic results report"
-            ],
-            "nota": "Ad spend is separate, based on your budget.",
-            "cta": "Get a quote for the Plan with Meta Ads"
-          }
-        },
-        "empezar": {
-          "titulo": "How to start.",
-          "pasos": [
-            "You write to us and choose your plan or your brand project.",
-            "We put together the month's content calendar or, for your brand, present visual directions.",
-            "We publish on Facebook and Instagram, or deliver the identity and its guidelines."
-          ],
-          "cta": "Get a quote for your plan"
+        "casos": {
+          "titulo": "Where to start, depending on your case.",
+          "texto": "Every company arrives at a different moment. Tell us where your business is today and we'll recommend where to start, alone or combined.",
+          "items": [
+            {
+              "situacion": "You don't have a clear brand yet",
+              "solucion": "We start with the identity: logo, symbol, palette and typography, with their guidelines."
+            },
+            {
+              "situacion": "Your brand exists, but your social media has gone quiet",
+              "solucion": "We put together your content: designs, stories, Reels and copy, with a calendar and publishing on Facebook and Instagram."
+            },
+            {
+              "situacion": "You already post and want to reach more people",
+              "solucion": "We add Meta Ads campaigns, with their optimization and a basic results report."
+            }
+          ]
         }
       }
     },

@@ -1399,7 +1399,7 @@
         },
         {
           "q": "Como o marketing é cobrado?",
-          "a": "Com um plano mensal: o Plano Básico ou o Plano com Meta Ads. O investimento em anúncios fica à parte, conforme o seu orçamento."
+          "a": "Conforme o que você precisa: orçamos o seu projeto de marca e os serviços de redes, vídeo ou anúncios, separados ou combinados. O investimento em anúncios fica à parte, conforme o seu orçamento."
         },
         {
           "q": "O investimento em anúncios está incluído?",
@@ -1480,94 +1480,78 @@
         "stack": "Ferramentas e entregáveis",
         "mas": "Mais marcas e sites"
       },
-      "v4": {
-        "bajada": "Identidade de marca por projeto e redes sociais todo mês: reels, designs e stories para Facebook e Instagram, e campanhas no Meta Ads.",
+      "v5": {
+        "bajada": "Criamos a identidade da sua marca e, quando precisar, a levamos às suas redes: conteúdo, vídeo e anúncios no Meta.",
         "heroeAlt": "Uma jogadora de padel mostra no celular uma publicação da Rematch no Instagram",
         "cta": {
-          "plan": "Peça um orçamento do seu plano",
-          "ver": "Ver o que fazemos"
+          "marca": "Peça um orçamento da sua marca",
+          "ver": "Ver por onde começar",
+          "caso": "Conte-nos o seu caso",
+          "trabajo": "Ver o nosso trabalho"
         },
         "interes": {
-          "plan": "Quero um orçamento de um plano de redes.",
-          "redes": "Quero minhas redes em dia.",
-          "meta": "Quero um orçamento de campanhas no Meta Ads.",
-          "reels": "Quero reels para as minhas redes.",
           "marca": "Quero criar a identidade da minha marca.",
-          "basico": "Quero um orçamento do Plano Básico.",
-          "conMeta": "Quero um orçamento do Plano com Meta Ads."
+          "redes": "Quero minhas redes em dia.",
+          "reels": "Quero reels para as minhas redes.",
+          "meta": "Quero um orçamento de campanhas no Meta Ads.",
+          "caso": "Quero orientação sobre por onde começar."
         },
-        "servicios": {
-          "titulo": "O que fazemos.",
+        "marca": {
+          "titulo": "Sua marca aparece em todo lugar. Que apareça igual em todos.",
+          "texto": "Na sua loja, no seu site, num uniforme e em cada publicação. Criamos a identidade com o manual e a levamos a cada peça com o mesmo critério.",
+          "tambien": "Também criamos a marca da",
+          "verCaso": "Ver o caso",
+          "rubros": {
+            "maintech": "Formação técnica",
+            "aurore": "Perfumaria",
+            "villacer": "Construção e equipamentos",
+            "happyart": "Presentes personalizados"
+          },
+          "items": {
+            "maintech": "Um símbolo feito de uma retícula de blocos em índigo, ciano e rosa, em lockup com a palavra e o descritor.",
+            "aurore": "Monograma, dupla tipográfica (Sainte Colombe e Avenir) e uma paleta de cinco cores, mais quatro cores editoriais para o catálogo.",
+            "villacer": "O logo e a identidade, com o lema que a acompanha: «Equipamos tu visión, construimos tu futuro».",
+            "happyart": "A identidade de marca: a borboleta de um só traço sobre o nome Happy Art."
+          }
+        },
+        "apoyo": {
+          "titulo": "Depois, sua marca em movimento.",
+          "texto": "Quando a identidade está pronta, levamos às suas redes.",
           "redes": {
             "titulo": "Conteúdo para redes",
-            "texto": "Designs para o feed, stories, legendas e calendário, publicados no Facebook e no Instagram.",
-            "cta": "Peça um orçamento das suas redes",
-            "alt": "Um celular apoiado num sofá mostra uma publicação da Aurore no Instagram"
+            "texto": "Designs para o feed, stories, reels e legendas, com o calendário e a publicação no Facebook e no Instagram.",
+            "cta": "Peça um orçamento das suas redes"
+          },
+          "reels": {
+            "titulo": "Vídeo e reels",
+            "texto": "Reels editados para o seu feed e os seus stories.",
+            "cta": "Peça um orçamento dos seus reels",
+            "alt": "Um celular sobre um sofá de veludo azul mostra uma publicação animada da Rematch no Instagram"
           },
           "meta": {
             "titulo": "Campanhas no Meta Ads",
             "texto": "Gestão de campanhas e otimização, com um relatório básico de resultados. O investimento fica à parte, conforme o seu orçamento.",
-            "cta": "Peça um orçamento da sua campanha no Meta Ads"
-          },
-          "reels": {
-            "titulo": "Vídeo e reels",
-            "texto": "Reels editados todo mês para o seu feed e os seus stories.",
-            "cta": "Peça um orçamento dos seus reels",
-            "alt": "Um celular sobre um sofá de veludo azul mostra uma publicação animada da Rematch no Instagram"
-          },
-          "marca": {
-            "titulo": "Identidade de marca",
-            "texto": "Logotipo, símbolo, paleta e tipografia, com o manual e as aplicações. Por projeto.",
-            "hicimos": "Fizemos para",
-            "cta": "Peça um orçamento da sua marca"
+            "cta": "Peça um orçamento da sua campanha no Meta Ads",
+            "alt": "Peça da Axium: «Um sistema que avisa antes que acabe.»"
           }
         },
-        "piezas": {
-          "titulo": "Assim ficam.",
-          "texto": "Peças que criamos para a Rematch e a Axium, duas marcas nossas.",
-          "cta": "Ver o que inclui"
-        },
-        "planes": {
-          "titulo": "O que cada plano inclui.",
-          "texto": "Dois planos mensais, com ou sem campanhas no Meta Ads.",
-          "basico": {
-            "nombre": "Plano Básico",
-            "items": [
-              "4 reels editados por mês",
-              "4 designs para o feed",
-              "4 stories",
-              "Redação de legendas",
-              "Calendário de conteúdo",
-              "Publicação no Facebook e no Instagram",
-              "Coordenação mensal"
-            ],
-            "nota": "Sem Meta Ads: não inclui campanhas publicitárias.",
-            "cta": "Peça um orçamento do Plano Básico"
-          },
-          "meta": {
-            "nombre": "Plano com Meta Ads",
-            "items": [
-              "4 reels editados por mês",
-              "4 designs para o feed",
-              "4 stories",
-              "Redação de legendas",
-              "Calendário de conteúdo",
-              "Publicação no Facebook e no Instagram",
-              "Gestão de campanhas no Meta Ads e otimização",
-              "Relatório básico de resultados"
-            ],
-            "nota": "Investimento em anúncios à parte, conforme o seu orçamento.",
-            "cta": "Peça um orçamento do Plano com Meta Ads"
-          }
-        },
-        "empezar": {
-          "titulo": "Como começar.",
-          "pasos": [
-            "Você nos escreve e escolhe o seu plano ou o seu projeto de marca.",
-            "Montamos o calendário de conteúdo do mês ou, se for a sua marca, apresentamos direções visuais.",
-            "Publicamos no Facebook e no Instagram, ou entregamos a identidade e o seu manual."
-          ],
-          "cta": "Peça um orçamento do seu plano"
+        "casos": {
+          "titulo": "Por onde começar, conforme o seu caso.",
+          "texto": "Cada empresa chega num momento diferente. Conte-nos onde o seu negócio está hoje e recomendamos por onde começar, sozinho ou combinado.",
+          "items": [
+            {
+              "situacion": "Você ainda não tem uma marca clara",
+              "solucion": "Começamos pela identidade: logotipo, símbolo, paleta e tipografia, com o manual."
+            },
+            {
+              "situacion": "Sua marca existe, mas suas redes estão paradas",
+              "solucion": "Montamos o seu conteúdo: designs, stories, reels e legendas, com o calendário e a publicação no Facebook e no Instagram."
+            },
+            {
+              "situacion": "Você já publica e quer alcançar mais gente",
+              "solucion": "Somamos campanhas no Meta Ads, com otimização e um relatório básico de resultados."
+            }
+          ]
         }
       }
     },

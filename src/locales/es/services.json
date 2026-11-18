@@ -1608,7 +1608,7 @@
         },
         {
           "q": "¿Cómo se cobra el marketing?",
-          "a": "Con un plan al mes: el Plan Básico o el Plan con Meta Ads. La inversión en anuncios va aparte, según tu presupuesto."
+          "a": "Según lo que necesites: cotizamos tu proyecto de marca y los servicios de redes, video o anuncios, por separado o combinados. La inversión en anuncios va aparte, según tu presupuesto."
         },
         {
           "q": "¿La inversión en publicidad está incluida?",
@@ -1689,94 +1689,78 @@
         "stack": "Herramientas y entregables",
         "mas": "Más marcas y sitios"
       },
-      "v4": {
-        "bajada": "Identidad de marca por proyecto y redes sociales cada mes: reels, diseños e historias para Facebook e Instagram, y campañas en Meta Ads.",
+      "v5": {
+        "bajada": "Diseñamos la identidad de tu marca y, cuando la necesites, la llevamos a tus redes: contenido, video y anuncios en Meta.",
         "heroeAlt": "Una jugadora de pádel muestra en su celular una publicación de Rematch en Instagram",
         "cta": {
-          "plan": "Cotiza tu plan",
-          "ver": "Ver qué hacemos"
+          "marca": "Cotiza tu marca",
+          "ver": "Ver por dónde empezar",
+          "caso": "Cuéntanos tu caso",
+          "trabajo": "Ver nuestro trabajo"
         },
         "interes": {
-          "plan": "Quiero cotizar un plan de redes.",
-          "redes": "Quiero tener mis redes al día.",
-          "meta": "Quiero cotizar campañas en Meta Ads.",
-          "reels": "Quiero reels para mis redes.",
           "marca": "Quiero hacer la identidad de mi marca.",
-          "basico": "Quiero cotizar el Plan Básico.",
-          "conMeta": "Quiero cotizar el Plan con Meta Ads."
+          "redes": "Quiero tener mis redes al día.",
+          "reels": "Quiero reels para mis redes.",
+          "meta": "Quiero cotizar campañas en Meta Ads.",
+          "caso": "Quiero que me orienten sobre por dónde empezar."
         },
-        "servicios": {
-          "titulo": "Qué hacemos.",
+        "marca": {
+          "titulo": "Tu marca se ve en todas partes. Que se vea igual en todas.",
+          "texto": "En tu local, en tu web, en un uniforme y en cada publicación. Diseñamos la identidad con su manual y la llevamos a cada pieza con el mismo criterio.",
+          "tambien": "También hicimos la marca de",
+          "verCaso": "Ver el caso",
+          "rubros": {
+            "maintech": "Formación técnica",
+            "aurore": "Perfumería",
+            "villacer": "Construcción y equipos",
+            "happyart": "Regalos personalizados"
+          },
+          "items": {
+            "maintech": "Un símbolo hecho de una retícula de bloques en índigo, cian y rosa, en lockup con la palabra y su descriptor.",
+            "aurore": "Monograma, pareja tipográfica (Sainte Colombe y Avenir) y una paleta de cinco colores, más cuatro colores editoriales para su catálogo.",
+            "villacer": "Su logo y su identidad, con el lema que la acompaña: «Equipamos tu visión, construimos tu futuro».",
+            "happyart": "Su identidad de marca: la mariposa de un solo trazo sobre el nombre Happy Art."
+          }
+        },
+        "apoyo": {
+          "titulo": "Y después, tu marca en movimiento.",
+          "texto": "Cuando la identidad está lista, la llevamos a tus redes.",
           "redes": {
             "titulo": "Contenido para redes",
-            "texto": "Diseños para el feed, historias, textos y calendario, publicados en Facebook e Instagram.",
-            "cta": "Cotiza tus redes",
-            "alt": "Un celular apoyado en un sillón muestra una publicación de Aurore en Instagram"
+            "texto": "Diseños para el feed, historias, reels y textos, con su calendario y la publicación en Facebook e Instagram.",
+            "cta": "Cotiza tus redes"
+          },
+          "reels": {
+            "titulo": "Video y reels",
+            "texto": "Reels editados para tu feed y tus historias.",
+            "cta": "Cotiza tus reels",
+            "alt": "Un celular sobre un sillón de terciopelo azul muestra una publicación animada de Rematch en Instagram"
           },
           "meta": {
             "titulo": "Campañas en Meta Ads",
             "texto": "Gestión de campañas y su optimización, con un reporte básico de resultados. La inversión va aparte, según tu presupuesto.",
-            "cta": "Cotiza tu campaña en Meta Ads"
-          },
-          "reels": {
-            "titulo": "Video y reels",
-            "texto": "Reels editados cada mes para tu feed y tus historias.",
-            "cta": "Cotiza tus reels",
-            "alt": "Un celular sobre un sillón de terciopelo azul muestra una publicación animada de Rematch en Instagram"
-          },
-          "marca": {
-            "titulo": "Identidad de marca",
-            "texto": "Logotipo, símbolo, paleta y tipografía, con su manual y sus aplicaciones. Por proyecto.",
-            "hicimos": "La hicimos para",
-            "cta": "Cotiza tu marca"
+            "cta": "Cotiza tu campaña en Meta Ads",
+            "alt": "Pieza de Axium: «Un sistema que te avisa antes de que se acabe.»"
           }
         },
-        "piezas": {
-          "titulo": "Así se ven.",
-          "texto": "Piezas que diseñamos para Rematch y Axium, dos marcas nuestras.",
-          "cta": "Ver qué incluye"
-        },
-        "planes": {
-          "titulo": "Qué incluye cada plan.",
-          "texto": "Dos planes al mes, con o sin campañas en Meta Ads.",
-          "basico": {
-            "nombre": "Plan Básico",
-            "items": [
-              "4 reels editados al mes",
-              "4 diseños para feed",
-              "4 historias",
-              "Redacción de copies",
-              "Calendario de contenido",
-              "Publicación en Facebook e Instagram",
-              "Coordinación mensual"
-            ],
-            "nota": "Sin Meta Ads: no incluye campañas publicitarias.",
-            "cta": "Cotiza el Plan Básico"
-          },
-          "meta": {
-            "nombre": "Plan con Meta Ads",
-            "items": [
-              "4 reels editados al mes",
-              "4 diseños para feed",
-              "4 historias",
-              "Redacción de copies",
-              "Calendario de contenido",
-              "Publicación en Facebook e Instagram",
-              "Gestión de campañas en Meta Ads y optimización",
-              "Reporte básico de resultados"
-            ],
-            "nota": "Inversión publicitaria aparte, según tu presupuesto.",
-            "cta": "Cotiza el Plan con Meta Ads"
-          }
-        },
-        "empezar": {
-          "titulo": "Cómo empezar.",
-          "pasos": [
-            "Nos escribes y eliges tu plan o tu proyecto de marca.",
-            "Armamos el calendario de contenido del mes o, si es tu marca, te presentamos direcciones visuales.",
-            "Publicamos en Facebook e Instagram, o te entregamos la identidad y su manual."
-          ],
-          "cta": "Cotiza tu plan"
+        "casos": {
+          "titulo": "Por dónde empezar, según tu caso.",
+          "texto": "Cada empresa llega en un momento distinto. Nos cuentas dónde está tu negocio hoy y te recomendamos por dónde empezar, solo o combinado.",
+          "items": [
+            {
+              "situacion": "Aún no tienes una marca clara",
+              "solucion": "Empezamos por la identidad: logotipo, símbolo, paleta y tipografía, con su manual."
+            },
+            {
+              "situacion": "Tu marca existe, pero tus redes están quietas",
+              "solucion": "Armamos tu contenido: diseños, historias, reels y textos, con su calendario y la publicación en Facebook e Instagram."
+            },
+            {
+              "situacion": "Ya publicas y quieres llegar a más gente",
+              "solucion": "Sumamos campañas en Meta Ads, con su optimización y un reporte básico de resultados."
+            }
+          ]
         }
       }
     },

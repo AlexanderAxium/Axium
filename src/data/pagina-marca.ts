@@ -1,148 +1,108 @@
 /**
- * Marca y crecimiento, versión corta (2026-11-17, segunda ronda). Alexander: «muy grande y enredado»;
- * pidió algo más corto, creativo sin exagerar y profesional, con las páginas de servicio de Superside
- * (social media creative, ad creative y branding services) de referencia y los dos planes de redes de
- * su flyer. Lo que no se traduce va aquí: rutas y alt por idioma. Los textos visibles van en
- * locales/<l>/services.json → paginas.marca.v3 (y las preguntas en paginas.marca.faqs).
+ * Marca y crecimiento, cuarta ronda (2026-11-18). Alexander: «un poco menos cargado de imágenes, mejor
+ * distribuido, no priorizando tanto lo de redes sino el brandeo a MainTech, Happy Art, Aurore, Villacer,
+ * pero solo lo mejor»; «no quiero encapsular planes, sino que a cada empresa se le guiará por su mejor
+ * solución; replantea todo con un buen storytelling» (referencia: superside.com/social-media-creative).
+ * Lo que no se traduce va aquí: rutas, colores y alt por idioma. Los textos, en
+ * locales/<l>/services.json → paginas.marca.v5.
  */
 
 import type { AltPorIdioma } from "~/lib/alt";
 
 /**
- * El héroe a fondo completo. La foto (OpenAI, gpt-image-2.5-flare) lleva en el celular el post 08 de
- * Rematch tal cual; la de escritorio es apaisada (texto a la izquierda, sobre un degradado navy) y la
- * del teléfono, vertical (foto arriba y texto abajo). Fuentes en
- * ~/Documents/CLAUDE/marketing/web-heroes/marca/ (padel-derecha-2.png y padel-vertical-3.png).
+ * El héroe a fondo completo (aprobado): la jugadora con el post 08 de Rematch en el celular. Apaisada en
+ * escritorio y vertical en el teléfono. Fuentes en ~/Documents/CLAUDE/marketing/web-heroes/marca/.
  */
 export const HEROE = {
-  escritorio: {
-    src: "/images/servicios/marca/heroe-padel.webp",
-    ancho: 3200,
-    alto: 1333,
-  },
-  telefono: {
-    src: "/images/servicios/marca/heroe-padel-movil.webp",
-    ancho: 1440,
-    alto: 1920,
-  },
+  escritorio: { src: "/images/servicios/marca/heroe-padel.webp" },
+  telefono: { src: "/images/servicios/marca/heroe-padel-movil.webp" },
 };
 
-/**
- * El vídeo del celular de la sección de redes. El editor de vídeo lo está rehaciendo más parecido al
- * de Superside: el archivo nuevo llega con el mismo nombre y reemplaza a este.
- */
+/** El vídeo del celular (lo hace el editor de vídeo; el archivo nuevo llega con el mismo nombre) */
 export const VIDEO_MARCA = {
   mp4: "/images/servicios/marca-celular/marca-celular.mp4",
   webm: "/images/servicios/marca-celular/marca-celular.webm",
-  /** el de 720 px, para pantallas angostas */
   mp4Chico: "/images/servicios/marca-celular/marca-celular-720.mp4",
   poster: "/images/servicios/marca-celular/marca-celular-poster.jpg",
 };
 
 /**
- * Contenido para redes: un celular apoyado en un sillón con la publicación c09-1 de Aurore («Tu perfume,
- * según el momento») en una pantalla de Instagram armada con sus piezas reales. Escena: OpenAI,
- * gpt-image-2.5-flare con la pantalla como referencia (sillon-aurore.txt, opción 1, textos revisados a
- * tamaño real), en ~/Documents/CLAUDE/marketing/web-heroes/marca/.
+ * La marca, protagonista: el logotipo real de cada una sobre su propio color, una lámina por marca.
+ * - MainTech: su lámina de identidad (repo, proyects/maintech/mt-identidad.jpg).
+ * - Aurore: su monograma (repo, proyects/aurore/av-logo.png) sobre el crema de su paleta.
+ * - Villacer: su logotipo con el lema, tal como está en villacer.com.pe (wp-content/uploads/2024/05/logo.png),
+ *   sobre el oscuro de su web (#1B272E).
+ * - Happy Art: su logotipo completo (símbolo y nombre) sobre el crema de su web (#F7F6F2); el símbolo dorado
+ *   está en happyart.com.pe (wp-content/uploads/2024/08/logo3.png).
  */
-export const SILLON = "/images/servicios/marca/redes-sillon-aurore.webp";
-
-/**
- * Así se ven: piezas reales sin montos ni precios: del feed v5 de Rematch y posts publicados de
- * @axiumsac. No va la del vídeo (Rematch 02), ni la del héroe (Rematch 08), ni las tres de Meta Ads.
- */
-export const PIEZAS_REDES: { src: string; alt: AltPorIdioma }[] = [
+export const MARCAS: {
+  slug: "maintech" | "aurore" | "villacer" | "happyart";
+  cliente: string;
+  logo: string;
+  fondo: string;
+  /** una lámina ya diseñada (se pinta a sangre) o el logotipo sobre su color */
+  lamina?: string;
+  /** ancho del logotipo dentro de la lámina y la proporción de su archivo */
+  ancho: string;
+  proporcion: string;
+  alt: AltPorIdioma;
+}[] = [
   {
-    src: "/images/servicios/marca/rematch-05.jpg",
+    slug: "maintech",
+    cliente: "MainTech",
+    logo: "/images/proyects/maintech/mt-logo.png",
+    // su lámina de identidad, del manual entregado (proyects/maintech/mt-identidad.jpg)
+    lamina: "/images/proyects/maintech/mt-identidad.jpg",
+    fondo: "#1B116A",
+    ancho: "72%",
+    proporcion: "1584 / 324",
     alt: {
-      es: "Pieza de Rematch: «Asistencia con un escaneo.»",
-      en: "Rematch post: «Attendance with one scan.»",
-      pt: "Peça da Rematch: «Presença com um escaneamento.»",
+      es: "La identidad de MainTech: el símbolo de bloques y la palabra MainTech sobre índigo",
+      en: "MainTech's identity: the block symbol and the wordmark on indigo",
+      pt: "A identidade da MainTech: o símbolo de blocos e a palavra MainTech sobre índigo",
     },
   },
   {
-    src: "/images/servicios/marca/axium-05.jpg",
+    slug: "aurore",
+    cliente: "Aurore",
+    logo: "/images/proyects/aurore/av-logo.png",
+    fondo: "#F1EBE1",
+    ancho: "52%",
+    proporcion: "1200 / 857",
     alt: {
-      es: "Pieza de Axium: «5 errores que te descuadran la caja»",
-      en: "Axium post: «5 mistakes that throw off your till»",
-      pt: "Peça da Axium: «5 erros que desequilibram o caixa»",
+      es: "El logotipo de Aurore: el monograma «A» sobre la palabra AURORE",
+      en: "Aurore's logotype: the «A» monogram over the word AURORE",
+      pt: "O logotipo da Aurore: o monograma «A» sobre a palavra AURORE",
     },
   },
   {
-    src: "/images/servicios/marca/rematch-06.jpg",
+    slug: "villacer",
+    cliente: "Villacer",
+    logo: "/images/servicios/marca/logo-villacer.png",
+    fondo: "#1B272E",
+    ancho: "76%",
+    proporcion: "926 / 192",
     alt: {
-      es: "Pieza de Rematch: «Dos jugadores, la misma hora.»",
-      en: "Rematch post: «Two players, the same time slot.»",
-      pt: "Peça da Rematch: «Dois jogadores, o mesmo horário.»",
+      es: "El logotipo de Villacer con su lema: «Equipamos tu visión, construimos tu futuro»",
+      en: "The Villacer logo with its tagline: «Equipamos tu visión, construimos tu futuro»",
+      pt: "O logotipo da Villacer com o lema: «Equipamos tu visión, construimos tu futuro»",
     },
   },
   {
-    src: "/images/servicios/marca/axium-04.jpg",
+    slug: "happyart",
+    cliente: "Happy Art",
+    // su logotipo completo, símbolo y nombre (el de la presentación de clientes de Axium)
+    logo: "/images/servicios/marca/logo-happyart-completo.png",
+    fondo: "#F7F6F2",
+    ancho: "38%",
+    proporcion: "386 / 246",
     alt: {
-      es: "Pieza de Axium: «3 formas de que tus clientes no falten a su cita»",
-      en: "Axium post: «3 ways to keep your clients from missing their appointment»",
-      pt: "Peça da Axium: «3 formas de seus clientes não faltarem ao horário»",
-    },
-  },
-  {
-    src: "/images/servicios/marca/rematch-09.jpg",
-    alt: {
-      es: "Pieza de Rematch: «Hora valle»",
-      en: "Rematch post: «Off-peak hour»",
-      pt: "Peça da Rematch: «Horário vale»",
-    },
-  },
-  {
-    src: "/images/servicios/marca/axium-07.jpg",
-    alt: {
-      es: "Pieza de Axium: «6 cosas que tu negocio debe dejar listas antes de las fiestas»",
-      en: "Axium post: «6 things your business should have ready before the holidays»",
-      pt: "Peça da Axium: «6 coisas que seu negócio deve deixar prontas antes das festas»",
-    },
-  },
-];
-
-/** Meta Ads: tres posts publicados de Axium flotando en fila sobre el azul, como una tanda de anuncios */
-export const PIEZAS_META = [
-  "/images/servicios/marca/axium-08.jpg",
-  "/images/servicios/marca/axium-10.jpg",
-  "/images/servicios/marca/axium-11.jpg",
-];
-
-/** Identidad de marca: tres piezas reales en una retícula (Alyer con su nombre, Rematch y MainTech) */
-export const LAMINAS_MARCA: { src: string; alt: AltPorIdioma }[] = [
-  {
-    src: "/images/proyects/alyer/al-portada.jpg",
-    alt: {
-      es: "El logotipo de Alyer: el símbolo rojo y la palabra ALYER sobre negro",
-      en: "Alyer's logo: the red symbol and the word ALYER on black",
-      pt: "O logotipo da Alyer: o símbolo vermelho e a palavra ALYER sobre preto",
-    },
-  },
-  {
-    src: "/images/proyects/rematch/rm-manual-logo.jpg",
-    alt: {
-      es: "Lámina del manual de Rematch con su logotipo principal, el secundario y el ícono",
-      en: "A Rematch manual page with its main logo, secondary logo and icon",
-      pt: "Lâmina do manual da Rematch com o logotipo principal, o secundário e o ícone",
-    },
-  },
-  {
-    src: "/images/proyects/maintech/mt-casco-banco.jpg",
-    alt: {
-      es: "Un casco de seguridad con la marca de MainTech",
-      en: "A safety helmet with the MainTech brand",
-      pt: "Um capacete de segurança com a marca da MainTech",
+      es: "El logotipo de Happy Art: la mariposa de trazo continuo sobre la palabra Happy Art",
+      en: "The Happy Art logo: the one-line butterfly over the words Happy Art",
+      pt: "O logotipo da Happy Art: a borboleta de traço contínuo sobre as palavras Happy Art",
     },
   },
 ];
 
-/** Las marcas que hicimos, cada una a su caso (Happy Art y Villacer solo como enlace: no hay piezas de marca para mostrar) */
-export const MARCAS = [
-  { slug: "alyer", cliente: "Alyer" },
-  { slug: "maintech", cliente: "MainTech" },
-  { slug: "aurore", cliente: "Aurore" },
-  { slug: "rematch", cliente: "Rematch" },
-  { slug: "happyart", cliente: "Happy Art" },
-  { slug: "villacer", cliente: "Villacer" },
-];
+/** Las otras marcas que hicimos, solo como enlace a su caso */
+export const OTRAS_MARCAS = [{ slug: "alyer", cliente: "Alyer" }];

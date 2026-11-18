@@ -11,46 +11,34 @@ import {
 } from "react";
 import { CaseContactCTA } from "~/components/axium/case-contact-cta";
 import { Preguntas } from "~/components/axium/preguntas";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselProgress,
-} from "~/components/ui/carousel";
-import {
-  HEROE,
-  LAMINAS_MARCA,
-  MARCAS,
-  PIEZAS_META,
-  PIEZAS_REDES,
-  SILLON,
-  VIDEO_MARCA,
-} from "~/data/pagina-marca";
+import { HEROE, MARCAS, OTRAS_MARCAS, VIDEO_MARCA } from "~/data/pagina-marca";
 import { useTranslation } from "~/hooks/useTranslation";
 import { altEn } from "~/lib/alt";
 
 /**
- * Marca y crecimiento, tercera ronda (2026-11-17). Alexander, sobre la versión corta: una rejilla bento
- * como la de superside.com (tarjetas de distinto tamaño: una foto-mockup a sangre y otras en color pleno
- * con piezas flotando), sin precios, y una historia que se entienda bajando, con un botón al final de
- * cada bloque:
- *   1. héroe: qué hacemos (la jugadora con el post de Rematch)
- *   2. qué hacemos: el bento (contenido para redes, Meta Ads, video y reels, identidad de marca)
- *   3. así se ven: seis piezas reales
- *   4. qué incluye cada plan (Básico y con Meta Ads, tal cual el flyer, sin montos)
- *   5. cómo empezar: tres pasos
- * y las preguntas y el formulario. Cada botón lleva al formulario y le dice qué eligió la persona
- * (evento `axium:interes`, que CaseContactCTA pone en el mensaje si está vacío).
+ * Marca y crecimiento, cuarta ronda (2026-11-18). La marca es la protagonista y las redes, el apoyo; sin
+ * planes cerrados (cada empresa empieza por lo que le conviene) y con el relato y los espaciados de
+ * superside.com/social-media-creative, medidos a 1440 y 390:
+ *   1. héroe: qué hacemos, con la marca primero
+ *   2. el problema y la prueba: la marca se ve en todas partes; cuatro marcas, una fila grande por marca
+ *   3. qué más hacemos: redes, video y Meta Ads, en una franja compacta
+ *   4. por dónde empezar según tu caso: tres situaciones, cada una con su botón
+ * y las preguntas y el formulario. Cada botón le dice al formulario qué eligió la persona
+ * (evento `axium:interes`, que CaseContactCTA pone en el mensaje).
+ *
+ * Espaciados (Superside → aquí): aire vertical de sección 88–128 px en escritorio y 44–64 en el teléfono
+ * (→ 128 y 56); titular a texto 32 y 16 (→ 32 y 16); encabezado a contenido 80 y 40-48 (→ 80 y 40);
+ * separación del bento 16 (→ 16); texto hasta 600 px (→ 600).
  */
 
 const NOCHE = "#060C20";
-const AZUL = "#0068C2";
-const LIMA = "#B5DF01";
-const CREMA = "#F1EBE1";
 const titular: CSSProperties = { fontFamily: "var(--font-family-heading)" };
-const h2Cls = "titulo-seccion text-[#060C20]";
 const CURVA = "ease-[cubic-bezier(.22,1,.36,1)]";
 const BOTON = `inline-flex h-12 items-center justify-center rounded-full px-6 text-[15px] font-medium transition-colors duration-300 ${CURVA}`;
+/** el aire vertical de cada sección y el del encabezado al contenido, medidos en Superside */
+const AIRE = "py-14 md:py-24 lg:py-32";
+const A_CONTENIDO = "mt-10 lg:mt-20";
+const A_BOTON = "mt-10 lg:mt-16";
 
 const sinMovimiento = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -64,15 +52,9 @@ function Llamado({
 }: {
   texto: string;
   interes: string;
-  tono: "oscuro" | "claro" | "contorno";
+  tono: "oscuro" | "claro";
   className?: string;
 }) {
-  const color =
-    tono === "oscuro"
-      ? "bg-[#060C20] text-white hover:bg-[#0B1838]"
-      : tono === "claro"
-        ? "bg-white text-[#060C20] hover:bg-white/90"
-        : "border border-white/40 text-white hover:bg-white/10";
   return (
     <Link
       href="#contacto"
@@ -81,17 +63,74 @@ function Llamado({
           new CustomEvent("axium:interes", { detail: interes })
         )
       }
-      className={`${BOTON} ${color} ${className}`}
+      className={`${BOTON} ${
+        tono === "oscuro"
+          ? "bg-[#060C20] text-white hover:bg-[#0B1838]"
+          : "bg-white text-[#060C20] hover:bg-white/90"
+      } max-[400px]:w-full ${className}`}
     >
       {texto}
     </Link>
   );
 }
 
-/**
- * La foto del héroe en un <picture>: la apaisada desde md (a fondo completo, detrás del texto) y la
- * vertical en el teléfono (arriba, con el texto debajo). Con dos <Image priority> se bajarían las dos.
- */
+/** El encabezado de cada sección: titular, texto de hasta 600 px y su aire */
+function Encabezado({
+  titulo,
+  texto,
+  claro,
+}: {
+  titulo: string;
+  texto?: string;
+  claro?: boolean;
+}) {
+  return (
+    <div>
+      <h2
+        className={`titulo-seccion max-w-[20ch] ${claro ? "text-white" : "text-[#060C20]"}`}
+        style={titular}
+      >
+        {titulo}
+      </h2>
+      {texto && (
+        <p
+          className={`mt-4 max-w-[600px] text-[16px] leading-[1.6] lg:mt-8 lg:text-[18px] ${
+            claro ? "text-white/80" : "text-[#060C20]/75"
+          }`}
+        >
+          {texto}
+        </p>
+      )}
+    </div>
+  );
+}
+
+function Seccion({
+  id,
+  fondo,
+  oscuro,
+  children,
+}: {
+  id?: string;
+  fondo: string;
+  oscuro?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <section
+      id={id}
+      data-nav-theme={oscuro ? "dark" : "light"}
+      className={`scroll-mt-16 ${oscuro ? "text-white" : ""}`}
+      style={{ backgroundColor: fondo }}
+    >
+      <div className="container-section">
+        <div className={`content-section ${AIRE}`}>{children}</div>
+      </div>
+    </section>
+  );
+}
+
+/** La foto del héroe en un <picture>: la apaisada desde md y la vertical en el teléfono */
 function FotoHeroe({ alt }: { alt: string }) {
   const comun = {
     alt,
@@ -120,14 +159,13 @@ function FotoHeroe({ alt }: { alt: string }) {
   );
 }
 
-/** El vídeo del celular: primero el póster; el vídeo solo sin movimiento reducido, y en pausa fuera de pantalla */
+/** El vídeo del celular: se pide recién cuando se acerca a la pantalla, sin movimiento reducido */
 function VideoCelular({ alt }: { alt: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const [mover, setMover] = useState(false);
   const [chico, setChico] = useState(false);
 
-  // el vídeo (y su póster) se piden recién cuando la tarjeta se acerca a la pantalla
   useEffect(() => {
     const el = ref.current;
     if (!el || sinMovimiento()) return;
@@ -159,14 +197,14 @@ function VideoCelular({ alt }: { alt: string }) {
   return (
     <div
       ref={ref}
-      className="relative aspect-[4/5] w-full overflow-hidden bg-[#0B1430]"
+      className="relative aspect-[4/5] w-full overflow-hidden bg-[#0B1430] md:aspect-[2/1]"
     >
       <Image
         src={VIDEO_MARCA.poster}
         alt={alt}
         fill
-        sizes="(min-width: 1024px) 45vw, 100vw"
-        className="scale-[1.45] object-cover"
+        sizes="(min-width: 1024px) 34vw, 100vw"
+        className="scale-[1.4] object-cover"
       />
       {mover && (
         <video
@@ -177,7 +215,7 @@ function VideoCelular({ alt }: { alt: string }) {
           autoPlay
           preload="metadata"
           poster={VIDEO_MARCA.poster}
-          className="absolute inset-0 size-full scale-[1.45] object-cover"
+          className="absolute inset-0 size-full scale-[1.4] object-cover"
         >
           {chico ? (
             <source src={VIDEO_MARCA.mp4Chico} type="video/mp4" />
@@ -193,85 +231,11 @@ function VideoCelular({ alt }: { alt: string }) {
   );
 }
 
-/** Un visto dibujado (no un ícono de librería) para las listas de los planes */
-function Visto({ claro }: { claro?: boolean }) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 20 20"
-      className={`mt-[3px] size-[18px] shrink-0 ${claro ? "text-[#8ECBC4]" : "text-[#0068C2]"}`}
-    >
-      <circle cx="10" cy="10" r="9.25" fill="currentColor" opacity=".16" />
-      <path
-        d="M6 10.4 8.7 13 14 7.4"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-/** El encabezado de una tarjeta del bento */
-function Cabeza({
-  titulo,
-  texto,
-  claro,
-}: {
-  titulo: string;
-  texto: string;
-  claro?: boolean;
-}) {
-  return (
-    <>
-      <h3
-        className="text-[24px] leading-[1.15] tracking-[-0.02em] text-balance md:text-[28px]"
-        style={titular}
-      >
-        {titulo}
-      </h3>
-      <p
-        className={`mt-3 max-w-[42ch] text-[15.5px] leading-[1.55] md:text-[16.5px] ${
-          claro ? "text-white/90" : "text-[#060C20]/80"
-        }`}
-      >
-        {texto}
-      </p>
-    </>
-  );
-}
-
-function Seccion({
-  id,
-  fondo,
-  children,
-}: {
-  id?: string;
-  fondo: string;
-  children: ReactNode;
-}) {
-  return (
-    <section
-      id={id}
-      data-nav-theme="light"
-      className="scroll-mt-16"
-      style={{ backgroundColor: fondo }}
-    >
-      <div className="container-section">
-        <div className="content-section py-20 md:py-28">{children}</div>
-      </div>
-    </section>
-  );
-}
-
 export function PaginaMarca() {
   const { t, locale } = useTranslation("services");
   const K = "paginas.marca";
-  const V = `${K}.v4`;
+  const V = `${K}.v5`;
   const C = "paginasComun";
-  const S = `${V}.servicios`;
 
   const lista = (clave: string, max = 12) => {
     const out: number[] = [];
@@ -281,14 +245,24 @@ export function PaginaMarca() {
     }
     return out;
   };
-  const textos = (clave: string) => lista(clave).map((i) => t(`${clave}.${i}`));
   const existe = (clave: string) => t(clave) !== clave;
   const interes = (k: string) => t(`${V}.interes.${k}`);
 
+  const casos = lista(`${V}.casos.items`).map((i) => ({
+    situacion: t(`${V}.casos.items.${i}.situacion`),
+    solucion: t(`${V}.casos.items.${i}.solucion`),
+  }));
+  // cada caso lleva a su botón: marca, redes o Meta Ads
+  const botonesCaso = [
+    { texto: t(`${V}.cta.marca`), interes: interes("marca") },
+    { texto: t(`${V}.apoyo.redes.cta`), interes: interes("redes") },
+    { texto: t(`${V}.apoyo.meta.cta`), interes: interes("meta") },
+  ];
+
   return (
     <div className="selection:bg-[#0092D1]/25 selection:text-[#060C20]">
-      {/* 1 · Héroe a fondo completo: en escritorio el texto a la izquierda sobre un degradado navy (0,92 → 0
-          entre el 0 % y el 58 %); en el teléfono la foto arriba y el texto debajo, sobre navy */}
+      {/* 1 · Héroe a fondo completo: en escritorio el texto a la izquierda sobre un degradado navy; en el
+          teléfono la foto arriba y el texto debajo, sobre navy */}
       <section
         data-nav-theme="dark"
         className="relative overflow-hidden text-white md:flex md:min-h-[720px] md:items-center lg:min-h-[780px]"
@@ -341,20 +315,20 @@ export function PaginaMarca() {
               >
                 {t(`${K}.titulo`)}
               </h1>
-              <p className="mt-6 max-w-[46ch] text-[17px] leading-[1.6] text-white/85 md:text-[18px]">
+              <p className="mt-4 max-w-[600px] text-[16px] leading-[1.6] text-white/85 lg:mt-8 lg:text-[18px]">
                 {t(`${V}.bajada`)}
               </p>
-              <div className="mt-9 flex flex-wrap items-center gap-3 max-[400px]:flex-col max-[400px]:items-stretch">
+              <div className="mt-8 flex flex-wrap items-center gap-3 max-[400px]:flex-col max-[400px]:items-stretch">
                 <Llamado
-                  texto={t(`${V}.cta.plan`)}
-                  interes={interes("plan")}
+                  texto={t(`${V}.cta.caso`)}
+                  interes={interes("caso")}
                   tono="claro"
                 />
                 <Link
-                  href="#servicios"
+                  href="#marca"
                   className={`${BOTON} border border-white/35 text-white hover:bg-white/10`}
                 >
-                  {t(`${V}.cta.ver`)}
+                  {t(`${V}.cta.trabajo`)}
                 </Link>
               </div>
             </div>
@@ -362,330 +336,198 @@ export function PaginaMarca() {
         </div>
       </section>
 
-      {/* 2 · Qué hacemos: el bento, cuatro servicios reales en tarjetas de distinto tamaño */}
-      <Seccion id="servicios" fondo="#FFFFFF">
-        <h2 className={h2Cls} style={titular}>
-          {t(`${S}.titulo`)}
-        </h2>
-        <div className="mt-10 grid gap-4 md:mt-14 md:grid-cols-2 lg:grid-cols-4 lg:gap-5">
-          {/* Contenido para redes: la foto-mockup a sangre */}
-          <article className="relative flex flex-col overflow-hidden rounded-[20px] bg-[#2A2118] p-6 text-white md:col-span-2 md:min-h-[540px] md:p-8">
-            <div className="relative order-2 -mx-6 mt-6 aspect-[4/3] md:absolute md:inset-0 md:order-none md:m-0 md:aspect-auto">
-              <Image
-                src={SILLON}
-                alt={t(`${S}.redes.alt`)}
-                fill
-                sizes="(min-width: 1024px) 70vw, 100vw"
-                className="object-cover object-[68%_center] md:object-[72%_center]"
-              />
-              <span
-                aria-hidden="true"
-                className="absolute inset-0 hidden md:block"
-                style={{
-                  background:
-                    "linear-gradient(180deg, rgba(28,20,12,.78) 0%, rgba(28,20,12,.45) 34%, rgba(28,20,12,0) 60%, rgba(28,20,12,.55) 100%)",
-                }}
-              />
-            </div>
-            <div className="relative order-1 max-w-[34ch]">
-              <Cabeza
-                titulo={t(`${S}.redes.titulo`)}
-                texto={t(`${S}.redes.texto`)}
-                claro
-              />
-            </div>
-            <Llamado
-              texto={t(`${S}.redes.cta`)}
-              interes={interes("redes")}
-              tono="claro"
-              className="relative order-3 mt-6 w-full sm:w-fit md:mt-auto"
-            />
-          </article>
-
-          {/* Campañas en Meta Ads: azul de Axium con tres piezas flotando en fila (media fila del bento) */}
-          <article
-            className="relative flex min-h-[460px] flex-col overflow-hidden rounded-[20px] p-6 text-white md:col-span-2 md:min-h-[540px] md:p-8"
-            style={{ backgroundColor: AZUL }}
-          >
-            <Cabeza
-              titulo={t(`${S}.meta.titulo`)}
-              texto={t(`${S}.meta.texto`)}
-              claro
-            />
-            <div
-              aria-hidden="true"
-              className="relative mt-6 h-[240px] sm:h-[300px]"
+      {/* 2 · El problema y la prueba: la marca se ve en todas partes; cuatro marcas que hicimos, una fila
+          grande por marca, alternando imagen y texto (al modo de Superside) */}
+      <Seccion id="marca" fondo="#FFFFFF">
+        <Encabezado
+          titulo={t(`${V}.marca.titulo`)}
+          texto={t(`${V}.marca.texto`)}
+        />
+        <div className={`${A_CONTENIDO} flex flex-col gap-14 lg:gap-24`}>
+          {MARCAS.map((m, i) => (
+            <article
+              key={m.slug}
+              className={`grid items-start gap-6 lg:gap-16 ${
+                i % 2 === 1
+                  ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]"
+                  : "lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]"
+              }`}
             >
-              {PIEZAS_META.map((src, i) => (
-                <span
-                  key={src}
-                  className={`absolute bottom-0 aspect-[4/5] overflow-hidden rounded-[10px] shadow-[0_20px_40px_-18px_rgba(6,12,32,.55)] ${
-                    i === 1
-                      ? "left-1/2 z-10 w-[62%] -translate-x-1/2 sm:w-[40%]"
-                      : i === 0
-                        ? "bottom-5 left-[2%] hidden w-[32%] sm:block"
-                        : "right-[2%] bottom-5 hidden w-[32%] sm:block"
-                  }`}
-                >
+              <Link
+                href={`/casos-de-exito/${m.slug}`}
+                className={`group relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-[16px] ${
+                  i % 2 === 1 ? "lg:order-2" : ""
+                }`}
+                style={{ backgroundColor: m.fondo }}
+                aria-label={`${m.cliente}: ${t(`${V}.marca.verCaso`)}`}
+              >
+                {m.lamina ? (
                   <Image
-                    src={src}
-                    alt=""
+                    src={m.lamina}
+                    alt={altEn(m.alt, locale)}
                     fill
-                    sizes="(min-width: 640px) 260px, 220px"
-                    className="object-cover"
+                    sizes="(min-width: 1024px) 56vw, 100vw"
+                    className={`object-cover transition-transform duration-700 group-hover:scale-[1.02] ${CURVA}`}
                   />
-                </span>
-              ))}
-            </div>
-            <Llamado
-              texto={t(`${S}.meta.cta`)}
-              interes={interes("meta")}
-              tono="claro"
-              className="relative mt-6 w-full sm:w-fit"
-            />
-          </article>
-
-          {/* Video y reels: lima de Rematch con el vídeo del celular */}
-          <article
-            className="relative flex min-h-[460px] flex-col overflow-hidden rounded-[20px] p-6 text-[#060C20] md:min-h-[540px] md:p-8"
-            style={{ backgroundColor: LIMA }}
-          >
-            <Cabeza
-              titulo={t(`${S}.reels.titulo`)}
-              texto={t(`${S}.reels.texto`)}
-            />
-            <div className="-mx-6 mt-6 flex flex-1 items-end md:-mx-8">
-              <VideoCelular alt={t(`${S}.reels.alt`)} />
-            </div>
-            <Llamado
-              texto={t(`${S}.reels.cta`)}
-              interes={interes("reels")}
-              tono="oscuro"
-              className="mt-6 w-full"
-            />
-          </article>
-
-          {/* Identidad de marca: crema de Aurore con tres piezas reales y las seis marcas, cada una a su caso */}
-          <article
-            className="grid overflow-hidden rounded-[20px] p-6 text-[#060C20] md:p-8 lg:col-span-3 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-8 lg:p-10"
-            style={{ backgroundColor: CREMA }}
-          >
-            <div className="flex flex-col">
-              <Cabeza
-                titulo={t(`${S}.marca.titulo`)}
-                texto={t(`${S}.marca.texto`)}
-              />
-              <p className="mt-6 text-[14px] text-[#060C20]/70">
-                {t(`${S}.marca.hicimos`)}
-              </p>
-              <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
-                {MARCAS.map((m) => (
-                  <li key={m.slug}>
-                    <Link
-                      href={`/casos-de-exito/${m.slug}`}
-                      className="inline-flex min-h-11 items-center text-[16px] font-medium underline decoration-[#060C20]/25 underline-offset-4 hover:decoration-[#060C20]"
-                    >
-                      {m.cliente}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-6 hidden lg:mt-auto lg:block">
-                <Llamado
-                  texto={t(`${S}.marca.cta`)}
-                  interes={interes("marca")}
-                  tono="oscuro"
-                  className="w-fit"
-                />
+                ) : (
+                  <span
+                    className={`relative block transition-transform duration-700 group-hover:scale-[1.03] ${CURVA}`}
+                    style={{ width: m.ancho, aspectRatio: m.proporcion }}
+                  >
+                    <Image
+                      src={m.logo}
+                      alt={altEn(m.alt, locale)}
+                      fill
+                      sizes="(min-width: 1024px) 40vw, 80vw"
+                      className="object-contain"
+                    />
+                  </span>
+                )}
+              </Link>
+              <div className={`lg:pt-6 ${i % 2 === 1 ? "lg:order-1" : ""}`}>
+                <p className="text-[14px] text-[#060C20]/70">
+                  {t(`${V}.marca.rubros.${m.slug}`)}
+                </p>
+                <h3
+                  className="mt-2 text-[30px] leading-[1.1] tracking-[-0.025em] text-[#060C20] lg:text-[40px]"
+                  style={titular}
+                >
+                  {m.cliente}
+                </h3>
+                <p className="mt-4 max-w-[46ch] text-[16px] leading-[1.6] text-[#060C20]/75 lg:mt-6 lg:text-[18px]">
+                  {t(`${V}.marca.items.${m.slug}`)}
+                </p>
+                <Link
+                  href={`/casos-de-exito/${m.slug}`}
+                  className="-my-3 mt-3 inline-flex min-h-11 items-center text-[15px] font-medium text-[#060C20] underline decoration-[#060C20]/25 underline-offset-4 hover:decoration-[#060C20] lg:mt-5"
+                >
+                  {t(`${V}.marca.verCaso`)}
+                </Link>
               </div>
-            </div>
-            <div className="mt-8 grid grid-cols-2 gap-2.5 lg:mt-0 lg:-my-4 lg:-mr-4 lg:grid-cols-[2fr_1fr] lg:grid-rows-2 lg:gap-3">
-              {LAMINAS_MARCA.map((l, i) => (
-                <span
-                  key={l.src}
-                  className={`relative overflow-hidden rounded-[12px] ${
-                    i === 0
-                      ? "col-span-2 aspect-[3/2] bg-[#0A0A0B] lg:col-span-1 lg:row-span-2 lg:aspect-auto"
-                      : i === 1
-                        ? "aspect-[4/3] bg-[#B5DF01] lg:aspect-auto"
-                        : "aspect-[4/3] lg:aspect-auto"
-                  }`}
-                >
-                  <Image
-                    src={l.src}
-                    alt={altEn(l.alt, locale)}
-                    fill
-                    sizes={
-                      i === 0
-                        ? "(min-width: 1024px) 50vw, 100vw"
-                        : "(min-width: 1024px) 25vw, 50vw"
-                    }
-                    className={i === 2 ? "object-cover" : "object-contain"}
-                  />
-                </span>
-              ))}
-            </div>
-            <Llamado
-              texto={t(`${S}.marca.cta`)}
-              interes={interes("marca")}
-              tono="oscuro"
-              className="mt-6 w-full lg:hidden"
-            />
-          </article>
+            </article>
+          ))}
+        </div>
+        <div
+          className={`${A_BOTON} flex flex-col gap-6 border-t border-[#060C20]/10 pt-8 md:flex-row md:items-center md:justify-between`}
+        >
+          <p className="text-[15px] text-[#060C20]/75">
+            {t(`${V}.marca.tambien`)}{" "}
+            {OTRAS_MARCAS.map((m) => (
+              <Link
+                key={m.slug}
+                href={`/casos-de-exito/${m.slug}`}
+                className="-my-3.5 inline-flex min-h-11 items-center font-medium text-[#060C20] underline decoration-[#060C20]/25 underline-offset-4 hover:decoration-[#060C20]"
+              >
+                {m.cliente}
+              </Link>
+            ))}
+            .
+          </p>
+          <Llamado
+            texto={t(`${V}.cta.marca`)}
+            interes={interes("marca")}
+            tono="oscuro"
+          />
         </div>
       </Seccion>
 
-      {/* 3 · Así se ven: seis piezas reales sin montos (ni la del vídeo, ni la del héroe, ni las de Meta Ads) */}
-      <Seccion id="piezas" fondo="#F3F7FB">
-        <h2 className={h2Cls} style={titular}>
-          {t(`${V}.piezas.titulo`)}
-        </h2>
-        <p className="mt-5 max-w-[52ch] text-[17px] leading-[1.6] text-[#060C20]/75 md:text-[18px]">
-          {t(`${V}.piezas.texto`)}
-        </p>
-        <Carousel
-          opts={{
-            align: "start",
-            containScroll: "trimSnaps",
-            dragFree: true,
-            breakpoints: { "(min-width: 768px)": { active: false } },
-          }}
-          aria-label={t(`${V}.piezas.titulo`)}
-          className="mt-10 md:mt-14"
-        >
-          <div className="max-md:mr-[calc((100%_-_100vw)/2)]">
-            <CarouselContent className="-ml-3 md:ml-0 md:grid md:grid-cols-3 md:gap-3 lg:grid-cols-6">
-              {PIEZAS_REDES.map((p) => (
-                <CarouselItem
-                  key={p.src}
-                  className="basis-[62%] cursor-grab touch-pan-y pl-3 select-none active:cursor-grabbing md:cursor-auto md:pl-0 md:select-auto"
-                >
-                  <div className="relative aspect-[4/5] overflow-hidden rounded-[12px] bg-white">
-                    <Image
-                      src={p.src}
-                      alt={altEn(p.alt, locale)}
-                      fill
-                      sizes="(min-width: 1024px) 24vw, (min-width: 768px) 45vw, 80vw"
-                      className="object-cover"
-                    />
-                  </div>
-                </CarouselItem>
-              ))}
-              <div aria-hidden="true" className="w-4 shrink-0 md:hidden" />
-            </CarouselContent>
+      {/* 3 · Qué más hacemos: redes, video y Meta Ads, de apoyo, en una franja compacta */}
+      <Seccion id="redes" fondo="#F3F7FB">
+        <Encabezado
+          titulo={t(`${V}.apoyo.titulo`)}
+          texto={t(`${V}.apoyo.texto`)}
+        />
+        <div className={`${A_CONTENIDO} grid gap-4 md:grid-cols-2`}>
+          <article
+            className="flex flex-col overflow-hidden rounded-[16px] p-5 text-white lg:p-6"
+            style={{ backgroundColor: NOCHE }}
+          >
+            <h3
+              className="text-[22px] leading-[1.15] tracking-[-0.02em] lg:text-[26px]"
+              style={titular}
+            >
+              {t(`${V}.apoyo.reels.titulo`)}
+            </h3>
+            <p className="mt-3 text-[15.5px] leading-[1.55] text-white/85 lg:text-[16px]">
+              {t(`${V}.apoyo.reels.texto`)}
+            </p>
+            <div className="-mx-5 -mb-5 mt-6 flex flex-1 items-end lg:-mx-6 lg:-mb-6">
+              <VideoCelular alt={t(`${V}.apoyo.reels.alt`)} />
+            </div>
+          </article>
+          <div className="flex flex-col gap-4">
+            <article className="flex-1 rounded-[16px] bg-white p-5 text-[#060C20] ring-1 ring-[#060C20]/[0.06] lg:p-8">
+              <h3
+                className="text-[22px] leading-[1.15] tracking-[-0.02em] lg:text-[26px]"
+                style={titular}
+              >
+                {t(`${V}.apoyo.redes.titulo`)}
+              </h3>
+              <p className="mt-3 max-w-[48ch] text-[15.5px] leading-[1.55] text-[#060C20]/75 lg:text-[16px]">
+                {t(`${V}.apoyo.redes.texto`)}
+              </p>
+            </article>
+            <article className="flex-1 rounded-[16px] bg-white p-5 text-[#060C20] ring-1 ring-[#060C20]/[0.06] lg:p-8">
+              <h3
+                className="text-[22px] leading-[1.15] tracking-[-0.02em] lg:text-[26px]"
+                style={titular}
+              >
+                {t(`${V}.apoyo.meta.titulo`)}
+              </h3>
+              <p className="mt-3 max-w-[48ch] text-[15.5px] leading-[1.55] text-[#060C20]/75 lg:text-[16px]">
+                {t(`${V}.apoyo.meta.texto`)}
+              </p>
+            </article>
           </div>
-          <CarouselProgress
-            deslizante
-            className="mt-6 h-0.5 w-full overflow-hidden rounded-full bg-[#060C20]/10 md:hidden"
-            barClassName="rounded-full bg-[#060C20]/70"
-          />
-        </Carousel>
+        </div>
         <Link
-          href="#planes"
-          className={`${BOTON} mt-10 bg-[#060C20] text-white hover:bg-[#0B1838] max-[400px]:w-full`}
+          href="#empezar"
+          className={`${BOTON} ${A_BOTON} bg-[#060C20] text-white hover:bg-[#0B1838] max-[400px]:w-full`}
         >
-          {t(`${V}.piezas.cta`)}
+          {t(`${V}.cta.ver`)}
         </Link>
       </Seccion>
 
-      {/* 4 · Qué incluye cada plan: el flyer tal cual, sin montos */}
-      <Seccion id="planes" fondo="#FFFFFF">
-        <h2 className={h2Cls} style={titular}>
-          {t(`${V}.planes.titulo`)}
-        </h2>
-        <p className="mt-5 text-[17px] text-[#060C20]/75 md:text-[18px]">
-          {t(`${V}.planes.texto`)}
-        </p>
-        <div className="mt-10 grid gap-4 md:mt-14 md:grid-cols-2 lg:gap-5">
-          {(["basico", "meta"] as const).map((plan) => {
-            const kp = `${V}.planes.${plan}`;
-            const oscuro = plan === "meta";
+      {/* 4 · Por dónde empezar, según tu caso: cada situación con su botón (y así trabajamos: nos cuentas
+          dónde está tu negocio y te recomendamos por dónde empezar) */}
+      <Seccion id="empezar" fondo="#FFFFFF">
+        <Encabezado
+          titulo={t(`${V}.casos.titulo`)}
+          texto={t(`${V}.casos.texto`)}
+        />
+        <div className={`${A_CONTENIDO} grid gap-4 md:grid-cols-3`}>
+          {casos.map((c, i) => {
+            const b = botonesCaso[i];
             return (
               <article
-                key={plan}
-                className={`flex flex-col rounded-[20px] p-6 md:p-9 ${
-                  oscuro
-                    ? "bg-[#060C20] text-white"
-                    : "bg-[#F3F7FB] text-[#060C20]"
-                }`}
+                key={c.situacion}
+                className="flex flex-col rounded-[16px] bg-[#F3F7FB] p-5 lg:p-6"
               >
                 <h3
-                  className="text-[26px] leading-[1.15] tracking-[-0.02em] md:text-[30px]"
+                  className="text-[21px] leading-[1.2] tracking-[-0.015em] text-[#060C20] text-balance lg:text-[24px]"
                   style={titular}
                 >
-                  {t(`${kp}.nombre`)}
+                  {c.situacion}
                 </h3>
-                <ul
-                  className={`mt-6 flex flex-col gap-3 border-t pt-6 text-[16px] leading-[1.45] md:mb-7 ${
-                    oscuro ? "border-white/12" : "border-[#060C20]/10"
-                  }`}
-                >
-                  {textos(`${kp}.items`).map((it) => (
-                    <li key={it} className="flex gap-3">
-                      <Visto claro={oscuro} />
-                      {it}
-                    </li>
-                  ))}
-                </ul>
-                <p
-                  className={`mt-7 rounded-[12px] px-4 py-3 text-[14.5px] leading-[1.5] md:mt-auto ${
-                    oscuro
-                      ? "bg-white/[0.07] text-white/85"
-                      : "bg-white text-[#060C20]/75"
-                  }`}
-                >
-                  {t(`${kp}.nota`)}
+                <p className="mt-3 text-[15.5px] leading-[1.55] text-[#060C20]/75 lg:mt-4 lg:text-[16px]">
+                  {c.solucion}
                 </p>
-                <Llamado
-                  texto={t(`${kp}.cta`)}
-                  interes={interes(plan === "meta" ? "conMeta" : "basico")}
-                  tono={oscuro ? "claro" : "oscuro"}
-                  className="mt-6 w-full"
-                />
+                {b && (
+                  <div className="mt-6 lg:mt-auto lg:pt-8">
+                    <Llamado
+                      texto={b.texto}
+                      interes={b.interes}
+                      tono="oscuro"
+                    />
+                  </div>
+                )}
               </article>
             );
           })}
         </div>
       </Seccion>
 
-      {/* 5 · Cómo empezar: tres pasos y el botón al formulario */}
-      <section
-        data-nav-theme="dark"
-        className="text-white"
-        style={{ backgroundColor: NOCHE }}
-      >
-        <div className="container-section">
-          <div className="content-section grid gap-10 py-20 md:py-24 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-start lg:gap-16">
-            <div>
-              <h2 className="titulo-seccion" style={titular}>
-                {t(`${V}.empezar.titulo`)}
-              </h2>
-            </div>
-            <div>
-              <ol className="grid gap-4 md:grid-cols-3">
-                {textos(`${V}.empezar.pasos`).map((p) => (
-                  <li
-                    key={p}
-                    className="rounded-[16px] bg-white/[0.06] p-5 ring-1 ring-white/10 md:p-6"
-                  >
-                    <p className="text-[16.5px] leading-[1.5] text-white/90">
-                      {p}
-                    </p>
-                  </li>
-                ))}
-              </ol>
-              <Llamado
-                texto={t(`${V}.empezar.cta`)}
-                interes={interes("plan")}
-                tono="claro"
-                className="mt-8 max-[400px]:w-full"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 6 · Preguntas frecuentes y el formulario */}
+      {/* 5 · Preguntas frecuentes y el formulario */}
       {existe(`${K}.faqs.0.q`) && (
         <Preguntas
           titulo={t(`${C}.faq`)}
