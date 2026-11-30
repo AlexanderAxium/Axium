@@ -17,8 +17,8 @@
           "titulo": "Landing pages",
           "texto": "Pages focused on one campaign or product, with forms connected to your CRM or WhatsApp.",
           "ejemplo": {
-            "texto": "At Bookit: the landing page that leads to the 14-day free trial.",
-            "slug": "bookit"
+            "texto": "At Redes VIP: fiber plans, TV and contact over WhatsApp.",
+            "slug": "redesvip"
           }
         },
         {
@@ -41,8 +41,8 @@
           "titulo": "Ready for Google",
           "texto": "Titles, descriptions, structured data and fast loading on phones, so Google understands and shows every page.",
           "ejemplo": {
-            "texto": "At MainTech: technical SEO from launch.",
-            "slug": "maintech"
+            "texto": "At Fenalsa: catering, cleaning, disinfection and food services, each one in plain sight.",
+            "slug": "fenalsa"
           }
         },
         {
@@ -99,6 +99,17 @@
             "Equipment fleet",
             "Contact for quotes"
           ]
+        },
+        {
+          "categoria": "Food and cleaning",
+          "titulo": "The corporate website of an Arequipa company in institutional catering, cleaning, disinfection and events",
+          "metricas": [],
+          "incluyo": [
+            "Corporate website",
+            "Services",
+            "Mission and vision",
+            "Contact"
+          ]
         }
       ],
       "puente": {
@@ -124,36 +135,15 @@
         }
       ],
       "detalle": {
-        "titulo": "3B Profactory: from a PDF brochure to a catalog quoted over WhatsApp.",
-        "flujo": [
-          {
-            "titulo": "Catalog",
-            "items": [
-              "75 products in 12 categories",
-              "Sizes, standards and seals"
-            ]
-          },
-          {
-            "titulo": "Quote list",
-            "items": [
-              "The buyer builds the order, with no prices"
-            ]
-          },
-          {
-            "titulo": "3B's WhatsApp",
-            "items": [
-              "The list arrives ready to quote"
-            ]
-          }
-        ],
-        "reto": "3B Profactory sold with a PDF brochure and loose flyers on WhatsApp. A mining buyer couldn't see the full catalog, compare sizes and standards or know which products were certified, and every inquiry started from scratch.",
-        "hicimos": "A website with a quote-mode catalog: 75 products in 12 categories, pages with sizes, standards and certification seals, and a cart that, instead of charging, builds the list and sends it over WhatsApp. The design comes from industry references, with the logo's green and the brochure's double chevron as its signature.",
+        "titulo": "Daesur Motors: the workshop and its parts, with prices in plain sight.",
+        "reto": "Daesur Motors needed to present its repair services and parts, show how it works and make it easy to ask for a quote, from Villa María del Triunfo and nearby areas.",
+        "hicimos": "A website with its workshop services and a catalog of 33 parts and lubricants with visible prices, filters by category and price range. From a phone, customers pick their oil and an advisor confirms over WhatsApp the viscosity their engine needs.",
         "incluyo": [
           "UX/UI design",
           "Web development",
-          "Quote catalog",
-          "Orders via WhatsApp",
-          "Complaints book"
+          "Service catalog",
+          "Parts with prices",
+          "WhatsApp contact"
         ]
       },
       "stack": {

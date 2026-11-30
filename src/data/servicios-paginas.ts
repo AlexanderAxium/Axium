@@ -80,19 +80,68 @@ export const PAGINAS_SERVICIO: Record<IdServicio, PaginaServicioDatos> = {
     relacionado: "tiendas",
     // Los ejemplos siguen el orden del portafolio (CASE_ORDER en src/lib/case-translations.ts): es la prioridad de
     // Alexander entre sus proyectos (2026-11-30: «siempre tienes que revisar el orden del portafolio»)
+    // Capturas 4:3 de los sitios en vivo (2026-11-30): las panorámicas se recortaban en el marco
     medios: [
-      { src: "/images/proyects/maintech/mt-web.jpg" },
-      { src: "/images/proyects/bookit/bk-captura-landing.jpg" },
-      { src: "/images/proyects/sportt/sp-portada.jpg" },
-      { src: "/images/proyects/villacer/villacer-mobile.jpg" },
-      { src: "/images/proyects/maintech/mt-cursos.jpg" },
+      { src: "/images/proyects/maintech/maintech-captura-web.jpg" },
+      { src: "/images/proyects/redesvip/redesvip-captura-web.jpg" },
+      { src: "/images/proyects/sportt/sportt-portada-celular.jpg" },
+      { src: "/images/proyects/villacer/villacer-captura-movil.jpg" },
+      { src: "/images/proyects/fenalsa/fenalsa-captura-web.jpg" },
       { src: "/images/servicios/marca-medicion.jpg" },
     ],
     detalle: {
-      caso: "3bprofactory",
-      cliente: "3B Profactory",
-      tipo: "flujo",
-      foto: { src: "/images/proyects/3bprofactory/3b-portada-tablet.jpg" },
+      caso: "daesurmotors",
+      cliente: "Daesur Motors",
+      tipo: "mosaico",
+      foto: { src: "/images/proyects/daesurmotors/daesur-portada-monitor.jpg" },
+      imagenes: [
+        {
+          src: "/images/proyects/daesurmotors/daesurmotors-captura-web.jpg",
+          ancho: 2,
+          estira: true,
+          alt: {
+            es: "La portada de daesurmotors.com con sus refrigerantes",
+            en: "The daesurmotors.com home page with its coolants",
+            pt: "A página inicial de daesurmotors.com com seus refrigerantes",
+          },
+        },
+        {
+          src: "/images/proyects/daesurmotors/daesurmotors-captura-movil.jpg",
+          ancho: 1,
+          alt: {
+            es: "Los aceites de Daesur Motors en el celular",
+            en: "Daesur Motors oils on a phone",
+            pt: "Os óleos da Daesur Motors no celular",
+          },
+        },
+        {
+          src: "/images/proyects/daesurmotors/daesurmotors-captura-movil-2.jpg",
+          ancho: 1,
+          alt: {
+            es: "La web de Daesur Motors en el celular, más abajo en la portada",
+            en: "The Daesur Motors site on a phone, further down the home page",
+            pt: "O site da Daesur Motors no celular, mais abaixo na página inicial",
+          },
+        },
+        {
+          src: "/images/proyects/daesurmotors/daesurmotors-captura-catalogo.jpg",
+          ancho: 2,
+          alt: {
+            es: "El catálogo de repuestos y lubricantes de Daesur Motors, con categorías y rango de precios",
+            en: "The Daesur Motors parts and lubricants catalog, with categories and price range",
+            pt: "O catálogo de peças e lubrificantes da Daesur Motors, com categorias e faixa de preço",
+          },
+        },
+        {
+          src: "/images/proyects/daesurmotors/daesurmotors-captura-servicios.jpg",
+          ancho: 2,
+          alt: {
+            es: "Los servicios de taller de Daesur Motors",
+            en: "The Daesur Motors workshop services",
+            pt: "Os serviços de oficina da Daesur Motors",
+          },
+        },
+      ],
     },
     casos: [
       {
@@ -104,6 +153,11 @@ export const PAGINAS_SERVICIO: Record<IdServicio, PaginaServicioDatos> = {
         slug: "villacer",
         cliente: "Villacer",
         portada: "/images/proyects/villacer/villacer-portada-tarjetas.jpg",
+      },
+      {
+        slug: "fenalsa",
+        cliente: "Fenalsa",
+        portada: "/images/proyects/fenalsa/fenalsa-hero.jpg",
       },
     ],
     meta: {

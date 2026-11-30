@@ -17,8 +17,8 @@
           "titulo": "Landing pages",
           "texto": "Páginas focadas em uma campanha ou um produto, com formulários conectados ao seu CRM ou ao WhatsApp.",
           "ejemplo": {
-            "texto": "No Bookit: a landing que leva ao teste grátis de 14 dias.",
-            "slug": "bookit"
+            "texto": "Na Redes VIP: os planos de fibra, a TV e o contato pelo WhatsApp.",
+            "slug": "redesvip"
           }
         },
         {
@@ -41,8 +41,8 @@
           "titulo": "Prontos para o Google",
           "texto": "Títulos, descrições, dados estruturados e carregamento rápido no celular, para que o Google entenda e mostre cada página.",
           "ejemplo": {
-            "texto": "Na MainTech: SEO técnico desde o lançamento.",
-            "slug": "maintech"
+            "texto": "Na Fenalsa: alimentação, limpeza, desinfecção e catering, cada serviço à vista.",
+            "slug": "fenalsa"
           }
         },
         {
@@ -99,6 +99,17 @@
             "Frota de equipamentos",
             "Contato para orçamento"
           ]
+        },
+        {
+          "categoria": "Alimentação e limpeza",
+          "titulo": "O site corporativo de uma empresa de Arequipa de alimentação coletiva, limpeza, desinfecção e catering",
+          "metricas": [],
+          "incluyo": [
+            "Site corporativo",
+            "Serviços",
+            "Missão e visão",
+            "Contato"
+          ]
         }
       ],
       "puente": {
@@ -124,36 +135,15 @@
         }
       ],
       "detalle": {
-        "titulo": "3B Profactory: do folheto em PDF a um catálogo orçado pelo WhatsApp.",
-        "flujo": [
-          {
-            "titulo": "Catálogo",
-            "items": [
-              "75 produtos em 12 categorias",
-              "Tamanhos, normas e selos"
-            ]
-          },
-          {
-            "titulo": "Lista de orçamento",
-            "items": [
-              "O comprador monta o pedido, sem preços"
-            ]
-          },
-          {
-            "titulo": "WhatsApp da 3B",
-            "items": [
-              "A lista chega pronta para orçar"
-            ]
-          }
-        ],
-        "reto": "A 3B Profactory vendia com um folheto em PDF e flyers soltos pelo WhatsApp. Um comprador de mineradora não conseguia ver o catálogo completo, comparar tamanhos e normas nem saber quais produtos eram certificados, e cada consulta começava do zero.",
-        "hicimos": "Um site com catálogo em modo orçamento: 75 produtos em 12 categorias, páginas com tamanhos, normas e selos de homologação, e um carrinho que em vez de cobrar monta a lista e a envia pelo WhatsApp. O design vem de referências do setor, com o verde do logo e o chevron duplo do folheto como assinatura.",
+        "titulo": "Daesur Motors: a oficina e suas peças, com preço à vista.",
+        "reto": "A Daesur Motors precisava apresentar seus serviços de reparação e suas peças, mostrar como trabalha e facilitar o contato para orçamentos, de Villa María del Triunfo e arredores.",
+        "hicimos": "Um site com os serviços de oficina e um catálogo de 33 peças e lubrificantes com preço à vista, filtros por categoria e faixa de preço. Pelo celular, o cliente escolhe o óleo e um assessor confirma pelo WhatsApp a viscosidade que o motor pede.",
         "incluyo": [
           "Design UX/UI",
           "Desenvolvimento web",
-          "Catálogo para orçamento",
-          "Pedido pelo WhatsApp",
-          "Livro de Reclamações"
+          "Catálogo de serviços",
+          "Peças com preço",
+          "Contato pelo WhatsApp"
         ]
       },
       "stack": {
