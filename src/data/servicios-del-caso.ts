@@ -6,24 +6,25 @@ import type { TextoPorIdioma } from "~/lib/alt";
  * ficha (SEO-78, 2026-11-13): cada caso enlaza a la página del servicio, y el servicio recibe el
  * enlace desde el trabajo que lo demuestra. El primero es el principal. Sale de lo que dice la
  * ficha de cada caso (src/data/cases/<slug>.json: `services`, `platform`), no de lo que convendría
- * posicionar: un caso de marca sin web no enlaza a desarrollo web.
+ * posicionar: un caso de marca sin web no enlaza a desarrollo web. Las tiendas enlazan a Tiendas virtuales
+ * (SEO-87, 2026-11-30) y las webs informativas a Diseño de páginas web.
  *
  * Un caso nuevo se agrega aquí; `<ServiciosDelCaso caso="…" />` no compila con un slug que falte.
  */
 export const SERVICIOS_DEL_CASO = {
   alyer: ["marca"],
   ambientalpe: ["web", "software"],
-  anjsports: ["web"],
+  anjsports: ["tiendas"],
   antiruidopvc: ["web"],
-  aurore: ["marca", "web"],
+  aurore: ["marca", "tiendas"],
   blendet: ["web"],
   bookit: ["software", "web", "apps"],
   capptura: ["web"],
   cesaracosta: ["web"],
-  clefast: ["web"],
+  clefast: ["tiendas"],
   comunicarte: ["web"],
   daesurmotors: ["web"],
-  "3bprofactory": ["web"],
+  "3bprofactory": ["tiendas"],
   enrafmedica: ["web"],
   favorygracia: ["web"],
   "feedback-management": ["software"],
@@ -32,7 +33,7 @@ export const SERVICIOS_DEL_CASO = {
   fintrace: ["software"],
   firstautomation: ["web"],
   ghiperu: ["web"],
-  happyart: ["web", "marca"],
+  happyart: ["tiendas", "marca"],
   hotelesparaiso: ["web"],
   huarmis: ["web"],
   innersoulbright: ["web"],
@@ -47,10 +48,10 @@ export const SERVICIOS_DEL_CASO = {
   redesvip: ["web"],
   rematch: ["software", "web", "apps"],
   siclo: ["software"],
-  sportt: ["web"],
+  sportt: ["tiendas"],
   toliveagain: ["web"],
   transportesrumi: ["web", "marca"],
-  vendiq: ["software", "web"],
+  vendiq: ["software", "tiendas"],
   ventanasantiruido: ["web"],
   villacer: ["web", "marca"],
   vitalchain: ["web"],
@@ -63,12 +64,17 @@ export type SlugCaso = keyof typeof SERVICIOS_DEL_CASO;
 /** El texto del enlace: dice qué hay en la página del servicio, no «ver más». */
 export const ANCLA_SERVICIO: Record<IdServicio, TextoPorIdioma> = {
   web: {
-    es: "Desarrollo de páginas web y tiendas online",
-    en: "Website and online store development",
-    pt: "Desenvolvimento de sites e lojas online",
+    es: "Diseño de páginas web",
+    en: "Website design",
+    pt: "Criação de sites",
+  },
+  tiendas: {
+    es: "Tiendas virtuales",
+    en: "Online stores",
+    pt: "Lojas virtuais",
   },
   apps: {
-    es: "Desarrollo de apps y diseño UX/UI",
+    es: "Desarrollo de aplicaciones móviles",
     en: "App development and UX/UI design",
     pt: "Desenvolvimento de apps e design UX/UI",
   },

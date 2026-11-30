@@ -38,6 +38,13 @@ const config = {
         destination: "/servicios/brand-and-growth",
         permanent: true,
       },
+      // 2026-11-30 (SEO-86): «Páginas web y tiendas online» se partió en Diseño de páginas web y Tiendas virtuales;
+      // la URL vieja va a la de webs, que enlaza a la de tiendas
+      {
+        source: "/servicios/web-and-apps",
+        destination: "/servicios/diseno-paginas-web",
+        permanent: true,
+      },
     ];
   },
   images: {

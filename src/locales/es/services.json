@@ -1,13 +1,13 @@
 {
   "paginas": {
     "web": {
-      "nombre": "Páginas web y tiendas online",
-      "titulo": "Webs y tiendas hechas para vender.",
-      "bajada": "Sitios corporativos, landing pages y tiendas online rápidos, con pagos en línea y medibles desde el primer día.",
+      "nombre": "Diseño de páginas web",
+      "titulo": "Diseño de páginas web en Lima",
+      "bajada": "Webs hechas para vender: sitios corporativos y landing pages rápidos, fáciles de editar y listos para aparecer en Google.",
       "hacemos": [
         {
           "titulo": "Webs corporativas",
-          "texto": "Sitios rápidos y fáciles de editar que explican qué haces y convierten visitas en contactos.",
+          "texto": "Un sitio que explica en segundos qué haces y para quién, y convierte visitas en contactos.",
           "ejemplo": {
             "texto": "En To Live Again: sitio bilingüe con la donación en primera línea.",
             "slug": "toliveagain"
@@ -22,35 +22,31 @@
           }
         },
         {
-          "titulo": "Tiendas online",
-          "texto": "Catálogo con variantes, stock en vivo, checkout propio, cobros con Mercado Pago, Culqi o PayPal y comprobantes SUNAT.",
+          "titulo": "Rediseño de tu web actual",
+          "texto": "Si tu web ya existe pero no trae contactos, la rehacemos sin perder lo que Google ya conoce de ella.",
           "ejemplo": {
-            "texto": "En ANJ Sports: 251 productos con stock en vivo.",
-            "slug": "anjsports"
+            "texto": "En To Live Again: del folleto de WordPress a un sitio nuevo en dos idiomas.",
+            "slug": "toliveagain"
           }
         },
         {
           "titulo": "Hechas para el celular",
-          "texto": "Diseño que se lee y se compra con el pulgar: la mayoría de tus visitas llegan desde un teléfono."
+          "texto": "Diseño que se lee y se usa con el pulgar: la mayoría de tus visitas llegan desde un teléfono."
         },
         {
-          "titulo": "SEO técnico y velocidad",
-          "texto": "Estructura, datos para Google, la imagen que aparece al compartir el enlace y páginas que cargan rápido en el celular.",
-          "ejemplo": {
-            "texto": "En Clefast: SEO técnico en la tienda rehecha.",
-            "slug": "clefast"
-          }
+          "titulo": "Listas para Google",
+          "texto": "Títulos, descripciones, datos estructurados y carga rápida en el celular, para que Google entienda y muestre cada página."
         },
         {
-          "titulo": "Analítica y conversión",
-          "texto": "Medición de visitas, embudos y ventas, y mejoras continuas según lo que hacen tus usuarios."
+          "titulo": "Medición desde el primer día",
+          "texto": "Google Analytics y Search Console conectados: sabes cuántas visitas llegan, de dónde vienen y cuántas te escriben."
         }
       ],
       "pasos": [
         {
           "titulo": "Planificar",
-          "texto": "Definimos el mapa del sitio, el catálogo y las integraciones que necesita: pagos, envíos y CRM.",
-          "entrega": "el mapa del sitio y sus integraciones"
+          "texto": "Definimos el mapa del sitio, los textos y lo que necesita: formularios, WhatsApp o tu CRM.",
+          "entrega": "el mapa del sitio y sus textos"
         },
         {
           "titulo": "Diseñar",
@@ -64,10 +60,233 @@
         },
         {
           "titulo": "Publicar",
-          "texto": "Lanzamos con dominio, SSL, analítica y SEO listos, y te enseñamos a administrar todo.",
+          "texto": "Lanzamos con dominio, SSL, analítica y SEO listos, y te enseñamos a editar la web.",
           "entrega": "la web en línea y el acceso a su panel"
         }
       ],
+      "casos": [
+        {
+          "categoria": "Organización social",
+          "titulo": "La web de una organización que lleva ciencia y tecnología a niñas y mujeres, con sus programas y sus donaciones",
+          "metricas": [],
+          "incluyo": [
+            "Web informativa",
+            "Programas",
+            "Equipo y testimonios",
+            "Donaciones"
+          ]
+        },
+        {
+          "categoria": "Taller automotriz",
+          "titulo": "Un taller de Villa María del Triunfo con sus servicios a la vista y la cotización a un formulario",
+          "metricas": [],
+          "incluyo": [
+            "Web informativa",
+            "Catálogo de servicios",
+            "Testimonios",
+            "Formulario de cotización"
+          ]
+        }
+      ],
+      "puente": {
+        "titulo": "¿También quieres vender en línea?",
+        "texto": "Si tu negocio vende productos, tu web puede ser también tu tienda: catálogo, pagos, envíos y boletas en un solo lugar."
+      },
+      "faqs": [
+        {
+          "q": "¿Puedo editar la web yo mismo?",
+          "a": "Sí. Te dejamos un panel para cambiar textos e imágenes sin tocar código, y te enseñamos a usarlo."
+        },
+        {
+          "q": "¿Mi web va a aparecer en Google?",
+          "a": "Sale lista para que Google la lea: títulos, descripciones, mapa del sitio y datos estructurados, y la damos de alta en Search Console. Subir en las búsquedas toma semanas o meses y depende también del contenido."
+        },
+        {
+          "q": "¿Pueden rehacer la web que ya tengo?",
+          "a": "Sí. Revisamos qué páginas ya reciben visitas y las redirigimos a las nuevas, para no perder lo ganado en Google."
+        },
+        {
+          "q": "¿El dominio y el alojamiento están incluidos?",
+          "a": "Podemos encargarnos de los dos o trabajar con los que ya tienes. Lo dejamos claro en la propuesta, sin costos escondidos."
+        }
+      ],
+      "detalle": {
+        "titulo": "To Live Again: una sola web para dos lectores muy distintos.",
+        "reto": "La fundación había crecido: diez años, dos países, talleres y reconocimientos. Su web seguía siendo el folleto de WordPress del principio, solo en español y con un botón suelto para donar. Y la misma pantalla tenía que convencer a quien puede donar desde Miami sin asustar a quien la abre desde una relación de la que todavía no sabe cómo salir.",
+        "hicimos": "Rehicimos toliveagain.org entero, en español y en inglés. La portada abre con dos puertas, «quiero ayudar» y «necesito ayuda». Donar tiene página propia con tres caminos: tarjeta, PayPal y Zelle. Y el certificado 501(c)(3) se abre desde el menú.",
+        "incluyo": [
+          "Rediseño del sitio",
+          "Desarrollo web",
+          "Diseño UX/UI",
+          "Contenido y estructura",
+          "Versión bilingüe ES/EN"
+        ]
+      },
+      "stack": {
+        "capas": [
+          {
+            "nombre": "Sitio",
+            "items": [
+              {
+                "slug": "nextdotjs",
+                "nombre": "Next.js"
+              },
+              {
+                "slug": "react",
+                "nombre": "React"
+              },
+              {
+                "slug": "tailwindcss",
+                "nombre": "Tailwind CSS"
+              },
+              {
+                "nombre": "WordPress"
+              }
+            ]
+          },
+          {
+            "nombre": "Contacto",
+            "items": [
+              {
+                "slug": "whatsapp",
+                "nombre": "WhatsApp"
+              },
+              {
+                "nombre": "Formularios a tu correo o CRM"
+              }
+            ]
+          },
+          {
+            "nombre": "Medición",
+            "items": [
+              {
+                "slug": "googleanalytics",
+                "nombre": "Google Analytics"
+              },
+              {
+                "slug": "googlesearchconsole",
+                "nombre": "Search Console"
+              },
+              {
+                "slug": "googletagmanager",
+                "nombre": "Tag Manager"
+              }
+            ]
+          }
+        ],
+        "tambien": "Cada sitio sale con sitemap, metadatos y datos estructurados, y lo medimos en Search Console."
+      },
+      "secciones": {
+        "hacemos": "Qué hacemos",
+        "proceso": "Cómo hacemos una web",
+        "stack": "Con qué la construimos",
+        "mas": "Más webs"
+      }
+    },
+    "tiendas": {
+      "nombre": "Tiendas virtuales",
+      "titulo": "Tiendas virtuales para tu negocio",
+      "bajada": "Tu tienda con tu marca y tu dominio: catálogo con stock en vivo, pagos en línea, envíos y boletas SUNAT en cada venta.",
+      "hacemos": [
+        {
+          "titulo": "Una tienda con tu marca",
+          "texto": "Diseño propio sobre tu catálogo, no una plantilla: la tienda se ve como tu marca y vive en tu dominio.",
+          "ejemplo": {
+            "texto": "En ANJ Sports: 251 productos con stock en vivo.",
+            "slug": "anjsports"
+          }
+        },
+        {
+          "titulo": "Hecha para comprar desde el celular",
+          "texto": "Filtros, fichas y carrito pensados para el pulgar: la mayoría de tus clientes compra desde el teléfono."
+        },
+        {
+          "titulo": "La tienda y el local, con el mismo stock",
+          "texto": "Si también vendes en mostrador, la tienda y la caja comparten catálogo y stock: lo que vendes en el local se descuenta en la web.",
+          "ejemplo": {
+            "texto": "En Vendiq: la tienda online y la caja del local con un solo catálogo.",
+            "slug": "vendiq"
+          }
+        },
+        {
+          "titulo": "Pagos, envíos y comprobantes",
+          "texto": "Cobros con Mercado Pago, Culqi o PayPal, envíos por zona o cotizados por dirección, y la boleta o factura electrónica enviada a SUNAT con cada venta.",
+          "ejemplo": {
+            "texto": "En Clefast: envío cotizado por la dirección del comprador.",
+            "slug": "clefast"
+          }
+        },
+        {
+          "titulo": "Catálogo para cotizar",
+          "texto": "Si vendes a empresas, la tienda arma la lista del pedido y la manda por WhatsApp para que respondas con la cotización.",
+          "ejemplo": {
+            "texto": "En 3B Profactory: 75 productos de seguridad industrial para cotizar.",
+            "slug": "3bprofactory"
+          }
+        },
+        {
+          "titulo": "Recojo y servicios propios",
+          "texto": "Además de productos, la tienda puede ofrecer recojo en el local, entregas coordinadas o los servicios de tu negocio.",
+          "ejemplo": {
+            "texto": "En Sportt: el servicio de pegado de gomas, con vídeo, dentro de la tienda.",
+            "slug": "sportt"
+          }
+        }
+      ],
+      "pasos": [
+        {
+          "titulo": "Planificar",
+          "texto": "Ordenamos tu catálogo: categorías, variantes, precios y fotos, y cómo cobras y envías.",
+          "entrega": "el catálogo ordenado y las reglas de cobro y envío"
+        },
+        {
+          "titulo": "Diseñar",
+          "texto": "Diseñamos la portada, las categorías, la ficha y el carrito para escritorio y celular, y los validamos contigo.",
+          "entrega": "las pantallas clave aprobadas"
+        },
+        {
+          "titulo": "Construir",
+          "texto": "Montamos la tienda y cargamos el catálogo en entregas que puedes revisar en un entorno de prueba.",
+          "entrega": "un entorno de prueba para revisar"
+        },
+        {
+          "titulo": "Publicar",
+          "texto": "Lanzamos con dominio, SSL, pagos y comprobantes probados, y te enseñamos a administrar pedidos y stock.",
+          "entrega": "la tienda en línea y el acceso a su panel"
+        }
+      ],
+      "puente": {
+        "titulo": "¿Tu tienda necesita algo que ninguna plantilla hace?",
+        "texto": "Integraciones con tu sistema, precios por cliente o la lógica propia de tu negocio: lo construimos a medida."
+      },
+      "faqs": [
+        {
+          "q": "¿Puedo administrar productos y pedidos yo mismo?",
+          "a": "Sí. Desde un panel cargas productos, cambias precios y stock y ves cada pedido, sin tocar código."
+        },
+        {
+          "q": "¿Qué pagos y envíos se pueden integrar?",
+          "a": "Mercado Pago, Culqi y PayPal para cobrar, y envíos con tarifa por zona o cotizados por la dirección del comprador. Si usas otro proveedor, lo integramos."
+        },
+        {
+          "q": "¿La tienda emite boletas y facturas?",
+          "a": "Sí. Con cada venta se emite la boleta o la factura electrónica y se envía a SUNAT, sin copiar pedidos a otro sistema."
+        },
+        {
+          "q": "¿Puedo vender también en mi local?",
+          "a": "Sí. La tienda y la caja del local pueden compartir catálogo y stock, para que no vendas en línea lo que ya se vendió en mostrador."
+        },
+        {
+          "q": "¿El dominio y el alojamiento están incluidos?",
+          "a": "Podemos encargarnos de los dos o trabajar con los que ya tienes. Lo dejamos claro en la propuesta, sin costos escondidos."
+        }
+      ],
+      "secciones": {
+        "hacemos": "Qué incluye tu tienda",
+        "proceso": "Cómo hacemos una tienda",
+        "stack": "Con qué la construimos",
+        "mas": "Más tiendas"
+      },
       "casos": [
         {
           "categoria": "E-commerce industrial",
@@ -104,32 +323,6 @@
             "Aplicaciones de marca",
             "Diseño UX/UI"
           ]
-        }
-      ],
-      "puente": {
-        "titulo": "¿Tu web necesita algo que ninguna plantilla hace?",
-        "texto": "Para paneles, reservas, integraciones o la lógica propia de tu negocio, lo construimos a medida."
-      },
-      "faqs": [
-        {
-          "q": "¿Puedo editar la web yo mismo?",
-          "a": "Sí. Te dejamos un panel para cambiar textos, imágenes, productos y precios sin tocar código, y te enseñamos a usarlo."
-        },
-        {
-          "q": "¿Qué pagos y envíos se pueden integrar?",
-          "a": "Mercado Pago, Culqi y PayPal para cobrar, y envíos con tarifa por zona o cotizados por la dirección del comprador. Si usas otro proveedor, lo integramos."
-        },
-        {
-          "q": "¿La tienda emite boletas y facturas?",
-          "a": "Sí. Con cada venta se emite la boleta o la factura electrónica y se envía a SUNAT, sin copiar pedidos a otro sistema."
-        },
-        {
-          "q": "¿Hacen apps para iOS y Android a la vez?",
-          "a": "Sí, con una sola base de código para las dos plataformas, conectada al mismo sistema que tu web. También nos encargamos de publicarlas en las tiendas."
-        },
-        {
-          "q": "¿El dominio y el alojamiento están incluidos?",
-          "a": "Podemos encargarnos de los dos o trabajar con los que ya tienes. Lo dejamos claro en la propuesta, sin costos escondidos."
         }
       ],
       "detalle": {
@@ -191,23 +384,6 @@
             ]
           },
           {
-            "nombre": "Apps",
-            "items": [
-              {
-                "slug": "react",
-                "nombre": "React Native"
-              },
-              {
-                "slug": "apple",
-                "nombre": "App Store"
-              },
-              {
-                "slug": "googleplay",
-                "nombre": "Google Play"
-              }
-            ]
-          },
-          {
             "nombre": "Pagos",
             "items": [
               {
@@ -242,18 +418,12 @@
           }
         ],
         "tambien": "Cada sitio sale con sitemap, metadatos y datos estructurados, y lo medimos en Search Console."
-      },
-      "secciones": {
-        "hacemos": "Qué construimos",
-        "proceso": "Cómo hacemos una web",
-        "stack": "Con qué la construimos",
-        "mas": "Más tiendas"
       }
     },
     "apps": {
       "nombre": "Apps y diseño de producto",
-      "titulo": "Apps y productos digitales que la gente usa.",
-      "bajada": "Apps para iOS y Android, diseño UX/UI y sistemas de diseño: del prototipo a la tienda de apps, con el mismo equipo que construye tu sistema.",
+      "titulo": "Desarrollo de aplicaciones móviles",
+      "bajada": "Apps y productos digitales que la gente usa: apps para iOS y Android, diseño UX/UI y sistemas de diseño, del prototipo a la tienda de apps.",
       "hacemos": [
         {
           "titulo": "Apps para iOS y Android",

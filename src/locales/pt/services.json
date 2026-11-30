@@ -1,13 +1,13 @@
 {
   "paginas": {
     "web": {
-      "nombre": "Sites e lojas online",
-      "titulo": "Sites e lojas feitos para vender.",
-      "bajada": "Sites corporativos, landing pages e lojas online rápidos, com pagamentos online e mensuráveis desde o primeiro dia.",
+      "nombre": "Criação de sites",
+      "titulo": "Criação de sites em Lima",
+      "bajada": "Sites feitos para vender: sites corporativos e landing pages rápidos, fáceis de editar e prontos para aparecer no Google.",
       "hacemos": [
         {
-          "titulo": "Sites institucionais",
-          "texto": "Sites rápidos e fáceis de editar que explicam o que você faz e transformam visitas em contatos.",
+          "titulo": "Sites corporativos",
+          "texto": "Um site que explica em segundos o que você faz e para quem, e transforma visitas em contatos.",
           "ejemplo": {
             "texto": "Na To Live Again: site bilíngue com a doação em primeiro plano.",
             "slug": "toliveagain"
@@ -15,42 +15,38 @@
         },
         {
           "titulo": "Landing pages",
-          "texto": "Páginas focadas numa campanha ou num produto, com formulários ligados ao seu CRM ou ao WhatsApp.",
+          "texto": "Páginas focadas em uma campanha ou um produto, com formulários conectados ao seu CRM ou ao WhatsApp.",
           "ejemplo": {
-            "texto": "No Bookit: a landing page que leva ao teste grátis de 14 dias.",
+            "texto": "No Bookit: a landing que leva ao teste grátis de 14 dias.",
             "slug": "bookit"
           }
         },
         {
-          "titulo": "Lojas online",
-          "texto": "Catálogo com variantes, estoque ao vivo, checkout próprio, pagamentos com Mercado Pago, Culqi ou PayPal e comprovantes SUNAT.",
+          "titulo": "Redesign do seu site atual",
+          "texto": "Se o seu site já existe mas não traz contatos, nós o refazemos sem perder o que o Google já conhece dele.",
           "ejemplo": {
-            "texto": "Na ANJ Sports: 251 produtos com estoque ao vivo.",
-            "slug": "anjsports"
+            "texto": "Na To Live Again: do folheto de WordPress a um site novo em dois idiomas.",
+            "slug": "toliveagain"
           }
         },
         {
           "titulo": "Feitos para o celular",
-          "texto": "Design que se lê e se compra com o polegar: a maioria das suas visitas chega por um telefone."
+          "texto": "Design que se lê e se usa com o polegar: a maioria das suas visitas chega pelo celular."
         },
         {
-          "titulo": "SEO técnico e velocidade",
-          "texto": "Estrutura, dados para o Google, a imagem que aparece ao compartilhar o link e páginas que carregam rápido no celular.",
-          "ejemplo": {
-            "texto": "Na Clefast: SEO técnico na loja refeita.",
-            "slug": "clefast"
-          }
+          "titulo": "Prontos para o Google",
+          "texto": "Títulos, descrições, dados estruturados e carregamento rápido no celular, para que o Google entenda e mostre cada página."
         },
         {
-          "titulo": "Analytics e conversão",
-          "texto": "Medição de visitas, funis e vendas, e melhorias contínuas conforme o que seus usuários fazem."
+          "titulo": "Medição desde o primeiro dia",
+          "texto": "Google Analytics e Search Console conectados: você sabe quantas visitas chegam, de onde vêm e quantas entram em contato."
         }
       ],
       "pasos": [
         {
           "titulo": "Planejar",
-          "texto": "Definimos o mapa do site, o catálogo e as integrações necessárias: pagamentos, envios e CRM.",
-          "entrega": "o mapa do site e suas integrações"
+          "texto": "Definimos o mapa do site, os textos e o que ele precisa: formulários, WhatsApp ou o seu CRM.",
+          "entrega": "o mapa do site e seus textos"
         },
         {
           "titulo": "Desenhar",
@@ -59,15 +55,238 @@
         },
         {
           "titulo": "Construir",
-          "texto": "Desenvolvemos em entregas curtas que você pode revisar num ambiente de teste.",
+          "texto": "Desenvolvemos em entregas curtas que você pode revisar em um ambiente de teste.",
           "entrega": "um ambiente de teste para revisar"
         },
         {
           "titulo": "Publicar",
-          "texto": "Lançamos com domínio, SSL, analytics e SEO prontos, e ensinamos você a administrar tudo.",
+          "texto": "Lançamos com domínio, SSL, analytics e SEO prontos, e ensinamos você a editar o site.",
           "entrega": "o site no ar e o acesso ao painel"
         }
       ],
+      "casos": [
+        {
+          "categoria": "Organização social",
+          "titulo": "O site de uma organização que leva ciência e tecnologia a meninas e mulheres, com seus programas e doações",
+          "metricas": [],
+          "incluyo": [
+            "Site informativo",
+            "Programas",
+            "Equipe e depoimentos",
+            "Doações"
+          ]
+        },
+        {
+          "categoria": "Oficina mecânica",
+          "titulo": "Uma oficina de Villa María del Triunfo com seus serviços à vista e o orçamento por formulário",
+          "metricas": [],
+          "incluyo": [
+            "Site informativo",
+            "Catálogo de serviços",
+            "Depoimentos",
+            "Formulário de orçamento"
+          ]
+        }
+      ],
+      "puente": {
+        "titulo": "Também quer vender online?",
+        "texto": "Se o seu negócio vende produtos, o seu site pode ser também a sua loja: catálogo, pagamentos, entregas e notas fiscais em um só lugar."
+      },
+      "faqs": [
+        {
+          "q": "Posso editar o site sozinho?",
+          "a": "Sim. Deixamos um painel para mudar textos e imagens sem mexer em código, e ensinamos você a usá-lo."
+        },
+        {
+          "q": "Meu site vai aparecer no Google?",
+          "a": "Ele sai pronto para o Google ler: títulos, descrições, mapa do site e dados estruturados, e o cadastramos no Search Console. Subir nas buscas leva semanas ou meses e depende também do conteúdo."
+        },
+        {
+          "q": "Vocês podem refazer o site que já tenho?",
+          "a": "Sim. Vemos quais páginas já recebem visitas e as redirecionamos para as novas, para não perder o que foi conquistado no Google."
+        },
+        {
+          "q": "O domínio e a hospedagem estão incluídos?",
+          "a": "Podemos cuidar dos dois ou trabalhar com os que você já tem. Deixamos claro na proposta, sem custos escondidos."
+        }
+      ],
+      "detalle": {
+        "titulo": "To Live Again: um só site para dois leitores muito diferentes.",
+        "reto": "A fundação tinha crescido: dez anos, dois países, oficinas e prêmios. O site ainda era o folheto de WordPress do começo, só em espanhol e com um botão solto para doar. E a mesma tela tinha que convencer quem pode doar de Miami sem assustar quem a abre de dentro de uma relação da qual ainda não sabe como sair.",
+        "hicimos": "Refizemos o toliveagain.org do zero, em espanhol e inglês. A página inicial abre com duas portas, «quero ajudar» e «preciso de ajuda». Doar tem página própria com três caminhos: cartão, PayPal e Zelle. E o certificado 501(c)(3) abre pelo menu.",
+        "incluyo": [
+          "Redesign do site",
+          "Desenvolvimento web",
+          "Design UX/UI",
+          "Conteúdo e estrutura",
+          "Versão bilíngue ES/EN"
+        ]
+      },
+      "stack": {
+        "capas": [
+          {
+            "nombre": "Site",
+            "items": [
+              {
+                "slug": "nextdotjs",
+                "nombre": "Next.js"
+              },
+              {
+                "slug": "react",
+                "nombre": "React"
+              },
+              {
+                "slug": "tailwindcss",
+                "nombre": "Tailwind CSS"
+              },
+              {
+                "nombre": "WordPress"
+              }
+            ]
+          },
+          {
+            "nombre": "Contato",
+            "items": [
+              {
+                "slug": "whatsapp",
+                "nombre": "WhatsApp"
+              },
+              {
+                "nombre": "Formulários para seu e-mail ou CRM"
+              }
+            ]
+          },
+          {
+            "nombre": "Medição",
+            "items": [
+              {
+                "slug": "googleanalytics",
+                "nombre": "Google Analytics"
+              },
+              {
+                "slug": "googlesearchconsole",
+                "nombre": "Search Console"
+              },
+              {
+                "slug": "googletagmanager",
+                "nombre": "Tag Manager"
+              }
+            ]
+          }
+        ],
+        "tambien": "Cada site sai com sitemap, metadados e dados estruturados, e o medimos no Search Console."
+      },
+      "secciones": {
+        "hacemos": "O que fazemos",
+        "proceso": "Como fazemos um site",
+        "stack": "Com o que construímos",
+        "mas": "Mais sites"
+      }
+    },
+    "tiendas": {
+      "nombre": "Lojas virtuais",
+      "titulo": "Lojas virtuais para o seu negócio",
+      "bajada": "Sua loja com a sua marca e o seu domínio: catálogo com estoque ao vivo, pagamentos online, entregas e notas da SUNAT em cada venda.",
+      "hacemos": [
+        {
+          "titulo": "Uma loja com a sua marca",
+          "texto": "Design próprio sobre o seu catálogo, não um modelo: a loja tem a cara da sua marca e fica no seu domínio.",
+          "ejemplo": {
+            "texto": "Na ANJ Sports: 251 produtos com estoque ao vivo.",
+            "slug": "anjsports"
+          }
+        },
+        {
+          "titulo": "Feita para comprar pelo celular",
+          "texto": "Filtros, páginas de produto e carrinho pensados para o polegar: a maioria dos seus clientes compra pelo celular."
+        },
+        {
+          "titulo": "Loja online e loja física, mesmo estoque",
+          "texto": "Se você também vende no balcão, a loja e o caixa compartilham catálogo e estoque: o que você vende na loja física sai do site.",
+          "ejemplo": {
+            "texto": "No Vendiq: a loja online e o caixa da loja com um só catálogo.",
+            "slug": "vendiq"
+          }
+        },
+        {
+          "titulo": "Pagamentos, entregas e notas",
+          "texto": "Cobranças com Mercado Pago, Culqi ou PayPal, entregas por zona ou cotadas pelo endereço, e a nota eletrônica enviada à SUNAT em cada venda.",
+          "ejemplo": {
+            "texto": "Na Clefast: frete cotado pelo endereço do comprador.",
+            "slug": "clefast"
+          }
+        },
+        {
+          "titulo": "Catálogo para orçamento",
+          "texto": "Se você vende para empresas, a loja monta a lista do pedido e envia pelo WhatsApp para você responder com o orçamento.",
+          "ejemplo": {
+            "texto": "Na 3B Profactory: 75 produtos de segurança industrial para orçar.",
+            "slug": "3bprofactory"
+          }
+        },
+        {
+          "titulo": "Retirada e serviços próprios",
+          "texto": "Além de produtos, a loja pode oferecer retirada no local, entregas combinadas ou os serviços do seu negócio.",
+          "ejemplo": {
+            "texto": "Na Sportt: o serviço de colagem de borrachas, com vídeo, dentro da loja.",
+            "slug": "sportt"
+          }
+        }
+      ],
+      "pasos": [
+        {
+          "titulo": "Planejar",
+          "texto": "Organizamos o seu catálogo: categorias, variantes, preços e fotos, e como você cobra e entrega.",
+          "entrega": "o catálogo organizado e as regras de cobrança e entrega"
+        },
+        {
+          "titulo": "Desenhar",
+          "texto": "Desenhamos a página inicial, as categorias, a página de produto e o carrinho para desktop e celular, e validamos com você.",
+          "entrega": "as telas principais aprovadas"
+        },
+        {
+          "titulo": "Construir",
+          "texto": "Montamos a loja e carregamos o catálogo em entregas que você pode revisar em um ambiente de teste.",
+          "entrega": "um ambiente de teste para revisar"
+        },
+        {
+          "titulo": "Publicar",
+          "texto": "Lançamos com domínio, SSL, pagamentos e notas testados, e ensinamos você a administrar pedidos e estoque.",
+          "entrega": "a loja no ar e o acesso ao painel"
+        }
+      ],
+      "puente": {
+        "titulo": "Sua loja precisa de algo que nenhum modelo faz?",
+        "texto": "Integrações com o seu sistema, preços por cliente ou a lógica própria do seu negócio: construímos sob medida."
+      },
+      "faqs": [
+        {
+          "q": "Posso administrar produtos e pedidos sozinho?",
+          "a": "Sim. Pelo painel você cadastra produtos, muda preços e estoque e vê cada pedido, sem mexer em código."
+        },
+        {
+          "q": "Quais pagamentos e entregas podem ser integrados?",
+          "a": "Mercado Pago, Culqi e PayPal para cobrar, e entregas com tarifa por zona ou cotadas pelo endereço do comprador. Se você usa outro fornecedor, nós o integramos."
+        },
+        {
+          "q": "A loja emite notas fiscais?",
+          "a": "Sim. Cada venda emite a nota eletrônica e a envia à SUNAT, sem copiar pedidos para outro sistema."
+        },
+        {
+          "q": "Posso vender também na minha loja física?",
+          "a": "Sim. A loja online e o caixa podem compartilhar catálogo e estoque, para você não vender online o que já foi vendido no balcão."
+        },
+        {
+          "q": "O domínio e a hospedagem estão incluídos?",
+          "a": "Podemos cuidar dos dois ou trabalhar com os que você já tem. Deixamos claro na proposta, sem custos escondidos."
+        }
+      ],
+      "secciones": {
+        "hacemos": "O que a sua loja inclui",
+        "proceso": "Como fazemos uma loja",
+        "stack": "Com o que construímos",
+        "mas": "Mais lojas"
+      },
       "casos": [
         {
           "categoria": "E-commerce industrial",
@@ -104,32 +323,6 @@
             "Aplicações de marca",
             "Design UX/UI"
           ]
-        }
-      ],
-      "puente": {
-        "titulo": "Seu site precisa de algo que nenhum template faz?",
-        "texto": "Para painéis, reservas, integrações ou a lógica própria do seu negócio, construímos sob medida."
-      },
-      "faqs": [
-        {
-          "q": "Posso editar o site sozinho?",
-          "a": "Sim. Você fica com um painel para mudar textos, imagens, produtos e preços sem mexer no código, e ensinamos a usá-lo."
-        },
-        {
-          "q": "Quais pagamentos e envios podem ser integrados?",
-          "a": "Mercado Pago, Culqi e PayPal para receber, e envios com tarifa por região ou cotados pelo endereço do comprador. Se você usa outro fornecedor, nós integramos."
-        },
-        {
-          "q": "A loja emite boletas e faturas?",
-          "a": "Sim. A cada venda é emitida a boleta ou a fatura eletrônica e enviada à SUNAT, sem copiar pedidos para outro sistema."
-        },
-        {
-          "q": "Vocês fazem apps para iOS e Android ao mesmo tempo?",
-          "a": "Sim, com uma única base de código para as duas plataformas, ligada ao mesmo sistema do seu site. Também cuidamos da publicação nas lojas."
-        },
-        {
-          "q": "O domínio e a hospedagem estão incluídos?",
-          "a": "Podemos cuidar dos dois ou trabalhar com os que você já tem. Deixamos claro na proposta, sem custos escondidos."
         }
       ],
       "detalle": {
@@ -191,23 +384,6 @@
             ]
           },
           {
-            "nombre": "Apps",
-            "items": [
-              {
-                "slug": "react",
-                "nombre": "React Native"
-              },
-              {
-                "slug": "apple",
-                "nombre": "App Store"
-              },
-              {
-                "slug": "googleplay",
-                "nombre": "Google Play"
-              }
-            ]
-          },
-          {
             "nombre": "Pagamentos",
             "items": [
               {
@@ -242,18 +418,12 @@
           }
         ],
         "tambien": "Cada site sai com sitemap, metadados e dados estruturados, e o medimos no Search Console."
-      },
-      "secciones": {
-        "hacemos": "O que construímos",
-        "proceso": "Como fazemos um site",
-        "stack": "Com o que construímos",
-        "mas": "Mais lojas"
       }
     },
     "apps": {
       "nombre": "Apps e design de produto",
-      "titulo": "Apps e produtos digitais que as pessoas usam.",
-      "bajada": "Apps para iOS e Android, design UX/UI e sistemas de design: do protótipo às lojas de apps, com a mesma equipe que constrói o seu sistema.",
+      "titulo": "Desenvolvimento de aplicativos móveis",
+      "bajada": "Apps e produtos digitais que as pessoas usam: apps para iOS e Android, design UX/UI e sistemas de design, do protótipo à loja de apps.",
       "hacemos": [
         {
           "titulo": "Apps para iOS e Android",

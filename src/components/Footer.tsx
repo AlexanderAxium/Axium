@@ -1,7 +1,7 @@
 "use client";
 
 import { BotonPreferenciasCookies } from "@/components/axium/consentimiento-cookies";
-import { SERVICIOS } from "@/components/axium/servicios-seis";
+import { SERVICIOS_MENU } from "@/components/axium/servicios-seis";
 import { EMPRESA, REDES } from "@/data/empresa";
 import { useTranslation } from "@/hooks/useTranslation";
 import { Mail, MapPin, Phone } from "lucide-react";
@@ -12,8 +12,6 @@ import Link from "next/link";
 
 export function Footer() {
   const { t } = useTranslation("common");
-  // Los títulos de los servicios viven en `landing`, no en `common`.
-  const { t: tl } = useTranslation("landing");
 
   const footerLinks = {
     legal: [
@@ -117,13 +115,13 @@ export function Footer() {
                 {t("navbar.servicios")}
               </h2>
               <ul className="space-y-2">
-                {SERVICIOS.map((sv) => (
+                {SERVICIOS_MENU.map((sv) => (
                   <li key={sv.id}>
                     <Link
                       href={sv.href}
                       className="inline-flex min-h-6 items-center text-sm text-gray-400 hover:text-blue-400 transition-colors"
                     >
-                      {tl(`home.serviciosSeis.items.${sv.id}.titulo`)}
+                      {t(`navbar.mega.servicios.items.${sv.id}.titulo`)}
                     </Link>
                   </li>
                 ))}

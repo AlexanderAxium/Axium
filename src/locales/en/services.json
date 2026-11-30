@@ -1,15 +1,15 @@
 {
   "paginas": {
     "web": {
-      "nombre": "Websites and online stores",
-      "titulo": "Websites and stores built to sell.",
-      "bajada": "Corporate sites, landing pages and online stores that are fast, take payments online and are measurable from day one.",
+      "nombre": "Website design",
+      "titulo": "Website design in Lima",
+      "bajada": "Websites built to sell: corporate sites and landing pages that are fast, easy to edit and ready to show up on Google.",
       "hacemos": [
         {
           "titulo": "Corporate websites",
-          "texto": "Fast, easy-to-edit sites that explain what you do and turn visits into leads.",
+          "texto": "A site that explains in seconds what you do and who it's for, and turns visits into leads.",
           "ejemplo": {
-            "texto": "At To Live Again: a bilingual site with donations up front.",
+            "texto": "At To Live Again: a bilingual site with donations front and center.",
             "slug": "toliveagain"
           }
         },
@@ -17,57 +17,276 @@
           "titulo": "Landing pages",
           "texto": "Pages focused on one campaign or product, with forms connected to your CRM or WhatsApp.",
           "ejemplo": {
-            "texto": "At Bookit: the landing page that leads to a 14-day free trial.",
+            "texto": "At Bookit: the landing page that leads to the 14-day free trial.",
             "slug": "bookit"
           }
         },
         {
-          "titulo": "Online stores",
-          "texto": "Catalog with variants, live stock, your own checkout, payments with Mercado Pago, Culqi or PayPal, and SUNAT receipts.",
+          "titulo": "Redesign of your current site",
+          "texto": "If your site exists but brings no leads, we rebuild it without losing what Google already knows about it.",
+          "ejemplo": {
+            "texto": "At To Live Again: from an old WordPress brochure to a new site in two languages.",
+            "slug": "toliveagain"
+          }
+        },
+        {
+          "titulo": "Built for phones",
+          "texto": "Design that reads and works with one thumb: most of your visits come from a phone."
+        },
+        {
+          "titulo": "Ready for Google",
+          "texto": "Titles, descriptions, structured data and fast loading on phones, so Google understands and shows every page."
+        },
+        {
+          "titulo": "Analytics from day one",
+          "texto": "Google Analytics and Search Console connected: you know how many people visit, where they come from and how many reach out."
+        }
+      ],
+      "pasos": [
+        {
+          "titulo": "Plan",
+          "texto": "We define the sitemap, the copy and what it needs: forms, WhatsApp or your CRM.",
+          "entrega": "the sitemap and its copy"
+        },
+        {
+          "titulo": "Design",
+          "texto": "We design the key screens for desktop and mobile, and validate them with you before coding.",
+          "entrega": "the key screens approved"
+        },
+        {
+          "titulo": "Build",
+          "texto": "We develop in short deliveries you can review in a staging environment.",
+          "entrega": "a staging environment to review"
+        },
+        {
+          "titulo": "Launch",
+          "texto": "We launch with domain, SSL, analytics and SEO ready, and show you how to edit the site.",
+          "entrega": "the site live and access to its dashboard"
+        }
+      ],
+      "casos": [
+        {
+          "categoria": "Social organization",
+          "titulo": "The website of an organization that brings science and technology to girls and women, with its programs and donations",
+          "metricas": [],
+          "incluyo": [
+            "Informational website",
+            "Programs",
+            "Team and testimonials",
+            "Donations"
+          ]
+        },
+        {
+          "categoria": "Auto repair shop",
+          "titulo": "A repair shop in Villa María del Triunfo with its services in plain sight and quotes through a form",
+          "metricas": [],
+          "incluyo": [
+            "Informational website",
+            "Service catalog",
+            "Testimonials",
+            "Quote form"
+          ]
+        }
+      ],
+      "puente": {
+        "titulo": "Want to sell online too?",
+        "texto": "If your business sells products, your website can also be your store: catalog, payments, shipping and invoices in one place."
+      },
+      "faqs": [
+        {
+          "q": "Can I edit the site myself?",
+          "a": "Yes. You get a dashboard to change text and images without touching code, and we show you how to use it."
+        },
+        {
+          "q": "Will my site show up on Google?",
+          "a": "It launches ready for Google to read: titles, descriptions, sitemap and structured data, and we register it in Search Console. Moving up in search takes weeks or months and also depends on the content."
+        },
+        {
+          "q": "Can you rebuild the site I already have?",
+          "a": "Yes. We check which pages already get visits and redirect them to the new ones, so you don't lose what you've gained on Google."
+        },
+        {
+          "q": "Are the domain and hosting included?",
+          "a": "We can take care of both or work with the ones you already have. We make it clear in the proposal, with no hidden costs."
+        }
+      ],
+      "detalle": {
+        "titulo": "To Live Again: one website for two very different readers.",
+        "reto": "The foundation had grown: ten years, two countries, workshops and awards. Its website was still the WordPress brochure from the start, only in Spanish and with a lone button to donate. And the same screen had to convince someone who can donate from Miami without scaring someone reading it from a relationship they don't yet know how to leave.",
+        "hicimos": "We rebuilt toliveagain.org from scratch, in Spanish and English. The home page opens with two doors, \"I want to help\" and \"I need help\". Donating has its own page with three options: card, PayPal and Zelle. And the 501(c)(3) certificate opens from the menu.",
+        "incluyo": [
+          "Site redesign",
+          "Web development",
+          "UX/UI design",
+          "Content and structure",
+          "Bilingual ES/EN version"
+        ]
+      },
+      "stack": {
+        "capas": [
+          {
+            "nombre": "Site",
+            "items": [
+              {
+                "slug": "nextdotjs",
+                "nombre": "Next.js"
+              },
+              {
+                "slug": "react",
+                "nombre": "React"
+              },
+              {
+                "slug": "tailwindcss",
+                "nombre": "Tailwind CSS"
+              },
+              {
+                "nombre": "WordPress"
+              }
+            ]
+          },
+          {
+            "nombre": "Contact",
+            "items": [
+              {
+                "slug": "whatsapp",
+                "nombre": "WhatsApp"
+              },
+              {
+                "nombre": "Forms to your email or CRM"
+              }
+            ]
+          },
+          {
+            "nombre": "Analytics",
+            "items": [
+              {
+                "slug": "googleanalytics",
+                "nombre": "Google Analytics"
+              },
+              {
+                "slug": "googlesearchconsole",
+                "nombre": "Search Console"
+              },
+              {
+                "slug": "googletagmanager",
+                "nombre": "Tag Manager"
+              }
+            ]
+          }
+        ],
+        "tambien": "Every site launches with a sitemap, metadata and structured data, and we track it in Search Console."
+      },
+      "secciones": {
+        "hacemos": "What we do",
+        "proceso": "How we build a website",
+        "stack": "What we build it with",
+        "mas": "More websites"
+      }
+    },
+    "tiendas": {
+      "nombre": "Online stores",
+      "titulo": "Online stores for your business",
+      "bajada": "Your store with your brand and your domain: catalog with live stock, online payments, shipping and SUNAT invoices on every sale.",
+      "hacemos": [
+        {
+          "titulo": "A store with your brand",
+          "texto": "Custom design on top of your catalog, not a template: the store looks like your brand and lives on your domain.",
           "ejemplo": {
             "texto": "At ANJ Sports: 251 products with live stock.",
             "slug": "anjsports"
           }
         },
         {
-          "titulo": "Built for mobile",
-          "texto": "Design you can read and buy with one thumb: most of your visits come from a phone."
+          "titulo": "Built for buying on a phone",
+          "texto": "Filters, product pages and cart designed for one thumb: most of your customers buy from a phone."
         },
         {
-          "titulo": "Technical SEO and speed",
-          "texto": "Structure, data for Google, the image that shows up when the link is shared, and pages that load fast on a phone.",
+          "titulo": "Store and shop, same stock",
+          "texto": "If you also sell at the counter, the store and the register share catalog and stock: what you sell in the shop comes off the website.",
           "ejemplo": {
-            "texto": "At Clefast: technical SEO on the rebuilt store.",
+            "texto": "At Vendiq: the online store and the shop register with one catalog.",
+            "slug": "vendiq"
+          }
+        },
+        {
+          "titulo": "Payments, shipping and invoices",
+          "texto": "Payments with Mercado Pago, Culqi or PayPal, shipping by zone or quoted by address, and the electronic receipt or invoice sent to SUNAT with every sale.",
+          "ejemplo": {
+            "texto": "At Clefast: shipping quoted by the buyer's address.",
             "slug": "clefast"
           }
         },
         {
-          "titulo": "Analytics and conversion",
-          "texto": "Tracking of visits, funnels and sales, and ongoing improvements based on what your users do."
+          "titulo": "A catalog for quotes",
+          "texto": "If you sell to companies, the store builds the order list and sends it by WhatsApp so you reply with a quote.",
+          "ejemplo": {
+            "texto": "At 3B Profactory: 75 industrial safety products to request a quote.",
+            "slug": "3bprofactory"
+          }
+        },
+        {
+          "titulo": "Pickup and your own services",
+          "texto": "Besides products, the store can offer in-store pickup, arranged deliveries or your business's services.",
+          "ejemplo": {
+            "texto": "At Sportt: the rubber gluing service, with video, inside the store.",
+            "slug": "sportt"
+          }
         }
       ],
       "pasos": [
         {
           "titulo": "Plan",
-          "texto": "We define the sitemap, the catalog and the integrations it needs: payments, shipping and CRM.",
-          "entrega": "the sitemap and its integrations"
+          "texto": "We organize your catalog: categories, variants, prices and photos, and how you charge and ship.",
+          "entrega": "the organized catalog and the payment and shipping rules"
         },
         {
           "titulo": "Design",
-          "texto": "We design the key screens for desktop and mobile, and validate them with you before coding.",
-          "entrega": "the key screens, approved"
+          "texto": "We design the home page, categories, product page and cart for desktop and mobile, and validate them with you.",
+          "entrega": "the key screens approved"
         },
         {
           "titulo": "Build",
-          "texto": "We develop in short deliveries you can review on a staging environment.",
+          "texto": "We set up the store and load the catalog in deliveries you can review in a staging environment.",
           "entrega": "a staging environment to review"
         },
         {
           "titulo": "Launch",
-          "texto": "We go live with domain, SSL, analytics and SEO ready, and teach you how to manage everything.",
-          "entrega": "the site live and access to its dashboard"
+          "texto": "We launch with domain, SSL, payments and invoices tested, and show you how to manage orders and stock.",
+          "entrega": "the store live and access to its dashboard"
         }
       ],
+      "puente": {
+        "titulo": "Does your store need something no template does?",
+        "texto": "Integrations with your systems, prices per customer or your business's own logic: we build it custom."
+      },
+      "faqs": [
+        {
+          "q": "Can I manage products and orders myself?",
+          "a": "Yes. From a dashboard you add products, change prices and stock and see every order, without touching code."
+        },
+        {
+          "q": "Which payments and shipping can be integrated?",
+          "a": "Mercado Pago, Culqi and PayPal for payments, and shipping by zone or quoted by the buyer's address. If you use another provider, we integrate it."
+        },
+        {
+          "q": "Does the store issue receipts and invoices?",
+          "a": "Yes. Every sale issues the electronic receipt or invoice and sends it to SUNAT, without copying orders into another system."
+        },
+        {
+          "q": "Can I also sell in my shop?",
+          "a": "Yes. The store and the shop register can share catalog and stock, so you don't sell online what was already sold at the counter."
+        },
+        {
+          "q": "Are the domain and hosting included?",
+          "a": "We can take care of both or work with the ones you already have. We make it clear in the proposal, with no hidden costs."
+        }
+      ],
+      "secciones": {
+        "hacemos": "What your store includes",
+        "proceso": "How we build a store",
+        "stack": "What we build it with",
+        "mas": "More stores"
+      },
       "casos": [
         {
           "categoria": "Industrial e-commerce",
@@ -104,32 +323,6 @@
             "Brand applications",
             "UX/UI design"
           ]
-        }
-      ],
-      "puente": {
-        "titulo": "Does your website need something no template does?",
-        "texto": "For dashboards, bookings, integrations or your business's own logic, we build it custom."
-      },
-      "faqs": [
-        {
-          "q": "Can I edit the website myself?",
-          "a": "Yes. You get a dashboard to change text, images, products and prices without touching code, and we show you how to use it."
-        },
-        {
-          "q": "Which payments and shipping options can be integrated?",
-          "a": "Mercado Pago, Culqi and PayPal for payments, and shipping with rates by zone or quoted by the buyer's address. If you use another provider, we integrate it."
-        },
-        {
-          "q": "Does the store issue receipts and invoices?",
-          "a": "Yes. Every sale issues the electronic receipt or invoice and sends it to SUNAT, without copying orders into another system."
-        },
-        {
-          "q": "Do you build iOS and Android apps at the same time?",
-          "a": "Yes, from a single codebase for both platforms, connected to the same system as your website. We also publish them in the stores."
-        },
-        {
-          "q": "Are the domain and hosting included?",
-          "a": "We can take care of both or work with the ones you already have. We make it clear in the proposal, with no hidden costs."
         }
       ],
       "detalle": {
@@ -191,23 +384,6 @@
             ]
           },
           {
-            "nombre": "Apps",
-            "items": [
-              {
-                "slug": "react",
-                "nombre": "React Native"
-              },
-              {
-                "slug": "apple",
-                "nombre": "App Store"
-              },
-              {
-                "slug": "googleplay",
-                "nombre": "Google Play"
-              }
-            ]
-          },
-          {
             "nombre": "Payments",
             "items": [
               {
@@ -242,18 +418,12 @@
           }
         ],
         "tambien": "Every site ships with a sitemap, metadata and structured data, and we measure it in Search Console."
-      },
-      "secciones": {
-        "hacemos": "What we build",
-        "proceso": "How we build a website",
-        "stack": "What we build it with",
-        "mas": "More stores"
       }
     },
     "apps": {
       "nombre": "Apps and product design",
-      "titulo": "Apps and digital products people actually use.",
-      "bajada": "iOS and Android apps, UX/UI design and design systems: from prototype to the app stores, with the same team that builds your system.",
+      "titulo": "Mobile app development",
+      "bajada": "Apps and digital products people use: iOS and Android apps, UX/UI design and design systems, from prototype to app store.",
       "hacemos": [
         {
           "titulo": "iOS and Android apps",

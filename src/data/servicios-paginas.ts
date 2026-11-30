@@ -13,8 +13,10 @@ import type { AltPorIdioma } from "~/lib/alt";
 // 2026-11-17 (Alexander, opción A): seis servicios en el inicio —web, apps, software, ia, cloud y marca—. «diseno» se
 // repartió entre «apps» (UX/UI) y «marca» (branding + marketing); IoT pasó a Software a medida en el inicio, pero su
 // página sigue publicada.
+// 2026-11-30 (SEO-86/87): «web» pasa a ser Diseño de páginas web y las tiendas tienen su página propia
 export type IdServicio =
   | "web"
+  | "tiendas"
   | "apps"
   | "software"
   | "ia"
@@ -71,27 +73,111 @@ export type PaginaServicioDatos = {
 };
 
 export const PAGINAS_SERVICIO: Record<IdServicio, PaginaServicioDatos> = {
+  // SEO-86 (2026-11-30): una página por búsqueda. «Diseño de páginas web» deja las tiendas a su página propia y
+  // tiende el puente hacia ella; la URL vieja /servicios/web-and-apps redirige aquí (next.config.js)
   web: {
-    slug: "web-and-apps",
-    relacionado: "software",
+    slug: "diseno-paginas-web",
+    relacionado: "tiendas",
     medios: [
       { src: "/images/proyects/toliveagain/tla-captura-web.jpg" },
       { src: "/images/proyects/bookit/bk-captura-landing.jpg" },
+      { src: "/images/proyects/toliveagain/tla-hero.jpg" },
+      { src: "/images/proyects/toliveagain/tla-rutas-movil.jpg" },
+      { src: "/images/proyects/daesurmotors/daesur-portada-monitor.jpg" },
+      { src: "/images/servicios/marca-medicion.jpg" },
+    ],
+    detalle: {
+      caso: "toliveagain",
+      cliente: "To Live Again",
+      tipo: "mosaico",
+      foto: { src: "/images/proyects/toliveagain/tla-portada.jpg" },
+      imagenes: [
+        {
+          src: "/images/proyects/toliveagain/tla-puertas.jpg",
+          ancho: 2,
+          estira: true,
+          alt: {
+            es: "La portada de toliveagain.org con sus dos puertas: quiero ayudar y necesito ayuda",
+            en: "The toliveagain.org home page with its two doors: I want to help and I need help",
+            pt: "A página inicial de toliveagain.org com suas duas portas: quero ajudar e preciso de ajuda",
+          },
+        },
+        {
+          src: "/images/proyects/toliveagain/tla-donar-movil.jpg",
+          ancho: 1,
+          alt: {
+            es: "La página para donar de To Live Again en el celular",
+            en: "The To Live Again donation page on a phone",
+            pt: "A página de doação da To Live Again no celular",
+          },
+        },
+        {
+          src: "/images/proyects/toliveagain/tla-galeria-movil.jpg",
+          ancho: 1,
+          alt: {
+            es: "La galería de encuentros de To Live Again en el celular",
+            en: "The To Live Again events gallery on a phone",
+            pt: "A galeria de encontros da To Live Again no celular",
+          },
+        },
+        {
+          src: "/images/proyects/toliveagain/tla-donar.jpg",
+          ancho: 2,
+          alt: {
+            es: "Donar en To Live Again: tarjeta, PayPal o Zelle",
+            en: "Donating to To Live Again: card, PayPal or Zelle",
+            pt: "Doar para a To Live Again: cartão, PayPal ou Zelle",
+          },
+        },
+        {
+          src: "/images/proyects/toliveagain/tla-premios.jpg",
+          ancho: 2,
+          alt: {
+            es: "Los reconocimientos de To Live Again en su web",
+            en: "To Live Again's awards on its website",
+            pt: "Os prêmios da To Live Again no site",
+          },
+        },
+      ],
+    },
+    casos: [
+      {
+        slug: "huarmis",
+        cliente: "Huarmis",
+        portada: "/images/proyects/huarmis/huarmis-portada-v2.jpg",
+      },
+      {
+        slug: "daesurmotors",
+        cliente: "Daesur Motors",
+        portada: "/images/proyects/daesurmotors/daesur-portada-monitor.jpg",
+      },
+    ],
+    meta: {
+      titulo: "Diseño de páginas web en Lima para empresas | Axium",
+      descripcion:
+        "Diseño de páginas web para empresas en Lima y todo el Perú: webs corporativas y landing pages rápidas, fáciles de editar y listas para Google.",
+    },
+  },
+  // SEO-87 (2026-11-30): las tiendas, con lo que antes vivía en Webs (ANJ Sports como caso en detalle)
+  tiendas: {
+    slug: "tiendas-virtuales",
+    relacionado: "software",
+    medios: [
       {
         src: "/images/proyects/anjsports/anj-web.jpg",
         video: "/images/proyects/anjsports/anj-web.mp4",
       },
+      { src: "/images/proyects/anjsports/anj-moviles.jpg" },
       {
-        src: "/images/proyects/anjsports/anj-moviles.jpg",
+        src: "/images/proyects/vendiq/vq-como-v3.jpg",
+        video: "/images/proyects/vendiq/vq-como-v3.mp4",
       },
       {
         src: "/images/proyects/clefast/cf-catalogo.jpg",
         encuadre: "center 40%",
       },
-      {
-        src: "/images/proyects/vendiq/vq-como-v3.jpg",
-        video: "/images/proyects/vendiq/vq-como-v3.mp4",
-      },
+      { src: "/images/proyects/3bprofactory/3b-portada-tablet.jpg" },
+      { src: "/images/proyects/sportt/sportt-portada-celular.jpg" },
     ],
     detalle: {
       caso: "anjsports",
@@ -116,9 +202,9 @@ export const PAGINAS_SERVICIO: Record<IdServicio, PaginaServicioDatos> = {
       },
     ],
     meta: {
-      titulo: "Páginas web y tiendas online en Lima | Axium",
+      titulo: "Tiendas virtuales para tu negocio en Perú | Axium",
       descripcion:
-        "Webs corporativas, landing pages y tiendas online rápidas, fáciles de administrar, con pagos en línea y listas para vender.",
+        "Creamos tu tienda virtual con tu marca: catálogo con stock en vivo, pagos con Mercado Pago, Culqi o PayPal, envíos y boletas y facturas SUNAT.",
     },
   },
   // Apps y diseño de producto: las apps (antes en Webs) y el UX/UI y los sistemas de diseño (antes en Diseño)
@@ -209,7 +295,7 @@ export const PAGINAS_SERVICIO: Record<IdServicio, PaginaServicioDatos> = {
       },
     ],
     meta: {
-      titulo: "Desarrollo de apps y diseño UX/UI en Lima | Axium",
+      titulo: "Desarrollo de aplicaciones móviles en Lima | Axium",
       descripcion:
         "Apps para iOS y Android con un mismo código, diseño UX/UI, prototipos y sistemas de diseño: del primer boceto a la tienda de apps.",
     },

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { PortadaBlog } from "~/components/axium/portada-blog";
-import { Grafico, SERVICIOS } from "~/components/axium/servicios-seis";
+import { Grafico, SERVICIOS_MENU } from "~/components/axium/servicios-seis";
 import { PROYECTOS } from "~/components/axium/trabajo-destacado";
 import { BLOG_SLUGS } from "~/data/blog-data";
 import { useTranslation } from "~/hooks/useTranslation";
@@ -114,7 +114,7 @@ export function MegaServicios({ alElegir }: { alElegir: () => void }) {
         <>
           <p className={etiquetaCls}>{t(`${K}.servicios.etiqueta`)}</p>
           <ul className="grid grid-cols-2 gap-x-4 gap-y-1">
-            {SERVICIOS.map((s) => (
+            {SERVICIOS_MENU.map((s) => (
               <li key={s.id}>
                 <Link
                   href={s.href}

@@ -410,6 +410,9 @@ const ESCENAS: Record<string, Pieza[]> = {
     ),
   ],
 };
+// SEO-87 (2026-11-30): las tiendas usan el dibujo de Webs hasta tener el suyo
+ESCENAS.tiendas = ESCENAS.web ?? [];
+
 const DESFASE = 270; // ms entre el arranque de un gráfico y el siguiente (380 hasta 2026-11-17: «acelera un poco»)
 
 // La misma cámara para los seis, pero cada escena centrada en su caja y llenándola igual: el
@@ -667,6 +670,11 @@ export function Grafico({
     </svg>
   );
 }
+
+/** El menú y el pie: los seis del inicio más Tiendas virtuales, al lado de Webs (SEO-87, 2026-11-30) */
+export const SERVICIOS_MENU = (
+  ["web", "tiendas", "apps", "software", "ia", "cloud", "marca"] as const
+).map((id) => ({ id, href: rutaServicio(id) }));
 
 export const SERVICIOS =
   // 2026-11-17: la opción A de Alexander; «diseno» e «iot» siguen como escenas (la página de IoT sigue publicada)

@@ -2,7 +2,7 @@
 
 import { useAuthContext } from "@/AuthContext";
 import { MegaCasos, MegaServicios } from "@/components/axium/mega-menu";
-import { Grafico, SERVICIOS } from "@/components/axium/servicios-seis";
+import { Grafico, SERVICIOS_MENU } from "@/components/axium/servicios-seis";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
@@ -494,7 +494,7 @@ export default function GlobalNavbar() {
                       <p className="px-3 text-xs font-semibold uppercase tracking-widest text-gray-400 mb-1">
                         {t("navbar.servicios")}
                       </p>
-                      {SERVICIOS.map((sv) => (
+                      {SERVICIOS_MENU.map((sv) => (
                         <Link
                           key={sv.id}
                           href={sv.href}

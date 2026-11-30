@@ -127,6 +127,10 @@
         "iot": {
           "titulo": "IoT y dispositivos conectados",
           "texto": "Sensores, equipos y máquinas conectados a tu sistema: monitoreo en tiempo real, alertas y tableros para tu planta, flota o almacén, con la nube y las integraciones que lo hacen funcionar."
+        },
+        "tiendas": {
+          "titulo": "Tiendas virtuales",
+          "texto": "Tu tienda con tu marca y tu dominio: catálogo con stock en vivo, pagos en línea, envíos y boletas SUNAT."
         }
       }
     },

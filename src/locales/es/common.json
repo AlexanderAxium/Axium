@@ -25,8 +25,12 @@
         "etiqueta": "Lo que hacemos",
         "items": {
           "web": {
-            "titulo": "Webs y tiendas online",
-            "resumen": "Webs corporativas, landings y e-commerce."
+            "titulo": "Diseño de páginas web",
+            "resumen": "Webs corporativas y landing pages."
+          },
+          "tiendas": {
+            "titulo": "Tiendas virtuales",
+            "resumen": "Catálogo, pagos, envíos y boletas."
           },
           "apps": {
             "titulo": "Apps y diseño de producto",
