@@ -129,6 +129,8 @@ const SERVICE_FILTERS: { label: string; slugs: string[] }[] = [
   {
     label: "Web de marca",
     slugs: [
+      // 3B también es una web (Alexander, 2026-11-30: «falta incluir 3B en el portafolio como página»)
+      "3bprofactory",
       "antiruidopvc",
       "daesurmotors",
       "enrafmedica",

@@ -78,78 +78,32 @@ export const PAGINAS_SERVICIO: Record<IdServicio, PaginaServicioDatos> = {
   web: {
     slug: "diseno-paginas-web",
     relacionado: "tiendas",
+    // Los ejemplos siguen el orden del portafolio (CASE_ORDER en src/lib/case-translations.ts): es la prioridad de
+    // Alexander entre sus proyectos (2026-11-30: «siempre tienes que revisar el orden del portafolio»)
     medios: [
-      { src: "/images/proyects/toliveagain/tla-captura-web.jpg" },
+      { src: "/images/proyects/maintech/mt-web.jpg" },
       { src: "/images/proyects/bookit/bk-captura-landing.jpg" },
-      { src: "/images/proyects/toliveagain/tla-hero.jpg" },
-      { src: "/images/proyects/toliveagain/tla-rutas-movil.jpg" },
-      { src: "/images/proyects/daesurmotors/daesur-portada-monitor.jpg" },
+      { src: "/images/proyects/sportt/sp-portada.jpg" },
+      { src: "/images/proyects/villacer/villacer-mobile.jpg" },
+      { src: "/images/proyects/maintech/mt-cursos.jpg" },
       { src: "/images/servicios/marca-medicion.jpg" },
     ],
     detalle: {
-      caso: "toliveagain",
-      cliente: "To Live Again",
-      tipo: "mosaico",
-      foto: { src: "/images/proyects/toliveagain/tla-portada.jpg" },
-      imagenes: [
-        {
-          src: "/images/proyects/toliveagain/tla-puertas.jpg",
-          ancho: 2,
-          estira: true,
-          alt: {
-            es: "La portada de toliveagain.org con sus dos puertas: quiero ayudar y necesito ayuda",
-            en: "The toliveagain.org home page with its two doors: I want to help and I need help",
-            pt: "A página inicial de toliveagain.org com suas duas portas: quero ajudar e preciso de ajuda",
-          },
-        },
-        {
-          src: "/images/proyects/toliveagain/tla-donar-movil.jpg",
-          ancho: 1,
-          alt: {
-            es: "La página para donar de To Live Again en el celular",
-            en: "The To Live Again donation page on a phone",
-            pt: "A página de doação da To Live Again no celular",
-          },
-        },
-        {
-          src: "/images/proyects/toliveagain/tla-galeria-movil.jpg",
-          ancho: 1,
-          alt: {
-            es: "La galería de encuentros de To Live Again en el celular",
-            en: "The To Live Again events gallery on a phone",
-            pt: "A galeria de encontros da To Live Again no celular",
-          },
-        },
-        {
-          src: "/images/proyects/toliveagain/tla-donar.jpg",
-          ancho: 2,
-          alt: {
-            es: "Donar en To Live Again: tarjeta, PayPal o Zelle",
-            en: "Donating to To Live Again: card, PayPal or Zelle",
-            pt: "Doar para a To Live Again: cartão, PayPal ou Zelle",
-          },
-        },
-        {
-          src: "/images/proyects/toliveagain/tla-premios.jpg",
-          ancho: 2,
-          alt: {
-            es: "Los reconocimientos de To Live Again en su web",
-            en: "To Live Again's awards on its website",
-            pt: "Os prêmios da To Live Again no site",
-          },
-        },
-      ],
+      caso: "3bprofactory",
+      cliente: "3B Profactory",
+      tipo: "flujo",
+      foto: { src: "/images/proyects/3bprofactory/3b-portada-tablet.jpg" },
     },
     casos: [
       {
-        slug: "huarmis",
-        cliente: "Huarmis",
-        portada: "/images/proyects/huarmis/huarmis-portada-v2.jpg",
+        slug: "maintech",
+        cliente: "MainTech",
+        portada: "/images/proyects/maintech/mt-portada-panel-v2.jpg",
       },
       {
-        slug: "daesurmotors",
-        cliente: "Daesur Motors",
-        portada: "/images/proyects/daesurmotors/daesur-portada-monitor.jpg",
+        slug: "villacer",
+        cliente: "Villacer",
+        portada: "/images/proyects/villacer/villacer-portada-tarjetas.jpg",
       },
     ],
     meta: {
@@ -158,7 +112,7 @@ export const PAGINAS_SERVICIO: Record<IdServicio, PaginaServicioDatos> = {
         "Diseño de páginas web para empresas en Lima y todo el Perú: webs corporativas y landing pages rápidas, fáciles de editar y listas para Google.",
     },
   },
-  // SEO-87 (2026-11-30): las tiendas, con lo que antes vivía en Webs (ANJ Sports como caso en detalle)
+  // SEO-87 (2026-11-30): las tiendas, con Aurore en detalle y ANJ y Sportt como casos (el orden del portafolio)
   tiendas: {
     slug: "tiendas-virtuales",
     relacionado: "software",
@@ -180,25 +134,69 @@ export const PAGINAS_SERVICIO: Record<IdServicio, PaginaServicioDatos> = {
       { src: "/images/proyects/sportt/sportt-portada-celular.jpg" },
     ],
     detalle: {
-      caso: "anjsports",
-      cliente: "ANJ Sports",
-      tipo: "flujo",
-      foto: {
-        src: "/images/proyects/anjsports/anj-portada-campo-v2.jpg",
-        encuadre: "80% center",
-      },
+      caso: "aurore",
+      cliente: "Aurore",
+      tipo: "mosaico",
+      foto: { src: "/images/proyects/aurore/aurore-portada-laptop.jpg" },
+      imagenes: [
+        {
+          src: "/images/proyects/aurore/av-hero.jpg",
+          ancho: 2,
+          estira: true,
+          alt: {
+            es: "La portada de la tienda de Aurore",
+            en: "The Aurore store home page",
+            pt: "A página inicial da loja Aurore",
+          },
+        },
+        {
+          src: "/images/proyects/aurore/av-fragancia-celular.jpg",
+          ancho: 1,
+          alt: {
+            es: "La ficha de una fragancia de Aurore en el celular",
+            en: "An Aurore fragrance page on a phone",
+            pt: "A página de uma fragrância da Aurore no celular",
+          },
+        },
+        {
+          src: "/images/proyects/aurore/av-probar-movil.jpg",
+          ancho: 1,
+          alt: {
+            es: "Elegir entre el frasco y el decant en la tienda de Aurore",
+            en: "Choosing between the bottle and the decant in the Aurore store",
+            pt: "Escolher entre o frasco e o decant na loja Aurore",
+          },
+        },
+        {
+          src: "/images/proyects/aurore/av-presentaciones.jpg",
+          ancho: 2,
+          alt: {
+            es: "Las presentaciones de un perfume dentro del mismo producto en Aurore",
+            en: "A perfume's sizes inside the same product at Aurore",
+            pt: "As apresentações de um perfume dentro do mesmo produto na Aurore",
+          },
+        },
+        {
+          src: "/images/proyects/aurore/av-buscar-tableta.jpg",
+          ancho: 2,
+          alt: {
+            es: "Buscar perfumes por casa, por nota y por ocasión en Aurore",
+            en: "Searching perfumes by house, note and occasion at Aurore",
+            pt: "Buscar perfumes por casa, nota e ocasião na Aurore",
+          },
+        },
+      ],
     },
     casos: [
       {
-        slug: "clefast",
-        cliente: "Clefast",
-        portada: "/images/proyects/clefast/cf-portada-lavanderia.jpg",
+        slug: "anjsports",
+        cliente: "ANJ Sports",
+        portada: "/images/proyects/anjsports/anj-portada-celulares.jpg",
       },
       {
-        slug: "aurore",
-        cliente: "Aurore",
-        portada: "/images/proyects/aurore/aurore-portada-estandar.jpg",
-        video: "/images/proyects/aurore/av-portada-mostrador.mp4",
+        slug: "sportt",
+        cliente: "Sportt",
+        portada: "/images/proyects/sportt/sportt-portada-celular.jpg",
       },
     ],
     meta: {

@@ -9,8 +9,8 @@
           "titulo": "Corporate websites",
           "texto": "A site that explains in seconds what you do and who it's for, and turns visits into leads.",
           "ejemplo": {
-            "texto": "At To Live Again: a bilingual site with donations front and center.",
-            "slug": "toliveagain"
+            "texto": "At MainTech: nine pages with a course catalog and certificate verification.",
+            "slug": "maintech"
           }
         },
         {
@@ -25,17 +25,25 @@
           "titulo": "Redesign of your current site",
           "texto": "If your site exists but brings no leads, we rebuild it without losing what Google already knows about it.",
           "ejemplo": {
-            "texto": "At To Live Again: from an old WordPress brochure to a new site in two languages.",
-            "slug": "toliveagain"
+            "texto": "At Sportt: the old store, rebuilt around families of play.",
+            "slug": "sportt"
           }
         },
         {
           "titulo": "Built for phones",
-          "texto": "Design that reads and works with one thumb: most of your visits come from a phone."
+          "texto": "Design that reads and works with one thumb: most of your visits come from a phone.",
+          "ejemplo": {
+            "texto": "At Villacer: the equipment fleet and quotes from a phone.",
+            "slug": "villacer"
+          }
         },
         {
           "titulo": "Ready for Google",
-          "texto": "Titles, descriptions, structured data and fast loading on phones, so Google understands and shows every page."
+          "texto": "Titles, descriptions, structured data and fast loading on phones, so Google understands and shows every page.",
+          "ejemplo": {
+            "texto": "At MainTech: technical SEO from launch.",
+            "slug": "maintech"
+          }
         },
         {
           "titulo": "Analytics from day one",
@@ -66,25 +74,30 @@
       ],
       "casos": [
         {
-          "categoria": "Social organization",
-          "titulo": "The website of an organization that brings science and technology to girls and women, with its programs and donations",
-          "metricas": [],
+          "categoria": "Technical training",
+          "titulo": "A technical school's whole brand and the site it lives in, with a course catalog and certificate verification",
+          "metricas": [
+            {
+              "valor": "9",
+              "texto": "pages in Next.js"
+            }
+          ],
           "incluyo": [
-            "Informational website",
-            "Programs",
-            "Team and testimonials",
-            "Donations"
+            "Brand identity",
+            "Web design and development",
+            "Course catalog",
+            "Technical SEO"
           ]
         },
         {
-          "categoria": "Auto repair shop",
-          "titulo": "A repair shop in Villa María del Triunfo with its services in plain sight and quotes through a form",
+          "categoria": "Construction",
+          "titulo": "Brand and website for an equipment rental and construction company in Camaná, with its fleet and quotes in plain sight",
           "metricas": [],
           "incluyo": [
+            "Full branding",
             "Informational website",
-            "Service catalog",
-            "Testimonials",
-            "Quote form"
+            "Equipment fleet",
+            "Contact for quotes"
           ]
         }
       ],
@@ -111,15 +124,36 @@
         }
       ],
       "detalle": {
-        "titulo": "To Live Again: one website for two very different readers.",
-        "reto": "The foundation had grown: ten years, two countries, workshops and awards. Its website was still the WordPress brochure from the start, only in Spanish and with a lone button to donate. And the same screen had to convince someone who can donate from Miami without scaring someone reading it from a relationship they don't yet know how to leave.",
-        "hicimos": "We rebuilt toliveagain.org from scratch, in Spanish and English. The home page opens with two doors, \"I want to help\" and \"I need help\". Donating has its own page with three options: card, PayPal and Zelle. And the 501(c)(3) certificate opens from the menu.",
+        "titulo": "3B Profactory: from a PDF brochure to a catalog quoted over WhatsApp.",
+        "flujo": [
+          {
+            "titulo": "Catalog",
+            "items": [
+              "75 products in 12 categories",
+              "Sizes, standards and seals"
+            ]
+          },
+          {
+            "titulo": "Quote list",
+            "items": [
+              "The buyer builds the order, with no prices"
+            ]
+          },
+          {
+            "titulo": "3B's WhatsApp",
+            "items": [
+              "The list arrives ready to quote"
+            ]
+          }
+        ],
+        "reto": "3B Profactory sold with a PDF brochure and loose flyers on WhatsApp. A mining buyer couldn't see the full catalog, compare sizes and standards or know which products were certified, and every inquiry started from scratch.",
+        "hicimos": "A website with a quote-mode catalog: 75 products in 12 categories, pages with sizes, standards and certification seals, and a cart that, instead of charging, builds the list and sends it over WhatsApp. The design comes from industry references, with the logo's green and the brochure's double chevron as its signature.",
         "incluyo": [
-          "Site redesign",
-          "Web development",
           "UX/UI design",
-          "Content and structure",
-          "Bilingual ES/EN version"
+          "Web development",
+          "Quote catalog",
+          "Orders via WhatsApp",
+          "Complaints book"
         ]
       },
       "stack": {
@@ -289,75 +323,48 @@
       },
       "casos": [
         {
-          "categoria": "Industrial e-commerce",
-          "titulo": "The store for eco-friendly detergents for industrial laundries, rebuilt from scratch",
+          "categoria": "Table tennis",
+          "titulo": "The store for five table tennis brands, with every rubber by color and thickness and its own stock",
           "metricas": [
             {
-              "valor": "35",
-              "texto": "products in eleven categories"
-            },
-            {
-              "valor": "205",
-              "texto": "presentations, with shipping quoted by address"
+              "valor": "251",
+              "texto": "products with live stock"
             }
           ],
           "incluyo": [
-            "Online store",
-            "Custom checkout",
-            "Shipping by zone",
-            "Content migration"
+            "Custom store",
+            "Variants by color and thickness",
+            "Four-step checkout",
+            "Vendiq integration"
           ]
         },
         {
-          "categoria": "Brand and store",
-          "titulo": "A perfume store where you search by house, note and occasion",
+          "categoria": "Table tennis",
+          "titulo": "A store rebuilt around families of play, with the gluing service and its video inside the store",
           "metricas": [
             {
-              "valor": "278",
-              "texto": "fragrances in the catalog"
+              "valor": "149",
+              "texto": "products in eight families of play"
             }
           ],
           "incluyo": [
-            "Brand identity",
-            "Type system",
-            "Brand applications",
-            "UX/UI design"
+            "Store redesign",
+            "Catalog by family",
+            "In-store pickup",
+            "Campaign pieces"
           ]
         }
       ],
       "detalle": {
-        "titulo": "ANJ Sports: five brands' catalog, in its own store.",
-        "flujo": [
-          {
-            "titulo": "Vendiq",
-            "items": [
-              "Catalog of 251 products",
-              "Variants with their SKU",
-              "Stock and orders"
-            ]
-          },
-          {
-            "titulo": "API",
-            "items": ["The store reads the catalog and stock live"]
-          },
-          {
-            "titulo": "anjsports.com",
-            "items": [
-              "Catalog with filters",
-              "Product page with its variants",
-              "Cart and four-step checkout"
-            ]
-          }
-        ],
-        "reto": "A table tennis rubber is a matrix of colour by thickness, and every cell has its own price and stock. With 251 products and five brands, a template forced a choice between the catalogue and the brand.",
-        "hicimos": "A custom storefront in Next.js with ANJ’s identity, built on Vendiq, which holds the catalogue, variants, stock and orders. Filters, product pages with variants, cart and checkout all happen without leaving anjsports.com.",
+        "titulo": "Aurore: a perfume store you browse the way you look for a perfume.",
+        "reto": "Nobody looks for a perfume like an appliance: people arrive knowing a house, a note or an occasion, rarely the exact name. And Aurore sells two things of the same perfume, the full bottle and the decant: if each size is a separate product, the catalog doubles.",
+        "hicimos": "First the brand, then the store built around how people look for a perfume: houses with their count, collections with their own header, scent notes as a way in, and decant sizes inside the same product. The phone is the main design, not an adaptation.",
         "incluyo": [
+          "Brand identity",
           "UX/UI design",
           "Web development",
-          "Custom online store",
-          "Vendiq integration",
-          "Catalogue and variants",
-          "Checkout and payments"
+          "Online store",
+          "278 fragrances"
         ]
       },
       "stack": {
@@ -738,7 +745,10 @@
           },
           {
             "titulo": "What goes out",
-            "items": ["Entry with its cost center", "File ready for Concar"]
+            "items": [
+              "Entry with its cost center",
+              "File ready for Concar"
+            ]
           }
         ],
         "reto": "Between the e-invoicing system and the accountant’s software sat a spreadsheet three people edited. Every figure copied by hand was a discrepancy someone chased later.",
@@ -972,11 +982,16 @@
         "flujo": [
           {
             "titulo": "The class",
-            "items": ["Video chapters", "The lesson's context"]
+            "items": [
+              "Video chapters",
+              "The lesson's context"
+            ]
           },
           {
             "titulo": "AI tutor",
-            "items": ["Answers with the class's context"]
+            "items": [
+              "Answers with the class's context"
+            ]
           },
           {
             "titulo": "The student",
@@ -1163,7 +1178,10 @@
         "flujo": [
           {
             "titulo": "Code",
-            "items": ["Repository on GitHub", "Every change reviewed"]
+            "items": [
+              "Repository on GitHub",
+              "Every change reviewed"
+            ]
           },
           {
             "titulo": "Deployment",

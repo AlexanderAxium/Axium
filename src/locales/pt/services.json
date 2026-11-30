@@ -9,8 +9,8 @@
           "titulo": "Sites corporativos",
           "texto": "Um site que explica em segundos o que você faz e para quem, e transforma visitas em contatos.",
           "ejemplo": {
-            "texto": "Na To Live Again: site bilíngue com a doação em primeiro plano.",
-            "slug": "toliveagain"
+            "texto": "Na MainTech: nove páginas com catálogo de cursos e verificação de certificados.",
+            "slug": "maintech"
           }
         },
         {
@@ -25,17 +25,25 @@
           "titulo": "Redesign do seu site atual",
           "texto": "Se o seu site já existe mas não traz contatos, nós o refazemos sem perder o que o Google já conhece dele.",
           "ejemplo": {
-            "texto": "Na To Live Again: do folheto de WordPress a um site novo em dois idiomas.",
-            "slug": "toliveagain"
+            "texto": "Na Sportt: a loja anterior, refeita por famílias de jogo.",
+            "slug": "sportt"
           }
         },
         {
           "titulo": "Feitos para o celular",
-          "texto": "Design que se lê e se usa com o polegar: a maioria das suas visitas chega pelo celular."
+          "texto": "Design que se lê e se usa com o polegar: a maioria das suas visitas chega pelo celular.",
+          "ejemplo": {
+            "texto": "Na Villacer: a frota de equipamentos e o orçamento pelo celular.",
+            "slug": "villacer"
+          }
         },
         {
           "titulo": "Prontos para o Google",
-          "texto": "Títulos, descrições, dados estruturados e carregamento rápido no celular, para que o Google entenda e mostre cada página."
+          "texto": "Títulos, descrições, dados estruturados e carregamento rápido no celular, para que o Google entenda e mostre cada página.",
+          "ejemplo": {
+            "texto": "Na MainTech: SEO técnico desde o lançamento.",
+            "slug": "maintech"
+          }
         },
         {
           "titulo": "Medição desde o primeiro dia",
@@ -66,25 +74,30 @@
       ],
       "casos": [
         {
-          "categoria": "Organização social",
-          "titulo": "O site de uma organização que leva ciência e tecnologia a meninas e mulheres, com seus programas e doações",
-          "metricas": [],
+          "categoria": "Formação técnica",
+          "titulo": "A marca inteira de uma escola técnica e o site onde ela vive, com catálogo de cursos e verificação de certificados",
+          "metricas": [
+            {
+              "valor": "9",
+              "texto": "páginas em Next.js"
+            }
+          ],
           "incluyo": [
-            "Site informativo",
-            "Programas",
-            "Equipe e depoimentos",
-            "Doações"
+            "Identidade de marca",
+            "Design e desenvolvimento web",
+            "Catálogo de cursos",
+            "SEO técnico"
           ]
         },
         {
-          "categoria": "Oficina mecânica",
-          "titulo": "Uma oficina de Villa María del Triunfo com seus serviços à vista e o orçamento por formulário",
+          "categoria": "Construção",
+          "titulo": "Marca e site para uma empresa de aluguel de equipamentos e obras em Camaná, com sua frota e o orçamento à vista",
           "metricas": [],
           "incluyo": [
+            "Branding completo",
             "Site informativo",
-            "Catálogo de serviços",
-            "Depoimentos",
-            "Formulário de orçamento"
+            "Frota de equipamentos",
+            "Contato para orçamento"
           ]
         }
       ],
@@ -111,15 +124,36 @@
         }
       ],
       "detalle": {
-        "titulo": "To Live Again: um só site para dois leitores muito diferentes.",
-        "reto": "A fundação tinha crescido: dez anos, dois países, oficinas e prêmios. O site ainda era o folheto de WordPress do começo, só em espanhol e com um botão solto para doar. E a mesma tela tinha que convencer quem pode doar de Miami sem assustar quem a abre de dentro de uma relação da qual ainda não sabe como sair.",
-        "hicimos": "Refizemos o toliveagain.org do zero, em espanhol e inglês. A página inicial abre com duas portas, «quero ajudar» e «preciso de ajuda». Doar tem página própria com três caminhos: cartão, PayPal e Zelle. E o certificado 501(c)(3) abre pelo menu.",
+        "titulo": "3B Profactory: do folheto em PDF a um catálogo orçado pelo WhatsApp.",
+        "flujo": [
+          {
+            "titulo": "Catálogo",
+            "items": [
+              "75 produtos em 12 categorias",
+              "Tamanhos, normas e selos"
+            ]
+          },
+          {
+            "titulo": "Lista de orçamento",
+            "items": [
+              "O comprador monta o pedido, sem preços"
+            ]
+          },
+          {
+            "titulo": "WhatsApp da 3B",
+            "items": [
+              "A lista chega pronta para orçar"
+            ]
+          }
+        ],
+        "reto": "A 3B Profactory vendia com um folheto em PDF e flyers soltos pelo WhatsApp. Um comprador de mineradora não conseguia ver o catálogo completo, comparar tamanhos e normas nem saber quais produtos eram certificados, e cada consulta começava do zero.",
+        "hicimos": "Um site com catálogo em modo orçamento: 75 produtos em 12 categorias, páginas com tamanhos, normas e selos de homologação, e um carrinho que em vez de cobrar monta a lista e a envia pelo WhatsApp. O design vem de referências do setor, com o verde do logo e o chevron duplo do folheto como assinatura.",
         "incluyo": [
-          "Redesign do site",
-          "Desenvolvimento web",
           "Design UX/UI",
-          "Conteúdo e estrutura",
-          "Versão bilíngue ES/EN"
+          "Desenvolvimento web",
+          "Catálogo para orçamento",
+          "Pedido pelo WhatsApp",
+          "Livro de Reclamações"
         ]
       },
       "stack": {
@@ -289,75 +323,48 @@
       },
       "casos": [
         {
-          "categoria": "E-commerce industrial",
-          "titulo": "A loja de detergentes ecológicos para lavanderias industriais, refeita do zero",
+          "categoria": "Tênis de mesa",
+          "titulo": "A loja de cinco marcas de tênis de mesa, com cada borracha por cor e espessura e seu próprio estoque",
           "metricas": [
             {
-              "valor": "35",
-              "texto": "produtos em onze categorias"
-            },
-            {
-              "valor": "205",
-              "texto": "apresentações, com frete cotado pelo endereço"
+              "valor": "251",
+              "texto": "produtos com estoque ao vivo"
             }
           ],
           "incluyo": [
-            "Loja virtual",
-            "Checkout próprio",
-            "Envios por região",
-            "Migração de conteúdo"
+            "Loja sob medida",
+            "Variantes por cor e espessura",
+            "Checkout em quatro passos",
+            "Integração com o Vendiq"
           ]
         },
         {
-          "categoria": "Marca e loja",
-          "titulo": "Uma loja de perfumes onde se busca por casa, por nota e por ocasião",
+          "categoria": "Tênis de mesa",
+          "titulo": "Uma loja refeita por famílias de jogo, com o serviço de colagem e seu vídeo dentro da loja",
           "metricas": [
             {
-              "valor": "278",
-              "texto": "fragrâncias no catálogo"
+              "valor": "149",
+              "texto": "produtos em oito famílias de jogo"
             }
           ],
           "incluyo": [
-            "Identidade de marca",
-            "Sistema tipográfico",
-            "Aplicações de marca",
-            "Design UX/UI"
+            "Redesign da loja",
+            "Catálogo por famílias",
+            "Retirada na loja",
+            "Peças de campanha"
           ]
         }
       ],
       "detalle": {
-        "titulo": "ANJ Sports: o catálogo de cinco marcas, na sua própria loja.",
-        "flujo": [
-          {
-            "titulo": "Vendiq",
-            "items": [
-              "Catálogo de 251 produtos",
-              "Variantes com seu SKU",
-              "Estoque e pedidos"
-            ]
-          },
-          {
-            "titulo": "API",
-            "items": ["A loja lê o catálogo e o estoque ao vivo"]
-          },
-          {
-            "titulo": "anjsports.com",
-            "items": [
-              "Catálogo com filtros",
-              "Página do produto com suas variantes",
-              "Carrinho e checkout em quatro etapas"
-            ]
-          }
-        ],
-        "reto": "Uma borracha de tênis de mesa é uma matriz de cor por espessura, e cada casa tem seu preço e seu estoque. Com 251 produtos e cinco marcas, um tema pronto obrigava a escolher entre o catálogo e a marca.",
-        "hicimos": "Uma loja sob medida em Next.js, com a identidade da ANJ, montada sobre o Vendiq, que guarda o catálogo, as variantes, o estoque e os pedidos. Filtros, páginas de produto com variantes, carrinho e checkout acontecem sem sair de anjsports.com.",
+        "titulo": "Aurore: uma loja de perfumes que se percorre como se procura um perfume.",
+        "reto": "Ninguém procura um perfume como um eletrodoméstico: as pessoas chegam sabendo uma casa, uma nota ou uma ocasião, quase nunca o nome exato. E a Aurore vende duas coisas do mesmo perfume, o frasco inteiro e o decant: se cada apresentação for um produto diferente, o catálogo se duplica.",
+        "hicimos": "Primeiro a marca, depois a loja construída em torno de como se procura um perfume: casas com sua contagem, coleções com cabeçalho próprio, notas olfativas como porta de entrada e as apresentações de decant dentro do mesmo produto. O celular é o design principal, não uma adaptação.",
         "incluyo": [
+          "Identidade de marca",
           "Design UX/UI",
           "Desenvolvimento web",
-          "Loja online sob medida",
-          "Integração com o Vendiq",
-          "Catálogo e variantes",
-          "Checkout e pagamentos"
+          "Loja online",
+          "278 fragrâncias"
         ]
       },
       "stack": {
@@ -975,11 +982,16 @@
         "flujo": [
           {
             "titulo": "A aula",
-            "items": ["Capítulos em vídeo", "O contexto da lição"]
+            "items": [
+              "Capítulos em vídeo",
+              "O contexto da lição"
+            ]
           },
           {
             "titulo": "Tutor com IA",
-            "items": ["Responde com o contexto da aula"]
+            "items": [
+              "Responde com o contexto da aula"
+            ]
           },
           {
             "titulo": "O aluno",
@@ -1166,7 +1178,10 @@
         "flujo": [
           {
             "titulo": "Código",
-            "items": ["Repositório no GitHub", "Cada mudança, revisada"]
+            "items": [
+              "Repositório no GitHub",
+              "Cada mudança, revisada"
+            ]
           },
           {
             "titulo": "Deploy",
