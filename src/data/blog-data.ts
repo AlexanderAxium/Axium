@@ -1,10 +1,14 @@
 /** Slugs y assets de entradas del blog. Contenido traducido en locales/{es,en,pt}/blog.json */
+// 2026-12-07: tres guías nuevas (SEO-110, SEO-119, SEO-122) adelante; «metodologias-agiles» salió del blog y
+// redirige (308) a desarrollo de software a medida (next.config.js)
 export const BLOG_SLUGS = [
+  "cuanto-cuesta-un-software-a-medida-en-peru",
+  "software-a-medida-o-software-enlatado",
+  "como-elegir-una-empresa-de-desarrollo-de-software",
   "agentes-de-ia-en-produccion",
   "facturacion-electronica-tienda-online",
   "antes-de-publicar-tu-web",
   "transformacion-digital",
-  "metodologias-agiles",
   "ia-en-el-negocio",
 ] as const;
 
@@ -17,8 +21,10 @@ export const BLOG_IMAGES: Record<BlogSlug, string> = {
   "facturacion-electronica-tienda-online": "/blog/digital-transformation.jpg",
   "antes-de-publicar-tu-web": "/blog/digital-transformation.jpg",
   "transformacion-digital": "/blog/digital-transformation.jpg",
-  "metodologias-agiles": "/blog/agile-software.jpg",
   "ia-en-el-negocio": "/blog/ai-business.jpg",
+  "cuanto-cuesta-un-software-a-medida-en-peru": "/og/og-servicio-software.jpg",
+  "software-a-medida-o-software-enlatado": "/og/og-servicio-software.jpg",
+  "como-elegir-una-empresa-de-desarrollo-de-software": "/og/og-inicio.jpg",
 };
 
 export function getBlogImage(slug: string): string {
@@ -32,8 +38,11 @@ export const BLOG_PORTADAS: Record<BlogSlug, string> = {
   "facturacion-electronica-tienda-online": "/blog/portada-venta.jpg",
   "antes-de-publicar-tu-web": "/blog/portada-revision.jpg",
   "transformacion-digital": "/blog/portada-inventario.jpg",
-  "metodologias-agiles": "/blog/portada-tablero.jpg",
   "ia-en-el-negocio": "/blog/portada-asistente.jpg",
+  // las guías de 2026-12-07 tienen portada de texto (PortadaBlog); al compartir, la pieza del servicio
+  "cuanto-cuesta-un-software-a-medida-en-peru": "/og/og-servicio-software.jpg",
+  "software-a-medida-o-software-enlatado": "/og/og-servicio-software.jpg",
+  "como-elegir-una-empresa-de-desarrollo-de-software": "/og/og-inicio.jpg",
 };
 
 const MESES: Record<string, string> = {

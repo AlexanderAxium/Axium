@@ -45,6 +45,13 @@ const config = {
         destination: "/servicios/diseno-paginas-web",
         permanent: true,
       },
+      // 2026-12-07 (SEO-105): «metodologias-agiles» no tenía búsquedas que valgan; va a software a medida, donde se
+      // explica cómo trabajamos por etapas
+      {
+        source: "/blog/metodologias-agiles",
+        destination: "/servicios/desarrollo-de-software-a-medida",
+        permanent: true,
+      },
       // 2026-12-07 (SEO-96): las rutas de servicio pasan al español con la búsqueda; 308 en un solo salto (las
       // redirecciones de arriba apuntan ya a la ruta nueva, sin cadenas)
       ...[

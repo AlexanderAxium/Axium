@@ -8,7 +8,9 @@
     "publishedOn": "Published on",
     "leerCursor": "READ ARTICLE • READ ARTICLE • ",
     "anterior": "Previous",
-    "siguiente": "Next"
+    "siguiente": "Next",
+    "relacionados": "Related",
+    "inicioEnlace": "Axium, software development company in Peru"
   },
   "posts": {
     "agentes-de-ia-en-produccion": {

@@ -5,18 +5,105 @@ import Image from "next/image";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import type { CSSProperties } from "react";
+import { Fragment, type ReactNode } from "react";
 import { PortadaBlog } from "~/components/axium/portada-blog";
 import { BLOG_SLUGS } from "~/data/blog-data";
+import { ANCLA_SERVICIO } from "~/data/servicios-del-caso";
+import {
+  type IdServicio,
+  PAGINAS_SERVICIO,
+  rutaServicio,
+} from "~/data/servicios-paginas";
 import { useTranslation } from "~/hooks/useTranslation";
+import { textoEn } from "~/lib/alt";
+import blogEs from "~/locales/es/blog.json";
 
 function getPostBodyParagraphs(body: string): string[] {
   return body.split("\n\n").filter(Boolean);
 }
 
+/** `**negrita**` dentro de un párrafo (las guías de 2026-12-07) */
+function conNegritas(texto: string): ReactNode {
+  return texto.split(/\*\*(.+?)\*\*/g).map((parte, i) =>
+    i % 2 === 1 ? (
+      <strong key={i} className="font-semibold text-[#060C20]">
+        {parte}
+      </strong>
+    ) : (
+      <Fragment key={i}>{parte}</Fragment>
+    )
+  );
+}
+
+/**
+ * GuarujaTitle dibuja «» al revés (» y «): en los subtítulos, las comillas van con la letra del texto
+ * (Gilroy), que las dibuja bien. Medido en la captura de la guía del 2026-12-07.
+ */
+function comillasTitulo(texto: string): ReactNode {
+  return texto.split(/([«»])/).map((parte, i) =>
+    parte === "«" || parte === "»" ? (
+      <span key={i} style={{ fontFamily: "var(--font-family-sans)" }}>
+        {parte}
+      </span>
+    ) : (
+      <Fragment key={i}>{parte}</Fragment>
+    )
+  );
+}
+
+const ES_LISTA = /^(- |\d+\. )/;
+
+/**
+ * Un párrafo del cuerpo: «## » es un subtítulo (H2), las líneas que empiezan con «- » o «1. » son una
+ * lista, y lo demás un párrafo. Antes todo era <p> (2026-12-07, SEO-110).
+ */
+function Bloque({ texto }: { texto: string }) {
+  if (texto.startsWith("## ")) {
+    return (
+      <h2
+        className="mt-12 mb-5 text-[26px] leading-[1.2] tracking-[-0.02em] text-[#060C20] md:text-[30px]"
+        style={{ fontFamily: "var(--font-family-heading)" }}
+      >
+        {comillasTitulo(texto.slice(3))}
+      </h2>
+    );
+  }
+  const lineas = texto.split("\n");
+  if (lineas.length > 1 && lineas.every((l) => ES_LISTA.test(l))) {
+    const numerada = /^\d/.test(lineas[0] ?? "");
+    const Lista = numerada ? "ol" : "ul";
+    return (
+      <Lista
+        className={`mb-6 space-y-2 pl-6 text-body-lg text-gray-700 leading-relaxed ${numerada ? "list-decimal" : "list-disc"}`}
+      >
+        {lineas.map((l) => (
+          <li key={l}>{conNegritas(l.replace(ES_LISTA, ""))}</li>
+        ))}
+      </Lista>
+    );
+  }
+  return (
+    <p className="text-body-lg text-gray-700 leading-relaxed mb-6 last:mb-0">
+      {conNegritas(texto)}
+    </p>
+  );
+}
+
+/** El servicio de una ruta («/servicios/…»), para nombrar el enlace con el nombre de su página */
+const SERVICIO_DE_RUTA = Object.fromEntries(
+  (Object.keys(PAGINAS_SERVICIO) as IdServicio[]).map((id) => [
+    rutaServicio(id),
+    id,
+  ])
+) as Record<string, IdServicio>;
+
+/** Las rutas que enlaza cada guía (SEO-109: cada guía enlaza a la página de su servicio) */
+const ENLACES = blogEs.posts as Record<string, { enlaces?: string[] }>;
+
 export default function BlogPostContent() {
   const params = useParams();
   const slug = typeof params.slug === "string" ? params.slug : "";
-  const { t } = useTranslation("blog");
+  const { t, locale } = useTranslation("blog");
 
   const isValidSlug = BLOG_SLUGS.includes(slug as (typeof BLOG_SLUGS)[number]);
   const title = isValidSlug ? t(`posts.${slug}.title`) : "";
@@ -44,6 +131,18 @@ export default function BlogPostContent() {
   }
 
   const paragraphs = getPostBodyParagraphs(body);
+  const enlaces = (ENLACES[slug]?.enlaces ?? []).map((href) => {
+    const servicio = SERVICIO_DE_RUTA[href];
+    const post = href.startsWith("/blog/") ? href.slice(6) : null;
+    return {
+      href,
+      texto: servicio
+        ? textoEn(ANCLA_SERVICIO[servicio], locale)
+        : post
+          ? t(`posts.${post}.title`)
+          : t("meta.inicioEnlace"),
+    };
+  });
 
   return (
     <div className="min-h-screen bg-white">
@@ -98,13 +197,30 @@ export default function BlogPostContent() {
                 <PortadaBlog slug={slug} />
               </div>
               {paragraphs.map((paragraph, i) => (
-                <p
-                  key={i}
-                  className="text-body-lg text-gray-700 leading-relaxed mb-6 last:mb-0"
-                >
-                  {paragraph}
-                </p>
+                <Bloque key={i} texto={paragraph} />
               ))}
+              {enlaces.length > 0 && (
+                <nav
+                  aria-label={t("meta.relacionados")}
+                  className="mt-12 border-t border-[#e2e8f0] pt-8"
+                >
+                  <h2 className="text-overline mb-4 text-[#0072CF]">
+                    {t("meta.relacionados")}
+                  </h2>
+                  <ul className="flex flex-col gap-3">
+                    {enlaces.map((e) => (
+                      <li key={e.href}>
+                        <Link
+                          href={e.href}
+                          className="text-body-lg text-[#060C20] underline decoration-[#0092D1]/40 underline-offset-4 transition-colors hover:text-[#0068C2]"
+                        >
+                          {e.texto}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              )}
             </article>
 
             {/* Sidebar: lista de posts con miniaturas, sticky; oculto en mobile */}

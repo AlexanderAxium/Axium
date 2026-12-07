@@ -26,8 +26,10 @@ export const TONO_PORTADA: Record<BlogSlug, "claro" | "oscuro"> = {
   "facturacion-electronica-tienda-online": "oscuro",
   "antes-de-publicar-tu-web": "oscuro",
   "transformacion-digital": "oscuro",
-  "metodologias-agiles": "oscuro",
   "ia-en-el-negocio": "oscuro",
+  "cuanto-cuesta-un-software-a-medida-en-peru": "oscuro",
+  "software-a-medida-o-software-enlatado": "oscuro",
+  "como-elegir-una-empresa-de-desarrollo-de-software": "oscuro",
 };
 
 // ── Las piezas del sistema ───────────────────────────────────────────────────────────────────
@@ -180,20 +182,29 @@ function Inventario({ alt }: { alt: string }) {
   );
 }
 
-/** Metodologías ágiles: el equipo frente al tablero, moviendo una tarjeta de columna. */
-function Tablero({ alt }: { alt: string }) {
-  return (
-    <Caja fondo="#1E2633" foto="/blog/portada-tablero.jpg" alt={alt}>
-      {null}
-    </Caja>
-  );
-}
-
 // ── IA en el negocio: la dueña le pide su tienda al asistente (el de Vendiq, real, en la laptop)
 function Asistente({ alt }: { alt: string }) {
   return (
     <Caja fondo="#0B1222" foto="/blog/portada-asistente.jpg" alt={alt}>
       {null}
+    </Caja>
+  );
+}
+
+/**
+ * Las guías de 2026-12-07 (SEO-110, SEO-119, SEO-122): sin foto nueva (no se generan imágenes), el
+ * titular corto de la guía sobre el navy con la estela del isotipo, como la de facturación.
+ */
+function Guia({ slug }: { slug: BlogSlug }) {
+  const { t } = useTranslation("blog");
+  return (
+    <Caja fondo={NOCHE}>
+      <PiezaIsotipo nombre="abajo" x={72} y={50} lado={5} />
+      <PiezaIsotipo nombre="izquierda" x={79} y={38} lado={7.5} />
+      <PiezaIsotipo nombre="arriba" x={88} y={22} lado={10.5} />
+      <Titular className="bottom-[6cqw] left-[5cqw] max-w-[62cqw] text-[6.4cqw]">
+        {t(`posts.${slug}.portada`)}
+      </Titular>
     </Caja>
   );
 }
@@ -220,30 +231,42 @@ const ALT_PORTADAS: Record<BlogSlug, AltPorIdioma> = {
     en: "A woman keeps her warehouse inventory on a tablet, among shelves of boxes",
     pt: "Uma mulher controla o estoque do seu armazém em um tablet, entre prateleiras com caixas",
   },
-  "metodologias-agiles": {
-    es: "Un equipo frente a un tablero de notas adhesivas; una persona mueve una tarjeta de columna",
-    en: "A team in front of a sticky-note board; one person moves a card to another column",
-    pt: "Uma equipe diante de um quadro de notas adesivas; uma pessoa move um cartão de coluna",
-  },
   "ia-en-el-negocio": {
     es: "El dueño de una tienda de ropa le escribe al asistente de IA en su laptop",
     en: "A clothing store owner types to the AI assistant on his laptop",
     pt: "O dono de uma loja de roupas escreve para o assistente de IA no seu notebook",
+  }, // las guías: portada de texto, sin foto (no hay nada que describir)
+  "cuanto-cuesta-un-software-a-medida-en-peru": { es: "", en: "", pt: "" },
+  "software-a-medida-o-software-enlatado": { es: "", en: "", pt: "" },
+  "como-elegir-una-empresa-de-desarrollo-de-software": {
+    es: "",
+    en: "",
+    pt: "",
   },
 };
 
-const PORTADAS: Record<BlogSlug, (p: { alt: string }) => ReactNode> = {
+const PORTADAS: Record<
+  BlogSlug,
+  (p: { alt: string; slug: BlogSlug }) => ReactNode
+> = {
   "agentes-de-ia-en-produccion": Operaciones,
   "facturacion-electronica-tienda-online": Venta,
   "antes-de-publicar-tu-web": Revision,
   "transformacion-digital": Inventario,
-  "metodologias-agiles": Tablero,
   "ia-en-el-negocio": Asistente,
+  "cuanto-cuesta-un-software-a-medida-en-peru": Guia,
+  "software-a-medida-o-software-enlatado": Guia,
+  "como-elegir-una-empresa-de-desarrollo-de-software": Guia,
 };
 
 export function PortadaBlog({ slug }: { slug: string }) {
   const { locale } = useTranslation("blog");
   const Portada = PORTADAS[slug as BlogSlug];
   if (!Portada) return <Caja fondo={NOCHE}>{null}</Caja>;
-  return <Portada alt={altEn(ALT_PORTADAS[slug as BlogSlug], locale)} />;
+  return (
+    <Portada
+      alt={altEn(ALT_PORTADAS[slug as BlogSlug], locale)}
+      slug={slug as BlogSlug}
+    />
+  );
 }

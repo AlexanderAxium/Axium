@@ -20,8 +20,26 @@ const POSTS = blog.posts as Record<
     excerpt: string;
     date: string;
     categoria?: string;
+    body: string;
   }
 >;
+
+/**
+ * Las preguntas frecuentes de una guía, para su FAQPage (2026-12-07, SEO-110): los párrafos que empiezan con
+ * «**¿…?**» bajo el subtítulo «## Preguntas frecuentes», hasta el subtítulo siguiente.
+ */
+function preguntasDe(body: string) {
+  const bloques = body.split("\n\n");
+  const desde = bloques.findIndex((b) => /^## Preguntas frecuentes/i.test(b));
+  if (desde < 0) return [];
+  const out: { q: string; a: string }[] = [];
+  for (const b of bloques.slice(desde + 1)) {
+    if (b.startsWith("## ")) break;
+    const m = b.match(/^\*\*(¿.+?\?)\*\*\s*(.+)$/s);
+    if (m?.[1] && m[2]) out.push({ q: m[1], a: m[2].replace(/\*\*/g, "") });
+  }
+  return out;
+}
 
 export function generateStaticParams() {
   return BLOG_SLUGS.map((slug) => ({ slug }));
@@ -74,12 +92,23 @@ export default async function BlogPostPage({
       logo: { "@type": "ImageObject", url: `${SITIO}/icon-512.png` },
     },
   };
+  const faqs = post ? preguntasDe(post.body) : [];
+  const faqPage = faqs.length > 0 && {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
   return (
     <>
       {esquema && (
         <JsonLd
           datos={[
             esquema,
+            ...(faqPage ? [faqPage] : []),
             migas([
               ["Inicio", "/"],
               ["Blog", "/blog"],
