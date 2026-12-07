@@ -1,4 +1,5 @@
 import { EMPRESA, REDES } from "~/data/empresa";
+import { ANCLA_SERVICIO } from "~/data/servicios-del-caso";
 import { PAGINAS_SERVICIO } from "~/data/servicios-paginas";
 import { SITIO } from "~/lib/seo";
 
@@ -107,6 +108,8 @@ export function esquemaServicio(id: keyof typeof PAGINAS_SERVICIO) {
       "@context": "https://schema.org",
       "@type": "Service",
       name: nombre,
+      // la búsqueda principal del servicio, el mismo nombre que lleva en sus enlaces (SEO-123)
+      serviceType: ANCLA_SERVICIO[id as keyof typeof ANCLA_SERVICIO].es,
       description: p.meta.descripcion,
       url: `${SITIO}/servicios/${p.slug}`,
       provider: { "@id": ID_ORG },
