@@ -595,7 +595,8 @@
     },
     "software": {
       "nombre": "Software sob medida e integrações",
-      "titulo": "Sistemas sob medida para largar o Excel.",
+      "titulo": "Desenvolvimento de software sob medida",
+      "subtitulo": "Sistemas sob medida para largar o Excel.",
       "bajada": "Sistemas internos, painéis, ERP e CRM feitos em torno de como você trabalha. Conectamos o que você já usa, incluindo dispositivos IoT, e o código é seu desde o primeiro dia.",
       "hacemos": [
         {
@@ -674,6 +675,17 @@
           ]
         },
         {
+          "categoria": "Sistema de gestão",
+          "titulo": "Clientes, fornecedores, equipamentos, orçamentos e ordens em um só sistema para uma empresa de monitoramento ambiental",
+          "metricas": [],
+          "incluyo": [
+            "Painel de gestão",
+            "Inventário e calibração de equipamentos",
+            "Orçamentos e ordens",
+            "Site institucional"
+          ]
+        },
+        {
           "categoria": "Plataforma e integração",
           "titulo": "A plataforma para traders de contas financiadas, conectada ao MetaTrader 5",
           "metricas": [
@@ -687,6 +699,17 @@
             "Autenticação e e-mail transacional",
             "Área do trader e painel de administração",
             "Integração com o MetaTrader 5"
+          ]
+        },
+        {
+          "categoria": "Sistema interno",
+          "titulo": "O registro de aulas e o cálculo de pagamento dos instrutores, sem planilhas",
+          "metricas": [],
+          "incluyo": [
+            "Importação em massa do Excel",
+            "Cálculo automático de pagamentos",
+            "Bônus e penalidades",
+            "Gestão de instrutores"
           ]
         }
       ],

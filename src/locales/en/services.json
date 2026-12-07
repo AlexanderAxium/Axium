@@ -595,7 +595,8 @@
     },
     "software": {
       "nombre": "Custom software and integrations",
-      "titulo": "Custom systems to move off spreadsheets.",
+      "titulo": "Custom software development",
+      "subtitulo": "Custom systems to move off spreadsheets.",
       "bajada": "Internal systems, dashboards, ERP and CRM built around how you work. We connect what you already use, including IoT devices, and the code is yours from day one.",
       "hacemos": [
         {
@@ -674,6 +675,17 @@
           ]
         },
         {
+          "categoria": "Management system",
+          "titulo": "Clients, suppliers, equipment, quotes and orders in one system for an environmental monitoring company",
+          "metricas": [],
+          "incluyo": [
+            "Management dashboard",
+            "Equipment inventory and calibration",
+            "Quotes and orders",
+            "Corporate website"
+          ]
+        },
+        {
           "categoria": "Platform and integration",
           "titulo": "The platform for funded-account traders, connected to MetaTrader 5",
           "metricas": [
@@ -687,6 +699,17 @@
             "Authentication and transactional email",
             "Trader area and admin panel",
             "MetaTrader 5 integration"
+          ]
+        },
+        {
+          "categoria": "Internal system",
+          "titulo": "Class records and instructor pay calculated without spreadsheets",
+          "metricas": [],
+          "incluyo": [
+            "Bulk import from Excel",
+            "Automatic pay calculation",
+            "Bonuses and penalties",
+            "Instructor management"
           ]
         }
       ],

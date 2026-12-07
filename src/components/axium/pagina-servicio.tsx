@@ -924,6 +924,72 @@ function Proceso({
  * vez, con la primera abierta.
  */
 
+/**
+ * Bloques de texto propios de una página (SEO-79, 2026-12-07): lo que el molde no cubre y la búsqueda
+ * pide (integraciones, de qué depende la inversión, a medida o enlatado). Cada bloque es un H2 con sus
+ * párrafos y, si los tiene, una retícula de puntos con una línea y su enlace. Van en tres lugares del
+ * molde: tras «Qué hacemos», tras el proyecto en detalle y tras «Cómo trabajamos». Fondo blanco, sin
+ * adornos: el texto manda.
+ */
+export type Bloque = {
+  titulo: string;
+  parrafos: string[];
+  items: { titulo: string; texto: string; enlace?: string }[];
+};
+
+function Bloques({ bloques }: { bloques: Bloque[] }) {
+  if (bloques.length === 0) return null;
+  return (
+    <section data-nav-theme="light" className="bg-white text-[#060C20]">
+      <div className="container-section">
+        <div className="content-section flex flex-col gap-16 py-20 md:gap-20 md:py-28">
+          {bloques.map((b) => (
+            <div key={b.titulo}>
+              <h2 className={`${h2Cls} max-w-[24ch]`} style={titular}>
+                {b.titulo}
+              </h2>
+              {b.parrafos.map((p) => (
+                <p
+                  key={p.slice(0, 40)}
+                  className="mt-5 max-w-[68ch] text-[17px] leading-[1.65] text-[#060C20]/75"
+                >
+                  {p}
+                </p>
+              ))}
+              {b.items.length > 0 && (
+                <ul className="mt-10 grid gap-x-10 gap-y-8 border-[#060C20]/10 border-t pt-10 sm:grid-cols-2 lg:grid-cols-3">
+                  {b.items.map((it) => (
+                    <li key={it.titulo}>
+                      <h3
+                        className="text-[19px] leading-[1.3] tracking-[-0.01em]"
+                        style={titular}
+                      >
+                        {it.enlace ? (
+                          <Link
+                            href={it.enlace}
+                            className="underline decoration-[#0092D1]/40 underline-offset-4 transition-colors hover:text-[#0068C2] hover:decoration-[#0068C2]"
+                          >
+                            {it.titulo}
+                          </Link>
+                        ) : (
+                          it.titulo
+                        )}
+                      </h3>
+                      <p className="mt-2 text-[15.5px] leading-[1.6] text-[#060C20]/70">
+                        {it.texto}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function PaginaServicio({ id }: { id: IdServicio }) {
   const { t, locale } = useTranslation("services");
   const { t: tl } = useTranslation("landing");
@@ -985,6 +1051,22 @@ export function PaginaServicio({ id }: { id: IdServicio }) {
       })),
     };
   });
+
+  const bloques = (lugar: "hacemos" | "proyecto" | "proceso"): Bloque[] =>
+    lista(`${K}.bloques.${lugar}`).map((i) => {
+      const kb = `${K}.bloques.${lugar}.${i}`;
+      return {
+        titulo: t(`${kb}.titulo`),
+        parrafos: textos(`${kb}.parrafos`),
+        items: lista(`${kb}.items`, 12).map((j) => ({
+          titulo: t(`${kb}.items.${j}.titulo`),
+          texto: t(`${kb}.items.${j}.texto`),
+          enlace: existe(`${kb}.items.${j}.enlace`)
+            ? t(`${kb}.items.${j}.enlace`)
+            : undefined,
+        })),
+      };
+    });
 
   const chip =
     "rounded-full border px-3 py-1 text-[13.5px] leading-[1.4] whitespace-nowrap";
@@ -1074,6 +1156,8 @@ export function PaginaServicio({ id }: { id: IdServicio }) {
         medios={medios}
         locale={locale}
       />
+
+      <Bloques bloques={bloques("hacemos")} />
 
       {/* 3 · Un proyecto en detalle: su foto fundida en el navy y el reto y lo hecho en tarjetas de
           vidrio encima (sin proyecto, como en IoT y cloud: cómo se arma el sistema) */}
@@ -1202,6 +1286,8 @@ export function PaginaServicio({ id }: { id: IdServicio }) {
         </div>
       </section>
 
+      <Bloques bloques={bloques("proyecto")} />
+
       {/* 4 · Con qué trabajamos, por capas */}
       {capas.length > 0 && (
         <Capas
@@ -1223,6 +1309,8 @@ export function PaginaServicio({ id }: { id: IdServicio }) {
             : undefined,
         }))}
       />
+
+      <Bloques bloques={bloques("proceso")} />
 
       {/* 6 · Más trabajo: la portada enseña su vídeo al pasar el ratón (la de «Nuestro trabajo») */}
       {casos.length > 0 && (

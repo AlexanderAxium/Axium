@@ -595,8 +595,9 @@
     },
     "software": {
       "nombre": "Software a medida e integraciones",
-      "titulo": "Sistemas a medida para dejar el Excel.",
-      "bajada": "Sistemas internos, paneles, ERP y CRM hechos alrededor de cómo trabajas. Conectamos lo que ya usas, incluidos los equipos IoT, y el código es tuyo desde el primer día.",
+      "titulo": "Desarrollo de software a medida",
+      "subtitulo": "Sistemas a medida para dejar el Excel.",
+      "bajada": "Somos una empresa de desarrollo de software a medida en Lima: sistemas internos, ERP, CRM, paneles e integraciones hechos alrededor de cómo trabaja tu empresa, en todo el Perú. Conectamos lo que ya usas y el código queda a tu nombre desde el primer día.",
       "hacemos": [
         {
           "titulo": "Sistemas internos y paneles",
@@ -674,6 +675,17 @@
           ]
         },
         {
+          "categoria": "Sistema de gestión",
+          "titulo": "Clientes, proveedores, equipos, cotizaciones y órdenes en un solo sistema para una empresa de monitoreo ambiental",
+          "metricas": [],
+          "incluyo": [
+            "Panel de gestión",
+            "Inventario y calibración de equipos",
+            "Cotizaciones y órdenes",
+            "Web institucional"
+          ]
+        },
+        {
           "categoria": "Plataforma e integración",
           "titulo": "La plataforma para traders de cuentas de fondeo, conectada a MetaTrader 5",
           "metricas": [
@@ -688,6 +700,17 @@
             "Área del trader y panel de administración",
             "Integración con MetaTrader 5"
           ]
+        },
+        {
+          "categoria": "Sistema interno",
+          "titulo": "El registro de clases y el cálculo de pagos de los instructores, sin hojas de cálculo",
+          "metricas": [],
+          "incluyo": [
+            "Importación masiva desde Excel",
+            "Cálculo automático de pagos",
+            "Bonos y penalizaciones",
+            "Gestión de instructores"
+          ]
         }
       ],
       "puente": {
@@ -696,24 +719,32 @@
       },
       "faqs": [
         {
-          "q": "¿Cuánto tarda en desarrollarse un proyecto?",
-          "a": "Depende del alcance. Un MVP funcional puede estar listo en 6 a 10 semanas. Plataformas más complejas requieren entre 3 y 6 meses. Siempre arrancamos con un sprint de arquitectura."
+          "q": "¿Cuánto cuesta un software a medida?",
+          "a": "Depende de cuántos procesos cubre, cuántas integraciones necesita, cuántos tipos de usuario tiene y qué datos hay que migrar. Por eso cotizamos después de una conversación sobre tu proceso, con el alcance por escrito, y no con una tarifa fija."
+        },
+        {
+          "q": "¿Cuánto demora el desarrollo de un sistema a medida?",
+          "a": "Depende del alcance. Tras la etapa de arquitectura te entregamos un plan con fechas, y desde ahí entregamos una versión que puedes probar cada dos semanas."
+        },
+        {
+          "q": "¿De quién es el código?",
+          "a": "Tuyo, desde el inicio. Trabajamos en tu repositorio desde el primer día, con el historial completo y las decisiones técnicas documentadas."
+        },
+        {
+          "q": "¿Trabajan con empresas fuera de Lima?",
+          "a": "Sí. Somos una empresa de software en Lima y trabajamos con empresas de todo el Perú; las reuniones y las entregas son en línea. 3B Profactory, en Arequipa, es uno de nuestros clientes."
         },
         {
           "q": "¿Pueden integrarse con sistemas existentes?",
-          "a": "Sí, es una de nuestras especialidades. Integramos con ERPs, CRMs, bases de datos heredadas, APIs de terceros y cualquier sistema con una interfaz documentada."
+          "a": "Sí. Integramos con SUNAT, bancos, pasarelas de pago, ERPs, CRMs, bases de datos antiguas y cualquier sistema con una API documentada."
         },
         {
           "q": "¿Qué pasa después del lanzamiento?",
-          "a": "Ofrecemos planes de mantenimiento y soporte continuo: monitoreo, corrección de errores, actualización de dependencias y nuevas funcionalidades en ciclos regulares."
-        },
-        {
-          "q": "¿Entregan el código fuente?",
-          "a": "Siempre. El código es 100 % tuyo desde el inicio. Trabajamos en tu repositorio desde el día 1, con historial completo y las decisiones técnicas documentadas."
+          "a": "Ofrecemos planes de mantenimiento y soporte: monitoreo, corrección de errores, actualización de dependencias y nuevas funciones en ciclos regulares."
         },
         {
           "q": "¿Pueden trabajar con el equipo técnico interno?",
-          "a": "Sí, y nos gusta hacerlo. Podemos actuar como equipo extendido, aportando capacidad y experiencia mientras colaboramos con tus desarrolladores."
+          "a": "Sí. Podemos actuar como equipo extendido, aportando capacidad y experiencia junto a tus desarrolladores."
         }
       ],
       "detalle": {
@@ -847,6 +878,144 @@
         "proceso": "Cómo desarrollamos",
         "stack": "Nuestro stack",
         "mas": "Más plataformas"
+      },
+      "bloques": {
+        "hacemos": [
+          {
+            "titulo": "Qué sistemas a medida desarrollamos",
+            "parrafos": [
+              "Un sistema a medida tiene sentido cuando tu forma de trabajar es parte de lo que vendes y ningún programa de caja la respeta. Estos son los desarrollos de software a medida que más nos piden las empresas en Perú, y lo que resuelve cada uno."
+            ],
+            "items": [
+              {
+                "titulo": "ERP a medida",
+                "texto": "Ventas, compras, inventario y finanzas en una sola base, con los pasos y aprobaciones de tu empresa."
+              },
+              {
+                "titulo": "CRM para tu equipo comercial",
+                "texto": "Clientes, oportunidades, cotizaciones y seguimiento, con los estados que usa tu equipo de ventas."
+              },
+              {
+                "titulo": "Inventario y almacén",
+                "texto": "Stock por almacén, entradas y salidas, equipos con su calibración y alertas antes de quedarte sin producto."
+              },
+              {
+                "titulo": "Ventas y cotizaciones",
+                "texto": "Del pedido a la cotización y a la orden, sin copiar datos entre el correo, el Excel y el sistema."
+              },
+              {
+                "titulo": "Facturación electrónica SUNAT",
+                "texto": "Comprobantes que se leen tal como se emiten, con su IGV y su detracción, y que llegan a la contabilidad sin redigitar."
+              },
+              {
+                "titulo": "Reservas y agendas",
+                "texto": "Horarios, cupos y pagos en línea para clases, citas o espacios, con la disponibilidad al día."
+              },
+              {
+                "titulo": "Intranets y portales",
+                "texto": "Sistemas web para tus clientes, proveedores o personal, con usuarios, roles y permisos."
+              },
+              {
+                "titulo": "Paneles y reportes",
+                "texto": "Los indicadores del negocio en una pantalla, calculados desde los datos del sistema y no desde un archivo armado a mano."
+              },
+              {
+                "titulo": "Apps para el equipo en campo",
+                "texto": "Cuando el sistema necesita una app en el celular, la hacemos sobre la misma base de datos.",
+                "enlace": "/servicios/desarrollo-de-aplicaciones-moviles"
+              }
+            ]
+          }
+        ],
+        "proyecto": [
+          {
+            "titulo": "Integraciones en Perú que ya hicimos",
+            "parrafos": [
+              "Un sistema nuevo vale lo que valen sus conexiones. Estas integraciones ya están en producción en proyectos de nuestro portafolio, así que no las aprendemos con tu presupuesto."
+            ],
+            "items": [
+              {
+                "titulo": "SUNAT",
+                "texto": "Lectura del comprobante electrónico UBL 2.1 con su cliente, su IGV y su detracción, como en Fintrace.",
+                "enlace": "/casos-de-exito/fintrace"
+              },
+              {
+                "titulo": "Contabilidad y Concar",
+                "texto": "Asientos con su centro de costo y el archivo listo para que el contador lo importe sin volver a digitar.",
+                "enlace": "/casos-de-exito/fintrace"
+              },
+              {
+                "titulo": "Extractos bancarios",
+                "texto": "Extractos en PDF, XLSX o CSV cruzados contra los cobros por número de operación."
+              },
+              {
+                "titulo": "Pasarelas de pago",
+                "texto": "Cobros con Mercado Pago, Culqi, PayPal o Paddle, con el pago registrado en el sistema en el momento."
+              },
+              {
+                "titulo": "WhatsApp",
+                "texto": "Pedidos que se arman en la web y llegan por WhatsApp, y la atención por chat en el mismo panel del equipo.",
+                "enlace": "/casos-de-exito/3bprofactory"
+              },
+              {
+                "titulo": "Excel y sistemas que ya usas",
+                "texto": "Importación masiva desde Excel con validación, y conexión por API con plataformas de terceros como MetaTrader 5.",
+                "enlace": "/casos-de-exito/feniz"
+              }
+            ]
+          }
+        ],
+        "proceso": [
+          {
+            "titulo": "Cuánto demora un desarrollo de software a medida",
+            "parrafos": [
+              "El plazo depende del alcance, y por eso no lo damos a ciegas. La primera etapa es la arquitectura: con tus procesos sobre la mesa definimos qué entra en la primera versión, qué queda para después y en qué orden se entrega. De ahí sale un plan con fechas que se puede revisar.",
+              "Desde ese momento trabajamos por sprints de dos semanas. Al final de cada uno tienes algo que puedes probar en tu repositorio, no una promesa en un informe. Así ves el avance real y puedes cambiar prioridades sin rehacer todo."
+            ],
+            "items": []
+          },
+          {
+            "titulo": "De qué depende la inversión",
+            "parrafos": [
+              "No publicamos precios fijos porque dos sistemas con el mismo nombre pueden costar muy distinto. Lo que mueve la inversión es concreto, y lo revisamos contigo antes de cotizar."
+            ],
+            "items": [
+              {
+                "titulo": "Cuántos procesos cubre",
+                "texto": "No es lo mismo ordenar las cobranzas que unir ventas, inventario, compras y contabilidad."
+              },
+              {
+                "titulo": "Cuántas integraciones",
+                "texto": "Cada conexión con SUNAT, un banco, una pasarela o un sistema existente suma diseño y pruebas."
+              },
+              {
+                "titulo": "Usuarios, roles y empresas",
+                "texto": "Varios tipos de usuario, permisos por recurso o varias empresas en la misma base cambian el diseño desde el inicio."
+              },
+              {
+                "titulo": "Datos que hay que migrar",
+                "texto": "Traer años de Excel o de un sistema antiguo, limpios y verificados, es un trabajo en sí mismo."
+              },
+              {
+                "titulo": "Si necesita app",
+                "texto": "Un sistema web basta para muchas empresas; si el equipo en campo necesita app, se suma al alcance."
+              },
+              {
+                "titulo": "El soporte después",
+                "texto": "Alojamiento, monitoreo y mantenimiento mensual según el tiempo de respuesta que necesites."
+              }
+            ]
+          },
+          {
+            "titulo": "Software a medida o enlatado: cuándo conviene cada uno",
+            "parrafos": [
+              "Un software enlatado, sea un ERP conocido o una aplicación por suscripción, conviene cuando tu proceso es estándar: se instala rápido, el proveedor lo mantiene y pagas por usuario. Si tu forma de trabajar cabe en sus pantallas, es la decisión sensata y te lo decimos.",
+              "El desarrollo a medida conviene cuando el proceso es lo que te diferencia, cuando terminas pagando licencias de módulos que no usas, o cuando el sistema que tienes obliga a mantener un Excel paralelo para lo que no cubre. En ese caso un sistema propio se adapta a ti, crece por etapas y no depende del plan de precios de otro.",
+              "También hay un camino intermedio: mantener el enlatado para lo estándar, como la contabilidad, y construir a medida lo que falta, conectado por API. Fintrace funciona así: no reemplaza al facturador ni al software contable, cubre lo que pasaba entre los dos."
+            ],
+            "items": []
+          }
+        ]
       }
     },
     "ia": {

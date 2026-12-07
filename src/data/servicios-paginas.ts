@@ -388,17 +388,28 @@ export const PAGINAS_SERVICIO: Record<IdServicio, PaginaServicioDatos> = {
         portada: "/images/proyects/rematch/rematch-portada-noche-v2.jpg",
         video: "/images/proyects/rematch/rm-pasos.mp4",
       },
+      // SEO-79 (2026-12-07): dos casos más de software, en el orden del portafolio
+      {
+        slug: "ambientalpe",
+        cliente: "AmbientalPE",
+        portada: "/images/proyects/ambientalpe/ambientalpe-portada-celular.jpg",
+      },
       {
         slug: "feniz",
         cliente: "Feniz",
         portada: "/images/proyects/feniz/fz-portada-monitor.jpg",
         video: "/images/proyects/feniz/fz-sitio-panel.mp4",
       },
+      {
+        slug: "siclo",
+        cliente: "Siclo",
+        portada: "/images/proyects/siclo/siclo-hero.jpg",
+      },
     ],
     meta: {
-      titulo: "Desarrollo de software a medida en Lima | Axium",
+      titulo: "Desarrollo de software a medida en Perú | Axium",
       descripcion:
-        "Sistemas internos, paneles, ERP, CRM, integraciones y modernización de sistemas, con el código a tu nombre desde el primer día.",
+        "Desarrollo de software a medida para empresas en Lima y todo el Perú: ERP, CRM, sistemas internos e integraciones con SUNAT, con el código a tu nombre.",
     },
   },
   ia: {
