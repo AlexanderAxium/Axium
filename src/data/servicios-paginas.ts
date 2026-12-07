@@ -349,9 +349,9 @@ export const PAGINAS_SERVICIO: Record<IdServicio, PaginaServicioDatos> = {
       },
     ],
     meta: {
-      titulo: "Desarrollo de aplicaciones móviles en Lima | Axium",
+      titulo: "Desarrollo de aplicaciones móviles en Perú | Axium",
       descripcion:
-        "Apps para iOS y Android con un mismo código, diseño UX/UI, prototipos y sistemas de diseño: del primer boceto a la tienda de apps.",
+        "Desarrollo de apps en Perú para iOS y Android con un mismo código, diseño UX/UI y prototipos: del primer boceto a la publicación en App Store y Google Play.",
     },
   },
   software: {

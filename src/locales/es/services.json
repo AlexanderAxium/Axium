@@ -420,7 +420,8 @@
     "apps": {
       "nombre": "Apps y diseño de producto",
       "titulo": "Desarrollo de aplicaciones móviles",
-      "bajada": "Apps y productos digitales que la gente usa: apps para iOS y Android, diseño UX/UI y sistemas de diseño, del prototipo a la tienda de apps.",
+      "subtitulo": "Apps para tu empresa en Perú, del prototipo a la tienda.",
+      "bajada": "Desarrollo de apps en Perú para empresas que quieren que la gente las use: apps para iOS y Android, diseño UX/UI y sistemas de diseño, conectadas a tu sistema y publicadas en App Store y Google Play.",
       "hacemos": [
         {
           "titulo": "Apps para iOS y Android",
@@ -499,12 +500,16 @@
       },
       "faqs": [
         {
+          "q": "¿Cuánto cuesta el desarrollo de una app en Perú?",
+          "a": "Depende de cuántas pantallas y tipos de usuario tenga, de si necesita un sistema detrás (pagos, reservas, inventario), de cuántas integraciones lleve y de si se publica en una o en las dos tiendas. Por eso cotizamos con el alcance por escrito, después de entender qué tiene que hacer la app, y no con una tarifa fija."
+        },
+        {
           "q": "¿Hacen apps nativas o híbridas?",
           "a": "Usamos una sola base de código (React Native) para iOS y Android: se siente como una app nativa y el mantenimiento cuesta la mitad. Si un proyecto necesita algo puramente nativo, te lo decimos antes de empezar."
         },
         {
           "q": "¿Cuánto demora una app?",
-          "a": "Depende del alcance. Un primer producto funcional toma entre 6 y 10 semanas, y trabajamos por etapas: ves versiones de prueba desde las primeras semanas."
+          "a": "Depende del alcance. Trabajamos por etapas: tras el prototipo te entregamos un plan con fechas y ves versiones de prueba en tu celular desde las primeras semanas."
         },
         {
           "q": "¿Publican la app en las tiendas?",
@@ -522,7 +527,7 @@
       "detalle": {
         "titulo": "Rematch: todo el club, en el celular del jugador y en el panel del dueño.",
         "reto": "Los centros deportivos gestionaban las reservas por WhatsApp, las clases en hojas de cálculo, las ligas en grupos de chat y los torneos en papel: cada actividad en una herramienta distinta y nada conectado.",
-        "hicimos": "Diseñamos el producto completo —flujos, pantallas, componentes e íconos— y lo construimos como una sola plataforma: el club opera canchas, academias, ligas y torneos desde un panel, y los deportistas reservan y pagan desde el celular.",
+        "hicimos": "Diseñamos el producto completo (flujos, pantallas, componentes e íconos) y lo construimos como una sola plataforma: el club opera canchas, academias, ligas y torneos desde un panel, y los deportistas reservan y pagan desde el celular.",
         "incluyo": [
           "Diseño de producto",
           "Sistema de componentes",
@@ -591,6 +596,51 @@
         "proceso": "Cómo hacemos una app",
         "stack": "Con qué la construimos",
         "mas": "Más productos"
+      },
+      "bloques": {
+        "proceso": [
+          {
+            "titulo": "Cuánto demora y de qué depende una app",
+            "parrafos": [
+              "Dos apps que parecen iguales en la tienda pueden ser proyectos muy distintos. El plazo y la inversión del desarrollo de aplicaciones móviles los mueven pocas cosas, y las revisamos contigo antes de cotizar: así sabes qué entra en la primera versión y qué puede esperar."
+            ],
+            "items": [
+              {
+                "titulo": "Pantallas y tipos de usuario",
+                "texto": "Una app para clientes no es lo mismo que una con clientes, personal y administración, cada uno con sus permisos."
+              },
+              {
+                "titulo": "El sistema detrás",
+                "texto": "Si la app reserva, cobra o descuenta stock, necesita un sistema que lo haga; si ya lo tienes, nos conectamos a él.",
+                "enlace": "/servicios/desarrollo-de-software-a-medida"
+              },
+              {
+                "titulo": "Integraciones",
+                "texto": "Pagos en línea, notificaciones, mapas, inicio de sesión con Google o Apple: cada conexión suma diseño y pruebas."
+              },
+              {
+                "titulo": "Diseño desde cero o sobre tu marca",
+                "texto": "Si ya tienes una identidad y un sistema de diseño, la app avanza más rápido que si hay que crearlos."
+              },
+              {
+                "titulo": "Una o dos tiendas",
+                "texto": "Con una sola base de código llegamos a iOS y Android; la revisión de cada tienda tiene sus propios tiempos."
+              },
+              {
+                "titulo": "Lo que viene después",
+                "texto": "Las actualizaciones de iOS y Android no esperan: un plan mensual mantiene la app al día."
+              }
+            ]
+          },
+          {
+            "titulo": "Publicación en App Store y Google Play",
+            "parrafos": [
+              "Publicar una app es un proyecto en sí mismo, y lo hacemos nosotros. La app sale con la cuenta de desarrollador de tu empresa, no con la nuestra, para que sea tuya desde el primer día; si todavía no la tienes, te ayudamos a crearla en Apple y en Google.",
+              "Preparamos la ficha de cada tienda (nombre, descripción, capturas y política de privacidad), enviamos la app a revisión y atendemos las observaciones de Apple o de Google hasta que la aprueban. Después, cada versión nueva pasa por el mismo camino, sin que tengas que ocuparte."
+            ],
+            "items": []
+          }
+        ]
       }
     },
     "software": {
