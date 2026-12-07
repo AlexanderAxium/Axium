@@ -198,14 +198,21 @@ function CuerpoHero({
           <div className="mx-auto max-w-[760px] lg:text-center">
             <h1
               style={{ ...display, ...retraso(0.08) }}
-              className="entra-css text-[clamp(34px,9.4vw,46px)] leading-[0.98] tracking-[-0.035em] text-white sm:text-[60px] xl:text-[68px]"
+              className="entra-css text-balance text-[clamp(34px,9.4vw,46px)] leading-[0.98] tracking-[-0.035em] text-white sm:text-[60px] xl:text-[68px]"
             >
-              {t("home.hero.titleLine1")}{" "}
-              <span className="block">{t("home.hero.titleLine2")}</span>
+              {t("home.hero.title")}
             </h1>
+            {/* SEO-97 (2026-12-07): la búsqueda en el H1 y la frase de marca de subtítulo, la regla que
+                Alexander aprobó para las páginas de servicio el 9 nov */}
+            <p
+              style={{ ...display, ...retraso(0.12) }}
+              className="entra-css mt-3 text-[20px] leading-[1.25] tracking-[-0.015em] text-white/85 sm:text-[24px] lg:mt-4 xl:text-[26px]"
+            >
+              {t("home.hero.subtitle")}
+            </p>
             <p
               style={retraso(0.16)}
-              className="entra-css mt-4 max-w-[46ch] text-[16px] leading-[1.6] text-white/70 max-lg:[@media(max-height:700px)]:line-clamp-3 md:text-[17px] lg:mx-auto lg:mt-6 lg:leading-[1.65]"
+              className="entra-css mt-3 max-w-[46ch] text-[16px] leading-[1.6] text-white/70 max-lg:[@media(max-height:700px)]:line-clamp-3 md:text-[17px] lg:mx-auto lg:mt-6 lg:leading-[1.65]"
             >
               {t("home.hero.description")}
             </p>

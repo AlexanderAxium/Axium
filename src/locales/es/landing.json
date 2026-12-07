@@ -50,9 +50,9 @@
   },
   "home": {
     "hero": {
-      "titleLine1": "Webs, software e IA",
-      "titleLine2": "para tu empresa.",
-      "description": "Somos un estudio de Lima. Diseñamos y desarrollamos páginas web, tiendas online, sistemas a medida y soluciones con inteligencia artificial: un solo equipo, de la idea a producción.",
+      "title": "Empresa de desarrollo de software en Perú",
+      "subtitle": "Webs, software e IA para tu empresa.",
+      "description": "Somos una empresa de software de Lima. Diseñamos y desarrollamos páginas web, tiendas online, sistemas a medida y soluciones con inteligencia artificial: un solo equipo, de la idea a producción.",
       "cta": "Hablemos de tu proyecto",
       "ctaSecondary": "Ver casos",
       "statProjects": "proyectos entregados",
