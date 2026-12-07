@@ -5,6 +5,10 @@ export const BLOG_SLUGS = [
   "cuanto-cuesta-un-software-a-medida-en-peru",
   "software-a-medida-o-software-enlatado",
   "como-elegir-una-empresa-de-desarrollo-de-software",
+  // 2026-12-07, segunda tanda (SEO-115, SEO-126, SEO-129)
+  "cuanto-cuesta-desarrollar-una-app-en-peru",
+  "cuanto-cuesta-un-erp-a-medida-en-peru",
+  "cuanto-cuesta-un-chatbot-de-whatsapp-con-ia",
   "agentes-de-ia-en-produccion",
   "facturacion-electronica-tienda-online",
   "antes-de-publicar-tu-web",
@@ -25,6 +29,9 @@ export const BLOG_IMAGES: Record<BlogSlug, string> = {
   "cuanto-cuesta-un-software-a-medida-en-peru": "/og/og-servicio-software.jpg",
   "software-a-medida-o-software-enlatado": "/og/og-servicio-software.jpg",
   "como-elegir-una-empresa-de-desarrollo-de-software": "/og/og-inicio.jpg",
+  "cuanto-cuesta-desarrollar-una-app-en-peru": "/og/og-servicio-software.jpg",
+  "cuanto-cuesta-un-erp-a-medida-en-peru": "/og/og-servicio-software.jpg",
+  "cuanto-cuesta-un-chatbot-de-whatsapp-con-ia": "/og/og-servicio-ia.jpg",
 };
 
 export function getBlogImage(slug: string): string {
@@ -43,6 +50,9 @@ export const BLOG_PORTADAS: Record<BlogSlug, string> = {
   "cuanto-cuesta-un-software-a-medida-en-peru": "/og/og-servicio-software.jpg",
   "software-a-medida-o-software-enlatado": "/og/og-servicio-software.jpg",
   "como-elegir-una-empresa-de-desarrollo-de-software": "/og/og-inicio.jpg",
+  "cuanto-cuesta-desarrollar-una-app-en-peru": "/og/og-servicio-software.jpg",
+  "cuanto-cuesta-un-erp-a-medida-en-peru": "/og/og-servicio-software.jpg",
+  "cuanto-cuesta-un-chatbot-de-whatsapp-con-ia": "/og/og-servicio-ia.jpg",
 };
 
 const MESES: Record<string, string> = {

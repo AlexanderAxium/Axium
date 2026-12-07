@@ -30,6 +30,9 @@ export const TONO_PORTADA: Record<BlogSlug, "claro" | "oscuro"> = {
   "cuanto-cuesta-un-software-a-medida-en-peru": "oscuro",
   "software-a-medida-o-software-enlatado": "oscuro",
   "como-elegir-una-empresa-de-desarrollo-de-software": "oscuro",
+  "cuanto-cuesta-desarrollar-una-app-en-peru": "oscuro",
+  "cuanto-cuesta-un-erp-a-medida-en-peru": "oscuro",
+  "cuanto-cuesta-un-chatbot-de-whatsapp-con-ia": "oscuro",
 };
 
 // ── Las piezas del sistema ───────────────────────────────────────────────────────────────────
@@ -243,6 +246,9 @@ const ALT_PORTADAS: Record<BlogSlug, AltPorIdioma> = {
     en: "",
     pt: "",
   },
+  "cuanto-cuesta-desarrollar-una-app-en-peru": { es: "", en: "", pt: "" },
+  "cuanto-cuesta-un-erp-a-medida-en-peru": { es: "", en: "", pt: "" },
+  "cuanto-cuesta-un-chatbot-de-whatsapp-con-ia": { es: "", en: "", pt: "" },
 };
 
 const PORTADAS: Record<
@@ -257,6 +263,9 @@ const PORTADAS: Record<
   "cuanto-cuesta-un-software-a-medida-en-peru": Guia,
   "software-a-medida-o-software-enlatado": Guia,
   "como-elegir-una-empresa-de-desarrollo-de-software": Guia,
+  "cuanto-cuesta-desarrollar-una-app-en-peru": Guia,
+  "cuanto-cuesta-un-erp-a-medida-en-peru": Guia,
+  "cuanto-cuesta-un-chatbot-de-whatsapp-con-ia": Guia,
 };
 
 export function PortadaBlog({ slug }: { slug: string }) {

@@ -8,6 +8,11 @@ import type { CSSProperties } from "react";
 import { Fragment, type ReactNode } from "react";
 import { PortadaBlog } from "~/components/axium/portada-blog";
 import { BLOG_SLUGS } from "~/data/blog-data";
+import {
+  INDUSTRIAS_MENU,
+  SERVICIOS_TEXTO_MENU,
+  SOLUCIONES_MENU,
+} from "~/data/paginas-texto-menu";
 import { ANCLA_SERVICIO } from "~/data/servicios-del-caso";
 import {
   type IdServicio,
@@ -97,6 +102,14 @@ const SERVICIO_DE_RUTA = Object.fromEntries(
   ])
 ) as Record<string, IdServicio>;
 
+/** Las páginas de texto (soluciones, industrias, servicios nuevos): su enlace lleva su nombre */
+const NOMBRE_TEXTO: Record<string, string> = Object.fromEntries(
+  [...SOLUCIONES_MENU, ...SERVICIOS_TEXTO_MENU, ...INDUSTRIAS_MENU].map((e) => [
+    e.ruta,
+    e.nombre,
+  ])
+);
+
 /** Las rutas que enlaza cada guía (SEO-109: cada guía enlaza a la página de su servicio) */
 const ENLACES = blogEs.posts as Record<string, { enlaces?: string[] }>;
 
@@ -140,7 +153,7 @@ export default function BlogPostContent() {
         ? textoEn(ANCLA_SERVICIO[servicio], locale)
         : post
           ? t(`posts.${post}.title`)
-          : t("meta.inicioEnlace"),
+          : (NOMBRE_TEXTO[href] ?? t("meta.inicioEnlace")),
     };
   });
 

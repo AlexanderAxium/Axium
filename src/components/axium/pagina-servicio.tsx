@@ -1598,6 +1598,12 @@ export function PaginaServicio({ id }: { id: IdServicio }) {
           faqs={lista(`${K}.faqs`).map((i) => ({
             q: t(`${K}.faqs.${i}.q`),
             a: t(`${K}.faqs.${i}.a`),
+            enlace: existe(`${K}.faqs.${i}.enlace`)
+              ? {
+                  href: t(`${K}.faqs.${i}.enlace`),
+                  texto: t(`${K}.faqs.${i}.enlaceTexto`),
+                }
+              : undefined,
           }))}
         />
       )}

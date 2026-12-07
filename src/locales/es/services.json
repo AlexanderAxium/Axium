@@ -501,7 +501,9 @@
       "faqs": [
         {
           "q": "¿Cuánto cuesta el desarrollo de una app en Perú?",
-          "a": "Depende de cuántas pantallas y tipos de usuario tenga, de si necesita un sistema detrás (pagos, reservas, inventario), de cuántas integraciones lleve y de si se publica en una o en las dos tiendas. Por eso cotizamos con el alcance por escrito, después de entender qué tiene que hacer la app, y no con una tarifa fija."
+          "a": "Depende de cuántas pantallas y tipos de usuario tenga, de si necesita un sistema detrás (pagos, reservas, inventario), de cuántas integraciones lleve y de si se publica en una o en las dos tiendas. Por eso cotizamos con el alcance por escrito, después de entender qué tiene que hacer la app, y no con una tarifa fija.",
+          "enlace": "/blog/cuanto-cuesta-desarrollar-una-app-en-peru",
+          "enlaceTexto": "Lee la guía: cuánto cuesta desarrollar una app en Perú."
         },
         {
           "q": "¿Hacen apps nativas o híbridas?",

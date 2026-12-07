@@ -1,6 +1,7 @@
 "use client";
 
 import { Plus } from "lucide-react";
+import Link from "next/link";
 import { type CSSProperties, type ReactNode, useId, useState } from "react";
 
 /**
@@ -15,7 +16,12 @@ import { type CSSProperties, type ReactNode, useId, useState } from "react";
 const titular: CSSProperties = { fontFamily: "var(--font-family-heading)" };
 const SUAVE = "cubic-bezier(.22,1,.36,1)";
 
-export type Pregunta = { q: string; a: string };
+/** enlace: la guía que amplía la respuesta (SEO-115); no entra al FAQPage, que lleva solo el texto */
+export type Pregunta = {
+  q: string;
+  a: string;
+  enlace?: { href: string; texto: string };
+};
 
 export function Preguntas({
   titulo,
@@ -105,6 +111,17 @@ export function Preguntas({
                         className={`max-w-[68ch] pb-6 text-[16px] leading-[1.65] text-gray-600 transition-opacity duration-500 ${si ? "opacity-100" : "opacity-0"}`}
                       >
                         {f.a}
+                        {f.enlace && (
+                          <>
+                            {" "}
+                            <Link
+                              href={f.enlace.href}
+                              className="text-[#0068C2] underline decoration-[#0068C2]/30 underline-offset-4 hover:decoration-[#0068C2]"
+                            >
+                              {f.enlace.texto}
+                            </Link>
+                          </>
+                        )}
                       </p>
                     </div>
                   </div>
