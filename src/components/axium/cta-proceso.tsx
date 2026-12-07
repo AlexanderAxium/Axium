@@ -109,6 +109,7 @@ export function CtaProceso() {
               </Link>
               <a
                 href={wa}
+                data-lead="cierre-del-inicio"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex h-12 items-center rounded-full border border-white/30 px-6 text-[15px] font-medium text-white transition-colors hover:bg-white/10"

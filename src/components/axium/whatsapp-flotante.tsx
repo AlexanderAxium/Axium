@@ -36,6 +36,7 @@ export function WhatsappFlotante() {
   return (
     <motion.a
       href={href}
+      data-lead="flotante"
       target="_blank"
       rel="noopener noreferrer"
       aria-label={t("whatsappFlotante.etiqueta")}

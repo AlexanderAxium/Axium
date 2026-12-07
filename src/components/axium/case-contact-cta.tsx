@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import contactData from "~/data/contact-cta-data.json";
 import { useTranslation } from "~/hooks/useTranslation";
+import { lead } from "~/lib/analytics";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -112,6 +113,8 @@ export function CaseContactCTA() {
       } | null;
       if (res.ok && json?.ok) {
         setEstado({ tipo: "enviado" });
+        // SEO-99: el contacto, solo con éxito (y solo si Google cargó tras «Aceptar»)
+        lead("formulario", "formulario-de-contacto");
         setFormData(FORMULARIO_VACIO);
         if (fileInputRef.current) fileInputRef.current.value = "";
         return;
