@@ -53,8 +53,8 @@ export const INDUSTRIAS_MENU: EnlaceTexto[] = [
     nombre: "Clínicas y consultorios",
   },
   {
-    clave: "industria-industria",
-    ruta: "/industrias/industria",
+    clave: "industria-industrial",
+    ruta: "/industrias/industrial",
     nombre: "Empresas industriales",
   },
   {

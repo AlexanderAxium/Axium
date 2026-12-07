@@ -945,8 +945,8 @@
       "boton": "Escríbenos por WhatsApp"
     }
   },
-  "industria-industria": {
-    "ruta": "/industrias/industria",
+  "industria-industrial": {
+    "ruta": "/industrias/industrial",
     "meta": {
       "titulo": "Software y webs para empresas industriales en Perú | Axium",
       "descripcion": "Catálogos con cotización, tiendas para compras por volumen, sistemas de gestión de equipos y cotizaciones, y webs técnicas para empresas industriales y proveedores de minería."
@@ -1059,7 +1059,7 @@
     "enlaces": [
       "/servicios/diseno-paginas-web",
       "/servicios/branding-y-marketing-digital",
-      "/industrias/industria"
+      "/industrias/industrial"
     ],
     "secciones": [
       {

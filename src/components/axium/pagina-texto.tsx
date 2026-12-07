@@ -66,7 +66,7 @@ export const SERVICIOS_TEXTO: ClavePaginaTexto[] = [
 export const INDUSTRIAS: ClavePaginaTexto[] = [
   "industria-deporte",
   "industria-salud",
-  "industria-industria",
+  "industria-industrial",
   "industria-transporte",
   "industria-educacion",
 ];
@@ -86,7 +86,7 @@ const DIBUJO: Record<ClavePaginaTexto, IdServicio> = {
   integraciones: "software",
   "industria-deporte": "apps",
   "industria-salud": "web",
-  "industria-industria": "software",
+  "industria-industrial": "software",
   "industria-transporte": "marca",
   "industria-educacion": "web",
 };

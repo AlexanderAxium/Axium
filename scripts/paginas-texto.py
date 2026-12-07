@@ -27,7 +27,7 @@ ARCHIVOS = [
     "integraciones",
     "industria-deporte",
     "industria-salud",
-    "industria-industria",
+    "industria-industrial",
     "industria-transporte",
     "industria-educacion",
 ]
