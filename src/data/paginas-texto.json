@@ -944,5 +944,287 @@
       "texto": "Cuéntanos cuántas especialidades y sedes tienes, y te mostramos cómo se vería tu web con citas en línea.",
       "boton": "Escríbenos por WhatsApp"
     }
+  },
+  "industria-industria": {
+    "ruta": "/industrias/industria",
+    "meta": {
+      "titulo": "Software y webs para empresas industriales en Perú | Axium",
+      "descripcion": "Catálogos con cotización, tiendas para compras por volumen, sistemas de gestión de equipos y cotizaciones, y webs técnicas para empresas industriales y proveedores de minería."
+    },
+    "h1": "Software y páginas web para empresas industriales",
+    "subtitulo": "Del catálogo en PDF a una cotización que no empieza de cero.",
+    "serviceType": null,
+    "enlaces": [
+      "/servicios/sistemas-empresariales",
+      "/servicios/tiendas-virtuales",
+      "/servicios/desarrollo-de-software-a-medida"
+    ],
+    "secciones": [
+      {
+        "titulo": "Lo que resolvemos en la industria",
+        "bloques": [
+          {
+            "tipo": "lista",
+            "ordenada": false,
+            "items": [
+              "**Catálogo con lista de cotización.** El comprador arma su lista sin ver precios y la manda por WhatsApp; tu equipo responde con la cotización.",
+              "**Fichas técnicas de verdad.** Tallas, presentaciones, normas y sellos de homologación en cada producto, con un buscador por categoría.",
+              "**Compra por volumen en línea.** Presentaciones de distinto tamaño y el envío cotizado según la dirección del comprador.",
+              "**Un sistema interno** para clientes, proveedores, cotizaciones y órdenes, con el inventario de equipos, su estado y su calibración.",
+              "**Una web técnica** que explica soluciones complejas a ingenieros, con testimonios de clientes del sector.",
+              "**Las obligaciones de vender en línea en el Perú,** como el Libro de Reclamaciones."
+            ]
+          }
+        ]
+      },
+      {
+        "titulo": "Casos",
+        "casos": [
+          {
+            "nombre": "3B Profactory",
+            "texto": "Proveedor de equipos de protección personal para minería e industria en Arequipa. Su tienda es un catálogo sin precios: 75 productos en 12 categorías, fichas con tallas, normas y sellos, su línea propia certificada por SGS e Intertek al frente, y una lista de cotización que se envía por WhatsApp.",
+            "slug": "3bprofactory",
+            "portada": "/images/proyects/3bprofactory/3b-portada-tablet.jpg"
+          },
+          {
+            "nombre": "Clefast",
+            "texto": "Fabricante de detergentes ecológicos para lavanderías, hoteles y clínicas. Rehicimos su tienda sin perder catálogo ni enlaces: 35 productos con 205 presentaciones, de 100 ml a 200 kg, y un checkout propio de cuatro pasos que cotiza el envío con el departamento y el distrito del comprador.",
+            "slug": "clefast",
+            "portada": "/images/proyects/clefast/cf-portada-producto.jpg"
+          },
+          {
+            "nombre": "AmbientalPE",
+            "texto": "Empresa de monitoreo ambiental y ocupacional. Además de su web con el catálogo de equipos, construimos su sistema de gestión: clientes con línea de crédito, proveedores, equipos con inventario, calibración y estado, cotizaciones y órdenes.",
+            "slug": "ambientalpe",
+            "portada": "/images/proyects/ambientalpe/ambientalpe-portada-celular.jpg"
+          },
+          {
+            "nombre": "First Automation",
+            "texto": "Partner certificado de AVEVA que digitaliza operaciones industriales en pesquería, hidrocarburos, energía, minería y manufactura. Su web ordena las soluciones por producto, los servicios de HMI/SCADA y los testimonios de ingenieros de sus clientes.",
+            "slug": "firstautomation",
+            "portada": "/images/proyects/firstautomation/firstautomation-portada.jpg"
+          }
+        ]
+      },
+      {
+        "titulo": "Para qué empresas",
+        "bloques": [
+          {
+            "tipo": "lista",
+            "ordenada": false,
+            "items": [
+              "**Fabricantes** que venden por volumen a otras empresas.",
+              "**Proveedores de minería e industria:** EPP, consumibles, herramientas e insumos.",
+              "**Empresas de servicios industriales** que alquilan equipos, hacen monitoreos o cotizan cada trabajo.",
+              "**Integradores e ingenierías** que necesitan explicar soluciones técnicas a otros ingenieros."
+            ]
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "¿Puedo tener un catálogo en línea sin publicar precios?",
+        "a": "Sí. El comprador arma su lista y la envía; tú respondes con el precio que corresponde a su volumen."
+      },
+      {
+        "q": "¿Sirve si vendo por kilos, galones o cajas?",
+        "a": "Sí. Cada producto puede tener varias presentaciones, cada una con su precio y su stock."
+      },
+      {
+        "q": "¿Pueden ordenar las cotizaciones y los equipos que hoy llevamos en Excel?",
+        "a": "Sí. Lo hicimos para una empresa de monitoreo: clientes, proveedores, equipos con su calibración, cotizaciones y órdenes en un solo panel."
+      },
+      {
+        "q": "¿Hacen ERP o software de control de producción?",
+        "a": "Hoy no lo ofrecemos como producto. Si tu planta necesita un sistema a medida que se conecte con lo que ya usa, lo conversamos."
+      }
+    ],
+    "entrada": "En la venta industrial casi nadie compra con un clic. El comprador de una mina o de una planta necesita ver la ficha técnica, la norma y la certificación, pedir precio por volumen y comparar con otro proveedor. Del otro lado, el equipo comercial responde por WhatsApp con un brochure en PDF y flyers sueltos, y anota en Excel qué equipo salió, cuál vuelve y cuál toca calibrar. Construimos el catálogo, la tienda y el sistema que ordenan ese ida y vuelta.",
+    "cierre": {
+      "titulo": "¿Cuántas cotizaciones arman hoy a mano cada semana?",
+      "texto": "Cuéntanos qué vendes, a quién y cómo cotizas, y te mostramos cómo se vería tu catálogo o tu sistema.",
+      "boton": "Escríbenos por WhatsApp"
+    }
+  },
+  "industria-transporte": {
+    "ruta": "/industrias/transporte",
+    "meta": {
+      "titulo": "Página web y brochure para empresas de transporte | Axium",
+      "descripcion": "Web, brochure digital y marca para empresas de transporte de carga: servicios por sector, flota, seguridad y contacto por WhatsApp, con casos de transporte minero en el Perú."
+    },
+    "h1": "Página web y brochure para empresas de transporte de carga",
+    "subtitulo": "Que el jefe de logística de una mina te tome en serio antes de llamarte.",
+    "serviceType": null,
+    "enlaces": [
+      "/servicios/diseno-paginas-web",
+      "/servicios/branding-y-marketing-digital",
+      "/industrias/industria"
+    ],
+    "secciones": [
+      {
+        "titulo": "Lo que resolvemos en el transporte de carga",
+        "bloques": [
+          {
+            "tipo": "lista",
+            "ordenada": false,
+            "items": [
+              "**El brochure que pide el comprador.** Una pieza digital que se manda por correo o por WhatsApp a quien evalúa proveedores, con la misma información que la web.",
+              "**Servicios por sector.** Minería, industria, construcción y comercio, cada uno con lo que se transporta para él: concentrado de mineral, carga sobredimensionada o mercancía general.",
+              "**Flota y seguridad a la vista.** El equipo, las unidades y los protocolos que exige un cliente minero, explicados sin rodeos.",
+              "**Una marca que se lee en la carretera.** Logotipo, colores y rotulación pensados para una unidad que se ve de lejos, de perfil y en movimiento.",
+              "**Un solo nombre para varios negocios.** Cuando la misma empresa transporta y además fabrica o repara unidades, una marca que firma las dos líneas sin partirse.",
+              "**Contacto directo.** WhatsApp y formulario para pedir cotización sin buscar un teléfono."
+            ]
+          }
+        ]
+      },
+      {
+        "titulo": "Casos",
+        "casos": [
+          {
+            "nombre": "Alyer",
+            "texto": "Grupo industrial peruano con dos líneas: el transporte de concentrado de mineral, carga peligrosa y carga sobredimensionada, y la fabricación de las tolvas, cisternas y semirremolques que arrastra su flota. Hicimos la marca entera: símbolo, un manual de identidad de 35 láminas, la rotulación de flota, la ropa de trabajo, el merchandising y el brochure comercial de la línea de fabricación.",
+            "slug": "alyer",
+            "portada": "/images/proyects/alyer/al-portada-poster.jpg"
+          },
+          {
+            "nombre": "Transportes Rumi",
+            "texto": "Empresa peruana de transporte de concentrado de minerales, mercancías y cargas sobredimensionadas. Su brochure digital y su web presentan la misión, el equipo, los servicios por sector (minero, industrial, construcción y comercio general), el monitoreo GPS, la seguridad, testimonios y el contacto por WhatsApp.",
+            "slug": "transportesrumi",
+            "portada": "/images/proyects/transportesrumi/transportesrumi-brochure.jpg"
+          }
+        ]
+      },
+      {
+        "titulo": "Para qué empresas",
+        "bloques": [
+          {
+            "tipo": "lista",
+            "ordenada": false,
+            "items": [
+              "**Transporte de concentrado de mineral** y de carga para proyectos mineros.",
+              "**Transporte de carga pesada, peligrosa o sobredimensionada.**",
+              "**Empresas de transporte que también fabrican o reparan** sus unidades y quieren una sola marca.",
+              "**Operadores logísticos y de distribución** que necesitan presentarse ante clientes industriales."
+            ]
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "¿Qué va primero, la web o el brochure?",
+        "a": "Pueden hacerse juntos. Comparten textos, fotos y orden, así que el comprador encuentra lo mismo en el PDF que le mandaste y en tu web."
+      },
+      {
+        "q": "¿Sirve para presentarnos a una minera?",
+        "a": "Sí. Ese es el lector que tuvimos en mente en estos casos: alguien que compara proveedores y quiere ver flota, sectores y seguridad antes de pedir una cotización."
+      },
+      {
+        "q": "¿Hacen la rotulación de las unidades?",
+        "a": "Diseñamos cómo se aplica la marca en la flota y en la ropa de trabajo, y entregamos los archivos listos para tu proveedor de rotulado."
+      },
+      {
+        "q": "¿Hacen software de gestión de flota o de rastreo?",
+        "a": "Hoy no lo ofrecemos como producto. Si tu operación necesita un sistema a medida que se conecte con el GPS o con lo que ya usas, lo conversamos."
+      }
+    ],
+    "entrada": "Una empresa de transporte de carga se gana un contrato en una homologación, no en una vitrina. Antes de pedirte una cotización, el área de logística de una minera o de una industria revisa quién eres: tu flota, los sectores que atiendes, tus protocolos de seguridad y cuánto tiempo llevas en la ruta. Hacemos la web, el brochure y la marca que le muestran eso en pocos minutos.",
+    "cierre": {
+      "titulo": "¿Qué le mandas hoy a una minera que te pide información?",
+      "texto": "Cuéntanos qué transportas, para qué sectores y con cuántas unidades, y te mostramos cómo se verían tu web y tu brochure.",
+      "boton": "Escríbenos por WhatsApp"
+    }
+  },
+  "industria-educacion": {
+    "ruta": "/industrias/educacion",
+    "meta": {
+      "titulo": "Página web para academias, institutos y ONG educativas | Axium",
+      "descripcion": "Webs para academias, escuelas técnicas y organizaciones educativas: programas explicados, catálogo de cursos, certificados verificables y donaciones, con casos reales en el Perú."
+    },
+    "h1": "Página web para academias, institutos y organizaciones educativas",
+    "subtitulo": "Que un padre, un alumno o una empresa entiendan qué enseñas y confíen.",
+    "serviceType": null,
+    "enlaces": [
+      "/soluciones/plataforma-e-learning",
+      "/servicios/diseno-paginas-web",
+      "/servicios/branding-y-marketing-digital"
+    ],
+    "secciones": [
+      {
+        "titulo": "Lo que resolvemos en la educación",
+        "bloques": [
+          {
+            "tipo": "lista",
+            "ordenada": false,
+            "items": [
+              "**Programas que se entienden.** Cada programa, curso o línea con su público, su modalidad y lo que el alumno se lleva.",
+              "**Un catálogo de cursos** ordenado por tema, para que el alumno encuentre el suyo sin escribir para preguntar.",
+              "**Certificados verificables.** Una empresa comprueba desde tu web que el certificado de un técnico es real.",
+              "**Quién enseña.** El equipo, la fundadora o los instructores, con su trayectoria, porque en educación se confía en personas.",
+              "**Dos públicos, una sola web.** Formación y consultoría, o alumnos y aliados, cada uno con su entrada.",
+              "**Para organizaciones sin fines de lucro:** testimonios de beneficiarios, noticias y un canal de donaciones."
+            ]
+          }
+        ]
+      },
+      {
+        "titulo": "Casos",
+        "casos": [
+          {
+            "nombre": "MainTech",
+            "texto": "Escuela técnica de Arequipa que forma ingenieros de mantenimiento y confiabilidad para minería e industria. Llegaron sin marca y sin sitio: hicimos su marca entera y una web de nueve páginas con catálogo de cursos, verificación de certificados y una entrada que separa la academia de la consultoría sin partir la marca.",
+            "slug": "maintech",
+            "portada": "/images/proyects/maintech/mt-portada-panel-v2.jpg"
+          },
+          {
+            "nombre": "Huarmis",
+            "texto": "Organización peruana que lleva educación STEM a niñas, niños, adolescentes y mujeres de comunidades vulnerables. Su web presenta sus programas (STEM, Research, Project, Academy y Space), a su fundadora y a su equipo, los testimonios de beneficiarios, las noticias y la vía para donar.",
+            "slug": "huarmis",
+            "portada": "/images/proyects/huarmis/huarmis-portada-v2.jpg"
+          }
+        ]
+      },
+      {
+        "titulo": "Para quién",
+        "bloques": [
+          {
+            "tipo": "lista",
+            "ordenada": false,
+            "items": [
+              "**Academias y escuelas técnicas** que venden programas y certifican a sus alumnos.",
+              "**Institutos y centros de capacitación** que forman a personal de empresas.",
+              "**Organizaciones educativas sin fines de lucro** que necesitan mostrar su impacto y recibir donaciones.",
+              "**Colegios y escuelas** que necesitan una web clara con su propuesta, sus niveles y su contacto."
+            ]
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "¿Pueden hacer también la marca?",
+        "a": "Sí. En MainTech empezamos por el logotipo, la tipografía y los colores, y la web salió de esa marca."
+      },
+      {
+        "q": "¿Cómo funciona la verificación de certificados?",
+        "a": "Cada certificado lleva un código. Quien lo recibe, por ejemplo la empresa que va a contratar al técnico, lo ingresa en tu web y comprueba que el certificado es real."
+      },
+      {
+        "q": "¿Y si quiero dictar los cursos en línea?",
+        "a": "Eso ya es una plataforma de cursos, con lecciones, evaluaciones y cobro por curso, que también hacemos con tu marca y se conecta con tu web."
+      },
+      {
+        "q": "¿Hacen sistemas de gestión para colegios?",
+        "a": "Hoy no lo ofrecemos como producto. Si tu institución necesita un sistema a medida, lo conversamos."
+      }
+    ],
+    "entrada": "Quien elige dónde estudiar, o dónde capacita a su gente, decide con poca información: qué se enseña, quién enseña, qué certificado se lleva y si ese certificado vale. Hacemos la web de academias, escuelas técnicas y organizaciones educativas que responde eso con orden, y la marca que la sostiene cuando todavía no tienen una.",
+    "cierre": {
+      "titulo": "¿Qué ve hoy quien busca tu academia en Google?",
+      "texto": "Cuéntanos qué programas dictas y a quién, y te mostramos cómo se vería tu web.",
+      "boton": "Escríbenos por WhatsApp"
+    }
   }
 }

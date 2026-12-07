@@ -18,7 +18,7 @@ import blog from "~/locales/es/blog.json";
 
 /**
  * Las páginas escritas en texto (2026-12-07): automatización de procesos y chatbot de WhatsApp
- * (servicios), las cuatro soluciones, las dos industrias e integraciones. Sus textos están revisados en
+ * (servicios), las cuatro soluciones, las industrias e integraciones. Sus textos están revisados en
  * ~/Documents/AXIUM-SAC/01-marca/seo/paginas/ y llegan tal cual por scripts/paginas-texto.py a
  * src/data/paginas-texto.json; esta página solo los dibuja: héroe oscuro como el de los servicios,
  * secciones en blanco, casos con la portada de su ficha, preguntas con FAQPage, enlaces relacionados y
@@ -66,6 +66,9 @@ export const SERVICIOS_TEXTO: ClavePaginaTexto[] = [
 export const INDUSTRIAS: ClavePaginaTexto[] = [
   "industria-deporte",
   "industria-salud",
+  "industria-industria",
+  "industria-transporte",
+  "industria-educacion",
 ];
 
 export function datosPaginaTexto(clave: ClavePaginaTexto) {
@@ -83,6 +86,9 @@ const DIBUJO: Record<ClavePaginaTexto, IdServicio> = {
   integraciones: "software",
   "industria-deporte": "apps",
   "industria-salud": "web",
+  "industria-industria": "software",
+  "industria-transporte": "marca",
+  "industria-educacion": "web",
 };
 
 const NOCHE = "#060C20";

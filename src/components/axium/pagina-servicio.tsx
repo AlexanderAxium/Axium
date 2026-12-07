@@ -1093,11 +1093,17 @@ const TEXTO: Record<string, EnlaceTexto> = Object.fromEntries(
   ])
 );
 const CERCANAS_DE: Partial<Record<IdServicio, string[]>> = {
-  web: ["sistema-de-reservas", "industria-salud"],
+  web: [
+    "sistema-de-reservas",
+    "industria-salud",
+    "industria-transporte",
+    "industria-educacion",
+  ],
   tiendas: [
     "sistema-de-ventas-e-inventario",
     "facturacion-electronica",
     "industria-deporte",
+    "industria-industria",
   ],
   apps: ["sistema-de-reservas", "plataforma-e-learning"],
   software: [
@@ -1115,7 +1121,9 @@ const CERCANAS_DE: Partial<Record<IdServicio, string[]>> = {
     "sistema-de-ventas-e-inventario",
     "facturacion-electronica",
     "automatizacion-de-procesos",
+    "industria-industria",
   ],
+  marca: ["industria-transporte", "industria-educacion"],
 };
 
 const CERCANAS: TextoPorIdioma = {

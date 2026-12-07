@@ -27,6 +27,9 @@ ARCHIVOS = [
     "integraciones",
     "industria-deporte",
     "industria-salud",
+    "industria-industria",
+    "industria-transporte",
+    "industria-educacion",
 ]
 
 LISTA = re.compile(r"^(- |\d+\. )")
