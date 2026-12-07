@@ -17,6 +17,12 @@ import { Preguntas } from "~/components/axium/preguntas";
 import { Grafico, SERVICIOS_MENU } from "~/components/axium/servicios-seis";
 import { Portada } from "~/components/axium/trabajo-destacado";
 import { LOGOS_STACK } from "~/data/logos-stack";
+import {
+  type EnlaceTexto,
+  INDUSTRIAS_MENU,
+  SERVICIOS_TEXTO_MENU,
+  SOLUCIONES_MENU,
+} from "~/data/paginas-texto-menu";
 import { ANCLA_SERVICIO } from "~/data/servicios-del-caso";
 import {
   type IdServicio,
@@ -1017,6 +1023,9 @@ function TambienHacemos({
   ]
     .filter((h) => h !== id && h !== relacionado)
     .slice(0, 3);
+  const cercanas = (CERCANAS_DE[id] ?? []).flatMap((c) =>
+    TEXTO[c] ? [TEXTO[c]] : []
+  );
   return (
     <section data-nav-theme="light" className="bg-white text-[#060C20]">
       <div className="container-section">
@@ -1049,11 +1058,71 @@ function TambienHacemos({
               </li>
             ))}
           </ul>
+          {cercanas.length > 0 && (
+            <p className="mt-6 text-[15px] leading-[1.6] text-[#060C20]/70">
+              <span className="font-medium text-[#060C20]">
+                {textoEn(CERCANAS, locale)}:
+              </span>{" "}
+              {cercanas.map((e, i) => (
+                <span key={e.ruta}>
+                  {i > 0 && " · "}
+                  <Link
+                    href={e.ruta}
+                    className="text-[#0068C2] underline decoration-[#0068C2]/30 underline-offset-4 hover:decoration-[#0068C2]"
+                  >
+                    {e.nombre}
+                  </Link>
+                </span>
+              ))}
+            </p>
+          )}
         </div>
       </div>
     </section>
   );
 }
+
+/**
+ * Soluciones e industrias cercanas a cada servicio (SEO-128, 2026-12-07): las páginas de texto enlazan a
+ * sus servicios, y estos les devuelven el enlace con el nombre de la página.
+ */
+const TEXTO: Record<string, EnlaceTexto> = Object.fromEntries(
+  [...SOLUCIONES_MENU, ...SERVICIOS_TEXTO_MENU, ...INDUSTRIAS_MENU].map((e) => [
+    e.clave,
+    e,
+  ])
+);
+const CERCANAS_DE: Partial<Record<IdServicio, string[]>> = {
+  web: ["sistema-de-reservas", "industria-salud"],
+  tiendas: [
+    "sistema-de-ventas-e-inventario",
+    "facturacion-electronica",
+    "industria-deporte",
+  ],
+  apps: ["sistema-de-reservas", "plataforma-e-learning"],
+  software: [
+    "automatizacion-de-procesos",
+    "sistema-de-ventas-e-inventario",
+    "industria-salud",
+  ],
+  ia: ["chatbot-whatsapp", "automatizacion-de-procesos"],
+  sistemasWeb: [
+    "sistema-de-reservas",
+    "plataforma-e-learning",
+    "industria-deporte",
+  ],
+  empresariales: [
+    "sistema-de-ventas-e-inventario",
+    "facturacion-electronica",
+    "automatizacion-de-procesos",
+  ],
+};
+
+const CERCANAS: TextoPorIdioma = {
+  es: "Soluciones e industrias",
+  en: "Solutions and industries",
+  pt: "Soluções e setores",
+};
 
 const TAMBIEN: TextoPorIdioma = {
   es: "También hacemos",
