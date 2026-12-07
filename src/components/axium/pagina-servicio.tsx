@@ -25,6 +25,8 @@ import {
 } from "~/data/servicios-paginas";
 import { useTranslation } from "~/hooks/useTranslation";
 import { altEn } from "~/lib/alt";
+import serviciosEn from "~/locales/en/services.json";
+import serviciosPt from "~/locales/pt/services.json";
 
 // Sin ScrollTrigger (2026-10-24): al registrarse deja un requestAnimationFrame vacío corriendo
 // para siempre, y como Next precarga estas páginas al ver sus enlaces, ese bucle quedaba vivo
@@ -997,10 +999,24 @@ export function PaginaServicio({ id }: { id: IdServicio }) {
   const K = `paginas.${id}`;
   const C = "paginasComun";
 
+  // El valor en el idioma elegido, sin caer al español (`t` sí cae): en inglés y portugués, una lista
+  // que ese idioma ya tiene no se completa con los puntos que solo existen en español (2026-12-07)
+  const propio = (clave: string): unknown => {
+    if (locale === "es") return undefined;
+    let v: unknown = locale === "pt" ? serviciosPt : serviciosEn;
+    for (const k of clave.split(".")) {
+      if (v === null || typeof v !== "object") return undefined;
+      v = (v as Record<string, unknown>)[k];
+    }
+    return v;
+  };
+
   // `t` devuelve texto: las listas se leen por índice hasta que se acaban
   const lista = (clave: string, max = 10) => {
     const out: number[] = [];
-    for (let i = 0; i < max; i++) {
+    const suya = propio(clave);
+    const tope = Array.isArray(suya) ? Math.min(max, suya.length) : max;
+    for (let i = 0; i < tope; i++) {
       const v = t(`${clave}.${i}`);
       if (v === `${clave}.${i}`) break;
       out.push(i);
@@ -1052,21 +1068,24 @@ export function PaginaServicio({ id }: { id: IdServicio }) {
     };
   });
 
+  // los bloques se escriben en español para la búsqueda en Perú; en otro idioma, solo si los tiene
   const bloques = (lugar: "hacemos" | "proyecto" | "proceso"): Bloque[] =>
-    lista(`${K}.bloques.${lugar}`).map((i) => {
-      const kb = `${K}.bloques.${lugar}.${i}`;
-      return {
-        titulo: t(`${kb}.titulo`),
-        parrafos: textos(`${kb}.parrafos`),
-        items: lista(`${kb}.items`, 12).map((j) => ({
-          titulo: t(`${kb}.items.${j}.titulo`),
-          texto: t(`${kb}.items.${j}.texto`),
-          enlace: existe(`${kb}.items.${j}.enlace`)
-            ? t(`${kb}.items.${j}.enlace`)
-            : undefined,
-        })),
-      };
-    });
+    locale !== "es" && propio(`${K}.bloques`) === undefined
+      ? []
+      : lista(`${K}.bloques.${lugar}`).map((i) => {
+          const kb = `${K}.bloques.${lugar}.${i}`;
+          return {
+            titulo: t(`${kb}.titulo`),
+            parrafos: textos(`${kb}.parrafos`),
+            items: lista(`${kb}.items`, 12).map((j) => ({
+              titulo: t(`${kb}.items.${j}.titulo`),
+              texto: t(`${kb}.items.${j}.texto`),
+              enlace: existe(`${kb}.items.${j}.enlace`)
+                ? t(`${kb}.items.${j}.enlace`)
+                : undefined,
+            })),
+          };
+        });
 
   const chip =
     "rounded-full border px-3 py-1 text-[13.5px] leading-[1.4] whitespace-nowrap";
