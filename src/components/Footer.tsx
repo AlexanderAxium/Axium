@@ -111,6 +111,16 @@ export function Footer() {
                   ))}
                 </ul>
               )}
+
+              {/* SEO-131: la herramienta gratis, en una página indexable de la web */}
+              <p className="pt-1">
+                <Link
+                  href="/herramientas"
+                  className="inline-flex min-h-6 items-center text-sm text-gray-400 hover:text-blue-400 transition-colors"
+                >
+                  {t("footer.herramientas")}
+                </Link>
+              </p>
             </div>
 
             {/* Quick Links */}

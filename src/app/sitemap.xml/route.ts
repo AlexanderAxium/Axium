@@ -53,6 +53,8 @@ export function GET() {
       fecha: "2026-12-07",
       prioridad: 0.85,
     })),
+    // SEO-131 (2026-12-07): el analizador SEO gratis
+    { ruta: "/herramientas", fecha: "2026-12-07", prioridad: 0.6 },
     { ruta: "/portafolio", fecha: REVISION, prioridad: 0.8 },
     ...casos().map((c) => ({
       ruta: `/casos-de-exito/${c.slug}`,
