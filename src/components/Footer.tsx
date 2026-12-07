@@ -111,8 +111,14 @@ export function Footer() {
 
             {/* Quick Links */}
             <div className="space-y-4">
+              {/* SEO-109: el título lleva al índice de servicios */}
               <h2 className="text-base font-semibold text-white">
-                {t("navbar.servicios")}
+                <Link
+                  href="/servicios"
+                  className="transition-colors hover:text-blue-400"
+                >
+                  {t("navbar.servicios")}
+                </Link>
               </h2>
               <ul className="space-y-2">
                 {SERVICIOS_MENU.map((sv) => (

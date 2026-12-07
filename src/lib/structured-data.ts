@@ -114,7 +114,7 @@ export function esquemaServicio(id: keyof typeof PAGINAS_SERVICIO) {
     },
     migas([
       ["Inicio", "/"],
-      ["Servicios", "/#servicios"],
+      ["Servicios", "/servicios"],
       [nombre, `/servicios/${p.slug}`],
     ]),
   ];

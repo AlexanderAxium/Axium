@@ -14,9 +14,10 @@ import {
 } from "react";
 import { CaseContactCTA } from "~/components/axium/case-contact-cta";
 import { Preguntas } from "~/components/axium/preguntas";
-import { Grafico } from "~/components/axium/servicios-seis";
+import { Grafico, SERVICIOS_MENU } from "~/components/axium/servicios-seis";
 import { Portada } from "~/components/axium/trabajo-destacado";
 import { LOGOS_STACK } from "~/data/logos-stack";
+import { ANCLA_SERVICIO } from "~/data/servicios-del-caso";
 import {
   type IdServicio,
   type MedioServicio,
@@ -24,7 +25,7 @@ import {
   rutaServicio,
 } from "~/data/servicios-paginas";
 import { useTranslation } from "~/hooks/useTranslation";
-import { altEn } from "~/lib/alt";
+import { type TextoPorIdioma, altEn, textoEn } from "~/lib/alt";
 import serviciosEn from "~/locales/en/services.json";
 import serviciosPt from "~/locales/pt/services.json";
 
@@ -992,6 +993,74 @@ function Bloques({ bloques }: { bloques: Bloque[] }) {
   );
 }
 
+/**
+ * «También hacemos» (SEO-109, 2026-12-07): tres servicios hermanos, los que siguen a este en el menú (sin
+ * repetir el del puente), con el nombre de su página como texto del enlace. Así ninguna página de servicio
+ * queda huérfana y cada una recibe enlaces de varias hermanas.
+ */
+function TambienHacemos({
+  id,
+  relacionado,
+}: {
+  id: IdServicio;
+  relacionado: IdServicio;
+}) {
+  const { locale } = useTranslation("services");
+  const { t: tc } = useTranslation("common");
+  const orden = SERVICIOS_MENU.map((s) => s.id as IdServicio);
+  const desde = orden.indexOf(id); // IoT no está en el menú: -1, y arranca desde el primero
+  const hermanas = [
+    ...new Set([
+      ...orden.slice(desde + 1),
+      ...orden.slice(0, Math.max(desde, 0)),
+    ]),
+  ]
+    .filter((h) => h !== id && h !== relacionado)
+    .slice(0, 3);
+  return (
+    <section data-nav-theme="light" className="bg-white text-[#060C20]">
+      <div className="container-section">
+        <div className="content-section border-[#060C20]/10 border-t py-16 md:py-20">
+          <h2 className={h2Cls} style={titular}>
+            {textoEn(TAMBIEN, locale)}
+          </h2>
+          <ul className="mt-8 grid gap-4 md:grid-cols-3">
+            {hermanas.map((h) => (
+              <li key={h}>
+                <Link
+                  href={rutaServicio(h)}
+                  className="group flex h-full items-start gap-4 rounded-2xl bg-[#F3F7FB] p-5 transition-colors hover:bg-[#E9F1F9]"
+                >
+                  <span className="grid h-[58px] w-[54px] shrink-0 place-items-center rounded-md bg-white p-1.5">
+                    <Grafico id={h} icono quieto claro />
+                  </span>
+                  <span>
+                    <span
+                      className="block text-[18px] leading-[1.3] tracking-[-0.01em] group-hover:text-[#0068C2]"
+                      style={titular}
+                    >
+                      {textoEn(ANCLA_SERVICIO[h], locale)}
+                    </span>
+                    <span className="mt-1 block text-[14.5px] leading-[1.5] text-[#060C20]/65">
+                      {tc(`navbar.mega.servicios.items.${h}.resumen`)}
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const TAMBIEN: TextoPorIdioma = {
+  es: "También hacemos",
+  en: "We also do",
+  pt: "Também fazemos",
+};
+
 export function PaginaServicio({ id }: { id: IdServicio }) {
   const { t, locale } = useTranslation("services");
   const { t: tl } = useTranslation("landing");
@@ -1119,7 +1188,7 @@ export function PaginaServicio({ id }: { id: IdServicio }) {
                 </Link>
                 <span aria-hidden="true">/</span>
                 <Link
-                  href="/#servicios"
+                  href="/servicios"
                   className="-my-1.5 py-1.5 hover:text-white"
                 >
                   {t(`${C}.servicios`)}
@@ -1449,6 +1518,9 @@ export function PaginaServicio({ id }: { id: IdServicio }) {
           </div>
         </div>
       </section>
+
+      {/* 7bis · También hacemos (SEO-109): tres servicios hermanos con su nombre como texto del enlace */}
+      <TambienHacemos id={id} relacionado={relacionado} />
 
       {/* 8 · Preguntas frecuentes */}
       {existe(`${K}.faqs.0.q`) && (

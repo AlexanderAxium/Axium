@@ -34,6 +34,8 @@ export function GET() {
   const posts = blog.posts as Record<string, { date: string }>;
   const urls: { ruta: string; fecha: string; prioridad: number }[] = [
     { ruta: "/", fecha: REVISION, prioridad: 1 },
+    // SEO-109 (2026-12-07): el índice de servicios
+    { ruta: "/servicios", fecha: REVISION, prioridad: 0.8 },
     ...Object.values(PAGINAS_SERVICIO).map((p) => ({
       ruta: `/servicios/${p.slug}`,
       fecha: REVISION,
