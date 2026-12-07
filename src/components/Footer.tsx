@@ -52,7 +52,7 @@ export function Footer() {
     >
       <div className="container-section py-12">
         <div className="content-section">
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-6">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-5">
             {/* Company Info */}
             <div className="md:col-span-2 space-y-4">
               <div className="flex items-center gap-3 mb-4">
