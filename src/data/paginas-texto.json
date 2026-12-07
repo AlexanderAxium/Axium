@@ -303,16 +303,16 @@
             "portada": "/images/proyects/anjsports/anj-portada-celulares.jpg"
           },
           {
-            "nombre": "Clefast",
-            "texto": "Detergentes para lavandería industrial: 35 productos en once categorías con 205 presentaciones, checkout propio de cuatro pasos y envío cotizado.",
-            "slug": "clefast",
-            "portada": "/images/proyects/clefast/cf-portada-producto.jpg"
-          },
-          {
             "nombre": "Sportt Perú",
             "texto": "149 productos en ocho familias, servicio de pegado con vídeo dentro de la tienda y recojo en mostrador o entrega coordinada.",
             "slug": "sportt",
             "portada": "/images/proyects/sportt/sportt-portada-celular.jpg"
+          },
+          {
+            "nombre": "Clefast",
+            "texto": "Detergentes para lavandería industrial: 35 productos en once categorías con 205 presentaciones, checkout propio de cuatro pasos y envío cotizado.",
+            "slug": "clefast",
+            "portada": "/images/proyects/clefast/cf-portada-producto.jpg"
           },
           {
             "nombre": "Happy Art",
@@ -789,12 +789,6 @@
         "titulo": "Casos",
         "casos": [
           {
-            "nombre": "Academia César Acosta",
-            "texto": "Academia de tenis de Lima con dos sedes. Los grupos, los cupos, los horarios y la tienda salen en vivo en su propia web, conectados al sistema con el que la academia administra sus clases. Hoy aparece en Google por «academia de tenis» en su distrito sin que nadie busque su nombre.",
-            "slug": "cesaracosta",
-            "portada": "/images/proyects/cesaracosta/cesaracosta-portada.jpg"
-          },
-          {
             "nombre": "ANJ Sports",
             "texto": "Tienda a medida de tenis de mesa: 251 productos de cinco marcas, variantes por color y grosor, stock en vivo y el pago dentro de su propia web.",
             "slug": "anjsports",
@@ -805,6 +799,12 @@
             "texto": "Tienda de tenis de mesa con 149 productos en ocho familias de juego, un servicio de pegado con video dentro de la tienda y recojo en mostrador o entrega coordinada.",
             "slug": "sportt",
             "portada": "/images/proyects/sportt/sportt-portada-celular.jpg"
+          },
+          {
+            "nombre": "Academia César Acosta",
+            "texto": "Academia de tenis de Lima con dos sedes. Los grupos, los cupos, los horarios y la tienda salen en vivo en su propia web, conectados al sistema con el que la academia administra sus clases. Hoy aparece en Google por «academia de tenis» en su distrito sin que nadie busque su nombre.",
+            "slug": "cesaracosta",
+            "portada": "/images/proyects/cesaracosta/cesaracosta-portada.jpg"
           }
         ]
       },
@@ -885,10 +885,10 @@
         "titulo": "Casos",
         "casos": [
           {
-            "nombre": "Moviflex",
-            "texto": "Fisioterapia con tres sedes en Lima Norte y cuatro especialidades: la cita se agenda desde su propia página.",
-            "slug": "moviflex",
-            "portada": "/images/proyects/moviflex/moviflex-portada-laptop.jpg"
+            "nombre": "Podologie MTK",
+            "texto": "Consultorio de podología en Alemania: tratamientos, cuidado del pie diabético y la información que el paciente necesita antes de su primera visita.",
+            "slug": "podologiemtk",
+            "portada": "/images/proyects/podologiemtk/podologiemtk-portada.jpg"
           },
           {
             "nombre": "EnrafMedica",
@@ -897,10 +897,10 @@
             "portada": "/images/proyects/enrafmedica/enrafmedica-portada.jpg"
           },
           {
-            "nombre": "Podologie MTK",
-            "texto": "Consultorio de podología en Alemania: tratamientos, cuidado del pie diabético y la información que el paciente necesita antes de su primera visita.",
-            "slug": "podologiemtk",
-            "portada": "/images/proyects/podologiemtk/podologiemtk-portada.jpg"
+            "nombre": "Moviflex",
+            "texto": "Fisioterapia con tres sedes en Lima Norte y cuatro especialidades: la cita se agenda desde su propia página.",
+            "slug": "moviflex",
+            "portada": "/images/proyects/moviflex/moviflex-portada-laptop.jpg"
           }
         ]
       },

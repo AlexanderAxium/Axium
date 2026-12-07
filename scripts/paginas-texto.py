@@ -15,6 +15,7 @@ import re
 ORIGEN = os.path.expanduser("~/Documents/AXIUM-SAC/01-marca/seo/paginas/")
 DESTINO = os.path.join(os.path.dirname(__file__), "..", "src", "data", "paginas-texto.json")
 CASOS = os.path.join(os.path.dirname(__file__), "..", "src", "data", "cases")
+ORDEN = os.path.join(os.path.dirname(__file__), "..", "src", "lib", "case-translations.ts")
 
 ARCHIVOS = [
     "automatizacion-de-procesos",
@@ -68,6 +69,17 @@ def bloques(texto):
                 continue
             out.append({"tipo": "p", "texto": texto_p})
     return out
+
+
+def orden_casos():
+    """CASE_ORDER de case-translations.ts: los casos se muestran siempre en ese orden (prioridad de Alexander)."""
+    t = open(ORDEN).read()
+    bloque = t[t.index("const CASE_ORDER") :]
+    bloque = bloque[: bloque.index("];")]
+    return re.findall(r'"([a-z0-9-]+)"', bloque)
+
+
+CASE_ORDER = orden_casos()
 
 
 def portada(slug):
@@ -131,6 +143,9 @@ def convertir(nombre):
                 {"nombre": m.group(1), "texto": m.group(2), "slug": m.group(3), "portada": portada(m.group(3))}
             )
         if casos:
+            # una lista de casos va en CASE_ORDER; una lista por rubro («Para qué negocios») conserva su orden
+            if titulo == "Casos":
+                casos.sort(key=lambda c: CASE_ORDER.index(c["slug"]) if c["slug"] in CASE_ORDER else 999)
             pagina["secciones"].append({"titulo": titulo, "casos": casos})
         else:
             pagina["secciones"].append({"titulo": titulo, "bloques": bs})
