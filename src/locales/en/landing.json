@@ -131,6 +131,14 @@
         "tiendas": {
           "titulo": "Online stores",
           "texto": "Your store with your brand and your domain: catalog with live stock, online payments, shipping and SUNAT invoices."
+        },
+        "sistemasWeb": {
+          "titulo": "Web systems",
+          "texto": "Intranets, portals and dashboards."
+        },
+        "empresariales": {
+          "titulo": "Business systems",
+          "texto": "ERP, CRM, inventory and invoicing."
         }
       }
     },

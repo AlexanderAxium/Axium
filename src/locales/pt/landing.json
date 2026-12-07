@@ -131,6 +131,14 @@
         "tiendas": {
           "titulo": "Lojas virtuais",
           "texto": "Sua loja com a sua marca e o seu domínio: catálogo com estoque ao vivo, pagamentos online, entregas e notas da SUNAT."
+        },
+        "sistemasWeb": {
+          "titulo": "Sistemas web",
+          "texto": "Intranets, portais e painéis."
+        },
+        "empresariales": {
+          "titulo": "Sistemas empresariais",
+          "texto": "ERP, CRM, estoque e faturamento."
         }
       }
     },

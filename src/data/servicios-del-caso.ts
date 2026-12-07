@@ -13,7 +13,7 @@ import type { TextoPorIdioma } from "~/lib/alt";
  */
 export const SERVICIOS_DEL_CASO = {
   alyer: ["marca"],
-  ambientalpe: ["web", "software"],
+  ambientalpe: ["web", "software", "empresariales"],
   anjsports: ["tiendas"],
   antiruidopvc: ["web"],
   aurore: ["marca", "tiendas"],
@@ -27,10 +27,10 @@ export const SERVICIOS_DEL_CASO = {
   "3bprofactory": ["tiendas"],
   enrafmedica: ["web"],
   favorygracia: ["web"],
-  "feedback-management": ["software"],
+  "feedback-management": ["software", "sistemasWeb"],
   fenalsa: ["web"],
-  feniz: ["software", "ia"],
-  fintrace: ["software"],
+  feniz: ["software", "sistemasWeb", "ia"],
+  fintrace: ["software", "empresariales"],
   firstautomation: ["web"],
   ghiperu: ["web"],
   happyart: ["tiendas", "marca"],
@@ -47,7 +47,7 @@ export const SERVICIOS_DEL_CASO = {
   qintitec: ["web"],
   redesvip: ["web"],
   rematch: ["software", "web", "apps"],
-  siclo: ["software"],
+  siclo: ["software", "empresariales"],
   sportt: ["tiendas"],
   toliveagain: ["web"],
   transportesrumi: ["web", "marca"],
@@ -97,6 +97,16 @@ export const ANCLA_SERVICIO: Record<IdServicio, TextoPorIdioma> = {
     es: "Cloud, seguridad y soporte técnico",
     en: "Cloud, security and technical support",
     pt: "Cloud, segurança e suporte técnico",
+  },
+  sistemasWeb: {
+    es: "Desarrollo de sistemas web",
+    en: "Web systems development",
+    pt: "Desenvolvimento de sistemas web",
+  },
+  empresariales: {
+    es: "Sistemas empresariales a medida",
+    en: "Custom business systems",
+    pt: "Sistemas empresariais sob medida",
   },
   marca: {
     es: "Branding y marketing digital",

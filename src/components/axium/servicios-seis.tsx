@@ -412,6 +412,9 @@ const ESCENAS: Record<string, Pieza[]> = {
 };
 // SEO-87 (2026-11-30): las tiendas usan el dibujo de Webs hasta tener el suyo
 ESCENAS.tiendas = ESCENAS.web ?? [];
+// SEO-102/103 (2026-12-07): sistemas web y empresariales usan el dibujo de software hasta tener el suyo
+ESCENAS.sistemasWeb = ESCENAS.software ?? [];
+ESCENAS.empresariales = ESCENAS.software ?? [];
 
 const DESFASE = 270; // ms entre el arranque de un gráfico y el siguiente (380 hasta 2026-11-17: «acelera un poco»)
 
@@ -671,9 +674,20 @@ export function Grafico({
   );
 }
 
-/** El menú y el pie: los seis del inicio más Tiendas virtuales, al lado de Webs (SEO-87, 2026-11-30) */
+/** El menú y el pie: los seis del inicio más Tiendas virtuales, al lado de Webs (SEO-87, 2026-11-30), y Sistemas web
+ * y Sistemas empresariales junto a Software (SEO-102/103, 2026-12-07) */
 export const SERVICIOS_MENU = (
-  ["web", "tiendas", "apps", "software", "ia", "cloud", "marca"] as const
+  [
+    "web",
+    "tiendas",
+    "apps",
+    "software",
+    "sistemasWeb",
+    "empresariales",
+    "ia",
+    "cloud",
+    "marca",
+  ] as const
 ).map((id) => ({ id, href: rutaServicio(id) }));
 
 export const SERVICIOS =

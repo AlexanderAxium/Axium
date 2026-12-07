@@ -40,6 +40,14 @@
             "titulo": "Software a medida",
             "resumen": "Sistemas internos, ERP, CRM, integraciones e IoT."
           },
+          "sistemasWeb": {
+            "titulo": "Sistemas web",
+            "resumen": "Intranets, portales y paneles."
+          },
+          "empresariales": {
+            "titulo": "Sistemas empresariales",
+            "resumen": "ERP, CRM, inventario y facturación."
+          },
           "ia": {
             "titulo": "IA y datos",
             "resumen": "Agentes, automatizaciones, tableros y reportes."

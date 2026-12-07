@@ -889,11 +889,13 @@
             "items": [
               {
                 "titulo": "ERP a medida",
-                "texto": "Ventas, compras, inventario y finanzas en una sola base, con los pasos y aprobaciones de tu empresa."
+                "texto": "Ventas, compras, inventario y finanzas en una sola base, con los pasos y aprobaciones de tu empresa.",
+                "enlace": "/servicios/sistemas-empresariales"
               },
               {
                 "titulo": "CRM para tu equipo comercial",
-                "texto": "Clientes, oportunidades, cotizaciones y seguimiento, con los estados que usa tu equipo de ventas."
+                "texto": "Clientes, oportunidades, cotizaciones y seguimiento, con los estados que usa tu equipo de ventas.",
+                "enlace": "/servicios/sistemas-empresariales"
               },
               {
                 "titulo": "Inventario y almacén",
@@ -913,7 +915,8 @@
               },
               {
                 "titulo": "Intranets y portales",
-                "texto": "Sistemas web para tus clientes, proveedores o personal, con usuarios, roles y permisos."
+                "texto": "Sistemas web para tus clientes, proveedores o personal, con usuarios, roles y permisos.",
+                "enlace": "/servicios/sistemas-web"
               },
               {
                 "titulo": "Paneles y reportes",
@@ -1842,6 +1845,612 @@
         "proceso": "Cómo empieza un proyecto IoT",
         "stack": "Protocolos y plataforma",
         "mas": ""
+      }
+    },
+    "sistemasWeb": {
+      "nombre": "Sistemas web",
+      "titulo": "Desarrollo de sistemas web",
+      "subtitulo": "Tu empresa, en un sistema que se abre desde el navegador.",
+      "bajada": "Intranets, portales para clientes y proveedores, paneles de gestión y plataformas con usuarios y roles, para empresas en Lima y todo el Perú. Sin instalar nada: entra cada persona con su cuenta, desde la oficina o desde el celular.",
+      "hacemos": [
+        {
+          "titulo": "Intranets para empresas",
+          "texto": "Un solo lugar para los procesos internos: solicitudes, aprobaciones, documentos y el día a día de cada área, con permisos por persona."
+        },
+        {
+          "titulo": "Portales de clientes",
+          "texto": "Tus clientes entran con su cuenta a ver su estado, sus pedidos o sus documentos, sin escribirte para preguntar.",
+          "ejemplo": {
+            "texto": "En Feniz: el área del trader, con sus cuentas y sus operaciones.",
+            "slug": "feniz"
+          }
+        },
+        {
+          "titulo": "Paneles de gestión",
+          "texto": "El panel de administración donde tu equipo registra, revisa y corrige, con filtros y búsquedas que responden al momento.",
+          "ejemplo": {
+            "texto": "En Siclo: el registro de clases por semana y disciplina.",
+            "slug": "siclo"
+          }
+        },
+        {
+          "titulo": "Usuarios, roles y permisos",
+          "texto": "Cada persona ve y hace solo lo que le corresponde, y queda registrado quién cambió qué."
+        },
+        {
+          "titulo": "Tableros e indicadores",
+          "texto": "Los números de la operación calculados desde el propio sistema: por sede, por persona o por periodo.",
+          "ejemplo": {
+            "texto": "En Feedback Management: calificaciones, NPS y ranking por sucursal.",
+            "slug": "feedback-management"
+          }
+        },
+        {
+          "titulo": "Plataformas de varias empresas",
+          "texto": "Un mismo sistema web para varias empresas o sedes, con los datos de cada una separados.",
+          "ejemplo": {
+            "texto": "En Fintrace: una plataforma multiempresa con permisos por recurso.",
+            "slug": "fintrace"
+          }
+        }
+      ],
+      "pasos": [
+        {
+          "titulo": "Arquitectura",
+          "texto": "Elegimos el stack, diseñamos la arquitectura y armamos el plan de entregas.",
+          "entrega": "la arquitectura y el plan de entregas"
+        },
+        {
+          "titulo": "Desarrollo por sprints",
+          "texto": "Cada dos semanas entregamos algo que puedes probar, en tu repositorio desde el primer día.",
+          "entrega": "una versión para probar cada dos semanas"
+        },
+        {
+          "titulo": "Pruebas",
+          "texto": "Pruebas automatizadas y revisión manual antes de cada versión.",
+          "entrega": "las pruebas automáticas en tu repositorio"
+        },
+        {
+          "titulo": "Despliegue y soporte",
+          "texto": "Publicación automatizada, monitoreo y mejoras después del lanzamiento.",
+          "entrega": "el sistema en producción, con monitoreo"
+        }
+      ],
+      "casos": [
+        {
+          "categoria": "Sistema de gestión",
+          "titulo": "Clientes, proveedores, equipos, cotizaciones y órdenes en un solo sistema web para una empresa de monitoreo ambiental",
+          "metricas": [],
+          "incluyo": [
+            "Panel de gestión",
+            "Módulo de clientes y proveedores",
+            "Cotizaciones y órdenes",
+            "Web institucional"
+          ]
+        },
+        {
+          "categoria": "Plataforma multisede",
+          "titulo": "Sugerencias, calificaciones y desempeño por sucursal e instructor en un sistema web con roles",
+          "metricas": [],
+          "incluyo": [
+            "Roles de gerente y supervisor",
+            "Sugerencias por estado y prioridad",
+            "NPS y calificaciones",
+            "Ranking de sucursales"
+          ]
+        }
+      ],
+      "puente": {
+        "titulo": "¿Lo que necesitas es el corazón de la empresa?",
+        "texto": "Ventas, inventario, compras y facturación en un sistema empresarial a medida: ERP y CRM hechos alrededor de cómo trabajas."
+      },
+      "faqs": [
+        {
+          "q": "¿Qué es un sistema web?",
+          "a": "Es un programa que se usa desde el navegador, sin instalar nada: tu equipo entra con su usuario desde cualquier computadora o celular, y los datos viven en un servidor seguro y no en una sola máquina."
+        },
+        {
+          "q": "¿En qué se diferencia de una página web?",
+          "a": "Una página web informa y presenta a tu empresa al público. Un sistema web es una herramienta de trabajo: tiene usuarios, permisos, datos que se registran y procesos que se cumplen dentro de él."
+        },
+        {
+          "q": "¿Funciona en el celular?",
+          "a": "Sí. Lo diseñamos para que funcione en la pantalla del celular igual que en la de la computadora. Si tu equipo necesita trabajar sin señal o usar la cámara, evaluamos una app."
+        },
+        {
+          "q": "¿Dónde se aloja el sistema?",
+          "a": "En un servidor en la nube que configuramos y monitoreamos, con respaldos diarios que se prueban. Si prefieres tu propia infraestructura, lo desplegamos ahí."
+        },
+        {
+          "q": "¿Cuánto demora y cuánto cuesta?",
+          "a": "Depende de cuántos módulos, tipos de usuario e integraciones tenga. Tras la etapa de arquitectura te entregamos el alcance y un plan con fechas, y desde ahí una versión para probar cada dos semanas."
+        },
+        {
+          "q": "¿De quién es el código?",
+          "a": "Tuyo desde el primer día: trabajamos en tu repositorio, con el historial completo."
+        }
+      ],
+      "detalle": {
+        "titulo": "Feniz: el área del trader y el panel de administración, en un mismo sistema web.",
+        "flujo": [
+          {
+            "titulo": "El trader",
+            "items": [
+              "Se registra y entra con su cuenta",
+              "Ve sus cuentas y sus reglas"
+            ]
+          },
+          {
+            "titulo": "Feniz",
+            "items": [
+              "Roles y permisos granulares",
+              "Cobros con Paddle y Mercado Pago"
+            ]
+          },
+          {
+            "titulo": "El equipo",
+            "items": [
+              "Panel de administración",
+              "Operaciones que llegan cada 5 s desde MetaTrader 5"
+            ]
+          }
+        ],
+        "reto": "Una plataforma para traders de cuentas de fondeo necesitaba dos caras del mismo sistema: lo que ve cada trader con su cuenta y lo que administra el equipo, con los datos de las operaciones llegando en tiempo real.",
+        "hicimos": "Construimos la plataforma completa sobre Next.js, tRPC y Prisma: autenticación y correo transaccional, el área del trader, el panel de administración con roles y permisos granulares, y el puente con MetaTrader 5 que envía las operaciones cada cinco segundos.",
+        "incluyo": [
+          "Producto SaaS a medida",
+          "Autenticación y correo transaccional",
+          "Área del trader y panel de administración",
+          "Roles y permisos",
+          "Integración con MetaTrader 5",
+          "Cobros con Paddle y Mercado Pago"
+        ]
+      },
+      "stack": {
+        "capas": [
+          {
+            "nombre": "Interfaz",
+            "items": [
+              {
+                "slug": "nextdotjs",
+                "nombre": "Next.js"
+              },
+              {
+                "slug": "react",
+                "nombre": "React"
+              },
+              {
+                "slug": "typescript",
+                "nombre": "TypeScript"
+              },
+              {
+                "slug": "tailwindcss",
+                "nombre": "Tailwind CSS"
+              }
+            ]
+          },
+          {
+            "nombre": "Servidor y APIs",
+            "items": [
+              {
+                "slug": "nodedotjs",
+                "nombre": "Node.js"
+              },
+              {
+                "slug": "nestjs",
+                "nombre": "NestJS"
+              },
+              {
+                "slug": "trpc",
+                "nombre": "tRPC"
+              },
+              {
+                "nombre": "REST y webhooks"
+              }
+            ]
+          },
+          {
+            "nombre": "Datos",
+            "items": [
+              {
+                "slug": "postgresql",
+                "nombre": "PostgreSQL"
+              },
+              {
+                "slug": "prisma",
+                "nombre": "Prisma"
+              },
+              {
+                "slug": "redis",
+                "nombre": "Redis"
+              }
+            ]
+          },
+          {
+            "nombre": "Integraciones",
+            "items": [
+              {
+                "nombre": "SUNAT (UBL 2.1)"
+              },
+              {
+                "nombre": "Concar"
+              },
+              {
+                "nombre": "MetaTrader 5"
+              }
+            ]
+          },
+          {
+            "nombre": "Entrega",
+            "items": [
+              {
+                "slug": "github",
+                "nombre": "GitHub"
+              },
+              {
+                "slug": "docker",
+                "nombre": "Docker"
+              }
+            ]
+          }
+        ],
+        "tambien": "El código vive en tu repositorio desde el primer día."
+      },
+      "secciones": {
+        "hacemos": "Qué sistemas web hacemos",
+        "proceso": "Cómo trabajamos",
+        "stack": "Con qué lo construimos",
+        "mas": "Más sistemas web"
+      },
+      "bloques": {
+        "proyecto": [
+          {
+            "titulo": "Una intranet y un portal para tu empresa",
+            "parrafos": [
+              "La mayoría de empresas no necesita un sistema enorme, sino dejar de repartir su trabajo entre correos, chats y hojas de cálculo. Una intranet ordena lo de adentro: quién pidió qué, quién lo aprobó y dónde está el documento. Un portal ordena lo de afuera: tus clientes o proveedores entran con su cuenta y encuentran solos lo que hoy te preguntan por teléfono.",
+              "Ambos se construyen sobre la misma base, así que pueden empezar por uno y sumar el otro después sin rehacer nada."
+            ],
+            "items": [
+              {
+                "titulo": "Para tu equipo",
+                "texto": "Solicitudes, aprobaciones, tareas y documentos por área, con el historial de cada cambio."
+              },
+              {
+                "titulo": "Para tus clientes",
+                "texto": "Estado de pedidos, cotizaciones, comprobantes y mensajes, con su propio usuario."
+              },
+              {
+                "titulo": "Para tus proveedores",
+                "texto": "Órdenes de compra, entregas y documentos, sin cadenas de correos."
+              }
+            ]
+          }
+        ],
+        "proceso": [
+          {
+            "titulo": "Sistema web, software a medida o sistema empresarial",
+            "parrafos": [
+              "Las tres cosas se cruzan, y conviene saber por dónde entrar. Esta página trata de los sistemas que se usan desde el navegador y que ordenan cómo trabaja la gente: intranets, portales y paneles."
+            ],
+            "items": [
+              {
+                "titulo": "Desarrollo de software a medida",
+                "texto": "La visión completa: integraciones, modernización de sistemas antiguos y cualquier desarrollo que no encaja en un producto.",
+                "enlace": "/servicios/desarrollo-de-software-a-medida"
+              },
+              {
+                "titulo": "Sistemas empresariales",
+                "texto": "Cuando lo que necesitas es el núcleo del negocio: ERP, CRM, inventario y facturación SUNAT.",
+                "enlace": "/servicios/sistemas-empresariales"
+              },
+              {
+                "titulo": "Aplicaciones móviles",
+                "texto": "Cuando el equipo en campo necesita una app instalada en el celular, conectada al mismo sistema.",
+                "enlace": "/servicios/desarrollo-de-aplicaciones-moviles"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "empresariales": {
+      "nombre": "Sistemas empresariales",
+      "titulo": "Sistemas empresariales a medida",
+      "subtitulo": "ERP y CRM hechos alrededor de cómo trabajas.",
+      "bajada": "Ventas, inventario, compras, facturación SUNAT, clientes y reportes en un solo sistema para tu empresa en Perú. Por etapas, empezando por el proceso que hoy más te cuesta, y con el código a tu nombre.",
+      "hacemos": [
+        {
+          "titulo": "Ventas y cotizaciones",
+          "texto": "Del pedido a la cotización y a la orden, con el precio, el descuento y el estado de cada una."
+        },
+        {
+          "titulo": "Inventario y almacén",
+          "texto": "Stock por almacén, entradas, salidas y equipos con su calibración, con alertas antes de quedarte sin producto."
+        },
+        {
+          "titulo": "Compras y proveedores",
+          "texto": "Órdenes de compra, recepción y cuentas por pagar ligadas al inventario."
+        },
+        {
+          "titulo": "Facturación electrónica SUNAT",
+          "texto": "Comprobantes que se leen tal como se emiten, con su IGV y su detracción, y que llegan a la contabilidad.",
+          "ejemplo": {
+            "texto": "En Fintrace: del XML de SUNAT al asiento para Concar.",
+            "slug": "fintrace"
+          }
+        },
+        {
+          "titulo": "CRM para empresas",
+          "texto": "Clientes, contactos, oportunidades y seguimiento comercial, con los estados que usa tu equipo de ventas."
+        },
+        {
+          "titulo": "Reportes y pagos",
+          "texto": "Cierres, comisiones y pagos calculados por el sistema con tus reglas, no armados a mano.",
+          "ejemplo": {
+            "texto": "En Siclo: el pago de cada instructor con bonos y penalizaciones.",
+            "slug": "siclo"
+          }
+        }
+      ],
+      "pasos": [
+        {
+          "titulo": "Diagnóstico",
+          "texto": "Recorremos tus procesos y elegimos el módulo que más horas te quita para empezar por ahí.",
+          "entrega": "el mapa de procesos y el primer módulo"
+        },
+        {
+          "titulo": "Primer módulo",
+          "texto": "Lo desarrollamos por sprints de dos semanas y lo pones a trabajar con datos reales.",
+          "entrega": "un módulo en uso"
+        },
+        {
+          "titulo": "Migración de datos",
+          "texto": "Traemos lo que hoy vive en Excel o en el sistema anterior, limpio y verificado.",
+          "entrega": "tus datos en el sistema nuevo"
+        },
+        {
+          "titulo": "Siguiente módulo",
+          "texto": "Con el primero funcionando, sumamos el siguiente sobre la misma base.",
+          "entrega": "el sistema creciendo por etapas"
+        }
+      ],
+      "casos": [
+        {
+          "categoria": "Sistema de gestión",
+          "titulo": "Clientes, proveedores, inventario y calibración de equipos, cotizaciones y órdenes para una empresa de monitoreo ambiental",
+          "metricas": [],
+          "incluyo": [
+            "Clientes y proveedores",
+            "Inventario y calibración",
+            "Cotizaciones y órdenes",
+            "Panel de gestión"
+          ]
+        },
+        {
+          "categoria": "Contabilidad y cobranzas",
+          "titulo": "Del comprobante de SUNAT al asiento contable para Concar, con detracciones y conciliación bancaria",
+          "metricas": [],
+          "incluyo": [
+            "Lectura del UBL 2.1 de SUNAT",
+            "Detracciones y cobranza",
+            "Conciliación bancaria",
+            "Exportación a Concar"
+          ]
+        }
+      ],
+      "puente": {
+        "titulo": "¿Lo que buscas es una intranet o un portal?",
+        "texto": "Sistemas web para tu equipo, tus clientes y tus proveedores, con usuarios, roles y permisos."
+      },
+      "faqs": [
+        {
+          "q": "¿Qué es un sistema empresarial?",
+          "a": "Es el sistema donde una empresa registra su operación diaria: ventas, inventario, compras, facturación, clientes y reportes. Un ERP une esas áreas en una sola base; un CRM se enfoca en clientes y ventas."
+        },
+        {
+          "q": "¿Por qué un ERP a medida y no SAP u Odoo?",
+          "a": "Si tu proceso es estándar, un ERP de mercado suele ser la mejor opción y te lo decimos. Un ERP a medida conviene cuando tu forma de trabajar es lo que te diferencia, cuando pagas módulos que no usas o cuando sigues necesitando un Excel paralelo."
+        },
+        {
+          "q": "¿Se puede implementar por partes?",
+          "a": "Sí, y es lo que recomendamos: empezamos por el módulo que más horas te quita, lo ponemos en uso y sumamos los demás sobre la misma base."
+        },
+        {
+          "q": "¿Se conecta con SUNAT y con mi contabilidad?",
+          "a": "Sí. Ya trabajamos con el comprobante electrónico UBL 2.1 de SUNAT y con la exportación de asientos a Concar, y nos conectamos por API con los sistemas que ya usas."
+        },
+        {
+          "q": "¿Qué pasa con mis datos en Excel?",
+          "a": "Los migramos. Importamos desde Excel con validación, para que lo que entra al sistema nuevo esté limpio, y te mostramos qué filas hubo que corregir."
+        },
+        {
+          "q": "¿Cuánto cuesta un sistema empresarial?",
+          "a": "Depende de cuántos módulos, integraciones y usuarios tenga, y de cuántos datos haya que migrar. Lo cotizamos por etapas, con el alcance por escrito."
+        }
+      ],
+      "detalle": {
+        "titulo": "Siclo: el pago de cada instructor, calculado por el sistema y no en Excel.",
+        "flujo": [
+          {
+            "titulo": "Lo que entra",
+            "items": [
+              "Clases por semana y disciplina",
+              "Importación masiva desde Excel"
+            ]
+          },
+          {
+            "titulo": "El sistema",
+            "items": [
+              "Ocupación, covers y categorías",
+              "Bonos, penalizaciones y puntos"
+            ]
+          },
+          {
+            "titulo": "Lo que sale",
+            "items": [
+              "El pago de cada instructor",
+              "Documentación centralizada"
+            ]
+          }
+        ],
+        "reto": "La gestión de instructores, el registro de clases por disciplina y el cálculo de pagos según ocupación y categoría vivían en hojas de cálculo separadas. Cada cierre dependía de cruzarlas a mano.",
+        "hicimos": "Un sistema en Next.js y TypeScript que centraliza a los instructores con sus disciplinas y categorías, registra las clases con su ocupación y sus covers, importa desde Excel con validación y calcula los pagos con bonos, penalizaciones y periodos configurables.",
+        "incluyo": [
+          "Gestión de instructores",
+          "Registro de clases",
+          "Importación masiva desde Excel",
+          "Cálculo automático de pagos",
+          "Bonos y penalizaciones",
+          "Configuración de periodos y tarifas"
+        ]
+      },
+      "stack": {
+        "capas": [
+          {
+            "nombre": "Interfaz",
+            "items": [
+              {
+                "slug": "nextdotjs",
+                "nombre": "Next.js"
+              },
+              {
+                "slug": "react",
+                "nombre": "React"
+              },
+              {
+                "slug": "typescript",
+                "nombre": "TypeScript"
+              },
+              {
+                "slug": "tailwindcss",
+                "nombre": "Tailwind CSS"
+              }
+            ]
+          },
+          {
+            "nombre": "Servidor y APIs",
+            "items": [
+              {
+                "slug": "nodedotjs",
+                "nombre": "Node.js"
+              },
+              {
+                "slug": "nestjs",
+                "nombre": "NestJS"
+              },
+              {
+                "slug": "trpc",
+                "nombre": "tRPC"
+              },
+              {
+                "nombre": "REST y webhooks"
+              }
+            ]
+          },
+          {
+            "nombre": "Datos",
+            "items": [
+              {
+                "slug": "postgresql",
+                "nombre": "PostgreSQL"
+              },
+              {
+                "slug": "prisma",
+                "nombre": "Prisma"
+              },
+              {
+                "slug": "redis",
+                "nombre": "Redis"
+              }
+            ]
+          },
+          {
+            "nombre": "Integraciones",
+            "items": [
+              {
+                "nombre": "SUNAT (UBL 2.1)"
+              },
+              {
+                "nombre": "Concar"
+              },
+              {
+                "nombre": "MetaTrader 5"
+              }
+            ]
+          },
+          {
+            "nombre": "Entrega",
+            "items": [
+              {
+                "slug": "github",
+                "nombre": "GitHub"
+              },
+              {
+                "slug": "docker",
+                "nombre": "Docker"
+              }
+            ]
+          }
+        ],
+        "tambien": "El código vive en tu repositorio desde el primer día."
+      },
+      "secciones": {
+        "hacemos": "Módulos de un sistema empresarial",
+        "proceso": "Cómo se implementa por etapas",
+        "stack": "Con qué lo construimos",
+        "mas": "Más sistemas empresariales"
+      },
+      "bloques": {
+        "hacemos": [
+          {
+            "titulo": "Qué es un sistema empresarial y cuándo conviene uno propio",
+            "parrafos": [
+              "Un sistema empresarial es donde vive la operación: lo que se vende, lo que entra y sale del almacén, lo que se compra, lo que se factura y lo que se cobra. Cuando cada una de esas cosas está en un archivo distinto, el cierre de mes se vuelve una búsqueda de diferencias.",
+              "Conviene uno propio cuando ya probaste un programa de caja y tu equipo sigue trabajando por fuera de él, cuando las reglas de tu negocio (precios, comisiones, aprobaciones) no caben en sus pantallas, o cuando necesitas que hable con sistemas que el programa no conoce."
+            ]
+          },
+          {
+            "titulo": "ERP a medida frente a SAP u Odoo: cuándo cada uno",
+            "parrafos": [
+              "No siempre conviene construir. Esta es la comparación honesta que hacemos antes de cotizar."
+            ],
+            "items": [
+              {
+                "titulo": "SAP",
+                "texto": "Pensado para empresas grandes con procesos estándar y presupuesto para implementarlo y mantenerlo. Muy completo, y por eso pesado para una mediana empresa."
+              },
+              {
+                "titulo": "Odoo y similares",
+                "texto": "Un buen punto de partida si tu proceso encaja en sus módulos. Cuando hay que adaptarlo mucho, cada cambio depende de módulos de terceros y de cada actualización."
+              },
+              {
+                "titulo": "ERP a medida",
+                "texto": "Conviene cuando el proceso es lo que te diferencia. Se construye por etapas, solo con lo que usas, y el código es tuyo."
+              }
+            ]
+          }
+        ],
+        "proceso": [
+          {
+            "titulo": "CRM para empresas: clientes y ventas en el mismo sistema",
+            "parrafos": [
+              "Un CRM separado del resto termina con los vendedores llevando su propia lista. Cuando el CRM es un módulo del sistema empresarial, la cotización sale con el precio y el stock reales, el pedido pasa a almacén sin copiarlo y el seguimiento de cada cliente queda a la vista de quien lo necesita.",
+              "Si buscas algo más acotado, como una intranet o un portal para clientes, mira nuestros sistemas web; si el proyecto mezcla integraciones o modernizar un sistema antiguo, empieza por desarrollo de software a medida."
+            ],
+            "items": [
+              {
+                "titulo": "Sistemas web",
+                "texto": "Intranets, portales y paneles para tu equipo, tus clientes y tus proveedores.",
+                "enlace": "/servicios/sistemas-web"
+              },
+              {
+                "titulo": "Desarrollo de software a medida",
+                "texto": "Integraciones, modernización y cualquier desarrollo que no encaja en un producto.",
+                "enlace": "/servicios/desarrollo-de-software-a-medida"
+              }
+            ]
+          }
+        ]
       }
     }
   },

@@ -131,6 +131,14 @@
         "tiendas": {
           "titulo": "Tiendas virtuales",
           "texto": "Tu tienda con tu marca y tu dominio: catálogo con stock en vivo, pagos en línea, envíos y boletas SUNAT."
+        },
+        "sistemasWeb": {
+          "titulo": "Sistemas web",
+          "texto": "Intranets, portales y paneles."
+        },
+        "empresariales": {
+          "titulo": "Sistemas empresariales",
+          "texto": "ERP, CRM, inventario y facturación."
         }
       }
     },

@@ -40,6 +40,14 @@
             "titulo": "Custom software",
             "resumen": "Internal systems, ERP, CRM, integrations and IoT."
           },
+          "sistemasWeb": {
+            "titulo": "Web systems",
+            "resumen": "Intranets, portals and dashboards."
+          },
+          "empresariales": {
+            "titulo": "Business systems",
+            "resumen": "ERP, CRM, inventory and invoicing."
+          },
           "ia": {
             "titulo": "AI and data",
             "resumen": "Agents, automations, dashboards and reports."

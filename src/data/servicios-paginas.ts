@@ -22,7 +22,9 @@ export type IdServicio =
   | "ia"
   | "cloud"
   | "marca"
-  | "iot";
+  | "iot"
+  | "sistemasWeb"
+  | "empresariales";
 
 export type CasoServicio = {
   slug: string;
@@ -592,6 +594,96 @@ export const PAGINAS_SERVICIO: Record<IdServicio, PaginaServicioDatos> = {
       titulo: "Branding y marketing digital en Lima | Axium",
       descripcion:
         "Identidad visual y manual de marca por proyecto, y marketing digital mensual: redes, publicidad en Meta y Google y SEO, medidos con los datos de tu web.",
+    },
+  },
+  // SEO-102 (2026-12-07): sistemas que se usan desde el navegador (intranets, portales, paneles); no compite con
+  // software a medida, que es la visión completa. Feniz en detalle; los casos, en el orden del portafolio
+  sistemasWeb: {
+    slug: "sistemas-web",
+    relacionado: "empresariales",
+    medios: [
+      {
+        src: "/images/proyects/feedback-management/feedback-management-desc.jpg",
+      },
+      { src: "/images/proyects/feniz/fz-heroe-trader.jpg" },
+      { src: "/images/proyects/siclo/siclo-hero.jpg" },
+      { src: "/images/proyects/feniz/fz-portada-panel.jpg" },
+      {
+        src: "/images/proyects/feedback-management/feedback-management-hero.jpg",
+      },
+      { src: "/images/proyects/fintrace/ft-cxc.jpg", encuadre: "left center" },
+    ],
+    detalle: {
+      caso: "feniz",
+      cliente: "Feniz",
+      tipo: "flujo",
+      foto: { src: "/images/proyects/feniz/fz-portada-panel.jpg" },
+    },
+    casos: [
+      {
+        slug: "ambientalpe",
+        cliente: "AmbientalPE",
+        portada: "/images/proyects/ambientalpe/ambientalpe-portada-celular.jpg",
+      },
+      {
+        slug: "feedback-management",
+        cliente: "Feedback Management",
+        portada:
+          "/images/proyects/feedback-management/feedback-management-hero.jpg",
+      },
+    ],
+    meta: {
+      titulo: "Desarrollo de sistemas web en Perú | Axium",
+      descripcion:
+        "Desarrollo de sistemas web para empresas en Perú: intranets, portales de clientes y proveedores, paneles de gestión y plataformas con usuarios y roles.",
+    },
+  },
+  // SEO-103 (2026-12-07): ERP, CRM e inventario a medida. Siclo en detalle (Fintrace ya lo está en software a
+  // medida y repetirlo haría las dos páginas casi iguales); AmbientalPE y Fintrace de casos
+  empresariales: {
+    slug: "sistemas-empresariales",
+    relacionado: "sistemasWeb",
+    medios: [
+      { src: "/images/proyects/ambientalpe/ambientalpe-hero.png" },
+      {
+        src: "/images/proyects/feedback-management/feedback-management-desc.jpg",
+      },
+      {
+        src: "/images/proyects/fintrace/ft-extracto.jpg",
+        encuadre: "center 35%",
+      },
+      {
+        src: "/images/proyects/fintrace/ft-detraccion.jpg",
+        encuadre: "center 35%",
+      },
+      {
+        src: "/images/proyects/fintrace/ft-cobranza.jpg",
+        encuadre: "left center",
+      },
+      { src: "/images/proyects/siclo/siclo-hero.jpg" },
+    ],
+    detalle: {
+      caso: "siclo",
+      cliente: "Siclo",
+      tipo: "flujo",
+      foto: { src: "/images/proyects/siclo/siclo-hero.jpg" },
+    },
+    casos: [
+      {
+        slug: "ambientalpe",
+        cliente: "AmbientalPE",
+        portada: "/images/proyects/ambientalpe/ambientalpe-portada-celular.jpg",
+      },
+      {
+        slug: "fintrace",
+        cliente: "Fintrace",
+        portada: "/images/proyects/fintrace/ft-portada.jpg",
+      },
+    ],
+    meta: {
+      titulo: "Sistemas empresariales a medida: ERP y CRM | Axium",
+      descripcion:
+        "Sistemas empresariales a medida para empresas en Perú: ERP, CRM, inventario, compras y facturación SUNAT, implementados por etapas y con el código a tu nombre.",
     },
   },
 };
