@@ -1,5 +1,6 @@
 "use client";
 
+import { Correo } from "@/components/axium/correo";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -535,12 +536,10 @@ export default function ComplaintsPage() {
                 <p className="text-label font-semibold text-gray-700 mb-1">
                   Correo electrónico
                 </p>
-                <a
-                  href={`mailto:${CORREO_RECLAMOS}`}
+                <Correo
+                  usuario="reclamos"
                   className="text-body text-secondary hover:underline"
-                >
-                  {CORREO_RECLAMOS}
-                </a>
+                />
               </div>
               <div>
                 <p className="text-label font-semibold text-gray-700 mb-1">

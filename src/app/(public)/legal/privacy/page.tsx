@@ -1,3 +1,4 @@
+import { Correo } from "@/components/axium/correo";
 import { EMPRESA } from "@/data/empresa";
 import { metaPagina } from "@/lib/seo";
 
@@ -144,12 +145,10 @@ export default function PrivacyPage() {
             </ul>
             <p className="text-body text-gray-500">
               Para ejercer cualquiera de estos derechos, escríbanos a{" "}
-              <a
-                href="mailto:contacto@axium.com.pe"
+              <Correo
+                usuario="contacto"
                 className="text-secondary hover:underline"
-              >
-                contacto@axium.com.pe
-              </a>
+              />
               .
             </p>
           </section>
@@ -258,12 +257,10 @@ export default function PrivacyPage() {
               </a>
               . Si borra un sitio, borramos también sus datos de Search Console;
               para borrar su cuenta y todos sus datos, escríbanos a{" "}
-              <a
-                href="mailto:contacto@axium.com.pe"
+              <Correo
+                usuario="contacto"
                 className="text-secondary hover:underline"
-              >
-                contacto@axium.com.pe
-              </a>
+              />
               .
             </p>
             <p className="text-body text-gray-500">
@@ -299,8 +296,8 @@ export default function PrivacyPage() {
               y un CRM, a través de la Plataforma de WhatsApp Business de Meta.
               Cuando usted le escribe por WhatsApp a una de esas empresas, la
               empresa es la responsable de sus datos y Axium los trata por
-              encargo suyo, solo para darle ese servicio. De esas
-              conversaciones recibimos:
+              encargo suyo, solo para darle ese servicio. De esas conversaciones
+              recibimos:
             </p>
             <ul className="space-y-2 text-body text-gray-500 list-disc list-inside mb-3">
               <li>
@@ -348,12 +345,10 @@ export default function PrivacyPage() {
                 Cómo pedir que borremos sus datos:
               </span>{" "}
               escríbanos a{" "}
-              <a
-                href="mailto:contacto@axium.com.pe"
+              <Correo
+                usuario="contacto"
                 className="text-secondary hover:underline"
-              >
-                contacto@axium.com.pe
-              </a>{" "}
+              />{" "}
               con el número de WhatsApp desde el que escribió y el nombre de la
               empresa con la que conversó, o pídaselo directamente a esa
               empresa. Borramos sus mensajes y sus datos en un plazo máximo de
@@ -382,12 +377,10 @@ export default function PrivacyPage() {
             <div className="space-y-2 text-body text-gray-500">
               <p>
                 Email:{" "}
-                <a
-                  href="mailto:contacto@axium.com.pe"
+                <Correo
+                  usuario="contacto"
                   className="text-secondary hover:underline"
-                >
-                  contacto@axium.com.pe
-                </a>
+                />
               </p>
               <p>
                 Teléfono:{" "}

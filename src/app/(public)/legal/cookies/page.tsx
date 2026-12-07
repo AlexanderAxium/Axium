@@ -1,4 +1,5 @@
 import { BotonPreferenciasCookies } from "@/components/axium/consentimiento-cookies";
+import { Correo } from "@/components/axium/correo";
 import { metaPagina } from "@/lib/seo";
 
 export const metadata = metaPagina({
@@ -228,12 +229,10 @@ export default function CookiesPage() {
             <div className="space-y-2 text-body text-gray-500">
               <p>
                 Email:{" "}
-                <a
-                  href="mailto:contacto@axium.com.pe"
+                <Correo
+                  usuario="contacto"
                   className="text-secondary hover:underline"
-                >
-                  contacto@axium.com.pe
-                </a>
+                />
               </p>
               <p>
                 Teléfono:{" "}

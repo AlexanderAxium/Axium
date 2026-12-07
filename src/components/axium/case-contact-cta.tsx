@@ -4,9 +4,13 @@ import { Mail, Paperclip, Send, X } from "lucide-react";
 import { motion } from "motion/react";
 import Image from "next/image";
 import { useRef, useState } from "react";
+import { Correo } from "~/components/axium/correo";
 import contactData from "~/data/contact-cta-data.json";
 import { useTranslation } from "~/hooks/useTranslation";
 import { lead } from "~/lib/analytics";
+
+/** El correo del CEO en dos partes, para que el HTML no lo traiga entero (SEO-82) */
+const CORREO_CEO = contactData.ceo.email.split("@") as [string, string];
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -272,15 +276,16 @@ export function CaseContactCTA() {
                       >
                         <Linkedin className="h-3.5 w-3.5" />
                       </a> */}
-                      <a
-                        href={`mailto:${contactData.ceo.email}`}
+                      <Correo
+                        usuario={CORREO_CEO[0]}
+                        dominio={CORREO_CEO[1]}
                         target="_blank"
                         rel="noreferrer"
                         className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/5 border border-white/10 text-white transition-colors duration-300 hover:bg-white/10"
                         aria-label="Email"
                       >
                         <Mail className="h-3.5 w-3.5" />
-                      </a>
+                      </Correo>
                     </div>
                   </div>
                 </motion.div>
@@ -491,15 +496,16 @@ export function CaseContactCTA() {
                     >
                       <Linkedin className="h-3.5 w-3.5" />
                     </a> */}
-                    <a
-                      href={`mailto:${contactData.ceo.email}`}
+                    <Correo
+                      usuario={CORREO_CEO[0]}
+                      dominio={CORREO_CEO[1]}
                       target="_blank"
                       rel="noreferrer"
                       className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/5 border border-white/10 text-white transition-colors duration-300 hover:bg-white/10"
                       aria-label="Email"
                     >
                       <Mail className="h-3.5 w-3.5" />
-                    </a>
+                    </Correo>
                   </div>
                 </div>
               </motion.div>

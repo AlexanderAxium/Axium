@@ -1,3 +1,4 @@
+import { Correo } from "@/components/axium/correo";
 import { EMPRESA } from "@/data/empresa";
 import { metaPagina } from "@/lib/seo";
 
@@ -197,12 +198,10 @@ export default function TermsPage() {
             <div className="space-y-2 text-body text-gray-500">
               <p>
                 Email:{" "}
-                <a
-                  href="mailto:contacto@axium.com.pe"
+                <Correo
+                  usuario="contacto"
                   className="text-secondary hover:underline"
-                >
-                  contacto@axium.com.pe
-                </a>
+                />
               </p>
               <p>
                 Teléfono:{" "}

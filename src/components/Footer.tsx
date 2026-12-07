@@ -1,6 +1,7 @@
 "use client";
 
 import { BotonPreferenciasCookies } from "@/components/axium/consentimiento-cookies";
+import { Correo } from "@/components/axium/correo";
 import { SERVICIOS_MENU } from "@/components/axium/servicios-seis";
 import { EMPRESA, REDES } from "@/data/empresa";
 import {
@@ -72,12 +73,10 @@ export function Footer() {
               <div className="space-y-2 pt-2">
                 <div className="flex items-center gap-2 text-sm text-gray-400">
                   <Mail className="h-4 w-4 text-blue-500" />
-                  <a
-                    href="mailto:contacto@axium.com.pe"
+                  <Correo
+                    usuario="contacto"
                     className="inline-flex min-h-6 items-center hover:text-blue-400 transition-colors"
-                  >
-                    contacto@axium.com.pe
-                  </a>
+                  />
                 </div>
                 <div className="flex items-center gap-2 text-sm text-gray-400">
                   <Phone className="h-4 w-4 text-blue-500" />
