@@ -35,7 +35,7 @@ const config = {
       // crecimiento (branding + marketing); la URL vieja, con su posicionamiento de marca, va a la nueva de marca
       {
         source: "/servicios/design-branding",
-        destination: "/servicios/brand-and-growth",
+        destination: "/servicios/branding-y-marketing-digital",
         permanent: true,
       },
       // 2026-11-30 (SEO-86): «Páginas web y tiendas online» se partió en Diseño de páginas web y Tiendas virtuales;
@@ -45,6 +45,20 @@ const config = {
         destination: "/servicios/diseno-paginas-web",
         permanent: true,
       },
+      // 2026-12-07 (SEO-96): las rutas de servicio pasan al español con la búsqueda; 308 en un solo salto (las
+      // redirecciones de arriba apuntan ya a la ruta nueva, sin cadenas)
+      ...[
+        ["software-development", "desarrollo-de-software-a-medida"],
+        ["apps-and-product-design", "desarrollo-de-aplicaciones-moviles"],
+        ["ai-agentic-systems", "inteligencia-artificial-para-empresas"],
+        ["cloud-and-support", "cloud-y-soporte-tecnico"],
+        ["brand-and-growth", "branding-y-marketing-digital"],
+        ["iot", "soluciones-iot"],
+      ].map(([vieja, nueva]) => ({
+        source: `/servicios/${vieja}`,
+        destination: `/servicios/${nueva}`,
+        permanent: true,
+      })),
     ];
   },
   images: {

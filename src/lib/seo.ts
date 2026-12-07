@@ -100,7 +100,7 @@ function conMarca(titulo: string) {
 
 /**
  * Los metadatos de una página: título, descripción, canonical, Open Graph y Twitter coherentes
- * entre sí. `ruta` es la ruta pública («/servicios/iot»); `imagen`, la pieza de 1200×630 (o una
+ * entre sí. `ruta` es la ruta pública («/servicios/soluciones-iot»); `imagen`, la pieza de 1200×630 (o una
  * portada del sitio), que si falta es la del inicio.
  */
 export function metaPagina({

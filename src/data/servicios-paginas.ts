@@ -261,7 +261,7 @@ export const PAGINAS_SERVICIO: Record<IdServicio, PaginaServicioDatos> = {
   },
   // Apps y diseño de producto: las apps (antes en Webs) y el UX/UI y los sistemas de diseño (antes en Diseño)
   apps: {
-    slug: "apps-and-product-design",
+    slug: "desarrollo-de-aplicaciones-moviles",
     relacionado: "software",
     medios: [
       {
@@ -353,7 +353,7 @@ export const PAGINAS_SERVICIO: Record<IdServicio, PaginaServicioDatos> = {
     },
   },
   software: {
-    slug: "software-development",
+    slug: "desarrollo-de-software-a-medida",
     relacionado: "cloud",
     medios: [
       { src: "/images/proyects/siclo/siclo-hero.jpg" },
@@ -402,7 +402,7 @@ export const PAGINAS_SERVICIO: Record<IdServicio, PaginaServicioDatos> = {
     },
   },
   ia: {
-    slug: "ai-agentic-systems",
+    slug: "inteligencia-artificial-para-empresas",
     relacionado: "iot",
     medios: [
       { src: "/images/proyects/feniz/fz-ea-{l}.jpg", encuadre: "left center" },
@@ -452,7 +452,7 @@ export const PAGINAS_SERVICIO: Record<IdServicio, PaginaServicioDatos> = {
   },
   // Sin casos: todavía no hay un proyecto de IoT que mostrar, y no se inventa uno
   iot: {
-    slug: "iot",
+    slug: "soluciones-iot",
     relacionado: "ia",
     medios: [
       { src: "/images/servicios/iot-monitoreo.jpg" },
@@ -471,7 +471,7 @@ export const PAGINAS_SERVICIO: Record<IdServicio, PaginaServicioDatos> = {
     },
   },
   cloud: {
-    slug: "cloud-and-support",
+    slug: "cloud-y-soporte-tecnico",
     relacionado: "software",
     medios: [
       { src: "/images/servicios/cloud-alojamiento.jpg" },
@@ -491,7 +491,7 @@ export const PAGINAS_SERVICIO: Record<IdServicio, PaginaServicioDatos> = {
   },
   // Marca y crecimiento: el branding de la antigua página de diseño (Alyer, MainTech, Aurore) más el marketing mensual
   marca: {
-    slug: "brand-and-growth",
+    slug: "branding-y-marketing-digital",
     relacionado: "web",
     medios: [
       { src: "/images/proyects/aurore/aurore-portada-yeso.jpg" },
