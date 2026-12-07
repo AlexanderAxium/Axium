@@ -3,6 +3,11 @@
 import { BotonPreferenciasCookies } from "@/components/axium/consentimiento-cookies";
 import { SERVICIOS_MENU } from "@/components/axium/servicios-seis";
 import { EMPRESA, REDES } from "@/data/empresa";
+import {
+  INDUSTRIAS_MENU,
+  SERVICIOS_TEXTO_MENU,
+  SOLUCIONES_MENU,
+} from "@/data/paginas-texto-menu";
 import { useTranslation } from "@/hooks/useTranslation";
 import { Mail, MapPin, Phone } from "lucide-react";
 import Image from "next/image";
@@ -46,7 +51,7 @@ export function Footer() {
     >
       <div className="container-section py-12">
         <div className="content-section">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-6">
             {/* Company Info */}
             <div className="md:col-span-2 space-y-4">
               <div className="flex items-center gap-3 mb-4">
@@ -128,6 +133,36 @@ export function Footer() {
                       className="inline-flex min-h-6 items-center text-sm text-gray-400 hover:text-blue-400 transition-colors"
                     >
                       {t(`navbar.mega.servicios.items.${sv.id}.titulo`)}
+                    </Link>
+                  </li>
+                ))}
+                {/* 2026-12-07: automatización y chatbot, páginas de texto (SEO-107/108) */}
+                {SERVICIOS_TEXTO_MENU.map((c) => (
+                  <li key={c.clave}>
+                    <Link
+                      href={c.ruta}
+                      className="inline-flex min-h-6 items-center text-sm text-gray-400 hover:text-blue-400 transition-colors"
+                    >
+                      {c.nombre}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Soluciones e industrias (2026-12-07, SEO-109/113/114/117/118/128) */}
+            <div className="space-y-4">
+              <h2 className="text-base font-semibold text-white">
+                {t("navbar.soluciones")}
+              </h2>
+              <ul className="space-y-2">
+                {[...SOLUCIONES_MENU, ...INDUSTRIAS_MENU].map((c) => (
+                  <li key={c.clave}>
+                    <Link
+                      href={c.ruta}
+                      className="inline-flex min-h-6 items-center text-sm text-gray-400 hover:text-blue-400 transition-colors"
+                    >
+                      {c.nombre}
                     </Link>
                   </li>
                 ))}

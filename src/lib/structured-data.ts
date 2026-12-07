@@ -120,6 +120,30 @@ export function esquemaServicio(id: keyof typeof PAGINAS_SERVICIO) {
   ];
 }
 
+/** Un servicio o una solución de las páginas de texto (2026-12-07): Service con su tipo, Perú y Axium. */
+export function esquemaServicioTexto({
+  nombre,
+  tipo,
+  descripcion,
+  ruta,
+}: {
+  nombre: string;
+  tipo: string;
+  descripcion: string;
+  ruta: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: nombre,
+    serviceType: tipo,
+    description: descripcion,
+    url: `${SITIO}${ruta}`,
+    provider: { "@id": ID_ORG },
+    areaServed: { "@type": "Country", name: "Perú" },
+  };
+}
+
 /** Un caso del portafolio: el trabajo hecho por Axium, con su rubro y lo que incluyó. */
 export function esquemaCaso(
   slug: string,

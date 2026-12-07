@@ -29,11 +29,18 @@ const TEXTOS: Record<
   },
 };
 
+const titular = { fontFamily: "var(--font-family-heading)" };
+
 const ORDEN: IdServicio[] = [...SERVICIOS_MENU.map((s) => s.id), "iot"];
 
-export function IndiceServicios() {
+export type GrupoTexto = {
+  id: string;
+  titulo: TextoPorIdioma;
+  items: { ruta: string; nombre: string; texto: string }[];
+};
+
+export function IndiceServicios({ grupos = [] }: { grupos?: GrupoTexto[] }) {
   const { t, locale } = useTranslation("services");
-  const titular = { fontFamily: "var(--font-family-heading)" };
   return (
     <div>
       <section
@@ -94,6 +101,43 @@ export function IndiceServicios() {
           </ul>
         </div>
       </section>
+      {/* 2026-12-07: más servicios, las soluciones y las industrias (páginas de texto) */}
+      {grupos.map((g) => (
+        <section
+          key={g.id}
+          id={g.id}
+          data-nav-theme="light"
+          className="scroll-mt-20 bg-white text-[#060C20]"
+        >
+          <div className="container-section">
+            <div className="content-section border-[#060C20]/10 border-t pt-14 pb-16 md:pb-20">
+              <h2 className="titulo-seccion text-[#060C20]" style={titular}>
+                {textoEn(g.titulo, locale)}
+              </h2>
+              <ul className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                {g.items.map((it) => (
+                  <li key={it.ruta}>
+                    <Link
+                      href={it.ruta}
+                      className="group flex h-full flex-col gap-2 rounded-2xl bg-[#F3F7FB] p-6 transition-colors hover:bg-[#E9F1F9]"
+                    >
+                      <h3
+                        className="text-[20px] leading-[1.25] tracking-[-0.015em] group-hover:text-[#0068C2]"
+                        style={titular}
+                      >
+                        {it.nombre}
+                      </h3>
+                      <p className="text-[15.5px] leading-[1.6] text-[#060C20]/70">
+                        {it.texto}
+                      </p>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+      ))}
     </div>
   );
 }

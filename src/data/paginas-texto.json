@@ -1,0 +1,948 @@
+{
+  "automatizacion-de-procesos": {
+    "ruta": "/servicios/automatizacion-de-procesos",
+    "meta": {
+      "titulo": "Automatización de procesos para empresas en Perú | Axium",
+      "descripcion": "Automatizamos los procesos que hoy se hacen a mano: pedidos, cobranzas, conciliaciones, reportes y aprobaciones. Software, integraciones e IA, por etapas y medidos."
+    },
+    "h1": "Automatización de procesos para empresas",
+    "subtitulo": "Lo que hoy se copia a mano, que se haga solo.",
+    "serviceType": "Automatización de procesos",
+    "enlaces": [
+      "/servicios/inteligencia-artificial-para-empresas",
+      "/servicios/sistemas-empresariales",
+      "/servicios/chatbot-whatsapp",
+      "/servicios/desarrollo-de-software-a-medida"
+    ],
+    "secciones": [
+      {
+        "titulo": "Qué procesos automatizamos",
+        "bloques": [
+          {
+            "tipo": "lista",
+            "ordenada": false,
+            "items": [
+              "**Pedidos y ventas.** El pedido que llega por la web, por WhatsApp o por un vendedor entra una sola vez y desde ahí se descuenta el stock, se emite el comprobante y se avisa al almacén.",
+              "**Cobranzas.** Recordatorios automáticos antes y después del vencimiento, el estado de cada cliente a la vista y el pago registrado apenas entra al banco.",
+              "**Conciliaciones.** El extracto del banco cruzado con las ventas y las facturas, con las diferencias marcadas para revisar, en vez de compararlas línea por línea.",
+              "**Reportes.** El reporte de ventas, de stock o de cobranzas que alguien arma cada lunes, generado solo y enviado a quien lo necesita.",
+              "**Aprobaciones.** Compras, descuentos o gastos que pasan por las personas correctas, con registro de quién aprobó qué y cuándo.",
+              "**Documentos.** Facturas de proveedores, guías u órdenes que llegan en PDF o en foto, leídas con IA y cargadas al sistema para revisar."
+            ]
+          }
+        ]
+      },
+      {
+        "titulo": "Antes y después: un caso real",
+        "bloques": [
+          {
+            "tipo": "p",
+            "texto": "**Fintrace.** Las empresas que emiten facturas electrónicas tenían que hacer a mano todo lo que venía después: calcular las detracciones, seguir las cuotas, cruzar el extracto del banco y preparar el archivo para el contador. Fintrace toma el XML que la empresa ya emite y se ocupa del resto. Lo que antes se hacía en hojas de cálculo pasa a ser una revisión."
+          },
+          {
+            "tipo": "p",
+            "texto": "[Ver el caso completo] → /casos-de-exito/fintrace"
+          }
+        ]
+      },
+      {
+        "titulo": "Con software, con IA o con los dos",
+        "bloques": [
+          {
+            "tipo": "p",
+            "texto": "No todo se automatiza igual. Elegimos la herramienta según el proceso:"
+          },
+          {
+            "tipo": "lista",
+            "ordenada": false,
+            "items": [
+              "**Integraciones** cuando la información ya existe en un sistema y solo hay que llevarla a otro: la tienda online al facturador, el facturador a la contabilidad, el banco al sistema de cobranzas.",
+              "**Software a medida** cuando el proceso no lo cubre ningún programa: un flujo de aprobaciones propio, un tablero que junta datos de varios sistemas.",
+              "**Inteligencia artificial** cuando hay lenguaje de por medio: leer documentos, clasificar correos, responder consultas, resumir. Siempre con una persona que decide cuando hay algo en juego."
+            ]
+          },
+          {
+            "tipo": "p",
+            "texto": "Muchas veces la mejor automatización es la más simple. Si un proceso se resuelve configurando bien lo que ya tienes, te lo decimos."
+          }
+        ]
+      },
+      {
+        "titulo": "Cómo empezamos",
+        "bloques": [
+          {
+            "tipo": "lista",
+            "ordenada": true,
+            "items": [
+              "**Elegimos un proceso.** El que más horas consume, más errores genera o más ventas hace perder.",
+              "**Lo medimos como está hoy.** Cuántas horas, cuántos errores, cuánto tarda.",
+              "**Lo automatizamos de punta a punta,** con tu equipo probando desde las primeras semanas.",
+              "**Medimos otra vez.** Con el número de antes y el de después, decides el siguiente proceso."
+            ]
+          }
+        ]
+      },
+      {
+        "titulo": "Lo que se conecta en el Perú",
+        "bloques": [
+          {
+            "tipo": "p",
+            "texto": "Facturación electrónica con SUNAT, bancos, pasarelas de pago (tarjeta, Yape, transferencia), WhatsApp, correo, hojas de cálculo y los sistemas contables y ERP que ya usa tu empresa."
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "¿Qué procesos de una empresa se pueden automatizar?",
+        "a": "Casi todos los que siguen siempre los mismos pasos y dependen de copiar información de un lugar a otro: pedidos, facturación, cobranzas, conciliaciones, reportes, aprobaciones y la carga de documentos."
+      },
+      {
+        "q": "¿Tengo que cambiar mis sistemas?",
+        "a": "No. En la mayoría de los casos conectamos los que ya usas y construimos solo lo que falta."
+      },
+      {
+        "q": "¿Cuánto demora automatizar un proceso?",
+        "a": "El primero suele quedar funcionando en semanas. Depende de cuántos sistemas haya que conectar y de cómo estén los datos."
+      },
+      {
+        "q": "¿La automatización reemplaza a mi equipo?",
+        "a": "Reemplaza el trabajo repetitivo. Tu equipo pasa a revisar las excepciones y a ocuparse de lo que requiere criterio."
+      },
+      {
+        "q": "¿Trabajan con automatización industrial?",
+        "a": "No. Automatizamos procesos administrativos y comerciales, no máquinas ni plantas."
+      }
+    ],
+    "entrada": "Automatizamos los procesos administrativos y comerciales de tu empresa: pedidos, cobranzas, conciliaciones, reportes y aprobaciones. Conectamos los sistemas que ya usas, construimos lo que falta y sumamos inteligencia artificial donde de verdad ahorra tiempo. Empezamos por un proceso, medimos el antes y el después, y recién ahí seguimos.",
+    "boton": "Cuéntanos qué proceso quieres automatizar",
+    "cierre": {
+      "titulo": "¿Qué proceso te quita más horas?",
+      "texto": "Cuéntanos cómo se hace hoy y te decimos cómo se puede automatizar y por dónde conviene empezar.",
+      "boton": "Escríbenos por WhatsApp"
+    }
+  },
+  "chatbot-whatsapp": {
+    "ruta": "/servicios/chatbot-whatsapp",
+    "meta": {
+      "titulo": "Chatbot de WhatsApp con IA para empresas en Perú | Axium",
+      "descripcion": "Un asistente de WhatsApp con inteligencia artificial que responde con la información real de tu negocio, toma pedidos, agenda y pasa a una persona cuando hace falta. Con la API oficial de WhatsApp Business."
+    },
+    "h1": "Chatbot de WhatsApp con IA para tu empresa",
+    "subtitulo": "Responde al instante, con tus datos, y deriva a tu equipo lo que importa.",
+    "serviceType": "Chatbot de WhatsApp con IA",
+    "enlaces": [
+      "/servicios/inteligencia-artificial-para-empresas",
+      "/servicios/automatizacion-de-procesos",
+      "/soluciones/sistema-de-ventas-e-inventario"
+    ],
+    "secciones": [
+      {
+        "titulo": "Qué hace el asistente",
+        "bloques": [
+          {
+            "tipo": "lista",
+            "ordenada": false,
+            "items": [
+              "**Responde las preguntas de siempre** con la información de tu negocio, no con frases genéricas: si hay stock, cuánto cuesta, cuándo llega, dónde están, a qué hora atienden.",
+              "**Toma pedidos y reservas** y los deja registrados en tu sistema, con los datos completos.",
+              "**Califica y ordena** a los interesados: quién quiere comprar ya, quién solo pregunta, quién necesita una cotización.",
+              "**Pasa a una persona** cuando la conversación lo pide (un reclamo, un pedido grande, una duda técnica) con todo el contexto, para que tu equipo no vuelva a preguntar.",
+              "**Envía mensajes que el cliente aceptó recibir:** confirmaciones, recordatorios de citas o de pago y avisos de despacho, con plantillas aprobadas por WhatsApp."
+            ]
+          }
+        ]
+      },
+      {
+        "titulo": "Conectado a tu negocio",
+        "bloques": [
+          {
+            "tipo": "p",
+            "texto": "Un chatbot sirve tanto como la información que tiene. Por eso lo conectamos a lo que ya usas: el catálogo y el stock de tu tienda o sistema de ventas, tu agenda, tus preguntas frecuentes y tus políticas. Cuando cambia un precio o se acaba un producto, el asistente lo sabe."
+          }
+        ]
+      },
+      {
+        "titulo": "Un inbox para todo tu equipo",
+        "bloques": [
+          {
+            "tipo": "p",
+            "texto": "Las conversaciones que el asistente deriva llegan a una bandeja compartida: cada asesor ve las que le tocan, deja notas internas, usa respuestas rápidas y sigue cada oportunidad en un embudo de ventas. Gerencia ve cuántas conversaciones entran, cuántas resuelve el asistente y cuántas terminan en venta."
+          }
+        ]
+      },
+      {
+        "titulo": "La API oficial de WhatsApp Business",
+        "bloques": [
+          {
+            "tipo": "p",
+            "texto": "Trabajamos con la plataforma oficial de Meta, no con aplicaciones que imitan un teléfono. Eso significa:"
+          },
+          {
+            "tipo": "lista",
+            "ordenada": false,
+            "items": [
+              "Tu número queda verificado a nombre de tu empresa.",
+              "No hay riesgo de bloqueo por usar herramientas no autorizadas.",
+              "Puedes enviar mensajes a clientes que lo aceptaron, con plantillas aprobadas.",
+              "Meta cobra los mensajes según su tarifa vigente; te explicamos cómo funciona antes de empezar."
+            ]
+          }
+        ]
+      },
+      {
+        "titulo": "Cómo lo implementamos",
+        "bloques": [
+          {
+            "tipo": "lista",
+            "ordenada": true,
+            "items": [
+              "**Revisamos tus conversaciones de hoy:** qué te preguntan, qué se repite, qué termina en venta.",
+              "**Conectamos tu número** a la API oficial y la información de tu negocio.",
+              "**Lo probamos con tu equipo** antes de abrirlo a los clientes.",
+              "**Lo lanzamos y medimos:** tiempo de respuesta, conversaciones resueltas y ventas."
+            ]
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "¿Necesito otro número de WhatsApp?",
+        "a": "Puede ser el mismo número de tu empresa, conectado a la API oficial. Te explicamos las opciones según cómo lo uses hoy."
+      },
+      {
+        "q": "¿El chatbot puede vender?",
+        "a": "Puede responder, recomendar, tomar el pedido y registrarlo. El cobro se hace con un enlace de pago o como lo hagas hoy."
+      },
+      {
+        "q": "¿Qué pasa si no sabe responder algo?",
+        "a": "Pasa la conversación a una persona de tu equipo, con el historial completo."
+      },
+      {
+        "q": "¿Es legal enviar mensajes por WhatsApp a mis clientes?",
+        "a": "Sí, a quienes aceptaron recibirlos y con plantillas aprobadas por WhatsApp. El asistente lleva el registro de esa aceptación."
+      },
+      {
+        "q": "¿Qué pasa con los datos de mis clientes?",
+        "a": "Se guardan separados por empresa y se tratan conforme a la ley de protección de datos personales del Perú."
+      }
+    ],
+    "entrada": "Tus clientes ya te escriben por WhatsApp. Un asistente con inteligencia artificial les responde a cualquier hora con la información real de tu negocio (catálogo, precios, stock, horarios, estado del pedido), toma pedidos y citas, y pasa la conversación a una persona de tu equipo cuando hace falta. Todo con la API oficial de WhatsApp Business.",
+    "boton": "Quiero un asistente para mi WhatsApp",
+    "cierre": {
+      "titulo": "¿Cuántos mensajes contestas al día?",
+      "texto": "Cuéntanos qué te preguntan tus clientes por WhatsApp y te mostramos cómo lo respondería un asistente conectado a tu negocio.",
+      "boton": "Escríbenos por WhatsApp"
+    }
+  },
+  "sistema-de-ventas-e-inventario": {
+    "ruta": "/soluciones/sistema-de-ventas-e-inventario",
+    "meta": {
+      "titulo": "Sistema de ventas e inventario para tu negocio en Perú | Axium",
+      "descripcion": "Ventas en tienda, en local y por WhatsApp con un solo stock. Punto de venta, almacenes, compras, boletas y facturas SUNAT y reportes al día."
+    },
+    "h1": "Sistema de ventas e inventario",
+    "subtitulo": "Un solo stock para tu tienda, tu local y tu web.",
+    "serviceType": "Sistema de ventas e inventario",
+    "enlaces": [
+      "/servicios/tiendas-virtuales",
+      "/soluciones/facturacion-electronica",
+      "/servicios/sistemas-empresariales"
+    ],
+    "secciones": [
+      {
+        "titulo": "Qué resuelve",
+        "bloques": [
+          {
+            "tipo": "lista",
+            "ordenada": false,
+            "items": [
+              "**Vender algo que ya no tienes.** Cuando la web y el local llevan su propio stock, tarde o temprano se vende dos veces lo mismo. Con un solo inventario, eso deja de pasar.",
+              "**Copiar ventas a otro sistema.** El comprobante sale de la venta, no de una hoja que alguien transcribe en la noche.",
+              "**No saber qué reponer.** El stock por producto, variante y almacén está a la vista, con alertas cuando algo baja.",
+              "**Reportes que llegan tarde.** Las ventas del día, por canal y por producto, se ven hoy."
+            ]
+          }
+        ]
+      },
+      {
+        "titulo": "Qué incluye",
+        "bloques": [
+          {
+            "tipo": "lista",
+            "ordenada": false,
+            "items": [
+              "**Punto de venta** para el local, con lector de código de barras.",
+              "**Inventario** por producto y variante (talla, color, presentación), en uno o varios almacenes, con su historial de movimientos.",
+              "**Compras a proveedores** que suman al stock al recibir la mercadería.",
+              "**Boletas y facturas electrónicas SUNAT** emitidas con cada venta.",
+              "**Tienda online** conectada al mismo catálogo y al mismo stock, con pago en línea y envíos por distrito.",
+              "**Promociones, tarjetas de regalo y programa de fidelidad** para clientes frecuentes.",
+              "**Reportes** de ventas, productos y clientes."
+            ]
+          }
+        ]
+      },
+      {
+        "titulo": "Hecho para cómo vendes",
+        "bloques": [
+          {
+            "tipo": "p",
+            "texto": "Un sistema de ventas que se compra hecho te obliga a trabajar como él. Nosotros lo ajustamos a tu operación: tus presentaciones y variantes, tus listas de precios, tus almacenes, tu forma de despachar. Si necesitas algo que no existe, lo construimos."
+          }
+        ]
+      },
+      {
+        "titulo": "Casos",
+        "casos": [
+          {
+            "nombre": "ANJ Sports",
+            "texto": "Tienda a medida con 251 productos de cinco marcas, variantes por color y grosor, stock en vivo y el pago dentro de su propia web.",
+            "slug": "anjsports",
+            "portada": "/images/proyects/anjsports/anj-portada-celulares.jpg"
+          },
+          {
+            "nombre": "Clefast",
+            "texto": "Detergentes para lavandería industrial: 35 productos en once categorías con 205 presentaciones, checkout propio de cuatro pasos y envío cotizado.",
+            "slug": "clefast",
+            "portada": "/images/proyects/clefast/cf-portada-producto.jpg"
+          },
+          {
+            "nombre": "Sportt Perú",
+            "texto": "149 productos en ocho familias, servicio de pegado con vídeo dentro de la tienda y recojo en mostrador o entrega coordinada.",
+            "slug": "sportt",
+            "portada": "/images/proyects/sportt/sportt-portada-celular.jpg"
+          },
+          {
+            "nombre": "Happy Art",
+            "texto": "Tienda de regalos personalizados en Arequipa, con categorías por ocasión, delivery y asesoría por WhatsApp.",
+            "slug": "happyart",
+            "portada": "/images/proyects/happyart/happyart-portada.jpg"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "¿Sirve si solo tengo local y no vendo por internet?",
+        "a": "Sí. Puedes empezar con el punto de venta y el inventario, y sumar la tienda online cuando quieras, con el mismo catálogo."
+      },
+      {
+        "q": "¿Emite boletas y facturas electrónicas?",
+        "a": "Sí, con cada venta, en el local y en la web."
+      },
+      {
+        "q": "¿Maneja varios almacenes o sedes?",
+        "a": "Sí: el stock se lleva por almacén y se transfiere entre ellos."
+      },
+      {
+        "q": "¿Puedo cargar mis productos desde Excel?",
+        "a": "Sí. Te ayudamos a migrar tu catálogo y tu stock actual."
+      }
+    ],
+    "entrada": "Vende en tu local, en tu tienda online y por WhatsApp sin llevar tres cuentas distintas. Cada venta descuenta el stock al instante, emite su boleta o factura electrónica y queda en tus reportes. Sabes qué tienes, en qué almacén y qué se está acabando, sin esperar al cierre del mes.",
+    "boton": "Quiero ordenar mis ventas e inventario",
+    "cierre": {
+      "titulo": "¿Cuántas veces al mes no cuadra tu stock?",
+      "texto": "Cuéntanos cómo vendes hoy (local, web, WhatsApp) y te mostramos cómo se vería todo en un solo sistema.",
+      "boton": "Escríbenos por WhatsApp"
+    }
+  },
+  "facturacion-electronica": {
+    "ruta": "/soluciones/facturacion-electronica",
+    "meta": {
+      "titulo": "Facturación electrónica SUNAT integrada a tu sistema | Axium",
+      "descripcion": "Boletas, facturas y notas de crédito que salen solas de cada venta, desde tu tienda, tu punto de venta o tu sistema. Conectamos la facturación SUNAT a cómo ya trabajas."
+    },
+    "h1": "Facturación electrónica integrada a tu sistema",
+    "subtitulo": "Que cada venta emita su comprobante, sin copiar nada.",
+    "serviceType": "Facturación electrónica integrada",
+    "enlaces": [
+      "/blog/facturacion-electronica-tienda-online",
+      "/soluciones/sistema-de-ventas-e-inventario",
+      "/servicios/automatizacion-de-procesos"
+    ],
+    "secciones": [
+      {
+        "titulo": "El problema que resuelve",
+        "bloques": [
+          {
+            "tipo": "p",
+            "texto": "Cuando la venta y el comprobante viven en sistemas distintos, alguien copia los pedidos al facturador al final del día. De ahí salen los errores de siempre: montos que no cuadran, un RUC mal escrito, boletas olvidadas y un inventario que ya no coincide con lo vendido. Con diez ventas al día se aguanta; con cien, es una persona dedicada a copiar."
+          }
+        ]
+      },
+      {
+        "titulo": "Qué integramos",
+        "bloques": [
+          {
+            "tipo": "lista",
+            "ordenada": false,
+            "items": [
+              "**Boletas y facturas** que se emiten al confirmar la venta, con los datos del pedido.",
+              "**Notas de crédito** desde la misma venta, para devoluciones y correcciones, con el stock que vuelve a su lugar.",
+              "**Validación del RUC** al momento de vender, no cuando ya hay que corregir.",
+              "**Envío al cliente** por correo con su PDF y su XML, y el comprobante guardado junto al pedido.",
+              "**Envío a SUNAT,** directamente o a través de un operador de servicios electrónicos, con el estado de cada comprobante a la vista.",
+              "**El archivo para tu contador,** sin rearmarlo a mano."
+            ]
+          }
+        ]
+      },
+      {
+        "titulo": "Dónde lo conectamos",
+        "bloques": [
+          {
+            "tipo": "lista",
+            "ordenada": false,
+            "items": [
+              "**Tu tienda online:** el cliente elige boleta o factura antes de pagar.",
+              "**Tu punto de venta:** el comprobante sale con el ticket.",
+              "**Tu sistema de pedidos o tu ERP:** si ya tienes uno, lo conectamos en vez de reemplazarlo.",
+              "**Tus ventas por WhatsApp:** el pedido registrado emite su comprobante igual que una venta de la web."
+            ]
+          }
+        ]
+      },
+      {
+        "titulo": "Para leer más",
+        "bloques": [
+          {
+            "tipo": "p",
+            "texto": "La guía «Facturación electrónica en tu tienda online: lo que conviene resolver antes de vender» explica qué pedirle a una tienda para que el comprobante no sea un trabajo aparte. → /blog/facturacion-electronica-tienda-online"
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "¿Tengo que cambiar de sistema para facturar electrónicamente?",
+        "a": "No necesariamente. Si tu sistema actual funciona, lo conectamos a la facturación electrónica. Si no tienes uno, te proponemos una solución completa de ventas e inventario."
+      },
+      {
+        "q": "¿Qué comprobantes se pueden emitir?",
+        "a": "Boletas de venta, facturas y notas de crédito, que son los que usa la mayoría de los negocios que venden."
+      },
+      {
+        "q": "¿Qué pasa si SUNAT rechaza un comprobante?",
+        "a": "Queda marcado con el motivo para corregirlo, y no se pierde de vista."
+      },
+      {
+        "q": "¿El cliente recibe su comprobante?",
+        "a": "Sí, por correo con el PDF y el XML, y queda disponible en su pedido."
+      }
+    ],
+    "entrada": "Emitir boletas y facturas electrónicas ya es obligatorio. Lo que todavía hacen a mano muchas empresas es pasar las ventas de un sistema al facturador. Nosotros conectamos la facturación electrónica a donde ocurre la venta (tu tienda online, tu punto de venta, tu sistema de pedidos o tu ERP) para que el comprobante salga solo, correcto y a tiempo.",
+    "boton": "Quiero integrar mi facturación",
+    "cierre": {
+      "titulo": "¿Cuántas ventas copias al facturador cada día?",
+      "texto": "Cuéntanos dónde vendes y con qué emites hoy tus comprobantes, y te decimos cómo conectarlos.",
+      "boton": "Escríbenos por WhatsApp"
+    }
+  },
+  "sistema-de-reservas": {
+    "ruta": "/soluciones/sistema-de-reservas",
+    "meta": {
+      "titulo": "Sistema de reservas y citas en línea para tu negocio | Axium",
+      "descripcion": "Tus clientes reservan y pagan desde tu web, con tu marca y tu dominio. Agenda por profesional y sede, pagos en línea y recordatorios por WhatsApp."
+    },
+    "h1": "Sistema de reservas y citas en línea",
+    "subtitulo": "Que tus clientes reserven solos, a cualquier hora.",
+    "serviceType": "Sistema de reservas y citas",
+    "enlaces": [
+      "/servicios/sistemas-web",
+      "/servicios/chatbot-whatsapp",
+      "/servicios/desarrollo-de-software-a-medida"
+    ],
+    "secciones": [
+      {
+        "titulo": "Qué resuelve",
+        "bloques": [
+          {
+            "tipo": "lista",
+            "ordenada": false,
+            "items": [
+              "**Se acaba el ida y vuelta por WhatsApp** para encontrar un horario libre: el cliente ve la disponibilidad real y reserva en tres pasos.",
+              "**Menos ausencias:** recordatorios automáticos antes de la cita y, si quieres, pago o adelanto al reservar.",
+              "**Una agenda para todo el equipo:** por profesional, por sede y por servicio, con su duración y su precio.",
+              "**Tu marca, no la de una plataforma:** la reserva ocurre en tu web, y los datos de tus clientes son tuyos."
+            ]
+          }
+        ]
+      },
+      {
+        "titulo": "Para qué negocios",
+        "casos": [
+          {
+            "nombre": "Salud y bienestar",
+            "texto": "Consultorios y centros de terapia con varias especialidades y sedes. *Moviflex*: tres sedes en Lima Norte, cuatro especialidades y la cita que se agenda desde su propia página.",
+            "slug": "moviflex",
+            "portada": "/images/proyects/moviflex/moviflex-portada-laptop.jpg"
+          },
+          {
+            "nombre": "Belleza",
+            "texto": "Estudios y salones que trabajan con cita. *Beautyroom by Jaru*: una carta con tarifas y duraciones, una ficha por servicio y la reserva en línea de una profesional que atiende sola. → /casos-de-exito/jarumi *Blendet Beauty Studio*: su carta con precios, su galería real y la cita que se cierra sola, sin esperar respuesta.",
+            "slug": "blendet",
+            "portada": "/images/proyects/blendet/blendet-portada-celular.jpg"
+          },
+          {
+            "nombre": "Fotografía y estudios creativos",
+            "texto": "*Capptura*: el trabajo ordenado por tipo de sesión y la reserva en tres pasos, con la marca del estudio de punta a punta.",
+            "slug": "capptura",
+            "portada": "/images/proyects/capptura/capptura-portada-horizontal.jpg"
+          },
+          {
+            "nombre": "Deporte",
+            "texto": "Academias y clubes con grupos, cupos y canchas. *Academia César Acosta*: los grupos, los cupos, los horarios y la tienda de una academia de tenis con dos sedes, en vivo en su web.",
+            "slug": "cesaracosta",
+            "portada": "/images/proyects/cesaracosta/cesaracosta-portada.jpg"
+          }
+        ]
+      },
+      {
+        "titulo": "Qué incluye",
+        "bloques": [
+          {
+            "tipo": "lista",
+            "ordenada": false,
+            "items": [
+              "Catálogo de servicios con duración, precio y profesional.",
+              "Disponibilidad en tiempo real por profesional, sede y recurso (una sala, una cancha).",
+              "Reserva en línea en tres pasos, desde el celular.",
+              "Pago o adelanto en línea, si lo necesitas.",
+              "Confirmación y recordatorios por WhatsApp y correo.",
+              "Reprogramación y cancelación con tus reglas.",
+              "Panel para tu equipo: agenda del día, clientes y reportes.",
+              "Tu dominio, tu marca y tus colores."
+            ]
+          }
+        ]
+      },
+      {
+        "titulo": "Si ya usas una app de reservas",
+        "bloques": [
+          {
+            "tipo": "p",
+            "texto": "Las apps de reservas de terceros sirven para empezar, pero cobran por reserva o por profesional, muestran su marca y se quedan con la relación con tu cliente. Tener tu propio sistema de reservas en tu web es más ordenado a medida que creces, y te permite conectarlo con lo demás: tu tienda, tu facturación o tu WhatsApp."
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "¿Mis clientes tienen que descargar una app?",
+        "a": "No. Reservan desde tu web, en el celular o la computadora."
+      },
+      {
+        "q": "¿Puedo cobrar al momento de reservar?",
+        "a": "Sí, el total o un adelanto, con tarjeta u otros medios de pago en línea."
+      },
+      {
+        "q": "¿Funciona con varias sedes y profesionales?",
+        "a": "Sí. Cada sede y cada profesional tiene su propia agenda y sus horarios."
+      },
+      {
+        "q": "¿Los datos de mis clientes son míos?",
+        "a": "Sí. Las reservas ocurren en tu web y la información de tus clientes queda en tu sistema."
+      },
+      {
+        "q": "¿Se puede conectar con WhatsApp?",
+        "a": "Sí: confirmaciones y recordatorios por WhatsApp, y el enlace de reserva para compartir en tus conversaciones."
+      }
+    ],
+    "entrada": "Un sistema de reservas en tu propia web, con tu marca y tu dominio: tus clientes eligen el servicio, el profesional y el horario, pagan si corresponde y reciben su confirmación y su recordatorio por WhatsApp. Tú ves la agenda completa en un solo lugar.",
+    "boton": "Quiero reservas en línea para mi negocio",
+    "cierre": {
+      "titulo": "¿Cuántas citas coordinas por chat cada semana?",
+      "texto": "Cuéntanos cómo agendas hoy y te mostramos cómo se vería la reserva en línea en tu web.",
+      "boton": "Escríbenos por WhatsApp"
+    }
+  },
+  "plataforma-e-learning": {
+    "ruta": "/soluciones/plataforma-e-learning",
+    "meta": {
+      "titulo": "Plataforma e-learning con tu marca en Perú | Axium",
+      "descripcion": "Tu propia plataforma de cursos en línea: cursos, cuestionarios, certificados verificables y cobro en línea por curso, con tu marca y tu dominio. Para academias y empresas que capacitan."
+    },
+    "h1": "Plataforma e-learning con tu marca",
+    "subtitulo": "Tus cursos en tu propia plataforma, no en la de otro.",
+    "serviceType": "Plataforma e-learning",
+    "enlaces": [
+      "/servicios/sistemas-web",
+      "/servicios/desarrollo-de-software-a-medida",
+      "/casos-de-exito/maintech"
+    ],
+    "secciones": [
+      {
+        "titulo": "Para quién",
+        "bloques": [
+          {
+            "tipo": "lista",
+            "ordenada": false,
+            "items": [
+              "**Academias e institutos** que quieren vender sus cursos en línea sin depender de un marketplace que se queda con una parte y con la relación con el alumno.",
+              "**Empresas que capacitan** a su personal o a sus distribuidores, con seguimiento de quién completó qué.",
+              "**Profesionales y consultores** que convierten lo que saben en cursos propios."
+            ]
+          }
+        ]
+      },
+      {
+        "titulo": "Qué incluye",
+        "bloques": [
+          {
+            "tipo": "lista",
+            "ordenada": false,
+            "items": [
+              "**Cursos** con módulos, lecciones en video, documentos y avance del alumno.",
+              "**Cuestionarios y evaluaciones** con nota y número de intentos.",
+              "**Certificados** con código único, verificables desde tu web.",
+              "**Cobro en línea** por curso, con cupones de descuento.",
+              "**Puntos y rachas** para mantener la motivación.",
+              "**Panel para tu equipo:** alumnos, avance, ventas y reportes.",
+              "**Tu marca, tus colores y tu dominio.**"
+            ]
+          }
+        ]
+      },
+      {
+        "titulo": "Un caso",
+        "casos": [
+          {
+            "nombre": "MainTech",
+            "texto": "Formación técnica y consultoría industrial: además de su marca completa, su sitio tiene un catálogo de cursos y la verificación de certificados, para que cualquier empresa compruebe la formación de un técnico.",
+            "slug": "maintech",
+            "portada": "/images/proyects/maintech/mt-portada-panel-v2.jpg"
+          }
+        ]
+      },
+      {
+        "titulo": "Plataforma propia o un marketplace de cursos",
+        "bloques": [
+          {
+            "tipo": "p",
+            "texto": "Los marketplaces sirven para probar un curso, pero ponen el precio, muestran a la competencia al lado y se quedan con el contacto del alumno. Con una plataforma propia, el alumno es tuyo, la marca es tuya y puedes venderle tu siguiente curso."
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "¿Mis alumnos tienen que instalar algo?",
+        "a": "No. Entran desde tu web, en el celular o la computadora."
+      },
+      {
+        "q": "¿Puedo cobrar por los cursos?",
+        "a": "Sí, con pago en línea por curso y cupones de descuento."
+      },
+      {
+        "q": "¿Los certificados se pueden verificar?",
+        "a": "Sí. Cada certificado tiene un código que se comprueba desde tu web."
+      },
+      {
+        "q": "¿Sirve para capacitar a mi equipo?",
+        "a": "Sí. Inscribes a tu equipo y ves quién avanzó, quién aprobó y quién falta."
+      },
+      {
+        "q": "¿Puedo migrar mis cursos de otra plataforma?",
+        "a": "Sí. Te ayudamos a pasar tus contenidos y tus alumnos."
+      }
+    ],
+    "entrada": "Una plataforma de cursos en línea con tu marca y tu dominio: tus alumnos se inscriben, pagan, avanzan a su ritmo, rinden sus evaluaciones y descargan un certificado que cualquiera puede verificar. Para academias, institutos y empresas que capacitan a su equipo o a sus clientes.",
+    "boton": "Quiero mi plataforma de cursos",
+    "cierre": {
+      "titulo": "¿Dónde viven hoy tus cursos?",
+      "texto": "Cuéntanos cuántos cursos y alumnos tienes, y te mostramos cómo se vería tu propia plataforma.",
+      "boton": "Escríbenos por WhatsApp"
+    }
+  },
+  "integraciones": {
+    "ruta": "/integraciones",
+    "meta": {
+      "titulo": "Integraciones: pagos, SUNAT, WhatsApp y tus sistemas | Axium",
+      "descripcion": "Conectamos tus sistemas con lo que se usa en el Perú: Mercado Pago, PayPal, facturación electrónica SUNAT, WhatsApp, envíos por distrito y tu ERP o sistema contable."
+    },
+    "h1": "Integraciones",
+    "subtitulo": "Que tus sistemas se hablen entre sí.",
+    "serviceType": null,
+    "enlaces": [
+      "/servicios/automatizacion-de-procesos",
+      "/soluciones/facturacion-electronica",
+      "/servicios/chatbot-whatsapp",
+      "/servicios/sistemas-empresariales"
+    ],
+    "secciones": [
+      {
+        "titulo": "Pagos en línea",
+        "bloques": [
+          {
+            "tipo": "lista",
+            "ordenada": false,
+            "items": [
+              "**Mercado Pago.** Pagos con tarjeta y otros medios en tiendas, reservas y cursos, y **cobros recurrentes** para membresías y mensualidades de academias. Con confirmación automática del pago.",
+              "**PayPal.** Para clientes que pagan desde el extranjero."
+            ]
+          }
+        ]
+      },
+      {
+        "titulo": "Facturación electrónica SUNAT",
+        "bloques": [
+          {
+            "tipo": "p",
+            "texto": "Boletas, facturas y notas de crédito que se emiten solas con cada venta, desde la tienda online, el punto de venta o tu sistema de pedidos, con el estado de cada comprobante a la vista. → /soluciones/facturacion-electronica"
+          }
+        ]
+      },
+      {
+        "titulo": "WhatsApp",
+        "bloques": [
+          {
+            "tipo": "p",
+            "texto": "Integración con la API oficial de WhatsApp Business para confirmaciones, recordatorios y asistentes con inteligencia artificial. → /servicios/chatbot-whatsapp"
+          }
+        ]
+      },
+      {
+        "titulo": "Envíos",
+        "bloques": [
+          {
+            "tipo": "p",
+            "texto": "Zonas y tarifas de envío por distrito, con el padrón oficial de ubigeo del INEI (los 1 893 distritos del Perú), para que la tienda calcule el envío según la dirección real del cliente."
+          }
+        ]
+      },
+      {
+        "titulo": "Tus sistemas",
+        "bloques": [
+          {
+            "tipo": "p",
+            "texto": "¿Ya tienes un ERP, un sistema contable o una herramienta propia? No hace falta reemplazarla. La conectamos con lo nuevo por su API, por archivos o por la base de datos, según lo que permita, para que la información se escriba una sola vez."
+          }
+        ]
+      },
+      {
+        "titulo": "Si usas algo que no está en esta lista",
+        "bloques": [
+          {
+            "tipo": "p",
+            "texto": "Construimos la integración. Lo único que necesitamos es que el otro sistema tenga una forma de conectarse (una API, un archivo de intercambio o acceso a sus datos) y el acceso de tu empresa a esa cuenta."
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "¿Puedo cobrar con Yape?",
+        "a": "Depende de la pasarela: varias pasarelas peruanas lo ofrecen dentro de su checkout. Lo revisamos según tu caso."
+      },
+      {
+        "q": "¿Necesito una cuenta propia en la pasarela de pago?",
+        "a": "Sí. El dinero llega a la cuenta de tu empresa, no a la nuestra."
+      },
+      {
+        "q": "¿Puedo conectar mi sistema contable?",
+        "a": "En la mayoría de los casos, sí. Te decimos cómo según el sistema que uses."
+      }
+    ],
+    "entrada": "Una venta que cobra, emite su comprobante, descuenta el stock y avisa al cliente por WhatsApp no es magia: son integraciones bien hechas. Estas son las que ya tenemos funcionando en producción, y las que construimos a medida cuando tu empresa usa algo distinto.",
+    "cierre": {
+      "titulo": "¿Qué sistemas usas hoy?",
+      "texto": "Cuéntanos con qué cobras, facturas y vendes, y te decimos cómo conectarlo todo.",
+      "boton": "Escríbenos por WhatsApp"
+    }
+  },
+  "industria-deporte": {
+    "ruta": "/industrias/deporte",
+    "meta": {
+      "titulo": "Software y webs para clubes y academias deportivas | Axium",
+      "descripcion": "Inscripciones, cupos, horarios, cobros recurrentes y reserva de canchas para clubes y academias, y tiendas online para marcas deportivas. Casos reales en el Perú."
+    },
+    "h1": "Software para clubes y academias deportivas",
+    "subtitulo": "Grupos, cupos, cobros y canchas, en un solo lugar.",
+    "serviceType": null,
+    "enlaces": [
+      "/soluciones/sistema-de-reservas",
+      "/soluciones/sistema-de-ventas-e-inventario",
+      "/servicios/tiendas-virtuales"
+    ],
+    "secciones": [
+      {
+        "titulo": "Lo que resolvemos en el deporte",
+        "bloques": [
+          {
+            "tipo": "lista",
+            "ordenada": false,
+            "items": [
+              "**Inscripciones y cupos.** Grupos por nivel, edad, sede y horario, con los cupos que quedan a la vista en la web.",
+              "**Mensualidades y cobros recurrentes.** El cobro automático de la mensualidad con tarjeta, y la lista de quién está al día y quién debe.",
+              "**Asistencia.** El registro de quién vino a cada clase, también con un código QR en la entrada.",
+              "**Reserva de canchas.** Disponibilidad en tiempo real, reserva y pago en línea.",
+              "**Profesores y horarios.** Quién dicta qué, dónde y cuándo.",
+              "**La tienda.** Uniformes, implementos y equipos, en la misma web."
+            ]
+          }
+        ]
+      },
+      {
+        "titulo": "Casos",
+        "casos": [
+          {
+            "nombre": "Academia César Acosta",
+            "texto": "Academia de tenis de Lima con dos sedes. Los grupos, los cupos, los horarios y la tienda salen en vivo en su propia web, conectados al sistema con el que la academia administra sus clases. Hoy aparece en Google por «academia de tenis» en su distrito sin que nadie busque su nombre.",
+            "slug": "cesaracosta",
+            "portada": "/images/proyects/cesaracosta/cesaracosta-portada.jpg"
+          },
+          {
+            "nombre": "ANJ Sports",
+            "texto": "Tienda a medida de tenis de mesa: 251 productos de cinco marcas, variantes por color y grosor, stock en vivo y el pago dentro de su propia web.",
+            "slug": "anjsports",
+            "portada": "/images/proyects/anjsports/anj-portada-celulares.jpg"
+          },
+          {
+            "nombre": "Sportt Perú",
+            "texto": "Tienda de tenis de mesa con 149 productos en ocho familias de juego, un servicio de pegado con video dentro de la tienda y recojo en mostrador o entrega coordinada.",
+            "slug": "sportt",
+            "portada": "/images/proyects/sportt/sportt-portada-celular.jpg"
+          }
+        ]
+      },
+      {
+        "titulo": "Para qué tipo de organización",
+        "bloques": [
+          {
+            "tipo": "lista",
+            "ordenada": false,
+            "items": [
+              "**Academias** de tenis, fútbol, natación, artes marciales y otros deportes, con grupos y mensualidades.",
+              "**Clubes** con socios, canchas y actividades.",
+              "**Centros deportivos y gimnasios** que alquilan espacios o venden clases.",
+              "**Marcas y tiendas deportivas** que venden en línea con variantes, tallas y servicios."
+            ]
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "¿Los padres pueden inscribir y pagar en línea?",
+        "a": "Sí. Ven los grupos con cupo, inscriben a sus hijos y pagan la mensualidad con tarjeta, también de forma automática cada mes."
+      },
+      {
+        "q": "¿Funciona con varias sedes?",
+        "a": "Sí. Cada sede tiene sus grupos, sus canchas y sus horarios."
+      },
+      {
+        "q": "¿Se puede reservar canchas?",
+        "a": "Sí, con la disponibilidad en tiempo real y el pago al reservar."
+      },
+      {
+        "q": "¿Tengo que dejar mi web actual?",
+        "a": "No necesariamente. Los grupos, cupos y horarios se pueden mostrar en tu web existente, conectados al sistema."
+      }
+    ],
+    "entrada": "Una academia o un club deportivo vive de los detalles: qué grupo tiene cupo, quién pagó la mensualidad, qué cancha está libre el sábado, qué alumno no vino. Construimos el sistema y la web que ordenan todo eso, para que el equipo deje de llevarlo en cuadernos, Excel y chats.",
+    "cierre": {
+      "titulo": "¿Cuántos alumnos o socios llevas hoy en Excel?",
+      "texto": "Cuéntanos cómo manejas inscripciones, cobros y canchas, y te mostramos cómo se vería todo en un solo sistema.",
+      "boton": "Escríbenos por WhatsApp"
+    }
+  },
+  "industria-salud": {
+    "ruta": "/industrias/salud",
+    "meta": {
+      "titulo": "Páginas web y citas en línea para clínicas y consultorios | Axium",
+      "descripcion": "Webs para clínicas, consultorios y empresas de salud, con citas en línea por especialidad y sede, recordatorios por WhatsApp y catálogos de equipos médicos."
+    },
+    "h1": "Páginas web y citas en línea para clínicas y consultorios",
+    "subtitulo": "Que el paciente te encuentre, entienda y agende solo.",
+    "serviceType": null,
+    "enlaces": [
+      "/soluciones/sistema-de-reservas",
+      "/servicios/diseno-paginas-web",
+      "/servicios/desarrollo-de-software-a-medida"
+    ],
+    "secciones": [
+      {
+        "titulo": "Lo que resolvemos en salud",
+        "bloques": [
+          {
+            "tipo": "lista",
+            "ordenada": false,
+            "items": [
+              "**Una web que genera confianza.** Especialidades, profesionales, sedes y tratamientos explicados en lenguaje claro, con fotos reales.",
+              "**Citas en línea.** El paciente elige especialidad, sede, profesional y horario, y recibe su confirmación.",
+              "**Recordatorios** antes de la cita, para reducir las ausencias.",
+              "**Varias sedes.** Cada una con su dirección, su horario y su agenda.",
+              "**Catálogos para empresas del sector.** Para importadores y distribuidores de equipos médicos: productos por especialidad, fichas técnicas y contacto comercial.",
+              "**Que te encuentren en Google** por tu especialidad y tu zona."
+            ]
+          }
+        ]
+      },
+      {
+        "titulo": "Casos",
+        "casos": [
+          {
+            "nombre": "Moviflex",
+            "texto": "Fisioterapia con tres sedes en Lima Norte y cuatro especialidades: la cita se agenda desde su propia página.",
+            "slug": "moviflex",
+            "portada": "/images/proyects/moviflex/moviflex-portada-laptop.jpg"
+          },
+          {
+            "nombre": "EnrafMedica",
+            "texto": "Empresa peruana desde 1998 que importa y comercializa equipos e instrumental médico: catálogo por especialidad (urología, cuidados intensivos y más) para hospitales y clínicas.",
+            "slug": "enrafmedica",
+            "portada": "/images/proyects/enrafmedica/enrafmedica-portada.jpg"
+          },
+          {
+            "nombre": "Podologie MTK",
+            "texto": "Consultorio de podología en Alemania: tratamientos, cuidado del pie diabético y la información que el paciente necesita antes de su primera visita.",
+            "slug": "podologiemtk",
+            "portada": "/images/proyects/podologiemtk/podologiemtk-portada.jpg"
+          }
+        ]
+      },
+      {
+        "titulo": "Para quién",
+        "bloques": [
+          {
+            "tipo": "lista",
+            "ordenada": false,
+            "items": [
+              "**Consultorios y centros de terapia** con uno o varios profesionales.",
+              "**Clínicas con varias especialidades y sedes.**",
+              "**Laboratorios y centros de diagnóstico** que necesitan explicar sus servicios y recibir pedidos.",
+              "**Importadores y distribuidores** de equipos e insumos médicos."
+            ]
+          }
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "¿El paciente puede agendar sin llamar?",
+        "a": "Sí. Ve los horarios disponibles y reserva desde el celular."
+      },
+      {
+        "q": "¿Sirve para varias especialidades y sedes?",
+        "a": "Sí. Cada profesional y cada sede tienen su propia agenda."
+      },
+      {
+        "q": "¿Hacen software de historia clínica?",
+        "a": "Hoy no lo ofrecemos como producto. Si tu clínica necesita un sistema a medida que se conecte con el que ya usa, lo conversamos."
+      },
+      {
+        "q": "¿Cómo cuidan los datos de los pacientes?",
+        "a": "Pedimos solo lo necesario para la cita y lo tratamos conforme a la ley de protección de datos personales del Perú."
+      }
+    ],
+    "entrada": "Un paciente que busca un especialista quiere saber tres cosas rápido: qué tratan, dónde están y cuándo lo pueden atender. Hacemos webs para clínicas, consultorios y empresas de salud que responden eso con claridad, y que le permiten agendar su cita sin esperar respuesta por WhatsApp.",
+    "cierre": {
+      "titulo": "¿Cuántas citas coordinas por chat cada semana?",
+      "texto": "Cuéntanos cuántas especialidades y sedes tienes, y te mostramos cómo se vería tu web con citas en línea.",
+      "boton": "Escríbenos por WhatsApp"
+    }
+  }
+}

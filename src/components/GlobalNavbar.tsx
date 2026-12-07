@@ -20,6 +20,10 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import {
+  SERVICIOS_TEXTO_MENU,
+  SOLUCIONES_MENU,
+} from "@/data/paginas-texto-menu";
 import { useTranslation } from "@/hooks/useTranslation";
 import { useUser } from "@/hooks/useUser";
 import { getInitials } from "@/lib/utils/avatar";
@@ -507,6 +511,25 @@ export default function GlobalNavbar() {
                           {t(`navbar.mega.servicios.items.${sv.id}.titulo`)}
                         </Link>
                       ))}
+                    </div>
+
+                    {/* Soluciones (2026-12-07) */}
+                    <div className="mt-2 mb-1">
+                      <p className="px-3 text-xs font-semibold uppercase tracking-widest text-gray-400 mb-1">
+                        {t("navbar.soluciones")}
+                      </p>
+                      {[...SOLUCIONES_MENU, ...SERVICIOS_TEXTO_MENU].map(
+                        (c) => (
+                          <Link
+                            key={c.clave}
+                            href={c.ruta}
+                            onClick={() => setIsMenuOpen(false)}
+                            className="flex items-center px-3 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-secondary transition-colors"
+                          >
+                            {c.nombre}
+                          </Link>
+                        )
+                      )}
                     </div>
 
                     <Link

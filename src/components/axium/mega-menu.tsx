@@ -7,6 +7,10 @@ import { PortadaBlog } from "~/components/axium/portada-blog";
 import { Grafico, SERVICIOS_MENU } from "~/components/axium/servicios-seis";
 import { PROYECTOS } from "~/components/axium/trabajo-destacado";
 import { BLOG_SLUGS } from "~/data/blog-data";
+import {
+  SERVICIOS_TEXTO_MENU,
+  SOLUCIONES_MENU,
+} from "~/data/paginas-texto-menu";
 import { useTranslation } from "~/hooks/useTranslation";
 
 /**
@@ -132,6 +136,21 @@ export function MegaServicios({ alElegir }: { alElegir: () => void }) {
                       {t(`${K}.servicios.items.${s.id}.resumen`)}
                     </span>
                   </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          {/* 2026-12-07: las soluciones, en texto debajo de los servicios */}
+          <p className={`${etiquetaCls} mt-6 mb-3`}>{t("navbar.soluciones")}</p>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2 px-2.5">
+            {[...SOLUCIONES_MENU, ...SERVICIOS_TEXTO_MENU].map((c) => (
+              <li key={c.clave}>
+                <Link
+                  href={c.ruta}
+                  onClick={alElegir}
+                  className="text-[14px] text-[#060C20]/80 transition-colors hover:text-[#0072CF]"
+                >
+                  {c.nombre}
                 </Link>
               </li>
             ))}

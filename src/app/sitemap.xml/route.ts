@@ -1,4 +1,10 @@
 import { NextResponse } from "next/server";
+import {
+  INDUSTRIAS,
+  SERVICIOS_TEXTO,
+  SOLUCIONES,
+  datosPaginaTexto,
+} from "~/components/axium/pagina-texto";
 import { BLOG_SLUGS, fechaIso } from "~/data/blog-data";
 import { PAGINAS_SERVICIO } from "~/data/servicios-paginas";
 import { casosPublicados } from "~/lib/casos-servidor";
@@ -40,6 +46,12 @@ export function GET() {
       ruta: `/servicios/${p.slug}`,
       fecha: REVISION,
       prioridad: 0.9,
+    })),
+    // 2026-12-07: servicios, soluciones e industrias en texto (integraciones no: espera confirmaciones, SEO-116)
+    ...[...SERVICIOS_TEXTO, ...SOLUCIONES, ...INDUSTRIAS].map((c) => ({
+      ruta: datosPaginaTexto(c).ruta,
+      fecha: "2026-12-07",
+      prioridad: 0.85,
     })),
     { ruta: "/portafolio", fecha: REVISION, prioridad: 0.8 },
     ...casos().map((c) => ({
