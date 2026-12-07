@@ -62,6 +62,32 @@ function Botones() {
 const REEL = "/images/hero-propuestas/p33-reel-960.mp4";
 const REEL_MOVIL = "/images/hero-propuestas/p33-reel-640.mp4";
 
+/**
+ * ¿La WebGL de este equipo es por software (SwiftShader, llvmpipe) o no hay? (SEO-90, 2026-12-07)
+ * Sin GPU, la escena la dibuja el procesador: en el celular de gama media del laboratorio de Google
+ * (PageSpeed) eran dos tareas de ~950 ms seguidas (crear el lienzo, el entorno y el primer cuadro), el
+ * 97 % del bloqueo de la portada. En el celular, sin GPU se queda la imagen fija del mismo objeto, que
+ * ya está ahí; con GPU gira como siempre. `failIfMajorPerformanceCaveat` es la forma estándar de
+ * preguntarle al navegador si la WebGL sería lenta; el nombre del renderizador es la segunda red.
+ */
+function sinGpu() {
+  try {
+    const c = document.createElement("canvas");
+    const op = { failIfMajorPerformanceCaveat: true };
+    const gl = (c.getContext("webgl2", op) ??
+      c.getContext("webgl", op)) as WebGLRenderingContext | null;
+    if (!gl) return true;
+    const info = gl.getExtension("WEBGL_debug_renderer_info");
+    const nombre = info
+      ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL))
+      : "";
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(nombre);
+  } catch {
+    return true;
+  }
+}
+
 /** Corre `fn` cuando la página ya cargó, el navegador está libre, el hero se ve y la persona lleva
  *  un momento sin hacer scroll: arrancar three.js ocupa el hilo principal un buen rato (compilar,
  *  el entorno, el primer cuadro con el vídeo), y si caía mientras alguien bajaba por la página, el
@@ -144,7 +170,9 @@ function useReel(
     // que siempre gire»). Quien pidió menos movimiento la sigue viendo quieta: eso lo resuelve el
     // motor con prefers-reduced-motion
     let vivo = true;
-    const cancelar = cuandoLibre(el, () =>
+    const cancelar = cuandoLibre(el, () => {
+      // en el celular, sin GPU, la imagen fija y no la escena (SEO-90); en escritorio no hay imagen fija
+      if (window.innerWidth < 1024 && sinGpu()) return;
       import("~/components/axium/tres/escenas").then((m) => {
         if (!vivo) return;
         control.current = m.montar(
@@ -159,8 +187,8 @@ function useReel(
         // el texto entra con un desplazamiento y las fuentes cambian el maquetado: reencuadrar
         document.fonts?.ready.then(() => control.current?.medir());
         setTimeout(() => control.current?.medir(), 900);
-      })
-    );
+      });
+    });
     return () => {
       vivo = false;
       cancelar();
