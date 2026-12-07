@@ -735,10 +735,7 @@
           },
           {
             "titulo": "What goes out",
-            "items": [
-              "Entry with its cost center",
-              "File ready for Concar"
-            ]
+            "items": ["Entry with its cost center", "File ready for Concar"]
           }
         ],
         "reto": "Between the e-invoicing system and the accountant’s software sat a spreadsheet three people edited. Every figure copied by hand was a discrepancy someone chased later.",
@@ -851,7 +848,8 @@
     },
     "ia": {
       "nombre": "Artificial intelligence and data",
-      "titulo": "AI connected to your company's data.",
+      "titulo": "Artificial intelligence for businesses",
+      "subtitulo": "AI connected to your company's data.",
       "bajada": "Agents, assistants and automations connected to your systems, with a log of every answer, clear limits and a person who reviews.",
       "hacemos": [
         {
@@ -972,16 +970,11 @@
         "flujo": [
           {
             "titulo": "The class",
-            "items": [
-              "Video chapters",
-              "The lesson's context"
-            ]
+            "items": ["Video chapters", "The lesson's context"]
           },
           {
             "titulo": "AI tutor",
-            "items": [
-              "Answers with the class's context"
-            ]
+            "items": ["Answers with the class's context"]
           },
           {
             "titulo": "The student",
@@ -1082,7 +1075,8 @@
     },
     "cloud": {
       "nombre": "Cloud, security and support",
-      "titulo": "Your site online, secure and looked after.",
+      "titulo": "Technical support and systems maintenance",
+      "subtitulo": "Your site online, secure and looked after.",
       "bajada": "Hosting, automated deployments, backups and monitoring. We look after security and provide support after launch.",
       "hacemos": [
         {
@@ -1168,10 +1162,7 @@
         "flujo": [
           {
             "titulo": "Code",
-            "items": [
-              "Repository on GitHub",
-              "Every change reviewed"
-            ]
+            "items": ["Repository on GitHub", "Every change reviewed"]
           },
           {
             "titulo": "Deployment",
@@ -1466,7 +1457,8 @@
     },
     "iot": {
       "nombre": "IoT and connected devices",
-      "titulo": "Your equipment, connected to your system.",
+      "titulo": "IoT solutions for businesses",
+      "subtitulo": "Your equipment, connected to your system.",
       "bajada": "Real-time monitoring, alerts and dashboards for your plant, fleet or warehouse, with the platform, cloud and integrations that make it work.",
       "hacemos": [
         {

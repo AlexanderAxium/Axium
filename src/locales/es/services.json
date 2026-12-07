@@ -851,8 +851,9 @@
     },
     "ia": {
       "nombre": "Inteligencia artificial y datos",
-      "titulo": "IA conectada a los datos de tu empresa.",
-      "bajada": "Agentes, asistentes y automatizaciones conectados a tus sistemas, con registro de cada respuesta, límites claros y una persona que revisa.",
+      "titulo": "Inteligencia artificial para empresas",
+      "subtitulo": "IA conectada a los datos de tu empresa.",
+      "bajada": "Inteligencia artificial aplicada a empresas en Perú: agentes, asistentes y automatizaciones conectados a tus sistemas, con registro de cada respuesta, límites claros y una persona que revisa.",
       "hacemos": [
         {
           "titulo": "Agentes y automatizaciones",
@@ -947,6 +948,10 @@
       },
       "faqs": [
         {
+          "q": "¿Por dónde empieza una empresa con la inteligencia artificial?",
+          "a": "Por un solo proceso que hoy cueste horas, como responder las mismas consultas o leer documentos, y un piloto medido: una métrica antes y después. Si el número mejora, lo llevamos a producción y pasamos al siguiente proceso."
+        },
+        {
           "q": "¿Cuánto tarda en implementarse un sistema de IA?",
           "a": "Un prototipo funcional puede estar listo en 2 a 4 semanas. Un sistema en producción con integraciones completas toma entre 6 y 12 semanas. Arrancamos por el caso de mayor impacto."
         },
@@ -972,16 +977,11 @@
         "flujo": [
           {
             "titulo": "La clase",
-            "items": [
-              "Capítulos en video",
-              "El contexto de la lección"
-            ]
+            "items": ["Capítulos en video", "El contexto de la lección"]
           },
           {
             "titulo": "Tutor con IA",
-            "items": [
-              "Responde con el contexto de la clase"
-            ]
+            "items": ["Responde con el contexto de la clase"]
           },
           {
             "titulo": "El alumno",
@@ -1082,8 +1082,9 @@
     },
     "cloud": {
       "nombre": "Cloud, seguridad y soporte",
-      "titulo": "Tu web en línea, segura y atendida.",
-      "bajada": "Alojamiento, despliegues automáticos, respaldos y monitoreo. Cuidamos la seguridad y damos soporte después del lanzamiento.",
+      "titulo": "Soporte técnico y mantenimiento de sistemas",
+      "subtitulo": "Tu web en línea, segura y atendida.",
+      "bajada": "Alojamiento, despliegues automáticos, respaldos y monitoreo. Cuidamos la seguridad y damos soporte y mantenimiento de software después del lanzamiento.",
       "hacemos": [
         {
           "titulo": "Alojamiento y nube",
@@ -1142,6 +1143,10 @@
       },
       "faqs": [
         {
+          "q": "¿Qué incluye un plan de soporte y mantenimiento de software?",
+          "a": "El alojamiento y el monitoreo, respaldos que se prueban, las actualizaciones de seguridad, la corrección de errores, los ajustes pequeños y un canal directo con el equipo, con el tiempo de respuesta que acordemos."
+        },
+        {
           "q": "¿Pueden migrar mi web sin que se caiga?",
           "a": "Sí. Copiamos todo, verificamos que funcione igual en el servidor nuevo y recién ahí cambiamos el dominio, cuidando también el correo."
         },
@@ -1158,7 +1163,7 @@
           "a": "Sí. Primero revisamos el código y la infraestructura, y te decimos con claridad qué se puede mantener y qué conviene cambiar."
         },
         {
-          "q": "¿Cómo se cobra el soporte?",
+          "q": "¿Cuánto cuesta el mantenimiento de software?",
           "a": "Con planes mensuales de mantenimiento y soporte, según el tamaño del sistema y el tiempo de respuesta que necesites."
         }
       ],
@@ -1168,10 +1173,7 @@
         "flujo": [
           {
             "titulo": "Código",
-            "items": [
-              "Repositorio en GitHub",
-              "Cada cambio, revisado"
-            ]
+            "items": ["Repositorio en GitHub", "Cada cambio, revisado"]
           },
           {
             "titulo": "Despliegue",
@@ -1466,7 +1468,8 @@
     },
     "iot": {
       "nombre": "IoT y dispositivos conectados",
-      "titulo": "Tus equipos, conectados a tu sistema.",
+      "titulo": "Soluciones IoT para empresas",
+      "subtitulo": "Tus equipos, conectados a tu sistema.",
       "bajada": "Monitoreo en tiempo real, alertas y tableros para tu planta, flota o almacén, con la plataforma, la nube y las integraciones que lo hacen funcionar.",
       "hacemos": [
         {

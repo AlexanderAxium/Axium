@@ -1032,6 +1032,16 @@ export function PaginaServicio({ id }: { id: IdServicio }) {
               >
                 {t(`${K}.titulo`)}
               </h1>
+              {/* la búsqueda va en el H1 y la frase de marca queda de subtítulo (regla aprobada por
+                  Alexander el 9 nov; SEO-89, SEO-72, SEO-73) */}
+              {existe(`${K}.subtitulo`) && (
+                <p
+                  className="mt-5 max-w-[30ch] text-[21px] leading-[1.3] tracking-[-0.015em] text-white/90 md:text-[26px]"
+                  style={titular}
+                >
+                  {t(`${K}.subtitulo`)}
+                </p>
+              )}
               <p className="mt-6 max-w-[54ch] text-[17px] leading-[1.6] text-white/70 md:text-[18px]">
                 {t(`${K}.bajada`)}
               </p>

@@ -851,7 +851,8 @@
     },
     "ia": {
       "nombre": "Inteligência artificial e dados",
-      "titulo": "IA conectada aos dados da sua empresa.",
+      "titulo": "Inteligência artificial para empresas",
+      "subtitulo": "IA conectada aos dados da sua empresa.",
       "bajada": "Agentes, assistentes e automações ligados aos seus sistemas, com registro de cada resposta, limites claros e uma pessoa que revisa.",
       "hacemos": [
         {
@@ -972,16 +973,11 @@
         "flujo": [
           {
             "titulo": "A aula",
-            "items": [
-              "Capítulos em vídeo",
-              "O contexto da lição"
-            ]
+            "items": ["Capítulos em vídeo", "O contexto da lição"]
           },
           {
             "titulo": "Tutor com IA",
-            "items": [
-              "Responde com o contexto da aula"
-            ]
+            "items": ["Responde com o contexto da aula"]
           },
           {
             "titulo": "O aluno",
@@ -1082,7 +1078,8 @@
     },
     "cloud": {
       "nombre": "Cloud, segurança e suporte",
-      "titulo": "Seu site no ar, seguro e bem cuidado.",
+      "titulo": "Suporte técnico e manutenção de sistemas",
+      "subtitulo": "Seu site no ar, seguro e bem cuidado.",
       "bajada": "Hospedagem, deploys automáticos, backups e monitoramento. Cuidamos da segurança e damos suporte depois do lançamento.",
       "hacemos": [
         {
@@ -1168,10 +1165,7 @@
         "flujo": [
           {
             "titulo": "Código",
-            "items": [
-              "Repositório no GitHub",
-              "Cada mudança, revisada"
-            ]
+            "items": ["Repositório no GitHub", "Cada mudança, revisada"]
           },
           {
             "titulo": "Deploy",
@@ -1466,7 +1460,8 @@
     },
     "iot": {
       "nombre": "IoT e dispositivos conectados",
-      "titulo": "Seus equipamentos, conectados ao seu sistema.",
+      "titulo": "Soluções IoT para empresas",
+      "subtitulo": "Seus equipamentos, conectados ao seu sistema.",
       "bajada": "Monitoramento em tempo real, alertas e painéis para sua fábrica, frota ou armazém, com a plataforma, a nuvem e as integrações que fazem tudo funcionar.",
       "hacemos": [
         {
