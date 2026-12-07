@@ -7,8 +7,12 @@ export const EMPRESA = {
   razonSocial: "AXIUM S.A.C.",
   ruc: "20615157539",
   domicilio: "Callao, Perú",
-  /** inicio de actividades en SUNAT */
-  inicio: "2025-12-01",
+  /**
+   * Año en que Axium empezó a trabajar: va como `foundingDate` del Organization. Alexander,
+   * 2026-12-07 (SEO-135): «inició hace 5 años». La S.A.C. se inscribió después en SUNAT
+   * (inicio de actividades 2025-12-01, lo que muestra la consulta RUC); no se publica como fundación.
+   */
+  inicio: "2021",
 } as const;
 
 /**

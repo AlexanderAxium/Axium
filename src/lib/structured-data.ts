@@ -8,8 +8,8 @@ import { SITIO } from "~/lib/seo";
  * existía: un SearchAction hacia /search (no hay buscador), un SoftwareApplication (Axium no es
  * una app) con una oferta sin precio que Search Console marca como error, y una geolocalización
  * y un horario que no salen de ninguna parte. Solo va lo que dice la web: el correo, el teléfono,
- * los seis servicios con su página y, desde el mismo día, la razón social, el RUC, el inicio de
- * actividades y el domicilio fiscal de SUNAT (`EMPRESA`). Las redes van en `sameAs` desde `REDES`
+ * los seis servicios con su página y, desde el mismo día, la razón social, el RUC, el año de inicio
+ * (2021, SEO-135) y el domicilio fiscal de SUNAT (`EMPRESA`). Las redes van en `sameAs` desde `REDES`
  * (src/data/empresa.ts): solo los perfiles que existen; sin ninguno, no se declara.
  */
 
