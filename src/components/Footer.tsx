@@ -3,7 +3,7 @@
 import { BotonPreferenciasCookies } from "@/components/axium/consentimiento-cookies";
 import { Correo } from "@/components/axium/correo";
 import { SERVICIOS_MENU } from "@/components/axium/servicios-seis";
-import { EMPRESA, REDES } from "@/data/empresa";
+import { REDES } from "@/data/empresa";
 import {
   INDUSTRIAS_MENU,
   SERVICIOS_TEXTO_MENU,
@@ -201,14 +201,11 @@ export function Footer() {
           {/* Bottom Bar */}
           <div className="border-t border-gray-800 mt-10 pt-6">
             <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-              {/* razón social, RUC y domicilio fiscal: obligatorios en la web (2026-10-23) */}
+              {/* Pie mínimo (Alexander, 2026-12-08): razón social, RUC y
+                  domicilio van solo en las páginas legales. */}
               <p className="text-center text-sm text-gray-400 md:text-left">
                 © {new Date().getFullYear()}{" "}
-                <span className="text-white font-medium">
-                  {EMPRESA.razonSocial}
-                </span>{" "}
-                · <span className="whitespace-nowrap">RUC {EMPRESA.ruc}</span> ·{" "}
-                <span className="whitespace-nowrap">{EMPRESA.domicilio}.</span>{" "}
+                <span className="text-white font-medium">Axium</span>.{" "}
                 {t("allRightsReserved")}
               </p>
               <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-gray-400">
