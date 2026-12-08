@@ -227,7 +227,7 @@ function CuerpoHero({
               className="entra-css mt-6 flex flex-wrap gap-x-8 gap-y-3 text-[13px] text-white/55 max-lg:[@media(max-height:700px)]:hidden lg:mt-9 lg:justify-center"
             >
               {[
-                ["45", t("home.hero.statProjects")],
+                ["50", t("home.hero.statProjects")],
                 ["4", t("home.hero.statProducts")],
               ].map(([n, texto]) => (
                 <div key={n} className="flex items-baseline gap-2">

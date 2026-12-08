@@ -279,7 +279,7 @@ function maquetar(W: number, H: number) {
     // cifras
     const tamN = ancho ? 54 : 78;
     [
-      ["45", "proyectos entregados"],
+      ["50", "proyectos entregados"],
       ["4", "productos propios en producción"],
     ].forEach(([n, et], i) => {
       const x = ancho ? m : m + i * (colAncho + m * 0.6);
