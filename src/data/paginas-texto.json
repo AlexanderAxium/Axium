@@ -3,7 +3,7 @@
     "ruta": "/servicios/automatizacion-de-procesos",
     "meta": {
       "titulo": "Automatización de procesos para empresas en Perú | Axium",
-      "descripcion": "Automatizamos los procesos que hoy se hacen a mano: pedidos, cobranzas, conciliaciones, reportes y aprobaciones. Software, integraciones e IA, por etapas y medidos."
+      "descripcion": "Automatizamos lo que hoy se hace a mano: pedidos, cobranzas, conciliaciones, reportes y aprobaciones, con software, integraciones e IA."
     },
     "h1": "Automatización de procesos para empresas",
     "subtitulo": "Lo que hoy se copia a mano, que se haga solo.",
@@ -126,7 +126,7 @@
     "ruta": "/servicios/chatbot-whatsapp",
     "meta": {
       "titulo": "Chatbot de WhatsApp con IA para empresas en Perú | Axium",
-      "descripcion": "Un asistente de WhatsApp con inteligencia artificial que responde con la información real de tu negocio, toma pedidos, agenda y pasa a una persona cuando hace falta. Con la API oficial de WhatsApp Business."
+      "descripcion": "Chatbot de WhatsApp con IA que responde con los datos de tu negocio, toma pedidos, agenda y deriva a una persona. Con la API oficial."
     },
     "h1": "Chatbot de WhatsApp con IA para tu empresa",
     "subtitulo": "Responde al instante, con tus datos, y deriva a tu equipo lo que importa.",
@@ -239,7 +239,7 @@
   "sistema-de-ventas-e-inventario": {
     "ruta": "/soluciones/sistema-de-ventas-e-inventario",
     "meta": {
-      "titulo": "Sistema de ventas e inventario para tu negocio en Perú | Axium",
+      "titulo": "Sistema de ventas e inventario para tu negocio | Axium",
       "descripcion": "Ventas en tienda, en local y por WhatsApp con un solo stock. Punto de venta, almacenes, compras, boletas y facturas SUNAT y reportes al día."
     },
     "h1": "Sistema de ventas e inventario",
@@ -353,7 +353,7 @@
     "ruta": "/soluciones/facturacion-electronica",
     "meta": {
       "titulo": "Facturación electrónica SUNAT integrada a tu sistema | Axium",
-      "descripcion": "Boletas, facturas y notas de crédito que salen solas de cada venta, desde tu tienda, tu punto de venta o tu sistema. Conectamos la facturación SUNAT a cómo ya trabajas."
+      "descripcion": "Boletas, facturas y notas de crédito que salen solas de cada venta: conectamos la facturación SUNAT a tu tienda, punto de venta o sistema."
     },
     "h1": "Facturación electrónica integrada a tu sistema",
     "subtitulo": "Que cada venta emita su comprobante, sin copiar nada.",
@@ -563,7 +563,7 @@
     "ruta": "/soluciones/plataforma-e-learning",
     "meta": {
       "titulo": "Plataforma e-learning con tu marca en Perú | Axium",
-      "descripcion": "Tu propia plataforma de cursos en línea: cursos, cuestionarios, certificados verificables y cobro en línea por curso, con tu marca y tu dominio. Para academias y empresas que capacitan."
+      "descripcion": "Tu plataforma de cursos en línea con tu marca y dominio: cuestionarios, certificados verificables y cobro por curso, para academias y empresas."
     },
     "h1": "Plataforma e-learning con tu marca",
     "subtitulo": "Tus cursos en tu propia plataforma, no en la de otro.",
@@ -757,7 +757,7 @@
     "ruta": "/industrias/deporte",
     "meta": {
       "titulo": "Software y webs para clubes y academias deportivas | Axium",
-      "descripcion": "Inscripciones, cupos, horarios, cobros recurrentes y reserva de canchas para clubes y academias, y tiendas online para marcas deportivas. Casos reales en el Perú."
+      "descripcion": "Inscripciones, horarios, cobros recurrentes y reserva de canchas para clubes y academias, y tiendas para marcas deportivas en el Perú."
     },
     "h1": "Software para clubes y academias deportivas",
     "subtitulo": "Grupos, cupos, cobros y canchas, en un solo lugar.",
@@ -852,7 +852,7 @@
   "industria-salud": {
     "ruta": "/industrias/salud",
     "meta": {
-      "titulo": "Páginas web y citas en línea para clínicas y consultorios | Axium",
+      "titulo": "Web y citas en línea para clínicas y consultorios | Axium",
       "descripcion": "Webs para clínicas, consultorios y empresas de salud, con citas en línea por especialidad y sede, recordatorios por WhatsApp y catálogos de equipos médicos."
     },
     "h1": "Páginas web y citas en línea para clínicas y consultorios",
@@ -949,7 +949,7 @@
     "ruta": "/industrias/industrial",
     "meta": {
       "titulo": "Software y webs para empresas industriales en Perú | Axium",
-      "descripcion": "Catálogos con cotización, tiendas para compras por volumen, sistemas de gestión de equipos y cotizaciones, y webs técnicas para empresas industriales y proveedores de minería."
+      "descripcion": "Catálogos con cotización, tiendas por volumen, sistemas de equipos y webs técnicas para empresas industriales y proveedores de minería."
     },
     "h1": "Software y páginas web para empresas industriales",
     "subtitulo": "Del catálogo en PDF a una cotización que no empieza de cero.",
@@ -1051,7 +1051,7 @@
     "ruta": "/industrias/transporte",
     "meta": {
       "titulo": "Página web y brochure para empresas de transporte | Axium",
-      "descripcion": "Web, brochure digital y marca para empresas de transporte de carga: servicios por sector, flota, seguridad y contacto por WhatsApp, con casos de transporte minero en el Perú."
+      "descripcion": "Web, brochure digital y marca para empresas de transporte de carga: servicios, flota, seguridad y WhatsApp, con casos de transporte minero."
     },
     "h1": "Página web y brochure para empresas de transporte de carga",
     "subtitulo": "Que el jefe de logística de una mina te tome en serio antes de llamarte.",
@@ -1140,8 +1140,8 @@
   "industria-educacion": {
     "ruta": "/industrias/educacion",
     "meta": {
-      "titulo": "Página web para academias, institutos y ONG educativas | Axium",
-      "descripcion": "Webs para academias, escuelas técnicas y organizaciones educativas: programas explicados, catálogo de cursos, certificados verificables y donaciones, con casos reales en el Perú."
+      "titulo": "Páginas web para academias e institutos | Axium",
+      "descripcion": "Webs para academias, escuelas técnicas y organizaciones educativas: catálogo de cursos, certificados verificables y donaciones, con casos en el Perú."
     },
     "h1": "Página web para academias, institutos y organizaciones educativas",
     "subtitulo": "Que un padre, un alumno o una empresa entiendan qué enseñas y confíen.",

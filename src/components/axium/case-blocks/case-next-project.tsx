@@ -15,6 +15,7 @@ export function CaseNextProject({ excludeSlug }: CaseNextProjectProps) {
       variant="light"
       title={t("caseDetail.masProyectos")}
       excludeSlug={excludeSlug}
+      limit={4}
     />
   );
 }

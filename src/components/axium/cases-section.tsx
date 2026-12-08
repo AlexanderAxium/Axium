@@ -73,6 +73,12 @@ export interface CasesSectionProps {
   variant?: "dark" | "light";
   /** ID para anchor (solo en homepage) */
   id?: string;
+  /**
+   * Cuántos proyectos mostrar. En una ficha de caso van solo los siguientes en el orden del
+   * portafolio (SEO, 2026-12-08: el listado completo repetía en cada ficha el 72 % del texto y
+   * Google las veía casi duplicadas).
+   */
+  limit?: number;
 }
 
 export function CasesSection({
@@ -80,6 +86,7 @@ export function CasesSection({
   title: titleProp,
   variant = "dark",
   id: idProp,
+  limit,
 }: CasesSectionProps) {
   const id = idProp ?? (variant === "dark" ? "casos" : undefined);
   const cases = useCasesWithLocale();
@@ -104,10 +111,19 @@ export function CasesSection({
     []
   );
 
+  const slugDe = (c: (typeof cases)[number]) => c.slug ?? slugMap[c.title];
   const filtered = excludeSlug
-    ? cases.filter((c) => (c.slug ?? slugMap[c.title]) !== excludeSlug)
+    ? cases.filter((c) => slugDe(c) !== excludeSlug)
     : cases;
-  const items = filtered;
+  // Con límite: los que siguen al proyecto actual en el orden del portafolio, dando la vuelta.
+  const posicion = excludeSlug
+    ? cases.findIndex((c) => slugDe(c) === excludeSlug)
+    : -1;
+  const siguientes =
+    posicion >= 0
+      ? [...cases.slice(posicion + 1), ...cases.slice(0, posicion)]
+      : filtered;
+  const items = limit ? siguientes.slice(0, limit) : filtered;
   const displayItems = isMobile ? items.slice(0, 12) : items;
 
   useEffect(() => {

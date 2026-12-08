@@ -97,7 +97,7 @@
     "industry": "Bienestar y Educación",
     "description": "Sitio web de VitalChain Academy: siete páginas públicas, el embudo del sorteo con número verificable en blockchain, guías Web3 en diez idiomas, blog con gestor propio y el portal donde el comprador revisa su ticket.",
     "projectDescription": "VitalChain Academy es una academia de bienestar que opera desde Europa mirando a Latinoamérica: formación, retiros, guías Web3 y un sorteo que financia sus misiones médicas.",
-    "secondaryIndustry": "Tecnología Consciente",
+    "secondaryIndustry": "Academia de bienestar",
     "forWhom": "Personas en búsqueda de desarrollo personal y bienestar integral",
     "services": [
       "Diseño y desarrollo web",
@@ -147,7 +147,7 @@
     "industry": "Bienestar Espiritual",
     "description": "Sitio web de Inner Soul Bright: tres páginas con los cuatro servicios de acompañamiento, el proceso paso a paso y el código ético, publicadas en cinco idiomas y con la entrada de cada sección animada.",
     "projectDescription": "Inner Soul Bright es una consulta de acompañamiento espiritual y sanación energética que atiende en línea y presencial, con un público repartido por varios países. El encargo fue su sitio web.",
-    "secondaryIndustry": "Desarrollo Personal",
+    "secondaryIndustry": "Acompañamiento espiritual",
     "forWhom": "Personas que buscan acompañamiento espiritual, limpieza energética y claridad en un momento de cambio",
     "services": ["Diseño y desarrollo web", "Sitio en cinco idiomas"]
   },
@@ -284,7 +284,7 @@
     "problem": "Transportes Rumi necesitaba material de presentación corporativo (brochure) y presencia web para posicionarse ante empresas mineras e industriales, mostrando experiencia, equipo, servicios y protocolos de seguridad.",
     "solution": "Desarrollamos brochure digital y web transportesrumi.com.pe con misión, equipo, servicios por sector, testimonios, seguridad y contacto por WhatsApp.",
     "projectDescription": "Brochure digital y web para Transportes Rumi S.A.C., empresa 100% peruana con más de 4 años de experiencia en transporte de concentrado de minerales, mercancías y cargas sobredimensionadas. Ambas piezas presentan equipo, servicios por sector y contacto.",
-    "secondaryIndustry": "Transporte de carga pesada",
+    "secondaryIndustry": "Transporte de carga",
     "forWhom": "Empresas mineras, industriales, de construcción y comercio que buscan transporte de concentrados, cargas sobredimensionadas y mercancías a nivel nacional",
     "services": [
       "Brochure digital",
@@ -392,7 +392,7 @@
     "problem": "El consultorio de podología necesitaba una web que presentara sus servicios (tratamiento complejo podológico, tratamiento médico del pie, técnicas adicionales), horarios, ubicación y permitiera reservar citas en Schwalbach am Taunus.",
     "solution": "Desarrollamos podologie-mtk.de con WordPress: hero con propuesta de valor, servicios, horarios, contacto, preguntas frecuentes y reserva de citas.",
     "projectDescription": "Web informativa para Podologie MTK (Andrea Alberts), consultorio de podología en Schwalbach am Taunus, Alemania. Especialistas en tratamiento podológico, pie diabético, uñas encarnadas, técnicas de espigas, órtesis, prótesis de uñas y cuidado de pies deportivos. Incluye servicios, horarios, contacto y reserva de citas.",
-    "secondaryIndustry": "Medicina del pie / Podología",
+    "secondaryIndustry": "Consultorio de podología",
     "forWhom": "Pacientes en Main-Taunus-Kreis (Alemania) que buscan tratamiento podológico, cuidado del pie diabético, uñas encarnadas y terapias especializadas",
     "services": [
       "Web informativa",
@@ -451,7 +451,7 @@
     "problem": "Favor & Gracia Church necesitaba una web que presentara su visión, creencias, valores, liderazgo pastoral y facilitara el acceso a servicios en línea, donaciones, contacto e involucramiento.",
     "solution": "Desarrollamos favorygraciachurch.org con React: hero de bienvenida, lo que creemos, valores, misión y visión, liderazgo (Ricardo y Fabiola Serquén), servicios en línea (6pm, 7pm), enlaces a dar, contactanos e involúcrate.",
     "projectDescription": "Web informativa para Favor & Gracia Church, comunidad cristiana que destaca la manifestación del poder y amor sobrenatural. Pastores Ricardo y Fabiola Serquén. Incluye lo que creemos, valores, liderazgo, misión y visión, servicios en línea, dar y contacto.",
-    "secondaryIndustry": "Iglesia / Ministerio",
+    "secondaryIndustry": "Comunidad cristiana",
     "forWhom": "Miembros de la congregación, visitantes y personas que buscan una comunidad cristiana con manifestación del poder y amor sobrenatural",
     "services": [
       "Web informativa",
@@ -624,7 +624,7 @@
     "problem": "Entre el facturador electrónico y el software del contador no hay nada. Un Excel que editan tres personas, la constancia de detracción descargada del banco, el extracto sin cruzar y los asientos del mes en un correo sin responder. Cada dato copiado a mano es una diferencia que alguien busca después.",
     "solution": "Construimos la plataforma entera sobre Next.js, tRPC y Prisma, multiempresa y con permisos por recurso. Lee el comprobante UBL 2.1 de SUNAT y arma el documento con su cliente, su IGV y su detracción; lee el extracto del banco en PDF, XLSX y CSV y lo cruza por número de operación; y entrega el asiento con su centro de costo, listo para Concar.",
     "projectDescription": "Fintrace es el control financiero de una empresa peruana, documento por documento. Lee el XML que ya se emite, aparta la detracción desde que se registra la factura, programa las cuotas de cobro, cruza el extracto del banco contra los documentos y entrega al contador el asiento con su centro de costo. Se construyó entero: el sitio público, la autenticación, el panel multiempresa y la exportación.",
-    "secondaryIndustry": "Empresas peruanas con contador externo",
+    "secondaryIndustry": "SaaS contable",
     "forWhom": "Empresas peruanas con varias obras o centros de costo, detracciones todos los meses y un contador externo que espera el Excel del cierre",
     "services": [
       "Producto SaaS a medida",
@@ -718,7 +718,7 @@
     "problem": "Cuando la que atiende es la misma que responde los mensajes, cada consulta interrumpe un servicio. Y las preguntas son siempre las mismas: si atiende sin cita, cuánto dura, cuánto cuesta, cómo se reprograma, qué métodos de pago acepta. Sin un sitio que las conteste, la agenda se llena de conversación y se vacía de citas.",
     "solution": "Construimos el sitio alrededor de esas preguntas. La carta lista cada servicio con su tarifa y su duración real —la que incluye preparación y cuidado final—, cada uno tiene su propia ficha con lo que hace y cuánto dura el efecto, y un bloque de preguntas frecuentes responde de antemano lo de la cita previa, la reprogramación a 24 horas y el pago. El curso de lifting de pestañas que dicta tiene su propio espacio, porque es otro negocio dentro del mismo estudio. La reserva es de tres pasos y confirma al momento: por detrás está Bookit, la plataforma de reservas de Axium, y de cara a la clienta solo está su marca.",
     "projectDescription": "Beautyroom by Jaru es el estudio de Jarumi Enriquez en Comas, Lima, que además atiende a domicilio: lifting de pestañas, laminado y depilación de cejas, limpieza facial, maquillaje social, manicure, uñas acrílicas y pedicure. Trabaja exclusivamente con cita previa y una clienta por turno, y también forma a otras profesionales con un curso práctico de lash lifting.",
-    "secondaryIndustry": "Mirada, uñas y cuidado facial",
+    "secondaryIndustry": "Uñas y cuidado facial",
     "forWhom": "Profesional que trabaja sola, atiende una clienta por turno y necesita que la web haga de recepción",
     "services": [
       "Sitio de marca",
@@ -736,7 +736,7 @@
     "problem": "To Live Again ya tenía su sitio en Estados Unidos, pero en el Perú la fundación existía en Instagram y en un WhatsApp. Y es una web difícil de escribir: la misma página tiene que convencer a quien puede donar y, al mismo tiempo, no asustar a quien la está abriendo desde una relación de la que todavía no sabe cómo salir.",
     "solution": "Construimos volveravivir.pe con dos puertas desde el primer pantallazo: «quiero ayudar» y «necesito ayuda». La portada no empieza pidiendo dinero: empieza enseñando a reconocer las primeras señales —el control, el aislamiento, el miedo— y recién después cuenta quiénes son. La fundación, su fundadora, los encuentros y las formas de donar tienen cada una su página, y el WhatsApp queda a la mano en todas.",
     "projectDescription": "Volver a Vivir es el brazo en el Perú de To Live Again, la ONG 501(c)(3) fundada en 2016 en Miami. Misma misión, mismo equipo, dos países. El sitio recoge lo que la fundación hace en Lima —inspirar a las víctimas a buscar ayuda, prevenir el abuso en la próxima generación y crear conciencia—, la historia de su fundadora y los encuentros que organiza.",
-    "secondaryIndustry": "Fundación sin fines de lucro",
+    "secondaryIndustry": "Fundación contra el abuso doméstico",
     "forWhom": "Fundación que tiene que hablarle a dos personas a la vez: la que puede donar y la que está pidiendo ayuda",
     "services": [
       "Diseño de producto",

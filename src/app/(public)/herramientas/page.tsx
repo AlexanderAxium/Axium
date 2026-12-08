@@ -20,7 +20,7 @@ const titular: CSSProperties = { fontFamily: "var(--font-family-heading)" };
 export const metadata = metaPagina({
   titulo: "Herramientas gratis para tu web: analizador SEO | Axium",
   descripcion:
-    "Analiza gratis tu web: indexación, títulos, enlaces, velocidad, imágenes, datos estructurados y lo legal en el Perú, con un plan ordenado para arreglar cada problema.",
+    "Analiza gratis tu web: indexación, títulos, enlaces, velocidad, imágenes y lo legal en el Perú, con un plan para arreglar cada problema.",
   ruta: RUTA,
 });
 
