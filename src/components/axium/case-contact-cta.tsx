@@ -3,7 +3,7 @@
 import { Mail, Paperclip, Send, X } from "lucide-react";
 import { motion } from "motion/react";
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Correo } from "~/components/axium/correo";
 import contactData from "~/data/contact-cta-data.json";
 import { useTranslation } from "~/hooks/useTranslation";
