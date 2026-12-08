@@ -31,7 +31,7 @@
   "problem": "La tienda vivía en un gestor de contenidos a medida que ya no se mantenía, y había que trasladarla sin perder catálogo, páginas ni enlaces. Además, el envío se ofrecía sin mirar la dirección: el comprador podía elegir cualquiera de las ocho zonas del tarifario.",
   "solution": "Se reconstruyó la tienda pieza por pieza sobre nuestra plataforma de comercio, en el mismo dominio, y se le hizo un checkout propio donde la tarifa de envío se cotiza con el subtotal, el país, el departamento y el distrito; los distritos homónimos se ofrecen calificados con su provincia.",
   "results": [],
-  "projectDescription": "Clefast fabrica detergentes ecológicos para lavanderías, hoteles y clínicas del Perú. Su tienda se rehízo entera sobre Vendiq, el producto de comercio de Axium, sin perder un registro: 35 productos publicados, once categorías, 205 presentaciones de 100 ml a 200 kg, dos entradas de blog y tres catálogos en PDF. Se le construyó un checkout propio de cuatro pasos —carrito, información, envío y pago— con el ubigeo encadenado y la tarjeta tokenizada en el navegador, y un chat de atención que comparte panel con WhatsApp.",
+  "projectDescription": "Clefast fabrica detergentes ecológicos para lavanderías, hoteles y clínicas del Perú. Su tienda se rehízo entera sobre Vendiq, el producto de comercio de Axium, sin perder un registro: 35 productos publicados, once categorías, 205 presentaciones de 100 ml a 200 kg, dos entradas de blog y tres catálogos en PDF. Se le construyó un checkout propio de cuatro pasos (carrito, información, envío y pago) con el ubigeo encadenado y la tarjeta tokenizada en el navegador, y un chat de atención que comparte panel con WhatsApp.",
   "skillsAndDeliverables": [
     "Diseño UX/UI",
     "Desarrollo web",

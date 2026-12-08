@@ -148,7 +148,7 @@ const COPY: Record<StoryLang, Copy> = {
       ["Idiomas", "Cinco"],
     ],
     statement:
-      "Tres páginas en React publicadas en cinco idiomas, donde los cuatro servicios, el proceso y el código ético —lo que se hace y lo que no se hace— se leen con el mismo cuidado.",
+      "Tres páginas en React publicadas en cinco idiomas, donde los cuatro servicios, el proceso y el código ético, lo que se hace y lo que no se hace, se leen con el mismo cuidado.",
     context:
       "Es una consulta de acompañamiento espiritual y sanación energética que atiende en línea y presencial, sin dirección fija, y que habla a un público repartido por varios países. De ahí los cinco idiomas.",
     highlightsTitle: ["Lo que", "hicimos"],
@@ -278,7 +278,7 @@ const COPY: Record<StoryLang, Copy> = {
       ["Languages", "Five"],
     ],
     statement:
-      "Three pages in React published in five languages, where the four services, the process and the code of ethics —what the practice does and what it does not— all read with the same care.",
+      "Three pages in React published in five languages, where the four services, the process and the code of ethics, what the practice does and what it does not, all read with the same care.",
     context:
       "It is a spiritual accompaniment and energy healing practice that works online and in person, with no fixed address, speaking to an audience spread across several countries. Hence the five languages.",
     highlightsTitle: ["What we", "did"],
@@ -408,7 +408,7 @@ const COPY: Record<StoryLang, Copy> = {
       ["Idiomas", "Cinco"],
     ],
     statement:
-      "Três páginas em React publicadas em cinco idiomas, onde os quatro serviços, o processo e o código ético —o que se faz e o que não se faz— se leem com o mesmo cuidado.",
+      "Três páginas em React publicadas em cinco idiomas, onde os quatro serviços, o processo e o código ético, o que se faz e o que não se faz, se leem com o mesmo cuidado.",
     context:
       "É uma consulta de acompanhamento espiritual e cura energética que atende online e presencialmente, sem morada fixa, e que fala a um público espalhado por vários países. Daí os cinco idiomas.",
     highlightsTitle: ["O que", "fizemos"],

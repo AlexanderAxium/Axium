@@ -86,11 +86,11 @@ export default function TresbprofactoryContent() {
               images={[
                 {
                   src: "/images/proyects/3bprofactory/3b-home.jpg",
-                  alt: "3B Profactory — portada con la línea 3B de guantes anticorte",
+                  alt: "3B Profactory: portada con la línea 3B de guantes anticorte",
                 },
                 {
                   src: "/images/proyects/3bprofactory/3b-linea.jpg",
-                  alt: "3B Profactory — catálogo de la línea 3B con tallas por producto",
+                  alt: "3B Profactory: catálogo de la línea 3B con tallas por producto",
                 },
               ]}
               columns={2}

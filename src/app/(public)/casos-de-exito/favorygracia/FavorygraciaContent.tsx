@@ -87,7 +87,7 @@ export default function FavorygraciaContent() {
               images={[
                 {
                   src: "/images/proyects/favorygracia/favorygracia-credencias.jpg",
-                  alt: "Favor & Gracia Church — sección Lo que creemos",
+                  alt: "Favor & Gracia Church: sección Lo que creemos",
                 },
               ]}
               columns={1}

@@ -86,11 +86,11 @@ export default function FirstautomationContent() {
               images={[
                 {
                   src: "/images/proyects/firstautomation/firstautomation-portada.jpg",
-                  alt: "First Automation — vista principal / portada del sitio",
+                  alt: "First Automation: vista principal / portada del sitio",
                 },
                 {
                   src: "/images/proyects/firstautomation/firstautomation-mockup.jpg",
-                  alt: "First Automation — mockup del sitio",
+                  alt: "First Automation: mockup del sitio",
                 },
               ]}
               columns={2}

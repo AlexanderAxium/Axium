@@ -86,11 +86,11 @@ export default function EnrafmedicaContent() {
               images={[
                 {
                   src: "/images/proyects/enrafmedica/enrafmedica-catalogo.jpg",
-                  alt: "EnrafMedica — sección de catálogo",
+                  alt: "EnrafMedica: sección de catálogo",
                 },
                 {
                   src: "/images/proyects/enrafmedica/enrafmedica-productos.jpg",
-                  alt: "EnrafMedica — últimos productos",
+                  alt: "EnrafMedica: últimos productos",
                 },
               ]}
               columns={2}

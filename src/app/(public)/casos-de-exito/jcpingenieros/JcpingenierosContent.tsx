@@ -128,7 +128,7 @@ export default function JcpingenierosContent() {
               images={[
                 {
                   src: data.image,
-                  alt: `${data.title} — soluciones integrales para equipamiento hospitalario`,
+                  alt: `${data.title}: soluciones integrales para equipamiento hospitalario`,
                   caption: "Web institucional",
                 },
               ]}

@@ -88,7 +88,7 @@ export default function AmbientalpeContent() {
               images={[
                 {
                   src: systemMockup ?? data.image,
-                  alt: `${data.title} — Sistema de gestión ambiental`,
+                  alt: `${data.title}: Sistema de gestión ambiental`,
                   aspect: "full",
                 },
               ]}
@@ -106,7 +106,7 @@ export default function AmbientalpeContent() {
               <CaseImages
                 images={galleryImages.slice(0, 2).map((src, i) => ({
                   src,
-                  alt: `${data.title} — publicación ${i + 1}`,
+                  alt: `${data.title}: publicación ${i + 1}`,
                   aspect: "4/3" as const,
                 }))}
                 columns={2}
@@ -124,7 +124,7 @@ export default function AmbientalpeContent() {
                     <CaseImages
                       images={galleryImages.slice(2).map((src, i) => ({
                         src,
-                        alt: `${data.title} — publicación ${i + 3}`,
+                        alt: `${data.title}: publicación ${i + 3}`,
                         aspect: "4/3" as const,
                       }))}
                       columns={
@@ -141,7 +141,7 @@ export default function AmbientalpeContent() {
                       images={[
                         {
                           src: "/images/proyects/ambientalpe/amb-catalogo-movil.jpg",
-                          alt: `${data.title} — fichas de catálogo para redes: estación meteorológica, generador portátil y tren de muestreo de gases, con el mismo molde`,
+                          alt: `${data.title}: fichas de catálogo para redes (estación meteorológica, generador portátil y tren de muestreo de gases) con el mismo molde`,
                         },
                       ]}
                       columns={1}

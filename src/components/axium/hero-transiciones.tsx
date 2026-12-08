@@ -174,7 +174,11 @@ function CuerpoHero({
           alt={altEn(ALT_HERO, locale)}
           fill
           priority
-          sizes="(max-width: 1023px) 100vw, 1px"
+          fetchPriority="high"
+          // la caja es la franja que dejan el titular y los botones: en un celular de 390 px mide ~390×264 y
+          // la imagen (casi cuadrada, object-contain) se ve de ~260 px de ancho. Con 100vw bajaba la de
+          // 1200 px; con 70vw, la de 828 (SEO-143, 2026-12-08)
+          sizes="(max-width: 1023px) 70vw, 1px"
           className={`object-contain transition-opacity duration-500 lg:hidden ${reel.listo ? "opacity-0" : ""}`}
           style={{
             maskImage:

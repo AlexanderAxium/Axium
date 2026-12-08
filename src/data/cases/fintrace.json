@@ -26,7 +26,7 @@
     "Asientos contables y exportación a Concar",
     "Multiempresa, roles y permisos"
   ],
-  "description": "Un SaaS contable que empieza donde termina el facturador: toma el XML que la empresa ya emite y se ocupa de lo que viene después — la detracción, las cuotas, el extracto del banco y el archivo que el contador importa sin retipear.",
+  "description": "Un SaaS contable que empieza donde termina el facturador: toma el XML que la empresa ya emite y se ocupa de lo que viene después (la detracción, las cuotas, el extracto del banco y el archivo que el contador importa sin retipear).",
   "problem": "Entre el facturador electrónico y el software del contador no hay nada. Un Excel que editan tres personas, la constancia de detracción descargada del banco, el extracto sin cruzar y los asientos del mes en un correo sin responder. Cada dato copiado a mano es una diferencia que alguien busca después.",
   "solution": "Construimos la plataforma entera sobre Next.js, tRPC y Prisma, multiempresa y con permisos por recurso. Lee el comprobante UBL 2.1 de SUNAT y arma el documento con su cliente, su IGV y su detracción; lee el extracto del banco en PDF, XLSX y CSV y lo cruza por número de operación; y entrega el asiento con su centro de costo, listo para Concar.",
   "results": [],

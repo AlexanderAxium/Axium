@@ -87,12 +87,12 @@ export default function RedesVipContent() {
               images={[
                 {
                   src: "/images/proyects/redesvip/redesvip-flyer.jpg",
-                  alt: "Redes VIP — flyer publicitario",
+                  alt: "Redes VIP: flyer publicitario",
                   aspect: "square",
                 },
                 {
                   src: "/images/proyects/redesvip/redesvip-mobile.jpg",
-                  alt: "Redes VIP — vista móvil del sitio",
+                  alt: "Redes VIP: vista móvil del sitio",
                   aspect: "square",
                 },
               ]}
@@ -119,7 +119,7 @@ export default function RedesVipContent() {
               images={[
                 {
                   src: "/images/proyects/redesvip/redesvip-web.jpg",
-                  alt: "Redes VIP — vista web del sitio",
+                  alt: "Redes VIP: vista web del sitio",
                   aspect: "full",
                 },
               ]}

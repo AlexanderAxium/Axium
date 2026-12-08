@@ -99,7 +99,7 @@ const COPY: Record<StoryLang, Copy> = {
       ["Alcance", "Cuatro páginas"],
     ],
     statement:
-      "A Fenalsa le hicimos solo la web, y la web tenía un problema concreto: una misma empresa vende dos cosas que no se parecen —limpieza industrial y alta cocina— y el visitante llega buscando una sola.",
+      "A Fenalsa le hicimos solo la web, y la web tenía un problema concreto: una misma empresa vende dos cosas que no se parecen, limpieza industrial y alta cocina, y el visitante llega buscando una sola.",
     context:
       "Fenalsa Servicios Generales SAC opera desde Tiabaya, Arequipa: da de comer en comedores de mina y universidades, y limpia oficinas, hoteles y hospitales. En su muro de clientes están Perumin, Tecnomina y Detroit Power System.",
     highlightsTitle: ["Lo que", "hicimos"],
@@ -199,7 +199,7 @@ const COPY: Record<StoryLang, Copy> = {
       ["Scope", "Four pages"],
     ],
     statement:
-      "For Fenalsa we built only the website, and the website had one concrete problem: a single company sells two things that look nothing alike — industrial cleaning and fine cooking — and visitors arrive looking for one.",
+      "For Fenalsa we built only the website, and the website had one concrete problem: a single company sells two things that look nothing alike, industrial cleaning and fine cooking, and visitors arrive looking for one.",
     context:
       "Fenalsa Servicios Generales SAC works out of Tiabaya, Arequipa: it feeds mine canteens and universities, and cleans offices, hotels and hospitals. On its client wall are Perumin, Tecnomina and Detroit Power System.",
     highlightsTitle: ["What we", "did"],
@@ -297,7 +297,7 @@ const COPY: Record<StoryLang, Copy> = {
       ["Âmbito", "Quatro páginas"],
     ],
     statement:
-      "Para a Fenalsa fizemos só o site, e o site tinha um problema concreto: a mesma empresa vende duas coisas que não se parecem — limpeza industrial e alta cozinha — e o visitante chega à procura de uma só.",
+      "Para a Fenalsa fizemos só o site, e o site tinha um problema concreto: a mesma empresa vende duas coisas que não se parecem, limpeza industrial e alta cozinha, e o visitante chega à procura de uma só.",
     context:
       "A Fenalsa Servicios Generales SAC opera de Tiabaya, Arequipa: dá de comer em cantinas de mina e universidades, e limpa escritórios, hotéis e hospitais. No seu mural de clientes estão Perumin, Tecnomina e Detroit Power System.",
     highlightsTitle: ["O que", "fizemos"],

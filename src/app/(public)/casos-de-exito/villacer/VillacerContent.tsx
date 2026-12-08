@@ -87,11 +87,11 @@ export default function VillacerContent() {
               images={[
                 {
                   src: "/images/proyects/villacer/villacer-home.jpg",
-                  alt: "Villacer — homepage en tablet",
+                  alt: "Villacer: homepage en tablet",
                 },
                 {
                   src: "/images/proyects/villacer/villacer-equipos.jpg",
-                  alt: "Villacer — página de flota de equipos en tablet",
+                  alt: "Villacer: página de flota de equipos en tablet",
                 },
               ]}
               columns={2}
@@ -141,11 +141,11 @@ export default function VillacerContent() {
               images={[
                 {
                   src: "/images/proyects/villacer/villacer-branding.jpg",
-                  alt: "Villacer — branding aplicado en uniformes",
+                  alt: "Villacer: branding aplicado en uniformes",
                 },
                 {
                   src: "/images/proyects/villacer/villacer-mobile.jpg",
-                  alt: "Villacer — página de servicios en móvil",
+                  alt: "Villacer: página de servicios en móvil",
                 },
               ]}
               columns={2}

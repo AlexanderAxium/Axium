@@ -79,7 +79,7 @@ export default function GhiperuContent() {
               images={[
                 {
                   src: data.image,
-                  alt: `${data.title} — asesores hoteleros`,
+                  alt: `${data.title}: asesores hoteleros`,
                 },
               ]}
               columns={1}

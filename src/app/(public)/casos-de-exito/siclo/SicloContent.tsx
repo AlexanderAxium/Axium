@@ -84,7 +84,7 @@ export default function SicloContent() {
               images={[
                 {
                   src: data.image,
-                  alt: `${data.title} — documentación y centro de recursos`,
+                  alt: `${data.title}: documentación y centro de recursos`,
                   aspect: "full",
                 },
               ]}

@@ -229,13 +229,13 @@ const COPY: Record<StoryLang, Copy> = {
       amouage:
         "Portada de aurore.com.pe para Amouage, «la casa de Omán». La escena es nuestra; los frascos, de la casa.",
       explorar:
-        "aurore.com.pe/productos — el panel de filtros abierto, con las casas y sus conteos.",
+        "aurore.com.pe/productos: el panel de filtros abierto, con las casas y sus conteos.",
       movil:
         "El móvil es el diseño principal: «La fragancia» de Xerjoff Naxos, con sus notas de salida, corazón y fondo.",
       buscar:
-        "aurore.com.pe/productos?search=oud en una tableta — el resultado de buscar una nota.",
+        "aurore.com.pe/productos?search=oud en una tableta: el resultado de buscar una nota.",
       ficha:
-        "aurore.com.pe — elegir 1, 2, 5 o 10 ml cambia el precio sin cambiar de página.",
+        "aurore.com.pe: elegir 1, 2, 5 o 10 ml cambia el precio sin cambiar de página.",
       fragancia:
         "Foto generada; encima, la tarjeta de Xerjoff Naxos y su selector de presentaciones, capturados de aurore.com.pe.",
       paradero:
@@ -366,13 +366,13 @@ const COPY: Record<StoryLang, Copy> = {
       amouage:
         "aurore.com.pe cover for Amouage, “the house of Oman”. The scene is ours; the bottles, the house's.",
       explorar:
-        "aurore.com.pe/productos — the filter panel open, with the houses and their counts.",
+        "aurore.com.pe/productos: the filter panel open, with the houses and their counts.",
       movil:
         "Mobile is the primary layout: Xerjoff Naxos' “The fragrance”, with its top, heart and base notes.",
       buscar:
-        "aurore.com.pe/productos?search=oud on a tablet — the result of searching for a note.",
+        "aurore.com.pe/productos?search=oud on a tablet: the result of searching for a note.",
       ficha:
-        "aurore.com.pe — picking 1, 2, 5 or 10 ml changes the price without leaving the page.",
+        "aurore.com.pe: picking 1, 2, 5 or 10 ml changes the price without leaving the page.",
       fragancia:
         "Generated photo; on top, the Xerjoff Naxos card and its size selector, captured from aurore.com.pe.",
       paradero:
@@ -503,13 +503,13 @@ const COPY: Record<StoryLang, Copy> = {
       amouage:
         "Capa de aurore.com.pe para Amouage, “a casa de Omã”. A cena é nossa; os frascos, da casa.",
       explorar:
-        "aurore.com.pe/productos — o painel de filtros aberto, com as casas e suas contagens.",
+        "aurore.com.pe/productos: o painel de filtros aberto, com as casas e suas contagens.",
       movil:
         "O celular é o layout principal: “A fragrância” do Xerjoff Naxos, com suas notas de saída, coração e fundo.",
       buscar:
-        "aurore.com.pe/productos?search=oud em um tablet — o resultado de buscar uma nota.",
+        "aurore.com.pe/productos?search=oud em um tablet: o resultado de buscar uma nota.",
       ficha:
-        "aurore.com.pe — escolher 1, 2, 5 ou 10 ml muda o preço sem trocar de página.",
+        "aurore.com.pe: escolher 1, 2, 5 ou 10 ml muda o preço sem trocar de página.",
       fragancia:
         "Foto gerada; por cima, o cartão do Xerjoff Naxos e seu seletor de apresentações, capturados de aurore.com.pe.",
       paradero:

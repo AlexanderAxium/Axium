@@ -84,7 +84,7 @@ export default function AntiruidopvcContent() {
               images={[
                 {
                   src: data.image,
-                  alt: "Decibeles — vista principal del sitio",
+                  alt: "Decibeles: vista principal del sitio",
                 },
               ]}
               columns={1}

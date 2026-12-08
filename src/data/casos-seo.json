@@ -20,6 +20,7 @@
     "descripcion": "Web de Decibeles para familias de Lima que buscan calma: ventanas, puertas y mamparas de PVC antirruido, beneficios del aislamiento, blog y WhatsApp."
   },
   "aurore": {
+    "titulo": "Caso Aurore: marca y tienda de perfumería",
     "descripcion": "Marca y tienda de una perfumería peruana creadas de cero: monograma, tipografía y paleta, y 278 fragancias que se recorren por casa, nota y ocasión."
   },
   "blendet": {
@@ -27,6 +28,7 @@
     "descripcion": "Web de un estudio de belleza en San Miguel con la carta de uñas, pestañas y cejas, la duración de cada técnica y una reserva en línea de tres pasos."
   },
   "bookit": {
+    "titulo": "Caso Bookit: plataforma de citas y reservas",
     "descripcion": "Plataforma de reservas para negocios con cita: el cliente elige servicio, profesional y horario en la web del negocio, paga y la cita llega a la agenda."
   },
   "capptura": {
@@ -94,6 +96,7 @@
     "descripcion": "Web de una organización que lleva STEM a niñas y mujeres de comunidades vulnerables: cinco programas, su fundadora, testimonios, noticias y donaciones."
   },
   "innersoulbright": {
+    "titulo": "Caso Inner Soul Bright: web en cinco idiomas",
     "descripcion": "Sitio de una consulta de acompañamiento espiritual con público en varios países: cuatro servicios, el proceso y el código ético en cinco idiomas."
   },
   "jarumi": {
@@ -105,9 +108,11 @@
     "descripcion": "Web de una consultora de equipamiento hospitalario con más de 49 expedientes técnicos: servicios de preinversión a ejecución de obra, trayectoria y blog."
   },
   "lifetoursfl": {
+    "titulo": "Caso Travel Life: plataforma de agencia de viajes",
     "descripcion": "Plataforma para una agencia de viajes de Florida: búsqueda de vuelos, promociones, cotizaciones, cuenta de usuario y pago con tarjeta o PayPal."
   },
   "lumiolearn": {
+    "titulo": "Caso LumioLearn: plataforma de cursos marca blanca",
     "descripcion": "Plataforma marca blanca para academias: cursos en video, quizzes, certificados con código verificable y un tutor con IA que responde según la clase."
   },
   "maintech": {
@@ -131,9 +136,11 @@
     "descripcion": "Web de un proveedor de fibra óptica en Ventanilla: planes de hogar de 200 a 400 Mbps, VIP TV con más de 80 canales, planes corporativos y WhatsApp."
   },
   "rematch": {
+    "titulo": "Caso Rematch: plataforma de reservas deportivas",
     "descripcion": "Plataforma para centros deportivos: reservas de canchas con pagos, academias con asistencia por QR, ligas con divisiones y torneos en tiempo real."
   },
   "siclo": {
+    "titulo": "Caso Siclo: sistema de gestión de instructores",
     "descripcion": "SaaS para estudios y gimnasios con instructores: clases por disciplina, importación desde Excel y pagos por ocupación, con bonos y penalizaciones."
   },
   "sportt": {
@@ -149,6 +156,7 @@
     "descripcion": "Brochure digital y web para una transportista de concentrado minero y carga sobredimensionada: servicios por sector, monitoreo GPS, equipo y WhatsApp."
   },
   "vendiq": {
+    "titulo": "Caso Vendiq: plataforma de comercio con SUNAT",
     "descripcion": "Plataforma de comercio para tiendas del Perú: web con su marca, punto de venta, inventario y facturación SUNAT sobre un mismo catálogo y en un panel."
   },
   "ventanasantiruido": {
@@ -160,6 +168,7 @@
     "descripcion": "Marca y web para una empresa de Camaná que alquila equipos y ejecuta obras desde 2017: logo, uniformes, flota, proyectos y formulario de cotización."
   },
   "vitalchain": {
+    "titulo": "Caso VitalChain: web de academia de bienestar",
     "descripcion": "Sitio de una academia de bienestar entre Europa y Latinoamérica: siete páginas, guías Web3 en diez idiomas, blog con gestor propio y sorteo verificable."
   },
   "volveravivir": {

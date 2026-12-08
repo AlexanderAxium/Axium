@@ -88,7 +88,7 @@ export default function FeedbackManagementContent() {
                   ? [
                       {
                         src: secondaryImage,
-                        alt: `${data.title} — portal de sugerencias y calificaciones`,
+                        alt: `${data.title}: portal de sugerencias y calificaciones`,
                         aspect: "full" as const,
                       },
                     ]

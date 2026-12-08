@@ -162,7 +162,7 @@ const COPY: Record<StoryLang, Copy> = {
     ],
     challengeTitle: "Reto",
     challenge:
-      "Un sorteo por internet parte con la sospecha encima: quien paga quiere saber que su número existe y que nadie lo movió. El sitio tenía que enseñar el mecanismo —no prometerlo— sin ahuyentar a un público que no usa criptomonedas.",
+      "Un sorteo por internet parte con la sospecha encima: quien paga quiere saber que su número existe y que nadie lo movió. El sitio tenía que enseñar el mecanismo, no prometerlo, sin ahuyentar a un público que no usa criptomonedas.",
     approachTitle: "Enfoque",
     approach:
       "Separamos el sitio en tres velocidades: la portada resume, las landings de sorteo y retiro venden una cosa cada una, y el blog y las guías sostienen la confianza. El área privada aparece después de comprar, no antes.",
@@ -273,7 +273,7 @@ const COPY: Record<StoryLang, Copy> = {
     ],
     challengeTitle: "Challenge",
     challenge:
-      "An online raffle starts under suspicion: whoever pays wants to know their number exists and nobody moved it. The site had to show the mechanism — not promise it — without scaring off an audience that does not use crypto.",
+      "An online raffle starts under suspicion: whoever pays wants to know their number exists and nobody moved it. The site had to show the mechanism, not promise it, without scaring off an audience that does not use crypto.",
     approachTitle: "Approach",
     approach:
       "We split the site into three speeds: the home page summarises, the raffle and retreat landings each sell one thing, and the blog and guides hold up the trust. The private area appears after buying, not before.",
@@ -382,7 +382,7 @@ const COPY: Record<StoryLang, Copy> = {
     ],
     challengeTitle: "Desafio",
     challenge:
-      "Um sorteio pela internet começa sob suspeita: quem paga quer saber que o seu número existe e que ninguém o mexeu. O site tinha de mostrar o mecanismo — não prometê-lo — sem afastar um público que não usa criptomoedas.",
+      "Um sorteio pela internet começa sob suspeita: quem paga quer saber que o seu número existe e que ninguém o mexeu. O site tinha de mostrar o mecanismo, não prometê-lo, sem afastar um público que não usa criptomoedas.",
     approachTitle: "Abordagem",
     approach:
       "Separámos o site em três velocidades: a capa resume, as landings de sorteio e retiro vendem uma coisa cada uma, e o blog e os guias sustentam a confiança. A área privada aparece depois da compra, não antes.",

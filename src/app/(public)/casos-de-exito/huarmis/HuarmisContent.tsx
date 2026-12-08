@@ -86,11 +86,11 @@ export default function HuarmisContent() {
               images={[
                 {
                   src: "/images/proyects/huarmis/huarmis-programas.jpg",
-                  alt: "Huarmis — programas STEM",
+                  alt: "Huarmis: programas STEM",
                 },
                 {
                   src: "/images/proyects/huarmis/huarmis-equipo.jpg",
-                  alt: "Huarmis — equipo y fundadora",
+                  alt: "Huarmis: equipo y fundadora",
                 },
               ]}
               columns={2}

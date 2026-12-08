@@ -85,11 +85,11 @@ export default function TransportesrumiContent() {
               images={[
                 {
                   src: "/images/proyects/transportesrumi/transportesrumi-brochure.jpg",
-                  alt: "Transportes Rumi — brochure digital",
+                  alt: "Transportes Rumi: brochure digital",
                 },
                 {
                   src: "/images/proyects/transportesrumi/transportesrumi-web.jpg",
-                  alt: "Transportes Rumi — vista principal del sitio web",
+                  alt: "Transportes Rumi: vista principal del sitio web",
                 },
               ]}
               columns={2}

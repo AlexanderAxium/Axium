@@ -155,7 +155,7 @@ const COPY: Record<StoryLang, Copy> = {
       aplicaciones: {
         index: "Acto 02",
         title: ["La marca", "en el taller"],
-        body: "La identidad baja al mundo donde se ve: la entrada de la sala, el manual que se llevan y el casco con el que entran al taller. Las tres imágenes son mockups —escenas generadas con el logotipo real compuesto encima—, no fotografías de piezas producidas.",
+        body: "La identidad baja al mundo donde se ve: la entrada de la sala, el manual que se llevan y el casco con el que entran al taller. Las tres imágenes son mockups (escenas generadas con el logotipo real compuesto encima), no fotografías de piezas producidas.",
       },
       sitio: {
         index: "Acto 03",
@@ -291,7 +291,7 @@ const COPY: Record<StoryLang, Copy> = {
       aplicaciones: {
         index: "Act 02",
         title: ["The brand", "in the workshop"],
-        body: "The identity comes down to where it is really seen: the room entrance, the manual students take home and the hard hat they wear into the workshop. All three images are mockups —generated scenes with the real logotype composited on top—, not photographs of produced items.",
+        body: "The identity comes down to where it is really seen: the room entrance, the manual students take home and the hard hat they wear into the workshop. All three images are mockups (generated scenes with the real logotype composited on top), not photographs of produced items.",
       },
       sitio: {
         index: "Act 03",
@@ -424,7 +424,7 @@ const COPY: Record<StoryLang, Copy> = {
       aplicaciones: {
         index: "Ato 02",
         title: ["A marca", "na oficina"],
-        body: "A identidade desce até onde de facto se vê: a entrada da sala, o manual que levam consigo e o capacete com que entram na oficina. As três imagens são mockups —cenas geradas com o logotipo real composto por cima—, não fotografias de peças produzidas.",
+        body: "A identidade desce até onde de facto se vê: a entrada da sala, o manual que levam consigo e o capacete com que entram na oficina. As três imagens são mockups (cenas geradas com o logotipo real composto por cima), não fotografias de peças produzidas.",
       },
       sitio: {
         index: "Ato 03",

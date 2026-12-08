@@ -138,7 +138,7 @@ const COPY: Record<StoryLang, Copy> = {
     },
     distritoTitle: "Un distrito no es un nombre",
     distrito:
-      "Los nombres repetidos se ofrecen calificados —«Miraflores (Lima)»— y ese texto es el que viaja al cotizar. La zona se empareja comparando la provincia solo cuando los dos lados la declaran, así que ninguna dirección ya guardada cambia de tarifa.",
+      "Los nombres repetidos se ofrecen calificados, «Miraflores (Lima)», y ese texto es el que viaja al cotizar. La zona se empareja comparando la provincia solo cuando los dos lados la declaran, así que ninguna dirección ya guardada cambia de tarifa.",
     outcomesTitle: "Lo entregado",
     outcomes:
       "clefast.com.pe está en producción con 35 productos, 205 presentaciones, checkout propio, chat y envíos a todo el Perú. No publicamos cifras de venta: no tenemos su analítica.",
@@ -170,11 +170,11 @@ const COPY: Record<StoryLang, Copy> = {
         "La tarifa no sale de una lista: sale de la dirección, y se vuelve a cotizar en cuanto cambia el distrito.",
     },
     pies: {
-      tienda: "clefast.com.pe — la portada, con el carrusel del catálogo.",
+      tienda: "clefast.com.pe: la portada, con el carrusel del catálogo.",
       catalogo:
-        "clefast.com.pe/productos — once categorías, rango de precio y presentaciones.",
+        "clefast.com.pe/productos: once categorías, rango de precio y presentaciones.",
       ficha:
-        "clefast.com.pe/producto/detergente-enzimatico-nueva-formula — una ficha, cinco presentaciones.",
+        "clefast.com.pe/producto/detergente-enzimatico-nueva-formula: una ficha, cinco presentaciones.",
       inventario:
         "El inventario, medido contra la API de la tienda; a la derecha, el envase de 200 kg.",
       distrito:
@@ -195,7 +195,7 @@ const COPY: Record<StoryLang, Copy> = {
       ficha:
         "La ficha de producto de clefast.com.pe con sus cinco presentaciones, de 4 a 200 kg",
       inventario:
-        "El inventario migrado —35 productos, 11 categorías, 205 presentaciones, cero pérdidas— junto al envase de 200 kg de Clefast",
+        "El inventario migrado (35 productos, 11 categorías, 205 presentaciones, cero pérdidas) junto al envase de 200 kg de Clefast",
       distrito:
         "El selector de distritos del checkout mostrando Miraflores (Lima) y Miraflores (Yauyos)",
       resumen:
@@ -259,7 +259,7 @@ const COPY: Record<StoryLang, Copy> = {
     },
     distritoTitle: "A district is not a name",
     distrito:
-      "Repeated names are offered qualified — «Miraflores (Lima)» — and that text is what travels when the rate is quoted. The zone matcher compares the province only when both sides declare it, so no saved address changes its rate.",
+      "Repeated names are offered qualified, «Miraflores (Lima)», and that text is what travels when the rate is quoted. The zone matcher compares the province only when both sides declare it, so no saved address changes its rate.",
     outcomesTitle: "What was delivered",
     outcomes:
       "clefast.com.pe is live with 35 products, 205 sizes, its own checkout, chat and shipping across Peru. We publish no sales figures: we do not have their analytics.",
@@ -291,11 +291,11 @@ const COPY: Record<StoryLang, Copy> = {
         "The rate does not come from a list: it comes from the address, and it is quoted again the moment the district changes.",
     },
     pies: {
-      tienda: "clefast.com.pe — the home page, with the catalogue carousel.",
+      tienda: "clefast.com.pe: the home page, with the catalogue carousel.",
       catalogo:
-        "clefast.com.pe/productos — eleven categories, price range and sizes.",
+        "clefast.com.pe/productos: eleven categories, price range and sizes.",
       ficha:
-        "clefast.com.pe/producto/detergente-enzimatico-nueva-formula — one page, five sizes.",
+        "clefast.com.pe/producto/detergente-enzimatico-nueva-formula: one page, five sizes.",
       inventario:
         "The inventory, measured against the store's API; on the right, the 200 kg drum.",
       distrito: "The checkout's details step, with demo data.",
@@ -315,7 +315,7 @@ const COPY: Record<StoryLang, Copy> = {
       ficha:
         "The clefast.com.pe product page with its five sizes, from 4 to 200 kg",
       inventario:
-        "The migrated inventory —35 products, 11 categories, 205 sizes, zero losses— next to Clefast's 200 kg drum",
+        "The migrated inventory (35 products, 11 categories, 205 sizes, zero losses) next to Clefast's 200 kg drum",
       distrito:
         "The checkout's district selector showing Miraflores (Lima) and Miraflores (Yauyos)",
       resumen:
@@ -379,7 +379,7 @@ const COPY: Record<StoryLang, Copy> = {
     },
     distritoTitle: "Um distrito não é um nome",
     distrito:
-      "Os nomes repetidos são oferecidos qualificados — «Miraflores (Lima)» — e é esse texto que viaja ao cotar. A zona é emparelhada comparando a província só quando os dois lados a declaram, assim nenhum endereço já salvo muda de tarifa.",
+      "Os nomes repetidos são oferecidos qualificados, «Miraflores (Lima)», e é esse texto que viaja ao cotar. A zona é emparelhada comparando a província só quando os dois lados a declaram, assim nenhum endereço já salvo muda de tarifa.",
     outcomesTitle: "O que foi entregue",
     outcomes:
       "clefast.com.pe está em produção com 35 produtos, 205 apresentações, checkout próprio, chat e envios para todo o Peru. Não publicamos números de venda: não temos a analítica deles.",
@@ -411,11 +411,11 @@ const COPY: Record<StoryLang, Copy> = {
         "A tarifa não sai de uma lista: sai do endereço, e é cotada de novo assim que o distrito muda.",
     },
     pies: {
-      tienda: "clefast.com.pe — a capa, com o carrossel do catálogo.",
+      tienda: "clefast.com.pe: a capa, com o carrossel do catálogo.",
       catalogo:
-        "clefast.com.pe/productos — onze categorias, faixa de preço e apresentações.",
+        "clefast.com.pe/productos: onze categorias, faixa de preço e apresentações.",
       ficha:
-        "clefast.com.pe/producto/detergente-enzimatico-nueva-formula — uma página, cinco apresentações.",
+        "clefast.com.pe/producto/detergente-enzimatico-nueva-formula: uma página, cinco apresentações.",
       inventario:
         "O inventário, medido contra a API da loja; à direita, a bombona de 200 kg.",
       distrito: "O passo de informação do checkout, com dados de demonstração.",
@@ -435,7 +435,7 @@ const COPY: Record<StoryLang, Copy> = {
       ficha:
         "A página de produto de clefast.com.pe com as suas cinco apresentações, de 4 a 200 kg",
       inventario:
-        "O inventário migrado —35 produtos, 11 categorias, 205 apresentações, zero perdas— junto à bombona de 200 kg da Clefast",
+        "O inventário migrado (35 produtos, 11 categorias, 205 apresentações, zero perdas) junto à bombona de 200 kg da Clefast",
       distrito:
         "O seletor de distritos do checkout mostrando Miraflores (Lima) e Miraflores (Yauyos)",
       resumen:

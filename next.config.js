@@ -2,6 +2,11 @@
 const config = {
   // no anunciar «Next.js» en cada respuesta (la auditoría de creator, 2026-10-23)
   poweredByHeader: false,
+  // SEO-143 (2026-12-08): el CSS va dentro del HTML. Medido en producción: el LCP del celular era igual a
+  // la primera pintura en las 6 corridas, y esa pintura esperaba un CSS bloqueante de 30 KB que pedía otro
+  // viaje al servidor (~300 ms, sin CDN) y compartía la red con el JS. Cuesta ~30 KB comprimidos más por
+  // HTML en la primera carga; las navegaciones dentro del sitio no lo repiten
+  experimental: { inlineCss: true },
   // Cabeceras de seguridad que no rompen nada (2026-10-23). HSTS sin includeSubDomains: el correo y
   // el webmail de axium.com.pe viven en cPanel y no hay que arriesgarlos. La CSP queda pendiente:
   // con Analytics, three.js, los vídeos y los scripts en línea hay que probarla en Report-Only

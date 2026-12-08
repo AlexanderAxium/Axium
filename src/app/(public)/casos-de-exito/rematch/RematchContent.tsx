@@ -168,7 +168,7 @@ const COPY: Record<StoryLang, Copy> = {
       "Lo construimos por módulos sobre una sola base de canchas, clientes y cobros. Reservas, academias, ligas, torneos y tienda salieron a producción uno por uno, y cada uno se ajustó con los clubes que ya lo usaban.",
     marca: [
       "Una marca que habla del juego",
-      "Se llamaba Reservo, que nombraba el trámite. Lo rebautizamos Rematch —la revancha, el partido que se juega otra vez— y escribimos el brief de su personalidad: eficiente, accesible y activa.",
+      "Se llamaba Reservo, que nombraba el trámite. Lo rebautizamos Rematch (la revancha, el partido que se juega otra vez) y escribimos el brief de su personalidad: eficiente, accesible y activa.",
     ],
     valores: [
       {
@@ -354,7 +354,7 @@ const COPY: Record<StoryLang, Copy> = {
       "We built it in modules on a single base of courts, customers and payments. Bookings, academies, leagues, tournaments and the shop shipped one at a time, each one refined with the clubs already using it.",
     marca: [
       "A brand that speaks about the game",
-      "It was called Reservo, which named the chore. We renamed it Rematch —the second match, the game played again— and wrote the brief for its personality: efficient, approachable and active.",
+      "It was called Reservo, which named the chore. We renamed it Rematch (the second match, the game played again) and wrote the brief for its personality: efficient, approachable and active.",
     ],
     valores: [
       {
@@ -541,7 +541,7 @@ const COPY: Record<StoryLang, Copy> = {
       "Construímos por módulos sobre uma só base de quadras, clientes e cobranças. Reservas, academias, ligas, torneios e loja entraram em produção um a um, e cada um foi ajustado com os clubes que já o usavam.",
     marca: [
       "Uma marca que fala do jogo",
-      "Chamava-se Reservo, que nomeava o trâmite. Rebatizamos como Rematch —a revanche, a partida que se joga outra vez— e escrevemos o briefing da sua personalidade: eficiente, acessível e ativa.",
+      "Chamava-se Reservo, que nomeava o trâmite. Rebatizamos como Rematch (a revanche, a partida que se joga outra vez) e escrevemos o briefing da sua personalidade: eficiente, acessível e ativa.",
     ],
     valores: [
       {

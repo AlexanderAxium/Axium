@@ -82,12 +82,12 @@ export default function HotelesparaisoContent() {
               images={[
                 {
                   src: "/images/proyects/hotelesparaiso/hotelesparaiso-desc-1.jpg",
-                  alt: `${data.title} — instalaciones y experiencia en el norte del Perú`,
+                  alt: `${data.title}: instalaciones y experiencia en el norte del Perú`,
                   caption: "Instalaciones",
                 },
                 {
                   src: "/images/proyects/hotelesparaiso/hotelesparaiso-desc-2.jpg",
-                  alt: `${data.title} — sedes Trujillo, Chiclayo y Piura`,
+                  alt: `${data.title}: sedes Trujillo, Chiclayo y Piura`,
                   caption: "Sedes y ubicaciones",
                 },
               ]}

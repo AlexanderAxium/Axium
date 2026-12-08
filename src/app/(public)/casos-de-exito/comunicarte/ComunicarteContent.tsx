@@ -84,7 +84,7 @@ export default function ComunicarteContent() {
               images={[
                 {
                   src: data.image,
-                  alt: `${data.title} — ecosistema editorial y tienda`,
+                  alt: `${data.title}: ecosistema editorial y tienda`,
                 },
               ]}
               columns={1}

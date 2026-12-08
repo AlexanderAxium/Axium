@@ -86,7 +86,7 @@ const COPY: Record<StoryLang, Copy> = {
     statement:
       "Construimos el sitio de la Academia César Acosta encima de la API de Rematch: los grupos, los cupos, los horarios y el catálogo que ve el visitante son exactamente los que la academia tiene en su panel.",
     context:
-      "La academia enseña tenis en dos clubes de Lima, del baby tenis de tres años a los adultos que compiten. Rematch —producto propio de Axium— es donde administra sus sedes, sus grupos y su tienda. El sitio no duplica nada de eso: lo consume. Está terminado y a la espera de que la academia lo publique.",
+      "La academia enseña tenis en dos clubes de Lima, del baby tenis de tres años a los adultos que compiten. Rematch, producto propio de Axium, es donde administra sus sedes, sus grupos y su tienda. El sitio no duplica nada de eso: lo consume. Está terminado y a la espera de que la academia lo publique.",
     gruposLead:
       "Cada grupo abierto llega con el cupo que le queda. «Quedan 4» no es una frase escrita a mano: es el número que la academia tiene ahora mismo en su panel.",
     gruposCaption:
@@ -103,7 +103,7 @@ const COPY: Record<StoryLang, Copy> = {
       },
       {
         lead: "Inscripción",
-        text: "el apoderado inscribe a su hijo —o se inscribe él— eligiendo plan y horario, sin crear ninguna cuenta.",
+        text: "el apoderado inscribe a su hijo, o se inscribe él, eligiendo plan y horario, sin crear ninguna cuenta.",
       },
       {
         lead: "Clases particulares",
@@ -131,20 +131,20 @@ const COPY: Record<StoryLang, Copy> = {
       "Las academias de tenis se presentan con un horario en PDF y un número de WhatsApp. El padre que quiere inscribir a su hijo no sabe si el grupo de su edad sigue abierto, en qué sede está ni a qué hora entrena, así que escribe para preguntar lo básico y la academia contesta lo mismo veinte veces. Y cuando un grupo se llena, la página sigue diciendo «inscríbete». La Academia César Acosta ya tenía su marca y ya administraba sus grupos, sus cupos y su tienda dentro de Rematch. Lo que no tenía era una cara pública que dijera la verdad de lo que hay dentro.",
     approachTitle: "Enfoque",
     approach:
-      "El sitio se construyó sobre el dato, no sobre el texto: cada sección se definió por lo que la API puede responder, y lo que la API no responde no se inventa. Encima montamos el sistema de diseño de la web —una sola familia tipográfica, Barlow, con un contraste de escala brutal; el navy #012045 como tinta de todos los títulos y como velo sobre cada fotografía; un lima escaso reservado a la acción; esquinas de 2 a 6 px, ni una píldora—. El velo es lo que hace que fotos de origen distinto (un celular, un fotógrafo, el archivo del club) se vean de la misma marca. La identidad del club ya existía y no la tocamos: lo que pusimos es cómo se comporta en pantalla.",
+      "El sitio se construyó sobre el dato, no sobre el texto: cada sección se definió por lo que la API puede responder, y lo que la API no responde no se inventa. Encima montamos el sistema de diseño de la web (una sola familia tipográfica, Barlow, con un contraste de escala brutal; el navy #012045 como tinta de todos los títulos y como velo sobre cada fotografía; un lima escaso reservado a la acción; esquinas de 2 a 6 px, ni una píldora). El velo es lo que hace que fotos de origen distinto (un celular, un fotógrafo, el archivo del club) se vean de la misma marca. La identidad del club ya existía y no la tocamos: lo que pusimos es cómo se comporta en pantalla.",
     actIndex: "Decisiones técnicas",
     actTitle: ["La integración con", "Rematch"],
-    act: "El sitio es un storefront de un solo inquilino en Next.js: no tiene base de datos propia ni panel propio. Todo lo que muestra —sedes, grupos, cupos, horarios, planes, productos, precios y stock— se lo pide a la API v1 de Rematch, la plataforma con la que la academia ya opera todos los días. La consecuencia es la que importa: la academia sigue trabajando donde siempre, y el sitio se actualiza solo.",
+    act: "El sitio es un storefront de un solo inquilino en Next.js: no tiene base de datos propia ni panel propio. Todo lo que muestra (sedes, grupos, cupos, horarios, planes, productos, precios y stock) se lo pide a la API v1 de Rematch, la plataforma con la que la academia ya opera todos los días. La consecuencia es la que importa: la academia sigue trabajando donde siempre, y el sitio se actualiza solo.",
     arqCaption:
       "La academia administra en el panel de Rematch · la API v1 sirve el catálogo, los grupos y los cupos · el sitio los pinta con la marca del club.",
     rigorTitle: "Lo que esa decisión obliga a resolver",
     rigor:
-      "Consumir una API ajena desde el servidor trae tres problemas, y los tres se resolvieron de una vez. El primero es la llave: el módulo que habla con Rematch está marcado como de servidor, así que si alguien lo importa desde un componente de cliente el build falla en lugar de mandar la llave al navegador, donde cualquiera la leería con el inspector. Lo que el navegador necesita pasa por rutas del propio sitio, que corren en el servidor y agregan la llave ahí; y las escrituras —una inscripción, un pedido— llevan clave de idempotencia, para que un doble clic no cree dos. El segundo es el tiempo: sin un corte, una API lenta no degrada el sitio, lo cuelga —medido contra un servidor que tardaba un minuto, la página seguía sin responder a los cuarenta y cinco segundos—, así que cada petición se abandona a los cinco. El tercero es la ausencia: si un dato opcional no llega, esa sección se muestra vacía y la página sigue de pie. El build también, que era justo lo que antes impedía desplegar el sitio cuando el otro lado se caía un momento.",
+      "Consumir una API ajena desde el servidor trae tres problemas, y los tres se resolvieron de una vez. El primero es la llave: el módulo que habla con Rematch está marcado como de servidor, así que si alguien lo importa desde un componente de cliente el build falla en lugar de mandar la llave al navegador, donde cualquiera la leería con el inspector. Lo que el navegador necesita pasa por rutas del propio sitio, que corren en el servidor y agregan la llave ahí; y las escrituras (una inscripción, un pedido) llevan clave de idempotencia, para que un doble clic no cree dos. El segundo es el tiempo: sin un corte, una API lenta no degrada el sitio, lo cuelga (medido contra un servidor que tardaba un minuto, la página seguía sin responder a los cuarenta y cinco segundos), así que cada petición se abandona a los cinco. El tercero es la ausencia: si un dato opcional no llega, esa sección se muestra vacía y la página sigue de pie. El build también, que era justo lo que antes impedía desplegar el sitio cuando el otro lado se caía un momento.",
     movilLead:
       "El padre mira esto de pie en la puerta del club, con una mano. Por eso la pantalla chica se diseñó antes que la grande.",
     stateTitle: "Estado",
     state:
-      "El sitio está construido y funcionando contra la API en producción de Rematch: todo lo que se ve en estas pantallas —los grupos, los cupos, los horarios de la semana, los planes, las raquetas y sus precios— es el club real, leído en vivo. Queda a la espera de que la academia lo publique, así que todavía no hay tráfico ni inscripciones que contar. La prueba de este caso es lo construido y la integración funcionando.",
+      "El sitio está construido y funcionando contra la API en producción de Rematch: todo lo que se ve en estas pantallas (los grupos, los cupos, los horarios de la semana, los planes, las raquetas y sus precios) es el club real, leído en vivo. Queda a la espera de que la academia lo publique, así que todavía no hay tráfico ni inscripciones que contar. La prueba de este caso es lo construido y la integración funcionando.",
     stateBullets: [
       "Ocho secciones públicas: inicio, programas, ficha de programa, sedes, entrenadores, galería, tienda y contacto",
       "Cinco lecturas y cuatro escrituras contra la API v1 de Rematch, todas desde el servidor",
@@ -196,7 +196,7 @@ const COPY: Record<StoryLang, Copy> = {
     statement:
       "We built the Academia César Acosta website on top of the Rematch API: the groups, the places left, the timetables and the catalogue a visitor sees are exactly the ones the academy has in its dashboard.",
     context:
-      "The academy teaches tennis at two clubs in Lima, from baby tennis at three years old to adults who compete. Rematch — Axium's own product — is where it runs its venues, its groups and its store. The site duplicates none of that: it consumes it. It is finished and waiting for the academy to publish it.",
+      "The academy teaches tennis at two clubs in Lima, from baby tennis at three years old to adults who compete. Rematch, Axium's own product, is where it runs its venues, its groups and its store. The site duplicates none of that: it consumes it. It is finished and waiting for the academy to publish it.",
     gruposLead:
       "Every open group arrives with the places it has left. “4 left” is not a hand-written phrase: it is the number the academy has in its dashboard right now.",
     gruposCaption:
@@ -213,7 +213,7 @@ const COPY: Record<StoryLang, Copy> = {
       },
       {
         lead: "Enrolment",
-        text: "a parent enrols their child — or themselves — picking plan and time slot, without creating an account.",
+        text: "a parent enrols their child, or themselves, picking plan and time slot, without creating an account.",
       },
       {
         lead: "Private lessons",
@@ -241,20 +241,20 @@ const COPY: Record<StoryLang, Copy> = {
       "Tennis academies introduce themselves with a PDF timetable and a WhatsApp number. A parent who wants to enrol a child cannot tell whether the group for that age is still open, which venue it runs at or at what time, so they write in to ask the basics and the academy answers the same thing twenty times over. And when a group fills up, the page still says “sign up”. Academia César Acosta already had its brand, and already ran its groups, its places and its store inside Rematch. What it did not have was a public face that told the truth about what was inside.",
     approachTitle: "Approach",
     approach:
-      "The site was built on the data, not on the copy: every section was defined by what the API can answer, and what the API cannot answer is not invented. On top of that we built the web design system — a single typeface, Barlow, with a brutal contrast of scale; navy #012045 as the ink of every heading and as a veil over every photograph; a scarce lime reserved for action; corners of 2 to 6 px, not one pill. The veil is what makes photographs from different sources (a phone, a photographer, the club's archive) look like they belong to the same brand. The club's identity already existed and we did not touch it: what we added is how it behaves on screen.",
+      "The site was built on the data, not on the copy: every section was defined by what the API can answer, and what the API cannot answer is not invented. On top of that we built the web design system: a single typeface, Barlow, with a brutal contrast of scale; navy #012045 as the ink of every heading and as a veil over every photograph; a scarce lime reserved for action; corners of 2 to 6 px, not one pill. The veil is what makes photographs from different sources (a phone, a photographer, the club's archive) look like they belong to the same brand. The club's identity already existed and we did not touch it: what we added is how it behaves on screen.",
     actIndex: "Technical decisions",
     actTitle: ["The Rematch", "integration"],
-    act: "The site is a single-tenant storefront in Next.js: it has no database and no dashboard of its own. Everything it shows — venues, groups, places left, timetables, plans, products, prices and stock — it asks the Rematch v1 API for, the platform the academy already works in every day. The consequence is the one that matters: the academy keeps working where it always did, and the site updates itself.",
+    act: "The site is a single-tenant storefront in Next.js: it has no database and no dashboard of its own. Everything it shows (venues, groups, places left, timetables, plans, products, prices and stock) it asks the Rematch v1 API for, the platform the academy already works in every day. The consequence is the one that matters: the academy keeps working where it always did, and the site updates itself.",
     arqCaption:
       "The academy manages everything in the Rematch dashboard · the v1 API serves the catalogue, the groups and the places left · the site paints them in the club's brand.",
     rigorTitle: "What that decision forces you to solve",
     rigor:
-      "Consuming somebody else's API from the server brings three problems, and all three were solved at once. The first is the key: the module that talks to Rematch is marked as server-only, so if anyone imports it from a client component the build fails instead of shipping the key to the browser, where anyone could read it with the inspector. Whatever the browser needs goes through the site's own routes, which run on the server and add the key there; and writes — an enrolment, an order — carry an idempotency key, so a double click never creates two. The second is time: without a cut-off, a slow API does not degrade the site, it hangs it — measured against a server that took a minute, the page was still unresponsive after forty-five seconds — so every request is abandoned at five. The third is absence: if an optional piece of data does not arrive, that section renders empty and the page stays standing. So does the build, which was exactly what used to stop the site from deploying when the other side went down for a moment.",
+      "Consuming somebody else's API from the server brings three problems, and all three were solved at once. The first is the key: the module that talks to Rematch is marked as server-only, so if anyone imports it from a client component the build fails instead of shipping the key to the browser, where anyone could read it with the inspector. Whatever the browser needs goes through the site's own routes, which run on the server and add the key there; and writes (an enrolment, an order) carry an idempotency key, so a double click never creates two. The second is time: without a cut-off, a slow API does not degrade the site, it hangs it (measured against a server that took a minute, the page was still unresponsive after forty-five seconds) so every request is abandoned at five. The third is absence: if an optional piece of data does not arrive, that section renders empty and the page stays standing. So does the build, which was exactly what used to stop the site from deploying when the other side went down for a moment.",
     movilLead:
       "The parent looks at this standing at the club gate, one-handed. That is why the small screen was designed before the large one.",
     stateTitle: "Status",
     state:
-      "The site is built and running against Rematch's production API: everything in these screens — the groups, the places left, the weekly timetables, the plans, the rackets and their prices — is the real club, read live. It is waiting for the academy to publish it, so there is no traffic or enrolment figure to report yet. The proof in this case is what was built and the integration working.",
+      "The site is built and running against Rematch's production API: everything in these screens (the groups, the places left, the weekly timetables, the plans, the rackets and their prices) is the real club, read live. It is waiting for the academy to publish it, so there is no traffic or enrolment figure to report yet. The proof in this case is what was built and the integration working.",
     stateBullets: [
       "Eight public sections: home, programmes, programme page, venues, coaches, gallery, store and contact",
       "Five reads and four writes against the Rematch v1 API, all from the server",
@@ -304,7 +304,7 @@ const COPY: Record<StoryLang, Copy> = {
     statement:
       "Construímos o site da Academia César Acosta sobre a API do Rematch: os grupos, as vagas, os horários e o catálogo que o visitante vê são exatamente os que a academia tem no seu painel.",
     context:
-      "A academia ensina tênis em dois clubes de Lima, do baby tênis de três anos aos adultos que competem. O Rematch — produto próprio da Axium — é onde ela administra suas sedes, seus grupos e sua loja. O site não duplica nada disso: consome. Está pronto e à espera de que a academia o publique.",
+      "A academia ensina tênis em dois clubes de Lima, do baby tênis de três anos aos adultos que competem. O Rematch, produto próprio da Axium, é onde ela administra suas sedes, seus grupos e sua loja. O site não duplica nada disso: consome. Está pronto e à espera de que a academia o publique.",
     gruposLead:
       "Cada grupo aberto chega com a vaga que lhe resta. «Restam 4» não é uma frase escrita à mão: é o número que a academia tem agora mesmo no seu painel.",
     gruposCaption:
@@ -321,7 +321,7 @@ const COPY: Record<StoryLang, Copy> = {
       },
       {
         lead: "Matrícula",
-        text: "o responsável matricula o filho — ou a si mesmo — escolhendo plano e horário, sem criar conta.",
+        text: "o responsável matricula o filho, ou a si mesmo, escolhendo plano e horário, sem criar conta.",
       },
       {
         lead: "Aulas particulares",
@@ -349,20 +349,20 @@ const COPY: Record<StoryLang, Copy> = {
       "As academias de tênis se apresentam com um horário em PDF e um número de WhatsApp. O pai que quer matricular o filho não sabe se o grupo da idade dele continua aberto, em que sede fica nem a que horas treina, então escreve para perguntar o básico e a academia responde a mesma coisa vinte vezes. E quando um grupo lota, a página continua dizendo “inscreva-se”. A Academia César Acosta já tinha sua marca e já administrava seus grupos, suas vagas e sua loja dentro do Rematch. O que não tinha era uma cara pública que dissesse a verdade do que há dentro.",
     approachTitle: "Abordagem",
     approach:
-      "O site foi construído sobre o dado, não sobre o texto: cada seção foi definida pelo que a API consegue responder, e o que a API não responde não se inventa. Em cima disso montamos o sistema de design da web — uma única família tipográfica, Barlow, com um contraste de escala brutal; o navy #012045 como tinta de todos os títulos e como véu sobre cada fotografia; um lima escasso reservado à ação; cantos de 2 a 6 px, nenhuma pílula. O véu é o que faz fotos de origens diferentes (um celular, um fotógrafo, o arquivo do clube) parecerem da mesma marca. A identidade do clube já existia e não a tocamos: o que colocamos foi como ela se comporta na tela.",
+      "O site foi construído sobre o dado, não sobre o texto: cada seção foi definida pelo que a API consegue responder, e o que a API não responde não se inventa. Em cima disso montamos o sistema de design da web: uma única família tipográfica, Barlow, com um contraste de escala brutal; o navy #012045 como tinta de todos os títulos e como véu sobre cada fotografia; um lima escasso reservado à ação; cantos de 2 a 6 px, nenhuma pílula. O véu é o que faz fotos de origens diferentes (um celular, um fotógrafo, o arquivo do clube) parecerem da mesma marca. A identidade do clube já existia e não a tocamos: o que colocamos foi como ela se comporta na tela.",
     actIndex: "Decisões técnicas",
     actTitle: ["A integração com o", "Rematch"],
-    act: "O site é um storefront de um único inquilino em Next.js: não tem banco de dados próprio nem painel próprio. Tudo o que mostra — sedes, grupos, vagas, horários, planos, produtos, preços e estoque — ele pede à API v1 do Rematch, a plataforma com a qual a academia já opera todos os dias. A consequência é a que importa: a academia continua trabalhando onde sempre, e o site se atualiza sozinho.",
+    act: "O site é um storefront de um único inquilino em Next.js: não tem banco de dados próprio nem painel próprio. Tudo o que mostra (sedes, grupos, vagas, horários, planos, produtos, preços e estoque) ele pede à API v1 do Rematch, a plataforma com a qual a academia já opera todos os dias. A consequência é a que importa: a academia continua trabalhando onde sempre, e o site se atualiza sozinho.",
     arqCaption:
       "A academia administra no painel do Rematch · a API v1 serve o catálogo, os grupos e as vagas · o site os pinta com a marca do clube.",
     rigorTitle: "O que essa decisão obriga a resolver",
     rigor:
-      "Consumir uma API de terceiros a partir do servidor traz três problemas, e os três foram resolvidos de uma vez. O primeiro é a chave: o módulo que fala com o Rematch está marcado como de servidor, então se alguém o importa de um componente de cliente o build quebra em vez de mandar a chave ao navegador, onde qualquer um a leria com o inspetor. O que o navegador precisa passa por rotas do próprio site, que rodam no servidor e acrescentam a chave ali; e as escritas — uma matrícula, um pedido — levam chave de idempotência, para que um duplo clique não crie duas. O segundo é o tempo: sem um corte, uma API lenta não degrada o site, ela o pendura — medido contra um servidor que demorava um minuto, a página continuava sem responder aos quarenta e cinco segundos —, então cada requisição é abandonada aos cinco. O terceiro é a ausência: se um dado opcional não chega, aquela seção aparece vazia e a página segue de pé. O build também, que era justamente o que antes impedia publicar o site quando o outro lado caía por um momento.",
+      "Consumir uma API de terceiros a partir do servidor traz três problemas, e os três foram resolvidos de uma vez. O primeiro é a chave: o módulo que fala com o Rematch está marcado como de servidor, então se alguém o importa de um componente de cliente o build quebra em vez de mandar a chave ao navegador, onde qualquer um a leria com o inspetor. O que o navegador precisa passa por rotas do próprio site, que rodam no servidor e acrescentam a chave ali; e as escritas (uma matrícula, um pedido) levam chave de idempotência, para que um duplo clique não crie duas. O segundo é o tempo: sem um corte, uma API lenta não degrada o site, ela o pendura (medido contra um servidor que demorava um minuto, a página continuava sem responder aos quarenta e cinco segundos), então cada requisição é abandonada aos cinco. O terceiro é a ausência: se um dado opcional não chega, aquela seção aparece vazia e a página segue de pé. O build também, que era justamente o que antes impedia publicar o site quando o outro lado caía por um momento.",
     movilLead:
       "O pai olha isto de pé na porta do clube, com uma mão só. Por isso a tela pequena foi desenhada antes da grande.",
     stateTitle: "Estado",
     state:
-      "O site está construído e funcionando contra a API em produção do Rematch: tudo o que se vê nestas telas — os grupos, as vagas, os horários da semana, os planos, as raquetes e seus preços — é o clube real, lido ao vivo. Fica à espera de que a academia o publique, então ainda não há tráfego nem matrículas para contar. A prova deste caso é o construído e a integração funcionando.",
+      "O site está construído e funcionando contra a API em produção do Rematch: tudo o que se vê nestas telas (os grupos, as vagas, os horários da semana, os planos, as raquetes e seus preços) é o clube real, lido ao vivo. Fica à espera de que a academia o publique, então ainda não há tráfego nem matrículas para contar. A prova deste caso é o construído e a integração funcionando.",
     stateBullets: [
       "Oito seções públicas: início, programas, página de programa, sedes, treinadores, galeria, loja e contato",
       "Cinco leituras e quatro escritas contra a API v1 do Rematch, todas a partir do servidor",

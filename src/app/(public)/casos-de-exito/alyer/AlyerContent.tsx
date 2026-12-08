@@ -118,7 +118,7 @@ const COPY: Record<StoryLang, Copy> = {
     statement:
       "Le hicimos a Alyer la marca entera: el símbolo, el sistema y un manual de 35 láminas que lo sostiene en el acero, en la ropa de trabajo y en el papel.",
     context:
-      "Grupo industrial peruano con dos líneas: Transportes mueve concentrado de mineral, carga peligrosa y sobredimensionada por trece ciudades, y Producción —Industrias Metálicas Alyer— fabrica los semirremolques que esa flota arrastra. Una sola marca tenía que servir a las dos.",
+      "Grupo industrial peruano con dos líneas: Transportes mueve concentrado de mineral, carga peligrosa y sobredimensionada por trece ciudades, y Producción, Industrias Metálicas Alyer, fabrica los semirremolques que esa flota arrastra. Una sola marca tenía que servir a las dos.",
     highlightsTitle: ["Lo que", "hicimos"],
     highlights: [
       {
@@ -158,7 +158,7 @@ const COPY: Record<StoryLang, Copy> = {
       aplicaciones: {
         index: "Acto 02",
         title: ["La marca", "sobre el acero"],
-        body: "La identidad baja a donde se ve de verdad: la unidad completa y la ropa de trabajo. Las imágenes son los mockups de presentación del encargo —vehículo y prenda de catálogo con el diseño real aplicado—, no fotografías de unidades rotuladas.",
+        body: "La identidad baja a donde se ve de verdad: la unidad completa y la ropa de trabajo. Las imágenes son los mockups de presentación del encargo (vehículo y prenda de catálogo con el diseño real aplicado), no fotografías de unidades rotuladas.",
       },
       lineas: {
         index: "Acto 03",
@@ -241,7 +241,7 @@ const COPY: Record<StoryLang, Copy> = {
     statement:
       "We built Alyer's brand end to end: the symbol, the system and a 35-page manual that holds it on steel, on workwear and on paper.",
     context:
-      "A Peruvian industrial group with two lines: Transportes hauls mineral concentrate, hazardous and oversize cargo across thirteen cities, and Producción —Industrias Metálicas Alyer— builds the semi-trailers that fleet pulls. One brand had to serve both.",
+      "A Peruvian industrial group with two lines: Transportes hauls mineral concentrate, hazardous and oversize cargo across thirteen cities, and Producción, Industrias Metálicas Alyer, builds the semi-trailers that fleet pulls. One brand had to serve both.",
     highlightsTitle: ["What we", "did"],
     highlights: [
       {
@@ -281,7 +281,7 @@ const COPY: Record<StoryLang, Copy> = {
       aplicaciones: {
         index: "Act 02",
         title: ["The brand", "on steel"],
-        body: "The identity comes down to where it is really seen: the full rig and the workwear. The images are the project's presentation mockups —a catalogue vehicle and garment with the real design applied—, not photographs of liveried units.",
+        body: "The identity comes down to where it is really seen: the full rig and the workwear. The images are the project's presentation mockups (a catalogue vehicle and garment with the real design applied), not photographs of liveried units.",
       },
       lineas: {
         index: "Act 03",
@@ -363,7 +363,7 @@ const COPY: Record<StoryLang, Copy> = {
     statement:
       "Fizemos a marca da Alyer inteira: o símbolo, o sistema e um manual de 35 lâminas que o sustenta no aço, na roupa de trabalho e no papel.",
     context:
-      "Grupo industrial peruano com duas linhas: Transportes move concentrado de minério, carga perigosa e superdimensionada por treze cidades, e Producción —Industrias Metálicas Alyer— fabrica os semirreboques que essa frota puxa. Uma só marca tinha de servir às duas.",
+      "Grupo industrial peruano com duas linhas: Transportes move concentrado de minério, carga perigosa e superdimensionada por treze cidades, e Producción, Industrias Metálicas Alyer, fabrica os semirreboques que essa frota puxa. Uma só marca tinha de servir às duas.",
     highlightsTitle: ["O que", "fizemos"],
     highlights: [
       {
@@ -403,7 +403,7 @@ const COPY: Record<StoryLang, Copy> = {
       aplicaciones: {
         index: "Ato 02",
         title: ["A marca", "sobre o aço"],
-        body: "A identidade desce até onde de facto se vê: a unidade completa e a roupa de trabalho. As imagens são os mockups de apresentação do encargo —veículo e peça de catálogo com o desenho real aplicado—, não fotografias de unidades plotadas.",
+        body: "A identidade desce até onde de facto se vê: a unidade completa e a roupa de trabalho. As imagens são os mockups de apresentação do encargo (veículo e peça de catálogo com o desenho real aplicado), não fotografias de unidades plotadas.",
       },
       lineas: {
         index: "Ato 03",

@@ -86,11 +86,11 @@ export default function PodologiemtkContent() {
               images={[
                 {
                   src: "/images/proyects/podologiemtk/podologiemtk-portada.jpg",
-                  alt: "Podologie MTK — portada del sitio en una tablet",
+                  alt: "Podologie MTK: portada del sitio en una tablet",
                 },
                 {
                   src: "/images/proyects/podologiemtk/podologiemtk-leistungen.jpg",
-                  alt: "Podologie MTK — sección de servicios",
+                  alt: "Podologie MTK: sección de servicios",
                 },
               ]}
               columns={2}

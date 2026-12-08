@@ -86,11 +86,11 @@ export default function HappyArtContent() {
               images={[
                 {
                   src: "/images/proyects/happyart/happyart-desktop.jpg",
-                  alt: "Happy Art — vista desktop de la tienda",
+                  alt: "Happy Art: vista desktop de la tienda",
                 },
                 {
                   src: "/images/proyects/happyart/happyart-chica-producto.jpg",
-                  alt: "Happy Art — persona sosteniendo producto personalizado",
+                  alt: "Happy Art: persona sosteniendo producto personalizado",
                 },
               ]}
               columns={2}

@@ -114,7 +114,7 @@ const COPY: Record<StoryLang, Copy> = {
       ["Alcance", "Rediseño completo, de WordPress a Next.js"],
     ],
     statement:
-      "To Live Again recauda en Miami y trabaja en dos países. Rehicimos su sitio entero —cuatro páginas, en español y en inglés— alrededor de una sola decisión: la portada abre con dos puertas, «quiero ayudar» y «necesito ayuda».",
+      "To Live Again recauda en Miami y trabaja en dos países. Rehicimos su sitio entero (cuatro páginas, en español y en inglés) alrededor de una sola decisión: la portada abre con dos puertas, «quiero ayudar» y «necesito ayuda».",
     context:
       "Venía de un folleto de WordPress con dos páginas, sólo en español y con la donación resuelta por un botón de PayPal. Diez años de talleres, reconocimientos y encuentros no cabían ahí.",
     highlightsTitle: ["Lo que", "construimos"],
@@ -220,7 +220,7 @@ const COPY: Record<StoryLang, Copy> = {
       ["Scope", "Full redesign, from WordPress to Next.js"],
     ],
     statement:
-      "To Live Again raises funds in Miami and works across two countries. We rebuilt its whole site —four pages, in Spanish and in English— around a single decision: the home page opens with two doors, «I want to help» and «I need help».",
+      "To Live Again raises funds in Miami and works across two countries. We rebuilt its whole site (four pages, in Spanish and in English) around a single decision: the home page opens with two doors, «I want to help» and «I need help».",
     context:
       "It came from a two-page WordPress brochure, Spanish only, with donating settled by a PayPal button. Ten years of workshops, awards and gatherings did not fit in there.",
     highlightsTitle: ["What we", "built"],
@@ -324,7 +324,7 @@ const COPY: Record<StoryLang, Copy> = {
       ["Escopo", "Redesenho completo, de WordPress a Next.js"],
     ],
     statement:
-      "A To Live Again arrecada em Miami e trabalha em dois países. Refizemos o site inteiro —quatro páginas, em espanhol e em inglês— em torno de uma só decisão: a capa abre com duas portas, «quero ajudar» e «preciso de ajuda».",
+      "A To Live Again arrecada em Miami e trabalha em dois países. Refizemos o site inteiro (quatro páginas, em espanhol e em inglês) em torno de uma só decisão: a capa abre com duas portas, «quero ajudar» e «preciso de ajuda».",
     context:
       "Vinha de um folheto de WordPress com duas páginas, só em espanhol e com a doação resolvida por um botão de PayPal. Dez anos de oficinas, reconhecimentos e encontros não cabiam ali.",
     highlightsTitle: ["O que", "construímos"],

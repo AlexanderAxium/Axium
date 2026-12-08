@@ -84,7 +84,7 @@ export default function VentanasantiruidoContent() {
               images={[
                 {
                   src: data.image,
-                  alt: "Ventanas Antiruido — vista principal del sitio",
+                  alt: "Ventanas Antiruido: vista principal del sitio",
                 },
               ]}
               columns={1}

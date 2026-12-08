@@ -87,11 +87,11 @@ export default function LifetoursflContent() {
               images={[
                 {
                   src: "/images/proyects/lifetoursfl/lifetoursfl-1.jpg",
-                  alt: `${data.title} — búsqueda de vuelos y promociones`,
+                  alt: `${data.title}: búsqueda de vuelos y promociones`,
                 },
                 {
                   src: "/images/proyects/lifetoursfl/lifetoursfl-2.jpg",
-                  alt: `${data.title} — solicitud de cotización`,
+                  alt: `${data.title}: solicitud de cotización`,
                 },
               ]}
               columns={2}

@@ -86,11 +86,11 @@ export default function DaesurmotorsContent() {
               images={[
                 {
                   src: "/images/proyects/daesurmotors/daesurmotors-home.jpg",
-                  alt: "Daesur Motors — vista principal del sitio",
+                  alt: "Daesur Motors: vista principal del sitio",
                 },
                 {
                   src: "/images/proyects/daesurmotors/daesurmotors-servicios.jpg",
-                  alt: "Daesur Motors — sección de servicios",
+                  alt: "Daesur Motors: sección de servicios",
                 },
               ]}
               columns={2}
