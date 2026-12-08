@@ -3,67 +3,192 @@
     "ruta": "/servicios/automatizacion-de-procesos",
     "meta": {
       "titulo": "Automatización de procesos para empresas en Perú | Axium",
-      "descripcion": "Automatizamos lo que hoy se hace a mano: pedidos, cobranzas, conciliaciones, reportes y aprobaciones, con software, integraciones e IA."
+      "descripcion": "Automatizamos lo que hoy se hace a mano: pedidos, cobranzas, conciliaciones, reportes y aprobaciones, con software, integraciones e IA, proceso a proceso."
     },
     "h1": "Automatización de procesos para empresas",
     "subtitulo": "Lo que hoy se copia a mano, que se haga solo.",
     "serviceType": "Automatización de procesos",
     "enlaces": [
       "/servicios/inteligencia-artificial-para-empresas",
-      "/servicios/sistemas-empresariales",
       "/servicios/chatbot-whatsapp",
+      "/blog/cuanto-cuesta-un-chatbot-de-whatsapp-con-ia",
+      "/servicios/sistemas-empresariales",
       "/servicios/desarrollo-de-software-a-medida"
     ],
     "secciones": [
       {
-        "titulo": "Qué procesos automatizamos",
+        "titulo": "Qué es automatizar un proceso de negocio",
         "bloques": [
           {
-            "tipo": "lista",
-            "ordenada": false,
-            "items": [
-              "**Pedidos y ventas.** El pedido que llega por la web, por WhatsApp o por un vendedor entra una sola vez y desde ahí se descuenta el stock, se emite el comprobante y se avisa al almacén.",
-              "**Cobranzas.** Recordatorios automáticos antes y después del vencimiento, el estado de cada cliente a la vista y el pago registrado apenas entra al banco.",
-              "**Conciliaciones.** El extracto del banco cruzado con las ventas y las facturas, con las diferencias marcadas para revisar, en vez de compararlas línea por línea.",
-              "**Reportes.** El reporte de ventas, de stock o de cobranzas que alguien arma cada lunes, generado solo y enviado a quien lo necesita.",
-              "**Aprobaciones.** Compras, descuentos o gastos que pasan por las personas correctas, con registro de quién aprobó qué y cuándo.",
-              "**Documentos.** Facturas de proveedores, guías u órdenes que llegan en PDF o en foto, leídas con IA y cargadas al sistema para revisar."
-            ]
+            "tipo": "p",
+            "texto": "Automatizar un proceso es lograr que los pasos que siempre se repiten igual ocurran sin que nadie los copie, los calcule o los recuerde. Un dato se registra una vez y desde ahí viaja solo: al inventario, al comprobante, al reporte, al aviso que le llega a la persona que tiene que actuar."
+          },
+          {
+            "tipo": "p",
+            "texto": "Hablamos de procesos de oficina y de negocio: ventas, finanzas, operaciones y atención. No hacemos automatización industrial; no programamos PLC, líneas de producción ni tableros de planta."
+          },
+          {
+            "tipo": "p",
+            "texto": "Importa porque el trabajo manual cuesta dos veces: en las horas que consume y en los errores que deja. Una factura digitada con un número cambiado, un pedido que no se descontó del stock o un cobro que nadie recordó se notan semanas después, cuando arreglarlos cuesta más."
           }
         ]
       },
       {
-        "titulo": "Antes y después: un caso real",
+        "titulo": "Ejemplos por área: antes y después",
         "bloques": [
           {
             "tipo": "p",
-            "texto": "**Fintrace.** Las empresas que emiten facturas electrónicas tenían que hacer a mano todo lo que venía después: calcular las detracciones, seguir las cuotas, cruzar el extracto del banco y preparar el archivo para el contador. Fintrace toma el XML que la empresa ya emite y se ocupa del resto. Lo que antes se hacía en hojas de cálculo pasa a ser una revisión."
+            "texto": "**Ventas.** Antes: el pedido llega por WhatsApp, alguien lo copia en una hoja de cálculo, revisa el stock en otra y arma la boleta en el portal del facturador. Después: el pedido se registra una sola vez, el stock se descuenta, el comprobante sale con los datos del cliente y el vendedor ve el estado sin preguntar."
           },
           {
             "tipo": "p",
-            "texto": "[Ver el caso completo] → /casos-de-exito/fintrace"
+            "texto": "**Cobranzas.** Antes: una persona revisa cada mañana quién debe, escribe uno por uno y anota a mano quién pagó. Después: los recordatorios salen solos antes y después del vencimiento, el pago se marca apenas aparece en el banco y la lista de pendientes se actualiza sola."
+          },
+          {
+            "tipo": "p",
+            "texto": "**Inventario.** Antes: el stock real se conoce el día del conteo y las ventas por internet se cruzan con las del local al final de la semana. Después: cada venta, compra o traslado mueve el stock en el momento, y el sistema avisa cuando un producto baja del mínimo."
+          },
+          {
+            "tipo": "p",
+            "texto": "**Reportes.** Antes: el lunes alguien junta tres archivos, arma la tabla y la manda por correo. Después: el reporte de ventas, de cobranzas o de stock se genera con los datos del día y llega a quien lo necesita, a la hora que fijes."
+          },
+          {
+            "tipo": "p",
+            "texto": "**Atención al cliente.** Antes: las mismas preguntas (horario, precio, estado del pedido) se contestan a mano todo el día. Después: lo repetido se responde con la información real del negocio y tu equipo atiende solo lo que pide criterio. Si tu canal principal es WhatsApp, mira cómo funciona [un chatbot de WhatsApp con IA] → /servicios/chatbot-whatsapp."
+          },
+          {
+            "tipo": "p",
+            "texto": "**Finanzas y aprobaciones.** Antes: el extracto del banco se compara línea por línea con las facturas y los gastos se aprueban por correo. Después: las diferencias aparecen marcadas para revisar y cada compra pasa por quien corresponde, con registro de quién aprobó y cuándo."
           }
         ]
       },
       {
-        "titulo": "Con software, con IA o con los dos",
+        "titulo": "Un pedido, de principio a fin",
         "bloques": [
           {
             "tipo": "p",
-            "texto": "No todo se automatiza igual. Elegimos la herramienta según el proceso:"
+            "texto": "Así se ve un proceso típico de una empresa que vende por WhatsApp y despacha desde su almacén, ya automatizado:"
+          },
+          {
+            "tipo": "lista",
+            "ordenada": true,
+            "items": [
+              "**Entra el pedido.** El cliente escribe por WhatsApp o compra en la web. El pedido queda registrado con sus productos, sus datos y su dirección, sin que nadie lo vuelva a escribir.",
+              "**Se valida el stock.** El sistema revisa si hay unidades en el almacén que corresponde. Si falta algo, avisa al vendedor antes de confirmar.",
+              "**Se reserva la mercadería.** Las unidades quedan apartadas para ese pedido, así no se venden dos veces.",
+              "**Se emite el comprobante.** La boleta o la factura electrónica se envía a SUNAT con los datos del cliente, y él la recibe en su correo, en PDF y en XML.",
+              "**Se avisa al almacén.** El equipo de despacho recibe la orden con lo que tiene que preparar y la dirección de entrega.",
+              "**Se cobra.** El cliente recibe un enlace de pago o paga contra entrega; el pago se registra y el pedido cambia de estado.",
+              "**Se cierra el ciclo.** El cliente recibe el aviso de despacho, el stock queda actualizado y la venta aparece en el reporte del día."
+            ]
+          },
+          {
+            "tipo": "p",
+            "texto": "Cada paso deja registro. Cuando algo sale de lo normal (un comprobante rechazado, un pago que no llega), el sistema lo marca y se lo asigna a una persona."
+          }
+        ]
+      },
+      {
+        "titulo": "Procesos que ya automatizamos",
+        "casos": [
+          {
+            "nombre": "3B Profactory",
+            "texto": "Vende EPP a mineras y contratistas del sur. El comprador arma su lista en el catálogo y el carrito, en vez de cobrar, envía el pedido completo por WhatsApp para cotizar.",
+            "slug": "3bprofactory",
+            "portada": "/images/proyects/3bprofactory/3b-portada-tablet.jpg"
+          },
+          {
+            "nombre": "Fintrace",
+            "texto": "Plataforma que toma el XML de cada factura, aparta la detracción, programa las cuotas de cobro, cruza el extracto del banco y entrega el asiento listo para Concar.",
+            "slug": "fintrace",
+            "portada": "/images/proyects/fintrace/fintrace-portada-hoja.jpg"
+          },
+          {
+            "nombre": "AmbientalPE",
+            "texto": "Monitoreo ambiental y ocupacional. Su sistema interno ordena el inventario y la calibración de cada equipo, las cotizaciones, las órdenes de servicio, los proveedores y el crédito de cada cliente.",
+            "slug": "ambientalpe",
+            "portada": "/images/proyects/ambientalpe/ambientalpe-portada-celular.jpg"
+          },
+          {
+            "nombre": "Capptura",
+            "texto": "Estudio de fotografía que antes respondía cada consulta de fecha por WhatsApp. Hoy la sesión se reserva sola en su web, en tres pasos, sobre nuestra plataforma de reservas.",
+            "slug": "capptura",
+            "portada": "/images/proyects/capptura/capptura-portada-horizontal.jpg"
+          }
+        ]
+      },
+      {
+        "titulo": "Automatización de procesos con IA",
+        "bloques": [
+          {
+            "tipo": "p",
+            "texto": "La inteligencia artificial sirve cuando el proceso tiene lenguaje de por medio, algo que una regla fija no resuelve bien:"
           },
           {
             "tipo": "lista",
             "ordenada": false,
             "items": [
-              "**Integraciones** cuando la información ya existe en un sistema y solo hay que llevarla a otro: la tienda online al facturador, el facturador a la contabilidad, el banco al sistema de cobranzas.",
-              "**Software a medida** cuando el proceso no lo cubre ningún programa: un flujo de aprobaciones propio, un tablero que junta datos de varios sistemas.",
-              "**Inteligencia artificial** cuando hay lenguaje de por medio: leer documentos, clasificar correos, responder consultas, resumir. Siempre con una persona que decide cuando hay algo en juego."
+              "**Leer documentos:** facturas de proveedores, guías u órdenes que llegan en PDF o en foto, convertidas en datos para revisar y cargar.",
+              "**Clasificar lo que entra:** correos, reclamos o solicitudes ordenados por tema y urgencia, con la persona responsable asignada.",
+              "**Responder consultas** con la información de tu negocio y no con frases genéricas.",
+              "**Resumir:** el historial de un cliente o los comentarios de la semana en un párrafo."
             ]
           },
           {
             "tipo": "p",
-            "texto": "Muchas veces la mejor automatización es la más simple. Si un proceso se resuelve configurando bien lo que ya tienes, te lo decimos."
+            "texto": "Donde los pasos son fijos (calcular un impuesto, descontar stock, mandar un recordatorio) no hace falta IA: una regla es más barata, más rápida y no se equivoca. Y cuando hay algo en juego, como un pago, un descuento o un reclamo, la decisión la toma una persona. Si quieres ir más allá de un proceso, mira lo que hacemos en [inteligencia artificial para empresas] → /servicios/inteligencia-artificial-para-empresas."
+          }
+        ]
+      },
+      {
+        "titulo": "¿n8n, Zapier o software propio?",
+        "bloques": [
+          {
+            "tipo": "p",
+            "texto": "Herramientas como n8n, Zapier o Make conectan aplicaciones con flujos que se arman visualmente. Son buenas, y muchas veces bastan:"
+          },
+          {
+            "tipo": "lista",
+            "ordenada": false,
+            "items": [
+              "Cuando el flujo es corto y lineal: llega un formulario, se guarda en una hoja de cálculo y se avisa por correo.",
+              "Cuando las aplicaciones que usas ya tienen un conector listo.",
+              "Cuando alguien de tu equipo puede mantener el flujo y revisarlo si falla."
+            ]
+          },
+          {
+            "tipo": "p",
+            "texto": "Conviene software propio cuando el proceso tiene reglas del negocio que no caben en un flujo: detracciones, stock por almacén, precios por cliente, aprobaciones con varios niveles. También cuando necesitas una base de datos propia, un panel con permisos por usuario o conectarte con servicios peruanos que no tienen conector, y cuando el volumen hace que el costo por ejecución crezca más que el negocio."
+          },
+          {
+            "tipo": "p",
+            "texto": "No es una cosa o la otra. Si tu caso se resuelve con una herramienta así, te lo decimos. Si no, construimos el sistema y, cuando conviene, dejamos que esas herramientas se ocupen de los avisos sencillos."
+          }
+        ]
+      },
+      {
+        "titulo": "Qué se integra en el Perú",
+        "bloques": [
+          {
+            "tipo": "p",
+            "texto": "Una automatización vale lo que valen sus conexiones. Estas son las que más se piden:"
+          },
+          {
+            "tipo": "lista",
+            "ordenada": false,
+            "items": [
+              "**SUNAT:** emisión de boletas, facturas y notas de crédito electrónicas, y lectura de los XML que ya emites.",
+              "**Bancos:** lectura de extractos en PDF, Excel o CSV para conciliar pagos y cobros.",
+              "**Pasarelas de pago:** Mercado Pago y PayPal, con el pago confirmado de vuelta en tu sistema.",
+              "**WhatsApp:** avisos de pedido, recordatorios y atención por la API oficial.",
+              "**Correo:** comprobantes, reportes y alertas que salen solos.",
+              "**Hojas de cálculo:** importar lo que hoy vive en Excel o Google Sheets, o mantenerlas al día.",
+              "**ERP y sistemas contables:** por su API o por archivos de importación, como el asiento que se exporta a Concar."
+            ]
+          },
+          {
+            "tipo": "p",
+            "texto": "El detalle de cada una está en [integraciones] → /integraciones y, para comprobantes, en [facturación electrónica] → /soluciones/facturacion-electronica."
           }
         ]
       },
@@ -75,7 +200,8 @@
             "ordenada": true,
             "items": [
               "**Elegimos un proceso.** El que más horas consume, más errores genera o más ventas hace perder.",
-              "**Lo medimos como está hoy.** Cuántas horas, cuántos errores, cuánto tarda.",
+              "**Lo medimos como está hoy.** Cuántas horas, cuántos errores, cuánto tarda de principio a fin.",
+              "**Lo dibujamos paso a paso** con quienes lo hacen, porque el proceso real casi nunca es el del manual.",
               "**Lo automatizamos de punta a punta,** con tu equipo probando desde las primeras semanas.",
               "**Medimos otra vez.** Con el número de antes y el de después, decides el siguiente proceso."
             ]
@@ -83,11 +209,29 @@
         ]
       },
       {
-        "titulo": "Lo que se conecta en el Perú",
+        "titulo": "Cuánto demora y de qué depende la inversión",
         "bloques": [
           {
             "tipo": "p",
-            "texto": "Facturación electrónica con SUNAT, bancos, pasarelas de pago (tarjeta, Yape, transferencia), WhatsApp, correo, hojas de cálculo y los sistemas contables y ERP que ya usa tu empresa."
+            "texto": "Un proceso acotado, que conecta dos o tres sistemas que ya existen, suele quedar funcionando en pocas semanas. Uno que cruza varias áreas o que necesita un sistema nuevo se entrega por etapas, y cada etapa queda en uso antes de empezar la siguiente."
+          },
+          {
+            "tipo": "p",
+            "texto": "La inversión depende de cuatro cosas:"
+          },
+          {
+            "tipo": "lista",
+            "ordenada": false,
+            "items": [
+              "**Cuántos sistemas hay que conectar** y si tienen una API documentada o hay que trabajar con archivos.",
+              "**Cuántas reglas y excepciones** tiene el proceso: no es lo mismo un flujo de un camino que uno con aprobaciones y casos especiales.",
+              "**Cómo están tus datos hoy:** si hay que limpiar y migrar información de hojas de cálculo antes de automatizar.",
+              "**Si interviene IA,** que suma un costo por uso según el volumen de documentos o consultas."
+            ]
+          },
+          {
+            "tipo": "p",
+            "texto": "Con el proceso dibujado te damos una propuesta cerrada por etapas. Si lo que quieres automatizar es la atención por WhatsApp, en [nuestra guía de costos de un chatbot] → /blog/cuanto-cuesta-un-chatbot-de-whatsapp-con-ia separamos lo que cobra Meta, lo que consume la IA y lo que toma construirlo."
           }
         ]
       }
@@ -95,7 +239,11 @@
     "faqs": [
       {
         "q": "¿Qué procesos de una empresa se pueden automatizar?",
-        "a": "Casi todos los que siguen siempre los mismos pasos y dependen de copiar información de un lugar a otro: pedidos, facturación, cobranzas, conciliaciones, reportes, aprobaciones y la carga de documentos."
+        "a": "Casi todos los que siguen siempre los mismos pasos y dependen de copiar información de un lugar a otro: pedidos, facturación, cobranzas, conciliaciones, inventario, reportes, aprobaciones y la carga de documentos."
+      },
+      {
+        "q": "¿Qué diferencia hay entre automatizar y digitalizar?",
+        "a": "Digitalizar es pasar un proceso del papel a una pantalla. Automatizar es que, una vez en la pantalla, los pasos repetidos ocurran solos. Muchas empresas ya digitalizaron y siguen copiando datos entre sistemas."
       },
       {
         "q": "¿Tengo que cambiar mis sistemas?",
@@ -106,15 +254,23 @@
         "a": "El primero suele quedar funcionando en semanas. Depende de cuántos sistemas haya que conectar y de cómo estén los datos."
       },
       {
+        "q": "¿Cuánto cuesta automatizar un proceso?",
+        "a": "Depende del número de sistemas, de las reglas del proceso, del estado de los datos y de si interviene IA. Con el proceso dibujado te damos una propuesta cerrada por etapas."
+      },
+      {
         "q": "¿La automatización reemplaza a mi equipo?",
         "a": "Reemplaza el trabajo repetitivo. Tu equipo pasa a revisar las excepciones y a ocuparse de lo que requiere criterio."
+      },
+      {
+        "q": "¿Qué pasa si un paso automático falla?",
+        "a": "Queda registrado con el motivo y le llega una alerta a la persona responsable. Ningún error se pierde en silencio."
       },
       {
         "q": "¿Trabajan con automatización industrial?",
         "a": "No. Automatizamos procesos administrativos y comerciales, no máquinas ni plantas."
       }
     ],
-    "entrada": "Automatizamos los procesos administrativos y comerciales de tu empresa: pedidos, cobranzas, conciliaciones, reportes y aprobaciones. Conectamos los sistemas que ya usas, construimos lo que falta y sumamos inteligencia artificial donde de verdad ahorra tiempo. Empezamos por un proceso, medimos el antes y el después, y recién ahí seguimos.",
+    "entrada": "Automatizamos los procesos administrativos y comerciales de tu empresa: pedidos, cobranzas, conciliaciones, inventario, reportes y aprobaciones. Conectamos los sistemas que ya usas, construimos lo que falta y sumamos inteligencia artificial donde de verdad ahorra tiempo. Empezamos por un proceso, medimos el antes y el después, y recién ahí seguimos.",
     "boton": "Cuéntanos qué proceso quieres automatizar",
     "cierre": {
       "titulo": "¿Qué proceso te quita más horas?",
@@ -126,7 +282,7 @@
     "ruta": "/servicios/chatbot-whatsapp",
     "meta": {
       "titulo": "Chatbot de WhatsApp con IA para empresas en Perú | Axium",
-      "descripcion": "Chatbot de WhatsApp con IA que responde con los datos de tu negocio, toma pedidos, agenda y deriva a una persona. Con la API oficial."
+      "descripcion": "Chatbot de WhatsApp con IA que responde con los datos de tu negocio, toma pedidos, agenda y deriva a una persona, con la API oficial de WhatsApp Business."
     },
     "h1": "Chatbot de WhatsApp con IA para tu empresa",
     "subtitulo": "Responde al instante, con tus datos, y deriva a tu equipo lo que importa.",
@@ -134,6 +290,7 @@
     "enlaces": [
       "/servicios/inteligencia-artificial-para-empresas",
       "/servicios/automatizacion-de-procesos",
+      "/blog/cuanto-cuesta-un-chatbot-de-whatsapp-con-ia",
       "/soluciones/sistema-de-ventas-e-inventario"
     ],
     "secciones": [
@@ -154,11 +311,110 @@
         ]
       },
       {
+        "titulo": "Cómo funciona la API oficial de WhatsApp",
+        "bloques": [
+          {
+            "tipo": "p",
+            "texto": "Trabajamos con la plataforma oficial de Meta para empresas, no con aplicaciones que imitan un teléfono ni con extensiones que leen WhatsApp Web. La diferencia se nota en el día a día:"
+          },
+          {
+            "tipo": "lista",
+            "ordenada": false,
+            "items": [
+              "**Número verificado.** Tu número queda registrado a nombre de tu empresa en la cuenta de WhatsApp Business de Meta, con tu nombre comercial visible para el cliente. Sin riesgo de bloqueo por usar herramientas no autorizadas.",
+              "**Ventana de 24 horas.** Cuando un cliente te escribe, se abre una ventana de 24 horas en la que el asistente y tu equipo pueden responder con mensajes libres. Cada mensaje nuevo del cliente vuelve a abrirla.",
+              "**Plantillas aprobadas.** Fuera de esa ventana, o cuando la empresa escribe primero, solo se envían plantillas que Meta revisó antes: una confirmación de pedido, un recordatorio de cita, un aviso de despacho, una promoción.",
+              "**Cobro de Meta.** Meta factura el uso de la API aparte, según la categoría de cada mensaje (marketing, utilidad o autenticación) y el país de destino, con la tarifa que tenga vigente. Antes de empezar te mostramos cómo se aplica a tu volumen."
+            ]
+          }
+        ]
+      },
+      {
+        "titulo": "Qué responde solo y cuándo pasa a una persona",
+        "bloques": [
+          {
+            "tipo": "p",
+            "texto": "Un buen asistente sabe hasta dónde llega. Las reglas se definen contigo antes del lanzamiento y se ajustan con las conversaciones reales."
+          },
+          {
+            "tipo": "p",
+            "texto": "Lo que resuelve sin ayuda:"
+          },
+          {
+            "tipo": "lista",
+            "ordenada": false,
+            "items": [
+              "Horarios, dirección, medios de pago, zonas de reparto y políticas de cambio.",
+              "Precio y stock de un producto, consultados en tu sistema en ese momento.",
+              "Estado de un pedido a partir de su número o del teléfono del cliente.",
+              "Pedidos de productos del catálogo y citas en horarios libres de tu agenda.",
+              "El envío de un enlace de pago o de la ubicación del local."
+            ]
+          },
+          {
+            "tipo": "p",
+            "texto": "Lo que pasa a una persona, con el historial completo:"
+          },
+          {
+            "tipo": "lista",
+            "ordenada": false,
+            "items": [
+              "Un reclamo, una queja o un cliente molesto. Ejemplo: «Me llegó el producto roto».",
+              "Pedidos fuera de lo normal: volumen grande, precio especial o un descuento que no está publicado.",
+              "Preguntas que la información cargada no responde, en vez de improvisar una respuesta.",
+              "Temas con consecuencias: garantías, devoluciones, pagos que fallaron.",
+              "Cuando el cliente pide hablar con alguien o el asistente no entiende después de dos intentos."
+            ]
+          },
+          {
+            "tipo": "p",
+            "texto": "Fuera del horario de tu equipo, el asistente avisa cuándo lo van a atender y deja el caso en la bandeja."
+          }
+        ]
+      },
+      {
+        "titulo": "Una conversación de ejemplo",
+        "bloques": [
+          {
+            "tipo": "p",
+            "texto": "*Ejemplo ilustrativo de una ferretería, no de un cliente real.*"
+          },
+          {
+            "tipo": "p",
+            "texto": "**Cliente:** Hola, ¿tienen taladro percutor de 13 mm?"
+          },
+          {
+            "tipo": "p",
+            "texto": "**Asistente:** Hola, sí. Tenemos dos modelos con stock en la tienda de Cayma. ¿Lo quieres para recoger o para despacho?"
+          },
+          {
+            "tipo": "p",
+            "texto": "**Cliente:** Despacho a Yanahuara. ¿Cuánto demora?"
+          },
+          {
+            "tipo": "p",
+            "texto": "**Asistente:** Para Yanahuara el despacho sale mañana en la tarde. Te dejo el enlace de pago con el envío incluido; en cuanto se confirme te llega la boleta por correo."
+          },
+          {
+            "tipo": "p",
+            "texto": "**Cliente:** ¿Y me hacen precio si llevo diez para mi obra?"
+          },
+          {
+            "tipo": "p",
+            "texto": "**Asistente:** Para pedidos por volumen te atiende un asesor. Ya le pasé tu consulta con los modelos que viste; te escribe en los próximos minutos."
+          },
+          {
+            "tipo": "p",
+            "texto": "En ese último mensaje la conversación llega a la bandeja del asesor con el producto, la cantidad y el distrito, sin que el cliente repita nada."
+          }
+        ]
+      },
+      {
         "titulo": "Conectado a tu negocio",
         "bloques": [
           {
             "tipo": "p",
-            "texto": "Un chatbot sirve tanto como la información que tiene. Por eso lo conectamos a lo que ya usas: el catálogo y el stock de tu tienda o sistema de ventas, tu agenda, tus preguntas frecuentes y tus políticas. Cuando cambia un precio o se acaba un producto, el asistente lo sabe."
+            "texto": "Un chatbot sirve tanto como la información que tiene. Por eso lo conectamos a lo que ya usas: el catálogo y el stock de tu [sistema de ventas e inventario] → /soluciones/sistema-de-ventas-e-inventario, tu agenda de [reservas] → /soluciones/sistema-de-reservas, tus preguntas frecuentes y tus políticas. Cuando cambia un precio o se acaba un producto, el asistente lo sabe. Las conexiones posibles están en [integraciones] → /integraciones."
           }
         ]
       },
@@ -172,21 +428,79 @@
         ]
       },
       {
-        "titulo": "La API oficial de WhatsApp Business",
+        "titulo": "Un chat de atención que ya funciona",
+        "casos": [
+          {
+            "nombre": "Clefast",
+            "texto": "Marca peruana de detergentes ecológicos de uso industrial. Su tienda tiene un chat de atención que comparte panel con WhatsApp: su equipo responde desde un solo lugar. Es atención con personas, sin asistente de IA.",
+            "slug": "clefast",
+            "portada": "/images/proyects/clefast/cf-portada-producto.jpg"
+          }
+        ]
+      },
+      {
+        "titulo": "Qué cambia con inteligencia artificial",
         "bloques": [
           {
             "tipo": "p",
-            "texto": "Trabajamos con la plataforma oficial de Meta, no con aplicaciones que imitan un teléfono. Eso significa:"
+            "texto": "Los chatbots de menú («marca 1 para ventas, 2 para soporte») obligan al cliente a adivinar en qué opción cae su pregunta. Un asistente con IA entiende lo que el cliente escribe con sus palabras, con errores de tipeo incluidos, y responde en lenguaje natural."
+          },
+          {
+            "tipo": "p",
+            "texto": "La IA no inventa datos. El asistente busca la respuesta en la información de tu negocio (catálogo, políticas, historial del pedido) y responde solo con eso. Si no la encuentra, lo dice y deriva. Las preguntas simples se resuelven con reglas directas, sin gastar IA, y el modelo se usa donde aporta: entender la intención, recomendar entre productos parecidos o resumir el caso para el asesor."
+          },
+          {
+            "tipo": "p",
+            "texto": "Es la misma lógica de [nuestro servicio de IA para empresas] → /servicios/inteligencia-artificial-para-empresas: la IA trabaja con tus datos y una persona decide lo importante."
+          }
+        ]
+      },
+      {
+        "titulo": "Para qué empresas sirve",
+        "bloques": [
+          {
+            "tipo": "p",
+            "texto": "Sirve a cualquier empresa que recibe muchos mensajes parecidos y pierde ventas por responder tarde:"
           },
           {
             "tipo": "lista",
             "ordenada": false,
             "items": [
-              "Tu número queda verificado a nombre de tu empresa.",
-              "No hay riesgo de bloqueo por usar herramientas no autorizadas.",
-              "Puedes enviar mensajes a clientes que lo aceptaron, con plantillas aprobadas.",
-              "Meta cobra los mensajes según su tarifa vigente; te explicamos cómo funciona antes de empezar."
+              "**Tiendas y distribuidoras:** stock, precios, pedidos y seguimiento del despacho.",
+              "**Clínicas, consultorios y salones:** citas, reprogramaciones y recordatorios.",
+              "**Academias y centros de formación:** horarios, vacantes, matrícula y pagos pendientes.",
+              "**Empresas que venden a otras empresas:** primeras preguntas, datos para la cotización y derivación al vendedor de cada zona."
             ]
+          },
+          {
+            "tipo": "p",
+            "texto": "También sirve para atención interna: un asistente que responde a tu propio equipo sobre procedimientos o stock."
+          }
+        ]
+      },
+      {
+        "titulo": "¿n8n, plataforma de chatbot o desarrollo propio?",
+        "bloques": [
+          {
+            "tipo": "p",
+            "texto": "Hay plataformas de chatbot por suscripción que se configuran en pocos días y funcionan bien para responder preguntas frecuentes con un menú. Y con n8n u otras herramientas de flujos se puede conectar WhatsApp con un modelo de IA y una hoja de cálculo. Para empezar a probar, son opciones razonables."
+          },
+          {
+            "tipo": "p",
+            "texto": "Se quedan cortas cuando el asistente tiene que consultar tu stock real, registrar un pedido en tu sistema, emitir el comprobante o repartir conversaciones entre varios asesores con un embudo. Ahí construimos el asistente sobre tu operación, con la bandeja del equipo incluida. Si lo que necesitas es más amplio que WhatsApp, mira la [automatización de procesos] → /servicios/automatizacion-de-procesos."
+          }
+        ]
+      },
+      {
+        "titulo": "De qué depende el precio",
+        "bloques": [
+          {
+            "tipo": "p",
+            "texto": "El precio de un chatbot de WhatsApp se arma con tres piezas que conviene mirar por separado: lo que factura Meta por los mensajes, lo que gasta el modelo de IA en cada respuesta y el trabajo de dejarlo funcionando en tu negocio. Lo que más mueve la implementación es lo que el asistente tiene que hacer: contestar preguntas frecuentes no se parece a consultar stock, tomar pedidos y agendar citas."
+          },
+          {
+            "tipo": "p",
+            "texto": "También cuentan el volumen de conversaciones, la cantidad de sistemas a los que se conecta y si tu equipo necesita la bandeja compartida. Cada pieza está explicada en la guía [¿cuánto cuesta un chatbot de WhatsApp con IA?] → /blog/cuanto-cuesta-un-chatbot-de-whatsapp-con-ia."
           }
         ]
       },
@@ -198,15 +512,48 @@
             "ordenada": true,
             "items": [
               "**Revisamos tus conversaciones de hoy:** qué te preguntan, qué se repite, qué termina en venta.",
-              "**Conectamos tu número** a la API oficial y la información de tu negocio.",
-              "**Lo probamos con tu equipo** antes de abrirlo a los clientes.",
-              "**Lo lanzamos y medimos:** tiempo de respuesta, conversaciones resueltas y ventas."
+              "**Definimos las reglas:** qué responde solo, qué deriva y a quién, en qué horario.",
+              "**Conectamos tu número** a la API oficial, verificamos tu empresa ante Meta y cargamos la información de tu negocio.",
+              "**Lo probamos con tu equipo** durante unos días, con preguntas reales, antes de abrirlo al público.",
+              "**Lo lanzamos y medimos:** tiempo de respuesta, conversaciones resueltas y ventas. Con esos números ajustamos."
             ]
+          }
+        ]
+      },
+      {
+        "titulo": "Qué medimos después del lanzamiento",
+        "bloques": [
+          {
+            "tipo": "p",
+            "texto": "Un asistente no se deja solo el día que sale. Cada semana revisamos con tu equipo un tablero con lo que pasó en las conversaciones:"
+          },
+          {
+            "tipo": "lista",
+            "ordenada": false,
+            "items": [
+              "**Tiempo de primera respuesta,** de día y de noche.",
+              "**Cuántas conversaciones resuelve el asistente** y cuántas pasan a una persona, con el motivo de cada derivación.",
+              "**Las preguntas que no supo responder.** Cada una es información que falta cargar o una regla que hay que ajustar.",
+              "**Cuántas conversaciones terminan en pedido, cita o cotización,** para saber si el canal vende.",
+              "**Los mensajes con plantilla enviados,** para que el gasto en Meta no te sorprenda a fin de mes."
+            ]
+          },
+          {
+            "tipo": "p",
+            "texto": "Con esos datos el asistente mejora mes a mes, y decides con números si conviene sumarle tareas nuevas, como cobrar o reprogramar citas."
           }
         ]
       }
     ],
     "faqs": [
+      {
+        "q": "¿En qué se diferencia de un chatbot con menú de opciones?",
+        "a": "El de menú solo entiende números o botones. Un asistente con IA entiende la pregunta escrita como la escribe el cliente y responde con tus datos."
+      },
+      {
+        "q": "¿Puedo usar la app WhatsApp Business con IA?",
+        "a": "La app gratuita está pensada para atender desde un teléfono y no permite conectar un asistente propio. Para eso se usa la API oficial de WhatsApp Business, que es la que usamos."
+      },
       {
         "q": "¿Necesito otro número de WhatsApp?",
         "a": "Puede ser el mismo número de tu empresa, conectado a la API oficial. Te explicamos las opciones según cómo lo uses hoy."
@@ -216,8 +563,8 @@
         "a": "Puede responder, recomendar, tomar el pedido y registrarlo. El cobro se hace con un enlace de pago o como lo hagas hoy."
       },
       {
-        "q": "¿Qué pasa si no sabe responder algo?",
-        "a": "Pasa la conversación a una persona de tu equipo, con el historial completo."
+        "q": "¿Puede responder algo falso?",
+        "a": "Responde solo con la información que tiene cargada. Si una pregunta no está cubierta, lo dice y pasa la conversación a tu equipo."
       },
       {
         "q": "¿Es legal enviar mensajes por WhatsApp a mis clientes?",
@@ -225,7 +572,11 @@
       },
       {
         "q": "¿Qué pasa con los datos de mis clientes?",
-        "a": "Se guardan separados por empresa y se tratan conforme a la ley de protección de datos personales del Perú."
+        "a": "Cada empresa tiene sus conversaciones aisladas de las demás, y las tratamos según la Ley 29733 de Protección de Datos Personales."
+      },
+      {
+        "q": "¿Qué define el precio del chatbot?",
+        "a": "Lo que tiene que resolver, cuántas conversaciones recibe y con cuántos sistemas se conecta. A eso se suman los mensajes de Meta y el uso de la IA, que se pagan según consumo."
       }
     ],
     "entrada": "Tus clientes ya te escriben por WhatsApp. Un asistente con inteligencia artificial les responde a cualquier hora con la información real de tu negocio (catálogo, precios, stock, horarios, estado del pedido), toma pedidos y citas, y pasa la conversación a una persona de tu equipo cuando hace falta. Todo con la API oficial de WhatsApp Business.",
@@ -353,7 +704,7 @@
     "ruta": "/soluciones/facturacion-electronica",
     "meta": {
       "titulo": "Facturación electrónica SUNAT integrada a tu sistema | Axium",
-      "descripcion": "Boletas, facturas y notas de crédito que salen solas de cada venta: conectamos la facturación SUNAT a tu tienda, punto de venta o sistema."
+      "descripcion": "Boletas, facturas y notas de crédito que salen solas de cada venta: conectamos la facturación SUNAT a tu tienda, caja o sistema, sin digitar dos veces."
     },
     "h1": "Facturación electrónica integrada a tu sistema",
     "subtitulo": "Que cada venta emita su comprobante, sin copiar nada.",
@@ -757,7 +1108,7 @@
     "ruta": "/industrias/deporte",
     "meta": {
       "titulo": "Software y webs para clubes y academias deportivas | Axium",
-      "descripcion": "Inscripciones, horarios, cobros recurrentes y reserva de canchas para clubes y academias, y tiendas para marcas deportivas en el Perú."
+      "descripcion": "Inscripciones, horarios, cobros recurrentes y reserva de canchas para clubes y academias, y tiendas para marcas deportivas, con casos reales en el Perú."
     },
     "h1": "Software para clubes y academias deportivas",
     "subtitulo": "Grupos, cupos, cobros y canchas, en un solo lugar.",
@@ -853,7 +1204,7 @@
     "ruta": "/industrias/salud",
     "meta": {
       "titulo": "Web y citas en línea para clínicas y consultorios | Axium",
-      "descripcion": "Webs para clínicas, consultorios y empresas de salud, con citas en línea por especialidad y sede, recordatorios por WhatsApp y catálogos de equipos médicos."
+      "descripcion": "Webs para clínicas, consultorios y empresas de salud con citas en línea por especialidad y sede, recordatorios por WhatsApp y catálogos de equipos médicos."
     },
     "h1": "Páginas web y citas en línea para clínicas y consultorios",
     "subtitulo": "Que el paciente te encuentre, entienda y agende solo.",
@@ -949,7 +1300,7 @@
     "ruta": "/industrias/industrial",
     "meta": {
       "titulo": "Software y webs para empresas industriales en Perú | Axium",
-      "descripcion": "Catálogos con cotización, tiendas por volumen, sistemas de equipos y webs técnicas para empresas industriales y proveedores de minería."
+      "descripcion": "Catálogos con cotización por WhatsApp, tiendas por volumen, sistemas de equipos y webs técnicas para empresas industriales y proveedores de minería."
     },
     "h1": "Software y páginas web para empresas industriales",
     "subtitulo": "Del catálogo en PDF a una cotización que no empieza de cero.",
@@ -1051,7 +1402,7 @@
     "ruta": "/industrias/transporte",
     "meta": {
       "titulo": "Página web y brochure para empresas de transporte | Axium",
-      "descripcion": "Web, brochure digital y marca para empresas de transporte de carga: servicios, flota, seguridad y WhatsApp, con casos de transporte minero."
+      "descripcion": "Web, brochure digital y marca para empresas de transporte de carga: servicios, flota, seguridad y contacto por WhatsApp, con casos de transporte minero."
     },
     "h1": "Página web y brochure para empresas de transporte de carga",
     "subtitulo": "Que el jefe de logística de una mina te tome en serio antes de llamarte.",

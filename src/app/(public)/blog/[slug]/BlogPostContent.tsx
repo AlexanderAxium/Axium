@@ -7,7 +7,7 @@ import { useParams } from "next/navigation";
 import type { CSSProperties } from "react";
 import { Fragment, type ReactNode } from "react";
 import { PortadaBlog } from "~/components/axium/portada-blog";
-import { BLOG_SLUGS } from "~/data/blog-data";
+import { BLOG_SLUGS, IMAGENES_CUERPO } from "~/data/blog-data";
 import {
   INDUSTRIAS_MENU,
   SERVICIOS_TEXTO_MENU,
@@ -28,16 +28,38 @@ function getPostBodyParagraphs(body: string): string[] {
 }
 
 /** `**negrita**` dentro de un párrafo (las guías de 2026-12-07) */
-function conNegritas(texto: string): ReactNode {
+function soloNegritas(texto: string, base: number): ReactNode[] {
   return texto.split(/\*\*(.+?)\*\*/g).map((parte, i) =>
     i % 2 === 1 ? (
-      <strong key={i} className="font-semibold text-[#060C20]">
+      <strong key={`${base}-${i}`} className="font-semibold text-[#060C20]">
         {parte}
       </strong>
     ) : (
-      <Fragment key={i}>{parte}</Fragment>
+      <Fragment key={`${base}-${i}`}>{parte}</Fragment>
     )
   );
+}
+
+/**
+ * `**negrita**` y `[texto](/ruta)` dentro de un párrafo o de un punto de lista. Los enlaces a páginas del
+ * sitio llevan su texto (nunca «ver más»); SEO-137, 2026-12-08.
+ */
+function conNegritas(texto: string): ReactNode {
+  const partes = texto.split(/(\[[^\]]+\]\(\/[^)\s]*\))/g);
+  return partes.map((p, i) => {
+    const m = p.match(/^\[([^\]]+)\]\((\/[^)\s]*)\)$/);
+    if (m?.[1] && m[2])
+      return (
+        <Link
+          key={i}
+          href={m[2]}
+          className="text-[#060C20] underline decoration-[#0092D1]/40 underline-offset-4 transition-colors hover:text-[#0068C2]"
+        >
+          {soloNegritas(m[1], i)}
+        </Link>
+      );
+    return <Fragment key={i}>{soloNegritas(p, i)}</Fragment>;
+  });
 }
 
 /**
@@ -62,7 +84,26 @@ const ES_LISTA = /^(- |\d+\. )/;
  * Un párrafo del cuerpo: «## » es un subtítulo (H2), las líneas que empiezan con «- » o «1. » son una
  * lista, y lo demás un párrafo. Antes todo era <p> (2026-12-07, SEO-110).
  */
+const ES_IMAGEN = /^!\[([^\]]*)\]\((\/[^)\s]+)\)$/;
+
 function Bloque({ texto }: { texto: string }) {
+  // una captura sola en su párrafo: «![lo que se ve](/images/…)» (SEO-137)
+  const imagen = texto.match(ES_IMAGEN);
+  if (imagen?.[2]) {
+    const [ancho, alto] = IMAGENES_CUERPO[imagen[2]] ?? [1600, 1000];
+    return (
+      <figure className="mb-6 overflow-hidden rounded-2xl bg-[#F3F7FB]">
+        <Image
+          src={imagen[2]}
+          alt={imagen[1] ?? ""}
+          width={ancho}
+          height={alto}
+          sizes="(min-width: 1024px) 760px, 100vw"
+          className="h-auto w-full"
+        />
+      </figure>
+    );
+  }
   if (texto.startsWith("## ")) {
     return (
       <h2

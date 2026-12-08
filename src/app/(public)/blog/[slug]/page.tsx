@@ -36,7 +36,40 @@ function preguntasDe(body: string) {
   for (const b of bloques.slice(desde + 1)) {
     if (b.startsWith("## ")) break;
     const m = b.match(/^\*\*(¿.+?\?)\*\*\s*(.+)$/s);
-    if (m?.[1] && m[2]) out.push({ q: m[1], a: m[2].replace(/\*\*/g, "") });
+    if (m?.[1] && m[2])
+      out.push({
+        q: m[1],
+        a: m[2]
+          .replace(/\*\*/g, "")
+          .replace(/\[([^\]]+)\]\(\/[^)\s]*\)/g, "$1"),
+      });
+  }
+  return out;
+}
+
+/**
+ * Los ejemplos de una guía que enseña casos (SEO-137, 2026-12-08): cada «**Nombre, rubro.**» seguido, más
+ * abajo, de su enlace «[…](/casos-de-exito/slug)». Sale como ItemList, en el orden del texto.
+ */
+function ejemplosDe(body: string) {
+  const bloques = body.split("\n\n");
+  const out: { nombre: string; url: string; imagen?: string }[] = [];
+  let nombre: string | null = null;
+  let imagen: string | undefined;
+  for (const b of bloques) {
+    const n = b.match(/^\*\*([^*]+?)\.\*\*/);
+    if (n?.[1]) {
+      nombre = n[1];
+      imagen = undefined;
+      continue;
+    }
+    const img = b.match(/^!\[[^\]]*\]\((\/[^)\s]+)\)$/);
+    if (img?.[1]) imagen = img[1];
+    const caso = b.match(/^\[[^\]]+\]\((\/casos-de-exito\/[\w-]+)\)$/);
+    if (caso?.[1] && nombre) {
+      out.push({ nombre, url: caso[1], imagen });
+      nombre = null;
+    }
   }
   return out;
 }
@@ -102,6 +135,21 @@ export default async function BlogPostPage({
       acceptedAnswer: { "@type": "Answer", text: f.a },
     })),
   };
+  const ejemplos = post ? ejemplosDe(post.body) : [];
+  const itemList = post &&
+    ejemplos.length > 0 && {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: post.title,
+      numberOfItems: ejemplos.length,
+      itemListElement: ejemplos.map((e, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: e.nombre,
+        url: `${SITIO}${e.url}`,
+        ...(e.imagen ? { image: `${SITIO}${e.imagen}` } : {}),
+      })),
+    };
   return (
     <>
       {esquema && (
@@ -109,6 +157,7 @@ export default async function BlogPostPage({
           datos={[
             esquema,
             ...(faqPage ? [faqPage] : []),
+            ...(itemList ? [itemList] : []),
             migas([
               ["Inicio", "/"],
               ["Blog", "/blog"],

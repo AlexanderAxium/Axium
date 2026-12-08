@@ -351,7 +351,7 @@ export const PAGINAS_SERVICIO: Record<IdServicio, PaginaServicioDatos> = {
     meta: {
       titulo: "Desarrollo de aplicaciones móviles en Perú | Axium",
       descripcion:
-        "Desarrollo de apps en Perú para iOS y Android con un mismo código, diseño UX/UI y prototipos: del primer boceto a la publicación en App Store y Google Play.",
+        "Desarrollo de apps para iOS y Android con un solo código: diseño UX/UI, prototipo y publicación en App Store y Google Play, con el código a tu nombre.",
     },
   },
   software: {
@@ -460,7 +460,7 @@ export const PAGINAS_SERVICIO: Record<IdServicio, PaginaServicioDatos> = {
     meta: {
       titulo: "Inteligencia artificial para empresas en Perú | Axium",
       descripcion:
-        "Agentes, asistentes con los datos de tu empresa, automatizaciones y tableros, conectados a tus sistemas y medidos en producción.",
+        "Asistentes con los datos de tu empresa, agentes que hacen tareas y automatizaciones por WhatsApp o correo, conectados a tus sistemas y medidos en uso real.",
     },
   },
   // Sin casos: todavía no hay un proyecto de IoT que mostrar, y no se inventa uno
@@ -480,7 +480,7 @@ export const PAGINAS_SERVICIO: Record<IdServicio, PaginaServicioDatos> = {
     meta: {
       titulo: "Soluciones IoT para empresas en Perú | Axium",
       descripcion:
-        "Sensores, equipos y máquinas conectados a tu sistema: monitoreo en tiempo real, alertas y tableros para tu planta, flota o almacén.",
+        "Sensores, equipos y máquinas conectados a tu sistema: monitoreo en tiempo real, alertas y tableros para tu planta, flota o almacén, con todo el historial.",
     },
   },
   cloud: {
@@ -499,7 +499,7 @@ export const PAGINAS_SERVICIO: Record<IdServicio, PaginaServicioDatos> = {
     meta: {
       titulo: "Cloud, seguridad y soporte técnico en Perú | Axium",
       descripcion:
-        "Alojamiento, despliegues automáticos, respaldos, monitoreo, seguridad y soporte para que tu web o tu sistema sigan funcionando.",
+        "Alojamiento, despliegues automáticos, respaldos, monitoreo y seguridad para que tu web o tu sistema sigan funcionando, con soporte directo por WhatsApp.",
     },
   },
   // Marca y crecimiento: el branding de la antigua página de diseño (Alyer, MainTech, Aurore) más el marketing mensual
@@ -683,7 +683,7 @@ export const PAGINAS_SERVICIO: Record<IdServicio, PaginaServicioDatos> = {
     meta: {
       titulo: "Sistemas empresariales a medida: ERP y CRM | Axium",
       descripcion:
-        "Sistemas empresariales a medida para empresas en Perú: ERP, CRM, inventario, compras y facturación SUNAT, implementados por etapas y con el código a tu nombre.",
+        "ERP, CRM, inventario, compras y facturación SUNAT a medida para empresas en Perú, por etapas, conectados a lo que ya usas y con el código a tu nombre.",
     },
   },
 };

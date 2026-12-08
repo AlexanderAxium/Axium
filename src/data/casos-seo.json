@@ -1,0 +1,173 @@
+{
+  "3bprofactory": {
+    "titulo": "Caso 3B Profactory: catálogo de EPP con cotización",
+    "descripcion": "Catálogo de EPP para compradores de minas del sur: 75 productos en 12 categorías con tallas y normas, y una lista de cotización que se envía por WhatsApp."
+  },
+  "alyer": {
+    "titulo": "Caso Alyer: identidad de marca de grupo industrial",
+    "descripcion": "Marca para un grupo de transporte minero y fabricación metálica: símbolo, paleta, manual de 35 láminas, rotulación de flota, merchandising y brochure."
+  },
+  "ambientalpe": {
+    "titulo": "Caso AmbientalPE: web y sistema de gestión",
+    "descripcion": "Para una empresa de monitoreo ambiental hicimos su web con catálogo, sus redes y un sistema de gestión de clientes, equipos con calibración y cotizaciones."
+  },
+  "anjsports": {
+    "titulo": "Caso ANJ Sports: tienda online de tenis de mesa",
+    "descripcion": "Tienda a medida para un distribuidor de tenis de mesa con 251 productos y cinco marcas: variantes por color y grosor, filtros y checkout de cuatro pasos."
+  },
+  "antiruidopvc": {
+    "titulo": "Caso Decibeles: web de ventanas de PVC antirruido",
+    "descripcion": "Web de Decibeles para familias de Lima que buscan calma: ventanas, puertas y mamparas de PVC antirruido, beneficios del aislamiento, blog y WhatsApp."
+  },
+  "aurore": {
+    "descripcion": "Marca y tienda de una perfumería peruana creadas de cero: monograma, tipografía y paleta, y 278 fragancias que se recorren por casa, nota y ocasión."
+  },
+  "blendet": {
+    "titulo": "Caso Blendet: web de estudio de belleza con reservas",
+    "descripcion": "Web de un estudio de belleza en San Miguel con la carta de uñas, pestañas y cejas, la duración de cada técnica y una reserva en línea de tres pasos."
+  },
+  "bookit": {
+    "descripcion": "Plataforma de reservas para negocios con cita: el cliente elige servicio, profesional y horario en la web del negocio, paga y la cita llega a la agenda."
+  },
+  "capptura": {
+    "titulo": "Caso Capptura: web de fotografía con reservas",
+    "descripcion": "Web con dominio propio para un estudio de fotografía en Lima: galería por tipo de sesión, de maternidad a bodas, y reserva en línea en tres pasos."
+  },
+  "cesaracosta": {
+    "titulo": "Caso Academia César Acosta: web con cupos por grupo",
+    "descripcion": "Web para una academia de tenis con dos sedes en Lima: grupos por sede y edad con el cupo real que queda, conectados a nuestra plataforma deportiva."
+  },
+  "clefast": {
+    "titulo": "Caso Clefast: tienda online con checkout propio",
+    "descripcion": "Tienda de detergentes ecológicos rehecha sin perder un registro: 35 productos, 205 presentaciones y un checkout de cuatro pasos con envío por distrito."
+  },
+  "comunicarte": {
+    "titulo": "Caso Comunicarte Editores: web y tienda de editorial",
+    "descripcion": "Web y tienda para una editorial de autores independientes: modelos de publicación, catálogo de libros con carrito y formulario de presupuesto a medida."
+  },
+  "daesurmotors": {
+    "titulo": "Caso Daesur Motors: web de taller con cotización",
+    "descripcion": "Web de un taller mecánico de Villa María del Triunfo: diez servicios, de frenos a diagnóstico electrónico, testimonios y formulario de cotización."
+  },
+  "enrafmedica": {
+    "titulo": "Caso EnrafMedica: web y catálogo de equipos médicos",
+    "descripcion": "Web de un importador de equipos médicos desde 1998 para clínicas y hospitales: catálogo en nueve categorías, de urología a rescate, y WhatsApp."
+  },
+  "favorygracia": {
+    "titulo": "Caso Favor & Gracia: web de comunidad cristiana",
+    "descripcion": "Web de una comunidad cristiana: lo que creen, misión y visión, sus pastores, los servicios en línea de las 6 y 7 p. m., donaciones y cómo involucrarse."
+  },
+  "feedback-management": {
+    "titulo": "Caso Feedback Management: plataforma de NPS",
+    "descripcion": "Plataforma para cadenas con varias sucursales: sugerencias por prioridad y área, calificaciones con NPS por instructor y ranking de sucursales."
+  },
+  "fenalsa": {
+    "titulo": "Caso Fenalsa: web de limpieza y catering",
+    "descripcion": "Web corporativa de una empresa arequipeña de limpieza y cocina: desinfección, catering y alta gastronomía en casa, con testimonios y cotizaciones."
+  },
+  "feniz": {
+    "titulo": "Caso Feniz: plataforma para traders de fondeo",
+    "descripcion": "Plataforma para traders de fondeo que une la cuenta de la propfirm y la del bróker: un Expert Advisor en MetaTrader 5 envía las operaciones cada 5 s."
+  },
+  "fintrace": {
+    "titulo": "Caso Fintrace: SaaS financiero con lectura SUNAT",
+    "descripcion": "SaaS financiero para empresas peruanas: lee el comprobante UBL 2.1 de SUNAT, aparta la detracción, cruza el extracto del banco y arma el asiento."
+  },
+  "firstautomation": {
+    "titulo": "Caso First Automation: web de partner AVEVA",
+    "descripcion": "Web de un partner certificado AVEVA para pesquería, minería y energía: soluciones SCADA e IIoT por producto, servicios HMI/SCADA y testimonios."
+  },
+  "ghiperu": {
+    "titulo": "Caso GHI Peru: web de consultoría hotelera",
+    "descripcion": "Web de una consultora para hoteles independientes: sus tres programas, de consultoría grupal al encuentro anual de gerentes, el equipo y contacto."
+  },
+  "happyart": {
+    "titulo": "Caso Happy Art: marca y tienda de regalos",
+    "descripcion": "Marca y tienda de regalos personalizados: logo, manual y papelería, y una tienda con catálogo por ocasión, carrito, delivery y asesoría por WhatsApp."
+  },
+  "hotelesparaiso": {
+    "titulo": "Caso Hoteles Paraíso: web de cadena hotelera",
+    "descripcion": "Web de una cadena hotelera del norte con sus sedes de Trujillo, Chiclayo y Piura, una galería conectada a Instagram y contacto directo para reservar."
+  },
+  "huarmis": {
+    "titulo": "Caso Huarmis: web de proyectos sociales STEM",
+    "descripcion": "Web de una organización que lleva STEM a niñas y mujeres de comunidades vulnerables: cinco programas, su fundadora, testimonios, noticias y donaciones."
+  },
+  "innersoulbright": {
+    "descripcion": "Sitio de una consulta de acompañamiento espiritual con público en varios países: cuatro servicios, el proceso y el código ético en cinco idiomas."
+  },
+  "jarumi": {
+    "titulo": "Caso Beautyroom by Jaru: web de pestañas y reservas",
+    "descripcion": "Web que hace de recepción para un estudio de belleza en Comas: ficha por servicio, preguntas frecuentes, su curso de lash lifting y reserva en tres pasos."
+  },
+  "jcpingenieros": {
+    "titulo": "Caso JCP Ingenieros: web de consultoría hospitalaria",
+    "descripcion": "Web de una consultora de equipamiento hospitalario con más de 49 expedientes técnicos: servicios de preinversión a ejecución de obra, trayectoria y blog."
+  },
+  "lifetoursfl": {
+    "descripcion": "Plataforma para una agencia de viajes de Florida: búsqueda de vuelos, promociones, cotizaciones, cuenta de usuario y pago con tarjeta o PayPal."
+  },
+  "lumiolearn": {
+    "descripcion": "Plataforma marca blanca para academias: cursos en video, quizzes, certificados con código verificable y un tutor con IA que responde según la clase."
+  },
+  "maintech": {
+    "titulo": "Caso MainTech: marca y web de escuela técnica",
+    "descripcion": "Marca y web para una escuela de mantenimiento y confiabilidad de Arequipa: un símbolo de bloques y una entrada que separa la academia de la consultoría."
+  },
+  "moviflex": {
+    "titulo": "Caso Moviflex: web con citas de terapia física",
+    "descripcion": "Web de un centro de terapia física con tres sedes en Lima Norte: cada especialidad dice en qué local se da y cada sede tiene horario y botón para agendar."
+  },
+  "podologiemtk": {
+    "titulo": "Caso Podologie MTK: web de consultorio de podología",
+    "descripcion": "Web de un consultorio de podología en Alemania: pie diabético, uñas encarnadas, técnicas de espigas y órtesis, con horarios, preguntas frecuentes y citas."
+  },
+  "qintitec": {
+    "titulo": "Caso Qintitec: web de fintech para dos públicos",
+    "descripcion": "Web de una fintech de Perú y Ecuador que separa desde la portada a personas y empresas financieras, cada público con su camino y su número de contacto."
+  },
+  "redesvip": {
+    "titulo": "Caso Redes VIP: web de planes de fibra óptica",
+    "descripcion": "Web de un proveedor de fibra óptica en Ventanilla: planes de hogar de 200 a 400 Mbps, VIP TV con más de 80 canales, planes corporativos y WhatsApp."
+  },
+  "rematch": {
+    "descripcion": "Plataforma para centros deportivos: reservas de canchas con pagos, academias con asistencia por QR, ligas con divisiones y torneos en tiempo real."
+  },
+  "siclo": {
+    "descripcion": "SaaS para estudios y gimnasios con instructores: clases por disciplina, importación desde Excel y pagos por ocupación, con bonos y penalizaciones."
+  },
+  "sportt": {
+    "titulo": "Caso Sportt Perú: tienda virtual de tenis de mesa",
+    "descripcion": "Tienda de tenis de mesa rehecha: 149 productos ordenados en ocho familias de juego, de maderas a jebes, ficha con stock y carrito con recojo en tienda."
+  },
+  "toliveagain": {
+    "titulo": "Caso To Live Again: web bilingüe de fundación",
+    "descripcion": "Web bilingüe de una fundación de Miami contra el abuso doméstico: dos puertas, quiero ayudar y necesito ayuda, y donación con tarjeta, PayPal o Zelle."
+  },
+  "transportesrumi": {
+    "titulo": "Caso Transportes Rumi: web y brochure de carga",
+    "descripcion": "Brochure digital y web para una transportista de concentrado minero y carga sobredimensionada: servicios por sector, monitoreo GPS, equipo y WhatsApp."
+  },
+  "vendiq": {
+    "descripcion": "Plataforma de comercio para tiendas del Perú: web con su marca, punto de venta, inventario y facturación SUNAT sobre un mismo catálogo y en un panel."
+  },
+  "ventanasantiruido": {
+    "titulo": "Caso Ventanas Antiruido: web de ventanas de PVC",
+    "descripcion": "Web de un fabricante e instalador de ventanas antirruido en Lima: ventanas, puertas y mamparas de PVC, ventajas frente a las tradicionales y FAQ."
+  },
+  "villacer": {
+    "titulo": "Caso Villacer: marca y web de alquiler de equipos",
+    "descripcion": "Marca y web para una empresa de Camaná que alquila equipos y ejecuta obras desde 2017: logo, uniformes, flota, proyectos y formulario de cotización."
+  },
+  "vitalchain": {
+    "descripcion": "Sitio de una academia de bienestar entre Europa y Latinoamérica: siete páginas, guías Web3 en diez idiomas, blog con gestor propio y sorteo verificable."
+  },
+  "volveravivir": {
+    "titulo": "Caso Volver a Vivir: web de ONG contra el abuso",
+    "descripcion": "Web en el Perú de una fundación contra el abuso que vivía en Instagram: enseña a reconocer las primeras señales y tiene el WhatsApp en cada página."
+  },
+  "web-scraping-ai": {
+    "titulo": "Caso web scraping con IA: extracción estructurada",
+    "descripcion": "Pipeline en Python que recorre sitios por sitemap con Playwright y BeautifulSoup, estructura los datos con un LLM y los guarda en PostgreSQL, en Docker."
+  }
+}

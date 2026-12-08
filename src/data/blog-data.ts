@@ -2,6 +2,8 @@
 // 2026-12-07: tres guías nuevas (SEO-110, SEO-119, SEO-122) adelante; «metodologias-agiles» salió del blog y
 // redirige (308) a desarrollo de software a medida (next.config.js)
 export const BLOG_SLUGS = [
+  // 2026-12-08: ejemplos reales con capturas (SEO-137)
+  "ejemplos-de-software-a-medida",
   "cuanto-cuesta-un-software-a-medida-en-peru",
   "software-a-medida-o-software-enlatado",
   "como-elegir-una-empresa-de-desarrollo-de-software",
@@ -21,6 +23,7 @@ export type BlogSlug = (typeof BLOG_SLUGS)[number];
 /** La foto de stock de cada entrada vieja. Desde el 2026-10-21 las portadas son PortadaBlog (en
  *  código); solo «ia-en-el-negocio» usa la suya, desenfocada. */
 export const BLOG_IMAGES: Record<BlogSlug, string> = {
+  "ejemplos-de-software-a-medida": "/og/og-servicio-software.jpg",
   "agentes-de-ia-en-produccion": "/blog/ai-business.jpg",
   "facturacion-electronica-tienda-online": "/blog/digital-transformation.jpg",
   "antes-de-publicar-tu-web": "/blog/digital-transformation.jpg",
@@ -41,6 +44,7 @@ export function getBlogImage(slug: string): string {
 /** La foto de la portada de cada entrada (la de PortadaBlog, sin lo que se le monta encima): es la
  *  imagen que se ve al compartir el artículo y la de su BlogPosting (2026-10-23). */
 export const BLOG_PORTADAS: Record<BlogSlug, string> = {
+  "ejemplos-de-software-a-medida": "/og/og-servicio-software.jpg",
   "agentes-de-ia-en-produccion": "/blog/portada-operaciones.jpg",
   "facturacion-electronica-tienda-online": "/blog/portada-venta.jpg",
   "antes-de-publicar-tu-web": "/blog/portada-revision.jpg",
@@ -53,6 +57,27 @@ export const BLOG_PORTADAS: Record<BlogSlug, string> = {
   "cuanto-cuesta-desarrollar-una-app-en-peru": "/og/og-servicio-software.jpg",
   "cuanto-cuesta-un-erp-a-medida-en-peru": "/og/og-servicio-software.jpg",
   "cuanto-cuesta-un-chatbot-de-whatsapp-con-ia": "/og/og-servicio-ia.jpg",
+};
+
+/**
+ * El ancho y el alto de las capturas que van dentro del texto de una guía («![alt](/ruta)»), para que
+ * el navegador reserve su lugar antes de que lleguen (sin saltos de diseño). SEO-137, 2026-12-08.
+ */
+export const IMAGENES_CUERPO: Record<string, [number, number]> = {
+  "/images/proyects/vendiq/vendiq-portada-laptop.jpg": [2400, 1600],
+  "/images/proyects/anjsports/anj-portada-celulares.jpg": [2400, 1600],
+  "/images/proyects/3bprofactory/3b-portada-tablet.jpg": [2400, 1600],
+  "/images/proyects/clefast/cf-tienda.jpg": [4200, 2100],
+  "/images/proyects/rematch/rematch-portada-noche-v2.jpg": [2400, 1800],
+  "/images/proyects/bookit/bk-celular-silla.jpg": [2400, 1600],
+  "/images/proyects/capptura/capptura-portada-horizontal.jpg": [2400, 1600],
+  "/images/proyects/blendet/blendet-portada-celular.jpg": [2400, 1600],
+  "/images/proyects/lumiolearn/lumio-portada-silueta.jpg": [2400, 1600],
+  "/images/proyects/cesaracosta/cesaracosta-portada.jpg": [1500, 1000],
+  "/images/proyects/ambientalpe/ambientalpe-portada-celular.jpg": [2400, 1600],
+  "/images/proyects/feniz/fz-portada-panel.jpg": [3072, 2048],
+  "/images/proyects/fintrace/ft-conciliacion.jpg": [3200, 1600],
+  "/images/proyects/web-scraping-ai/web-scraping-ai-hero.jpg": [1710, 994],
 };
 
 const MESES: Record<string, string> = {

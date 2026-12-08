@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import casosSeo from "~/data/casos-seo.json";
 
 /**
  * SEO del sitio (rehecho el 2026-10-23, Alexander: «quiero que la gente me empiece a encontrar por
@@ -158,6 +159,16 @@ export function metaPagina({
  * minera y fabricación»), que es lo que alguien busca, en vez del «Alyer: caso de éxito» que
  * llevaban los 45 (2026-10-23). Si no cabe en 60 caracteres con la marca, queda el de antes.
  */
+/**
+ * El título y la descripción de buscador de cada caso (2026-12-08, SEO-142): «Caso <cliente>: <qué se hizo>»
+ * y una descripción entera de 140 a 155 caracteres, en vez de la descripción larga cortada con «…». Los
+ * productos propios no llevan título aquí (se deciden aparte).
+ */
+const CASOS_SEO = casosSeo as Record<
+  string,
+  { titulo?: string; descripcion?: string }
+>;
+
 export function metaCaso(
   slug: string,
   data: {
@@ -175,10 +186,12 @@ export function metaCaso(
     (w, k: number) => (/\p{L}/u.test(tema.charAt(k - 1)) ? w : w.toLowerCase())
   );
   const conTema = `${data.title}: ${temaEnFrase}`;
+  const seo = CASOS_SEO[slug];
   return metaPagina({
     titulo:
-      tema && conTema.length <= 52 ? conTema : `${data.title}: caso de éxito`,
-    descripcion: resumen(data.description),
+      seo?.titulo ??
+      (tema && conTema.length <= 52 ? conTema : `${data.title}: caso de éxito`),
+    descripcion: seo?.descripcion ?? resumen(data.description),
     ruta: `/casos-de-exito/${slug}`,
     imagen: data.image,
   });

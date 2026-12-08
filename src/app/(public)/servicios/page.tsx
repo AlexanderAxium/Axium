@@ -17,7 +17,7 @@ import { migas } from "~/lib/structured-data";
 export const metadata = metaPagina({
   titulo: "Servicios de software, webs e IA en Perú | Axium",
   descripcion:
-    "Servicios de Axium: software a medida, sistemas web y empresariales, páginas web, tiendas virtuales, apps, inteligencia artificial y cloud.",
+    "Software a medida, sistemas web y empresariales, páginas web, tiendas virtuales, apps, IA y cloud para empresas en Perú. Más de 50 proyectos entregados.",
   ruta: "/servicios",
   imagen: "/og/og-servicio-software.jpg",
 });

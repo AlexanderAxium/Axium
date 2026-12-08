@@ -156,7 +156,9 @@ def convertir(nombre):
 
 
 datos = {n: convertir(n) for n in ARCHIVOS}
-json.dump(datos, open(DESTINO, "w"), ensure_ascii=False, indent=2)
+with open(DESTINO, "w") as f:
+    json.dump(datos, f, ensure_ascii=False, indent=2)
+    f.write("\n")
 for n, p in datos.items():
     palabras = len(json.dumps(p, ensure_ascii=False).split())
     print(n, p["ruta"], "| secciones", len(p["secciones"]), "| faqs", len(p["faqs"]), "| enlaces", p["enlaces"])

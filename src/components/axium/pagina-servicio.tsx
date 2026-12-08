@@ -1138,6 +1138,23 @@ const TAMBIEN: TextoPorIdioma = {
   pt: "Também fazemos",
 };
 
+/**
+ * La guía de ejemplos reales (SEO-137, 2026-12-08): desde software a medida y sistemas web, debajo de los
+ * casos. El texto del enlace dice lo que se va a encontrar (nunca «ver más»).
+ */
+const GUIA_EJEMPLOS: Partial<Record<IdServicio, TextoPorIdioma>> = {
+  software: {
+    es: "Ejemplos de software a medida: 14 sistemas reales con capturas",
+    en: "Custom software examples: 14 real systems with screenshots",
+    pt: "Exemplos de software sob medida: 14 sistemas reais com capturas",
+  },
+  sistemasWeb: {
+    es: "Ejemplos de sistemas web: 14 proyectos reales con capturas",
+    en: "Web system examples: 14 real projects with screenshots",
+    pt: "Exemplos de sistemas web: 14 projetos reais com capturas",
+  },
+};
+
 export function PaginaServicio({ id }: { id: IdServicio }) {
   const { t, locale } = useTranslation("services");
   const { t: tl } = useTranslation("landing");
@@ -1555,6 +1572,16 @@ export function PaginaServicio({ id }: { id: IdServicio }) {
                   );
                 })}
               </div>
+              {GUIA_EJEMPLOS[id] && (
+                <p className="mt-10 text-[17px] leading-[1.6] text-[#060C20]">
+                  <Link
+                    href="/blog/ejemplos-de-software-a-medida"
+                    className="underline decoration-[#0092D1]/40 underline-offset-4 transition-colors hover:text-[#0068C2]"
+                  >
+                    {textoEn(GUIA_EJEMPLOS[id], locale)}
+                  </Link>
+                </p>
+              )}
             </div>
           </div>
         </section>
