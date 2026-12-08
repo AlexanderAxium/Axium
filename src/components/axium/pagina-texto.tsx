@@ -93,7 +93,7 @@ const DIBUJO: Record<ClavePaginaTexto, IdServicio> = {
 
 const NOCHE = "#060C20";
 const titular: CSSProperties = { fontFamily: "var(--font-family-heading)" };
-const WHATSAPP = "51991285679";
+const WHATSAPP = "51922342735";
 
 /** «Soluciones», «Servicios», «Industrias» o nada, para las migas */
 function grupo(ruta: string): [string, string] | null {

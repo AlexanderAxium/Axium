@@ -26,7 +26,7 @@ import { type AltPorIdioma, altEn } from "~/lib/alt";
  * hacia abajo en el navy del texto.
  */
 
-const WHATSAPP = "51991285679";
+const WHATSAPP = "51922342735";
 const NAVY = "6,12,32"; // #060C20
 
 /**

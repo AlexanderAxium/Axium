@@ -15,7 +15,7 @@ import { useTranslation } from "~/hooks/useTranslation";
  * En el inicio aparece recién al bajar (2026-10-23): en un celular chico tapaba el segundo botón
  * del hero («Ver casos»), y el hero ya tiene su llamado. En las demás páginas, desde el principio.
  */
-const NUMERO = "51991285679";
+const NUMERO = "51922342735";
 
 export function WhatsappFlotante() {
   const { t } = useTranslation("common");

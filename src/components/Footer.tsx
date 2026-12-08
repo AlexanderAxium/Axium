@@ -81,10 +81,10 @@ export function Footer() {
                 <div className="flex items-center gap-2 text-sm text-gray-400">
                   <Phone className="h-4 w-4 text-blue-500" />
                   <a
-                    href="tel:+51991285679"
+                    href="tel:+51922342735"
                     className="inline-flex min-h-6 items-center hover:text-blue-400 transition-colors"
                   >
-                    +51 991 285 679
+                    +51 922 342 735
                   </a>
                 </div>
                 <div className="flex items-center gap-2 text-sm text-gray-400">

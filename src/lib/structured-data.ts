@@ -31,7 +31,7 @@ export function esquemaOrganizacion() {
     description:
       "Empresa de desarrollo de software en Lima: software a medida, páginas web, tiendas online, apps, inteligencia artificial e IoT para empresas en Perú.",
     email: "contacto@axium.com.pe",
-    telephone: "+51991285679",
+    telephone: "+51922342735",
     address: {
       "@type": "PostalAddress",
       addressLocality: "Callao",
@@ -43,7 +43,7 @@ export function esquemaOrganizacion() {
         "@type": "ContactPoint",
         contactType: "sales",
         email: "contacto@axium.com.pe",
-        telephone: "+51991285679",
+        telephone: "+51922342735",
         areaServed: "PE",
         availableLanguage: ["Spanish", "English", "Portuguese"],
       },
@@ -74,7 +74,7 @@ export function esquemaNegocio() {
     image: `${SITIO}/og/og-inicio.jpg`,
     logo: `${SITIO}/icon-512.png`,
     email: "contacto@axium.com.pe",
-    telephone: "+51991285679",
+    telephone: "+51922342735",
     address: {
       "@type": "PostalAddress",
       addressLocality: "Callao",

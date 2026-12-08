@@ -206,10 +206,10 @@ export default function TermsPage() {
               <p>
                 Teléfono:{" "}
                 <a
-                  href="tel:+51991285679"
+                  href="tel:+51922342735"
                   className="text-secondary hover:underline"
                 >
-                  +51 991 285 679
+                  +51 922 342 735
                 </a>
               </p>
               <p>Dirección: Lima, Perú</p>
