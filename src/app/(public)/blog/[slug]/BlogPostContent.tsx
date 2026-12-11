@@ -45,8 +45,22 @@ function soloNegritas(texto: string, base: number): ReactNode[] {
  * sitio llevan su texto (nunca «ver más»); SEO-137, 2026-12-08.
  */
 function conNegritas(texto: string): ReactNode {
-  const partes = texto.split(/(\[[^\]]+\]\(\/[^)\s]*\))/g);
+  const partes = texto.split(/(\[[^\]]+\]\((?:\/|https:\/\/)[^)\s]*\))/g);
   return partes.map((p, i) => {
+    // external sources (SEO-141: each Meta rule links to its official page) open in a new tab
+    const ext = p.match(/^\[([^\]]+)\]\((https:\/\/[^)\s]+)\)$/);
+    if (ext?.[1] && ext[2])
+      return (
+        <a
+          key={i}
+          href={ext[2]}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[#060C20] underline decoration-[#0092D1]/40 underline-offset-4 transition-colors hover:text-[#0068C2]"
+        >
+          {soloNegritas(ext[1], i)}
+        </a>
+      );
     const m = p.match(/^\[([^\]]+)\]\((\/[^)\s]*)\)$/);
     if (m?.[1] && m[2])
       return (
@@ -199,7 +213,7 @@ export default function BlogPostContent() {
   });
 
   return (
-    <div className="min-h-screen bg-white">
+    <main className="min-h-screen bg-white">
       {/* Banner: mismo ancho que el resto (container-section + content-section), fondo abs3.jpg */}
       <header className="entra-css pt-24 sm:pt-20 md:pt-24 pb-8 md:pb-12">
         <div className="container-section">
@@ -261,12 +275,13 @@ export default function BlogPostContent() {
                   <h2 className="text-overline mb-4 text-[#0072CF]">
                     {t("meta.relacionados")}
                   </h2>
-                  <ul className="flex flex-col gap-3">
+                  <ul className="flex flex-col gap-1">
                     {enlaces.map((e) => (
                       <li key={e.href}>
+                        {/* min-h-11: 44 px touch target (the bare text link measured 15 to 17 px) */}
                         <Link
                           href={e.href}
-                          className="text-body-lg text-[#060C20] underline decoration-[#0092D1]/40 underline-offset-4 transition-colors hover:text-[#0068C2]"
+                          className="inline-flex min-h-11 items-center text-body-lg text-[#060C20] underline decoration-[#0092D1]/40 underline-offset-4 transition-colors hover:text-[#0068C2]"
                         >
                           {e.texto}
                         </Link>
@@ -300,7 +315,11 @@ export default function BlogPostContent() {
                             : "text-gray-600 hover:bg-gray-100 hover:text-[#060C20]"
                         }`}
                       >
-                        <div className="w-14 shrink-0 overflow-hidden rounded-md">
+                        {/* decorative thumbnail: the link already carries the title (its 3 px cover text was read as low contrast) */}
+                        <div
+                          aria-hidden="true"
+                          className="w-14 shrink-0 overflow-hidden rounded-md"
+                        >
                           <PortadaBlog slug={s} />
                         </div>
                         <span className="text-body-sm font-normal line-clamp-2 flex-1 min-w-0">
@@ -315,6 +334,6 @@ export default function BlogPostContent() {
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

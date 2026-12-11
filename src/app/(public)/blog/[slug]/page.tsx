@@ -41,7 +41,7 @@ function preguntasDe(body: string) {
         q: m[1],
         a: m[2]
           .replace(/\*\*/g, "")
-          .replace(/\[([^\]]+)\]\(\/[^)\s]*\)/g, "$1"),
+          .replace(/\[([^\]]+)\]\((?:\/|https:\/\/)[^)\s]*\)/g, "$1"),
       });
   }
   return out;

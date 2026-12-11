@@ -2,6 +2,9 @@
 // 2026-12-07: tres guías nuevas (SEO-110, SEO-119, SEO-122) adelante; «metodologias-agiles» salió del blog y
 // redirige (308) a desarrollo de software a medida (next.config.js)
 export const BLOG_SLUGS = [
+  // 2026-12-11: automation examples and WhatsApp chatbot paths (SEO-140, SEO-141)
+  "automatizacion-de-procesos-con-ia",
+  "chatbot-de-whatsapp-api-plataforma-o-a-medida",
   // 2026-12-08: ejemplos reales con capturas (SEO-137)
   "ejemplos-de-software-a-medida",
   "cuanto-cuesta-un-software-a-medida-en-peru",
@@ -23,6 +26,8 @@ export type BlogSlug = (typeof BLOG_SLUGS)[number];
 /** La foto de stock de cada entrada vieja. Desde el 2026-10-21 las portadas son PortadaBlog (en
  *  código); solo «ia-en-el-negocio» usa la suya, desenfocada. */
 export const BLOG_IMAGES: Record<BlogSlug, string> = {
+  "automatizacion-de-procesos-con-ia": "/og/og-servicio-ia.jpg",
+  "chatbot-de-whatsapp-api-plataforma-o-a-medida": "/og/og-servicio-ia.jpg",
   "ejemplos-de-software-a-medida": "/og/og-servicio-software.jpg",
   "agentes-de-ia-en-produccion": "/blog/ai-business.jpg",
   "facturacion-electronica-tienda-online": "/blog/digital-transformation.jpg",
@@ -44,6 +49,8 @@ export function getBlogImage(slug: string): string {
 /** La foto de la portada de cada entrada (la de PortadaBlog, sin lo que se le monta encima): es la
  *  imagen que se ve al compartir el artículo y la de su BlogPosting (2026-10-23). */
 export const BLOG_PORTADAS: Record<BlogSlug, string> = {
+  "automatizacion-de-procesos-con-ia": "/og/og-servicio-ia.jpg",
+  "chatbot-de-whatsapp-api-plataforma-o-a-medida": "/og/og-servicio-ia.jpg",
   "ejemplos-de-software-a-medida": "/og/og-servicio-software.jpg",
   "agentes-de-ia-en-produccion": "/blog/portada-operaciones.jpg",
   "facturacion-electronica-tienda-online": "/blog/portada-venta.jpg",

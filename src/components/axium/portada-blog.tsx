@@ -22,6 +22,8 @@ const titular: CSSProperties = { fontFamily: "var(--font-family-heading)" };
 
 /** Qué color de cursor le va a cada portada (el círculo «leer artículo»). */
 export const TONO_PORTADA: Record<BlogSlug, "claro" | "oscuro"> = {
+  "automatizacion-de-procesos-con-ia": "oscuro",
+  "chatbot-de-whatsapp-api-plataforma-o-a-medida": "oscuro",
   "ejemplos-de-software-a-medida": "oscuro",
   "agentes-de-ia-en-produccion": "oscuro",
   "facturacion-electronica-tienda-online": "oscuro",
@@ -250,6 +252,8 @@ const ALT_PORTADAS: Record<BlogSlug, AltPorIdioma> = {
   "cuanto-cuesta-desarrollar-una-app-en-peru": { es: "", en: "", pt: "" },
   "cuanto-cuesta-un-erp-a-medida-en-peru": { es: "", en: "", pt: "" },
   "cuanto-cuesta-un-chatbot-de-whatsapp-con-ia": { es: "", en: "", pt: "" },
+  "automatizacion-de-procesos-con-ia": { es: "", en: "", pt: "" },
+  "chatbot-de-whatsapp-api-plataforma-o-a-medida": { es: "", en: "", pt: "" },
   "ejemplos-de-software-a-medida": { es: "", en: "", pt: "" },
 };
 
@@ -268,6 +272,8 @@ const PORTADAS: Record<
   "cuanto-cuesta-desarrollar-una-app-en-peru": Guia,
   "cuanto-cuesta-un-erp-a-medida-en-peru": Guia,
   "cuanto-cuesta-un-chatbot-de-whatsapp-con-ia": Guia,
+  "automatizacion-de-procesos-con-ia": Guia,
+  "chatbot-de-whatsapp-api-plataforma-o-a-medida": Guia,
   "ejemplos-de-software-a-medida": Guia,
 };
 
