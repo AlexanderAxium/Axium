@@ -134,7 +134,7 @@ void main(){gl_FragColor=texture2D(img,vUv)*alpha;}`;
 // the lens: strongest at the left edge, gone at `zone` px
 // the lens: a curved glass on BOTH edges, strongest at the border and gone `zone` px inside
 const LENS_FRAG = `precision highp float;
-uniform sampler2D tex;uniform vec2 res;uniform float dpr,zone,yb,t;varying vec2 vUv;
+uniform sampler2D tex;uniform vec2 res;uniform float dpr,zone,yb,t,amt;varying vec2 vUv;
 vec4 smp(vec2 p){return texture2D(tex,vec2(p.x/res.x,1.-p.y/res.y));}
 void main(){
   vec2 p=vec2(gl_FragCoord.x,res.y*dpr-gl_FragCoord.y)/dpr;
@@ -144,6 +144,7 @@ void main(){
   if(e<=0.){gl_FragColor=smp(p);return;}
   float sg=eL>eR?1.:-1.;
   float d=eL>eR?p.x:res.x-p.x;
+  e*=amt;
   float e2=e*e;
   float S=1.+.42*pow(e,1.6);
   float shift=sg*e2*e*zone*.42;
@@ -156,8 +157,8 @@ void main(){
     float qx=p.x+shift+wave+f*blur;
     float dy=p.y-yb;
     vec4 g=smp(vec2(qx,yb+dy/S));
-    float r=smp(vec2(qx+ca,yb+dy/(S*1.015))).r;
-    float b=smp(vec2(qx-ca,yb+dy/(S*.985))).b;
+    float r=smp(vec2(qx+ca,yb+dy/(S*1.006))).r;
+    float b=smp(vec2(qx-ca,yb+dy/(S*.994))).b;
     acc+=vec4(r,g.g,b,max(g.a,max(r,b)));
   }
   vec4 c=acc/16.;
@@ -270,7 +271,7 @@ function LensStrip() {
       W = box.clientWidth;
       cardW =
         W < 640
-          ? Math.round(W * 0.58)
+          ? Math.round(W * 0.7)
           : Math.round(Math.min(320, Math.max(230, W * 0.2)));
       cardH = Math.round(cardW * RATIO);
       gap = W < 640 ? 14 : 22;
@@ -306,7 +307,8 @@ function LensStrip() {
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(h * dpr);
       canvas.style.cssText = `position:absolute;left:0;top:${-PAD}px;width:${W}px;height:${h}px;pointer-events:none`;
-      zone = W < 640 ? W * 0.4 : Math.min(400, W * 0.26);
+      // on a phone the two lenses must not meet: narrow and softer, the middle card stays clean
+      zone = W < 640 ? W * 0.15 : Math.min(400, W * 0.26);
       if (fboTex) ctx.deleteTexture(fboTex);
       if (fbo) ctx.deleteFramebuffer(fbo);
       fboTex = ctx.createTexture();
@@ -444,6 +446,7 @@ function LensStrip() {
       ctx.uniform2f(ctx.getUniformLocation(lensProg, "res"), W, cssH);
       ctx.uniform1f(ctx.getUniformLocation(lensProg, "dpr"), dpr);
       ctx.uniform1f(ctx.getUniformLocation(lensProg, "zone"), zone);
+      ctx.uniform1f(ctx.getUniformLocation(lensProg, "amt"), W < 640 ? 0.6 : 1);
       ctx.uniform1f(
         ctx.getUniformLocation(lensProg, "yb"),
         PAD + (cardH * TEX_IMG_H) / TEX_H / 2
@@ -620,7 +623,7 @@ function ArrowCircle() {
 function HeroButtons() {
   const { t } = useTranslation("landing");
   return (
-    <div className="flex flex-col items-center gap-3 sm:flex-row">
+    <div className="flex w-full max-w-[340px] flex-col items-stretch gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:items-center">
       <button
         type="button"
         onClick={() =>
@@ -628,7 +631,7 @@ function HeroButtons() {
             .getElementById("contacto")
             ?.scrollIntoView({ behavior: "smooth" })
         }
-        className="cta-shine group inline-flex min-h-[56px] items-center justify-center gap-3 px-7 text-[16px] font-medium"
+        className="cta-shine group inline-flex min-h-[52px] items-center justify-center gap-3 px-7 text-[16px] font-medium sm:min-h-[56px]"
       >
         <span className="relative">{t("home.hero.cta")}</span>
         <span className="relative">
@@ -637,7 +640,7 @@ function HeroButtons() {
       </button>
       <Link
         href="/portafolio"
-        className="inline-flex min-h-[56px] items-center justify-center rounded-full border border-white/20 px-7 text-[16px] font-medium text-white/85 transition-colors hover:border-white/50 hover:text-white"
+        className="inline-flex min-h-[52px] items-center justify-center rounded-full border sm:min-h-[56px] border-white/20 px-7 text-[16px] font-medium text-white/85 transition-colors hover:border-white/50 hover:text-white"
       >
         {t("home.hero.ctaSecondary")}
       </Link>
@@ -699,17 +702,21 @@ export function HeroLensStrip() {
         aria-hidden="true"
         className="grano-hero pointer-events-none absolute inset-0 -z-[5]"
       />
-      <div className="container-section flex flex-1 flex-col items-center justify-center px-5 pt-24 pb-8 text-center lg:pt-28">
+      <div className="container-section flex flex-1 flex-col items-center justify-end px-5 pt-24 pb-10 sm:justify-center sm:pb-9 text-center lg:pt-28">
         <h1
           style={display}
-          className="max-w-[16ch] text-balance text-[clamp(38px,8.6vw,48px)] leading-[0.98] tracking-[-0.035em] text-white sm:text-[64px] xl:text-[78px]"
+          className="max-w-[16ch] text-balance text-[clamp(36px,10vw,48px)] leading-[1.02] tracking-[-0.035em] text-white sm:text-[64px] xl:text-[78px]"
         >
           {t("home.hero.title")}
         </h1>
-        <p className="mt-4 max-w-[52ch] text-[16px] leading-[1.6] text-white/65 md:text-[17px]">
+        {/* on a phone the long paragraph pushed the work off the screen: one short line instead */}
+        <p className="mt-4 text-[17px] leading-[1.45] text-white/75 sm:hidden">
+          {t("home.hero.subtitle")}
+        </p>
+        <p className="mt-4 hidden max-w-[52ch] text-[16px] leading-[1.6] text-white/65 sm:block md:text-[17px]">
           {t("home.hero.description")}
         </p>
-        <div className="mt-7 flex justify-center">
+        <div className="mt-7 flex w-full justify-center">
           <HeroButtons />
         </div>
       </div>
