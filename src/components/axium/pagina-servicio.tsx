@@ -944,7 +944,93 @@ export type Bloque = {
   titulo: string;
   parrafos: string[];
   items: { titulo: string; texto: string; enlace?: string }[];
+  /** the section's own anchor, so guides can link straight to it (SEO-139) */
+  ancla?: string;
+  tabla?: Comparativa;
+  /** paragraphs after the table, and the link that closes the block */
+  despues?: string[];
+  enlace?: { texto: string; href: string };
 };
+
+/**
+ * A two-option comparison (SEO-139, 2026-12-11: custom ERP vs an off-the-shelf ERP). Each row says which
+ * option wins on that point, or none when it depends. On a phone the table turns into one card per row
+ * with the option named over each answer, so it never scrolls sideways.
+ */
+export type Comparativa = {
+  cabecera: { criterio: string; a: string; b: string };
+  ventaja: string;
+  filas: { criterio: string; a: string; b: string; gana?: "a" | "b" }[];
+};
+
+function TablaComparativa({ tabla }: { tabla: Comparativa }) {
+  const { cabecera, filas, ventaja } = tabla;
+  const celda = (texto: string, opcion: string, gana: boolean) => (
+    // the option's name over each answer on a phone comes from CSS, so it is not repeated as page text
+    <td
+      data-opcion={opcion}
+      className={`block px-0 py-2 align-top before:block before:text-[13px] before:text-[#060C20]/65 before:content-[attr(data-opcion)] md:table-cell md:px-5 md:py-5 md:before:hidden ${
+        gana ? "md:bg-[#F6F7FA]" : ""
+      }`}
+    >
+      {gana && (
+        <span
+          className="mb-1.5 block text-[13px] font-medium"
+          style={{ color: AZUL }}
+        >
+          {ventaja}
+        </span>
+      )}
+      <span className="block text-[15.5px] leading-[1.6] text-[#060C20]/75">
+        {texto}
+      </span>
+    </td>
+  );
+  return (
+    <table className="mt-10 block w-full border-collapse text-left md:table md:table-fixed">
+      <thead className="sr-only md:not-sr-only md:table-header-group">
+        <tr className="border-[#060C20]/15 border-b">
+          <th
+            scope="col"
+            className="w-[22%] pr-5 pb-4 align-bottom text-[13px] font-medium text-[#060C20]/65"
+          >
+            {cabecera.criterio}
+          </th>
+          <th
+            scope="col"
+            className="px-5 pb-4 align-bottom text-[17px] leading-[1.3] font-medium text-[#060C20]"
+          >
+            {cabecera.a}
+          </th>
+          <th
+            scope="col"
+            className="px-5 pb-4 align-bottom text-[17px] leading-[1.3] font-medium text-[#060C20]"
+          >
+            {cabecera.b}
+          </th>
+        </tr>
+      </thead>
+      <tbody className="block md:table-row-group">
+        {filas.map((f) => (
+          <tr
+            key={f.criterio}
+            className="block border-[#060C20]/10 border-t py-6 first:border-t-0 md:table-row md:py-0 md:first:border-t"
+          >
+            <th
+              scope="row"
+              className="block pb-1 align-top text-[19px] leading-[1.3] font-normal tracking-[-0.01em] text-[#060C20] md:table-cell md:py-5 md:pr-5 md:text-[17px]"
+              style={titular}
+            >
+              {f.criterio}
+            </th>
+            {celda(f.a, cabecera.a, f.gana === "a")}
+            {celda(f.b, cabecera.b, f.gana === "b")}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
 
 function Bloques({ bloques }: { bloques: Bloque[] }) {
   if (bloques.length === 0) return null;
@@ -953,7 +1039,7 @@ function Bloques({ bloques }: { bloques: Bloque[] }) {
       <div className="container-section">
         <div className="content-section flex flex-col gap-16 py-20 md:gap-20 md:py-28">
           {bloques.map((b) => (
-            <div key={b.titulo}>
+            <div key={b.titulo} id={b.ancla} className="scroll-mt-24">
               <h2 className={`${h2Cls} max-w-[24ch]`} style={titular}>
                 {b.titulo}
               </h2>
@@ -990,6 +1076,29 @@ function Bloques({ bloques }: { bloques: Bloque[] }) {
                     </li>
                   ))}
                 </ul>
+              )}
+              {b.tabla && <TablaComparativa tabla={b.tabla} />}
+              {b.despues && b.despues.length > 0 && (
+                <div className="mt-10 flex flex-col gap-5">
+                  {b.despues.map((p) => (
+                    <p
+                      key={p.slice(0, 40)}
+                      className="max-w-[68ch] text-[17px] leading-[1.65] text-[#060C20]/75"
+                    >
+                      {p}
+                    </p>
+                  ))}
+                </div>
+              )}
+              {b.enlace && (
+                <p className="mt-4 text-[17px] leading-[1.6] text-[#060C20]">
+                  <Link
+                    href={b.enlace.href}
+                    className="inline-flex min-h-11 items-center underline decoration-[#0092D1]/40 underline-offset-4 transition-colors hover:text-[#0068C2]"
+                  >
+                    {b.enlace.texto}
+                  </Link>
+                </p>
               )}
             </div>
           ))}
@@ -1237,6 +1346,7 @@ export function PaginaServicio({ id }: { id: IdServicio }) {
       ? []
       : lista(`${K}.bloques.${lugar}`).map((i) => {
           const kb = `${K}.bloques.${lugar}.${i}`;
+          const kt = `${kb}.tabla`;
           return {
             titulo: t(`${kb}.titulo`),
             parrafos: textos(`${kb}.parrafos`),
@@ -1247,6 +1357,34 @@ export function PaginaServicio({ id }: { id: IdServicio }) {
                 ? t(`${kb}.items.${j}.enlace`)
                 : undefined,
             })),
+            ancla: existe(`${kb}.ancla`) ? t(`${kb}.ancla`) : undefined,
+            tabla: existe(`${kt}.cabecera.criterio`)
+              ? {
+                  cabecera: {
+                    criterio: t(`${kt}.cabecera.criterio`),
+                    a: t(`${kt}.cabecera.a`),
+                    b: t(`${kt}.cabecera.b`),
+                  },
+                  ventaja: t(`${kt}.ventaja`),
+                  filas: lista(`${kt}.filas`, 12).map((j) => {
+                    const kf = `${kt}.filas.${j}`;
+                    const gana = existe(`${kf}.gana`) ? t(`${kf}.gana`) : "";
+                    return {
+                      criterio: t(`${kf}.criterio`),
+                      a: t(`${kf}.a`),
+                      b: t(`${kf}.b`),
+                      gana: gana === "a" || gana === "b" ? gana : undefined,
+                    };
+                  }),
+                }
+              : undefined,
+            despues: textos(`${kb}.despues`),
+            enlace: existe(`${kb}.enlace.href`)
+              ? {
+                  texto: t(`${kb}.enlace.texto`),
+                  href: t(`${kb}.enlace.href`),
+                }
+              : undefined,
           };
         });
 
@@ -1357,7 +1495,11 @@ export function PaginaServicio({ id }: { id: IdServicio }) {
                 <div className="relative aspect-[16/10] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[64%]">
                   <Image
                     src={detalle.foto.src}
-                    alt={t(`${KD}.titulo`)}
+                    alt={
+                      existe(`${KD}.fotoAlt`)
+                        ? t(`${KD}.fotoAlt`)
+                        : t(`${KD}.titulo`)
+                    }
                     fill
                     sizes="(min-width: 1024px) 60vw, 100vw"
                     className="object-cover"

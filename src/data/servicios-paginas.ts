@@ -597,7 +597,9 @@ export const PAGINAS_SERVICIO: Record<IdServicio, PaginaServicioDatos> = {
     },
   },
   // SEO-102 (2026-12-07): sistemas que se usan desde el navegador (intranets, portales, paneles); no compite con
-  // software a medida, que es la visión completa. Feniz en detalle; los casos, en el orden del portafolio
+  // software a medida, que es la visión completa. Los casos, en el orden del portafolio.
+  // SEO-139 (2026-12-11): AmbientalPE en detalle, the first CLIENT system in CASE_ORDER (the ones above it are
+  // stores, sites, brands or our own products, Fintrace included); Feniz moves to the cards
   sistemasWeb: {
     slug: "sistemas-web",
     relacionado: "empresariales",
@@ -614,16 +616,37 @@ export const PAGINAS_SERVICIO: Record<IdServicio, PaginaServicioDatos> = {
       { src: "/images/proyects/fintrace/ft-cxc.jpg", encuadre: "left center" },
     ],
     detalle: {
-      caso: "feniz",
-      cliente: "Feniz",
-      tipo: "flujo",
-      foto: { src: "/images/proyects/feniz/fz-portada-panel.jpg" },
+      caso: "ambientalpe",
+      cliente: "AmbientalPE",
+      tipo: "mosaico",
+      foto: { src: "/images/proyects/ambientalpe/amb-mockup.png" },
+      imagenes: [
+        {
+          src: "/images/proyects/ambientalpe/ambientalpe-hero.png",
+          ancho: 2,
+          alt: {
+            es: "La web de AmbientalPE en una tablet, con sus servicios de estrategia, asesoramiento y calidad",
+            en: "The AmbientalPE website on a tablet, with its strategy, advisory and quality services",
+            pt: "O site da AmbientalPE em um tablet, com seus serviços de estratégia, assessoria e qualidade",
+          },
+        },
+        {
+          src: "/images/proyects/ambientalpe/ambientalpe-portada-celular.jpg",
+          ancho: 2,
+          alt: {
+            es: "La portada de ambientalpe.com en el celular",
+            en: "The ambientalpe.com home page on a phone",
+            pt: "A página inicial de ambientalpe.com no celular",
+          },
+        },
+      ],
     },
     casos: [
       {
-        slug: "ambientalpe",
-        cliente: "AmbientalPE",
-        portada: "/images/proyects/ambientalpe/ambientalpe-portada-celular.jpg",
+        slug: "feniz",
+        cliente: "Feniz",
+        portada: "/images/proyects/feniz/fz-portada-monitor.jpg",
+        video: "/images/proyects/feniz/fz-sitio-panel.mp4",
       },
       {
         slug: "feedback-management",
@@ -638,8 +661,9 @@ export const PAGINAS_SERVICIO: Record<IdServicio, PaginaServicioDatos> = {
         "Desarrollo de sistemas web para empresas en Perú: intranets, portales de clientes y proveedores, paneles de gestión y plataformas con usuarios y roles.",
     },
   },
-  // SEO-103 (2026-12-07): ERP, CRM e inventario a medida. Siclo en detalle (Fintrace ya lo está en software a
-  // medida y repetirlo haría las dos páginas casi iguales); AmbientalPE y Fintrace de casos
+  // SEO-103 (2026-12-07): ERP, CRM e inventario a medida.
+  // SEO-139 (2026-12-11): AmbientalPE en detalle, closing the custom vs off-the-shelf ERP comparison: it is the
+  // first CLIENT system in CASE_ORDER (Fintrace is our own product). Siclo moves to the cards
   empresariales: {
     slug: "sistemas-empresariales",
     relacionado: "sistemasWeb",
@@ -663,27 +687,28 @@ export const PAGINAS_SERVICIO: Record<IdServicio, PaginaServicioDatos> = {
       { src: "/images/proyects/siclo/siclo-hero.jpg" },
     ],
     detalle: {
-      caso: "siclo",
-      cliente: "Siclo",
+      caso: "ambientalpe",
+      cliente: "AmbientalPE",
       tipo: "flujo",
-      foto: { src: "/images/proyects/siclo/siclo-hero.jpg" },
+      foto: { src: "/images/proyects/ambientalpe/amb-mockup.png" },
     },
     casos: [
-      {
-        slug: "ambientalpe",
-        cliente: "AmbientalPE",
-        portada: "/images/proyects/ambientalpe/ambientalpe-portada-celular.jpg",
-      },
       {
         slug: "fintrace",
         cliente: "Fintrace",
         portada: "/images/proyects/fintrace/ft-portada.jpg",
       },
+      {
+        slug: "siclo",
+        cliente: "Siclo",
+        portada: "/images/proyects/siclo/siclo-hero.jpg",
+      },
     ],
+    // SEO-139: «ERP a medida» up front; the cost guide owns «cuánto cuesta» and SEO-119 «software a medida o enlatado»
     meta: {
-      titulo: "Sistemas empresariales a medida: ERP y CRM | Axium",
+      titulo: "ERP a medida en Perú y sistemas empresariales | Axium",
       descripcion:
-        "ERP, CRM, inventario, compras y facturación SUNAT a medida para empresas en Perú, por etapas, conectados a lo que ya usas y con el código a tu nombre.",
+        "ERP a medida para empresas en Perú: ventas, inventario, compras y facturación SUNAT por etapas, frente a un ERP de mercado y con el código a tu nombre.",
     },
   },
 };

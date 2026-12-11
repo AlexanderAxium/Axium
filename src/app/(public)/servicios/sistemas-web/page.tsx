@@ -20,7 +20,10 @@ export default function Page() {
   return (
     <>
       <JsonLd datos={esquemaServicio("sistemasWeb")} />
-      <PaginaServicio id="sistemasWeb" />
+      {/* SEO-139: the page content in its own <main> (words are counted there) */}
+      <main>
+        <PaginaServicio id="sistemasWeb" />
+      </main>
     </>
   );
 }

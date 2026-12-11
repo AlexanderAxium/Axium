@@ -2044,14 +2044,14 @@
       ],
       "casos": [
         {
-          "categoria": "Sistema de gestión",
-          "titulo": "Clientes, proveedores, equipos, cotizaciones y órdenes en un solo sistema web para una empresa de monitoreo ambiental",
+          "categoria": "Plataforma con dos caras",
+          "titulo": "El área del trader y el panel de administración en un mismo sistema web, con las operaciones llegando cada cinco segundos desde MetaTrader 5",
           "metricas": [],
           "incluyo": [
-            "Panel de gestión",
-            "Módulo de clientes y proveedores",
-            "Cotizaciones y órdenes",
-            "Web institucional"
+            "Área del trader",
+            "Panel de administración",
+            "Roles y permisos",
+            "Integración con MetaTrader 5"
           ]
         },
         {
@@ -2080,6 +2080,10 @@
           "a": "Una página web informa y presenta a tu empresa al público. Un sistema web es una herramienta de trabajo: tiene usuarios, permisos, datos que se registran y procesos que se cumplen dentro de él."
         },
         {
+          "q": "¿Pueden entrar mis clientes y mis proveedores?",
+          "a": "Sí. Cada uno entra con su propio usuario y ve solo lo suyo: sus pedidos, sus documentos o sus órdenes de compra. Es un portal, y se construye sobre la misma base que la intranet de tu equipo, así que puedes empezar por uno y sumar el otro después."
+        },
+        {
           "q": "¿Funciona en el celular?",
           "a": "Sí. Lo diseñamos para que funcione en la pantalla del celular igual que en la de la computadora. Si tu equipo necesita trabajar sin señal o usar la cámara, evaluamos una app."
         },
@@ -2092,44 +2096,26 @@
           "a": "Depende de cuántos módulos, tipos de usuario e integraciones tenga. Tras la etapa de arquitectura te entregamos el alcance y un plan con fechas, y desde ahí una versión para probar cada dos semanas."
         },
         {
+          "q": "¿Se puede conectar con los sistemas que ya uso?",
+          "a": "Sí. Lo usual es por API: SUNAT, pasarelas de pago, el banco, WhatsApp o tu ERP. Si el sistema que usas no tiene API, se evalúa leer sus exportaciones (Excel, CSV o XML) de forma programada."
+        },
+        {
           "q": "¿De quién es el código?",
           "a": "Tuyo desde el primer día: trabajamos en tu repositorio, con el historial completo."
         }
       ],
       "detalle": {
-        "titulo": "Feniz: el área del trader y el panel de administración, en un mismo sistema web.",
-        "flujo": [
-          {
-            "titulo": "El trader",
-            "items": [
-              "Se registra y entra con su cuenta",
-              "Ve sus cuentas y sus reglas"
-            ]
-          },
-          {
-            "titulo": "Feniz",
-            "items": [
-              "Roles y permisos granulares",
-              "Cobros con Paddle y Mercado Pago"
-            ]
-          },
-          {
-            "titulo": "El equipo",
-            "items": [
-              "Panel de administración",
-              "Operaciones que llegan cada 5 s desde MetaTrader 5"
-            ]
-          }
-        ],
-        "reto": "Una plataforma para traders de cuentas de fondeo necesitaba dos caras del mismo sistema: lo que ve cada trader con su cuenta y lo que administra el equipo, con los datos de las operaciones llegando en tiempo real.",
-        "hicimos": "Construimos la plataforma completa sobre Next.js, tRPC y Prisma: autenticación y correo transaccional, el área del trader, el panel de administración con roles y permisos granulares, y el puente con MetaTrader 5 que envía las operaciones cada cinco segundos.",
+        "titulo": "AmbientalPE: la web para sus clientes y el sistema de gestión para su equipo.",
+        "fotoAlt": "El panel de AmbientalPE en una laptop: el módulo de equipos con su calibración y su estado",
+        "reto": "AmbientalPE, empresa de monitoreo ambiental y ocupacional, necesitaba dos cosas que trabajaran juntas: una web que presentara sus servicios y su catálogo de equipos, y un sistema interno que ordenara clientes, proveedores, equipos, cotizaciones y órdenes.",
+        "hicimos": "Primero la web, ambientalpe.com, con sus servicios, el catálogo de equipos en venta y alquiler, y el contacto. Después el sistema de gestión en React y NestJS: un panel al que el equipo entra con su usuario, con módulos para clientes, proveedores, equipos (inventario, calibración y estado), cotizaciones y órdenes.",
         "incluyo": [
-          "Producto SaaS a medida",
-          "Autenticación y correo transaccional",
-          "Área del trader y panel de administración",
-          "Roles y permisos",
-          "Integración con MetaTrader 5",
-          "Cobros con Paddle y Mercado Pago"
+          "Web institucional",
+          "Catálogo de equipos",
+          "Panel con usuarios",
+          "Clientes y proveedores",
+          "Equipos con su calibración",
+          "Cotizaciones y órdenes"
         ]
       },
       "stack": {
@@ -2274,6 +2260,47 @@
                 "texto": "Cuando el equipo en campo necesita una app instalada en el celular, conectada al mismo sistema.",
                 "enlace": "/servicios/desarrollo-de-aplicaciones-moviles"
               }
+            ],
+            "enlace": {
+              "texto": "ERP a medida o ERP de mercado: cuándo conviene cada uno",
+              "href": "/servicios/sistemas-empresariales#erp-a-medida-o-erp-de-mercado"
+            },
+            "despues": [
+              "Si dudas entre construir tu sistema o contratar un ERP de mercado como Odoo o SAP Business One, los comparamos punto por punto en la página de sistemas empresariales."
+            ]
+          }
+        ],
+        "hacemos": [
+          {
+            "titulo": "Qué definir antes de pedir un sistema web",
+            "parrafos": [
+              "Un sistema web se estima por lo que hace, no por cuántas pantallas tiene. Estas son las preguntas que se responden en la etapa de arquitectura; con ellas sale el alcance y el plan de entregas. Si llegas con algunas respondidas, el proyecto arranca más rápido."
+            ],
+            "items": [
+              {
+                "titulo": "Quién entra y qué ve",
+                "texto": "Los tipos de usuario (tu equipo, tus clientes, tus proveedores) y qué puede ver y hacer cada uno. Es lo que más define el diseño."
+              },
+              {
+                "titulo": "Qué datos ya existen",
+                "texto": "Dónde viven hoy, en Excel, en otro sistema o en correos, y cuáles hay que migrar. Un ejemplo real de cada hoja ahorra idas y vueltas."
+              },
+              {
+                "titulo": "Con qué se conecta",
+                "texto": "SUNAT, la pasarela de pagos, el banco, WhatsApp o el sistema que ya usas. Cada integración se define antes de empezar, no a mitad del proyecto."
+              },
+              {
+                "titulo": "Qué queda registrado",
+                "texto": "Quién aprobó qué y cuándo, qué cambió y quién lo cambió. Si tienes auditorías o clientes que lo piden, se diseña desde el inicio."
+              },
+              {
+                "titulo": "Dónde se aloja y quién lo cuida",
+                "texto": "Un servidor en la nube con respaldos y monitoreo, o tu propia infraestructura, y quién responde cuando algo falla."
+              },
+              {
+                "titulo": "De quién es",
+                "texto": "El código y los datos, a nombre de tu empresa y escritos en el contrato."
+              }
             ]
           }
         ]
@@ -2281,8 +2308,8 @@
     },
     "empresariales": {
       "nombre": "Sistemas empresariales",
-      "titulo": "Sistemas empresariales a medida",
-      "subtitulo": "ERP y CRM hechos alrededor de cómo trabajas.",
+      "titulo": "ERP y sistemas empresariales a medida",
+      "subtitulo": "Un solo sistema, hecho alrededor de cómo trabajas.",
       "bajada": "Ventas, inventario, compras, facturación SUNAT, clientes y reportes en un solo sistema para tu empresa en Perú. Por etapas, empezando por el proceso que hoy más te cuesta, y con el código a tu nombre.",
       "hacemos": [
         {
@@ -2342,17 +2369,6 @@
       ],
       "casos": [
         {
-          "categoria": "Sistema de gestión",
-          "titulo": "Clientes, proveedores, inventario y calibración de equipos, cotizaciones y órdenes para una empresa de monitoreo ambiental",
-          "metricas": [],
-          "incluyo": [
-            "Clientes y proveedores",
-            "Inventario y calibración",
-            "Cotizaciones y órdenes",
-            "Panel de gestión"
-          ]
-        },
-        {
           "categoria": "Contabilidad y cobranzas",
           "titulo": "Del comprobante de SUNAT al asiento contable para Concar, con detracciones y conciliación bancaria",
           "metricas": [],
@@ -2361,6 +2377,17 @@
             "Detracciones y cobranza",
             "Conciliación bancaria",
             "Exportación a Concar"
+          ]
+        },
+        {
+          "categoria": "Cálculo de pagos",
+          "titulo": "El pago de cada instructor, con bonos, penalizaciones y periodos configurables, calculado por el sistema y no en Excel",
+          "metricas": [],
+          "incluyo": [
+            "Registro de clases",
+            "Importación desde Excel",
+            "Cálculo automático de pagos",
+            "Bonos y penalizaciones"
           ]
         }
       ],
@@ -2375,7 +2402,9 @@
         },
         {
           "q": "¿Por qué un ERP a medida y no SAP u Odoo?",
-          "a": "Si tu proceso es estándar, un ERP de mercado suele ser la mejor opción y te lo decimos. Un ERP a medida conviene cuando tu forma de trabajar es lo que te diferencia, cuando pagas módulos que no usas o cuando sigues necesitando un Excel paralelo."
+          "a": "Si tu proceso es estándar, un ERP de mercado suele ser la mejor opción y te lo decimos. Un ERP a medida conviene cuando tu forma de trabajar es lo que te diferencia, cuando pagas módulos que no usas o cuando sigues necesitando un Excel paralelo.",
+          "enlace": "#erp-a-medida-o-erp-de-mercado",
+          "enlaceTexto": "La comparación punto por punto"
         },
         {
           "q": "¿Se puede implementar por partes?",
@@ -2395,39 +2424,42 @@
         }
       ],
       "detalle": {
-        "titulo": "Siclo: el pago de cada instructor, calculado por el sistema y no en Excel.",
+        "titulo": "AmbientalPE: equipos, clientes, cotizaciones y órdenes en un solo sistema de gestión.",
+        "fotoAlt": "El módulo de equipos del sistema de AmbientalPE: cada equipo con su serie, su fecha de calibración y su estado",
         "flujo": [
           {
-            "titulo": "Lo que entra",
+            "titulo": "Clientes y proveedores",
             "items": [
-              "Clases por semana y disciplina",
-              "Importación masiva desde Excel"
+              "Clientes con su línea de crédito",
+              "Proveedores en su propio módulo"
             ]
           },
           {
-            "titulo": "El sistema",
+            "titulo": "Equipos",
             "items": [
-              "Ocupación, covers y categorías",
-              "Bonos, penalizaciones y puntos"
+              "Inventario con tipo y serie",
+              "Calibración con su fecha y su vencimiento",
+              "Disponible, en uso o en mantenimiento"
             ]
           },
           {
-            "titulo": "Lo que sale",
+            "titulo": "Cotizaciones y órdenes",
             "items": [
-              "El pago de cada instructor",
-              "Documentación centralizada"
+              "Cotizaciones por cliente",
+              "Órdenes de servicio",
+              "Un panel que resume la operación"
             ]
           }
         ],
-        "reto": "La gestión de instructores, el registro de clases por disciplina y el cálculo de pagos según ocupación y categoría vivían en hojas de cálculo separadas. Cada cierre dependía de cruzarlas a mano.",
-        "hicimos": "Un sistema en Next.js y TypeScript que centraliza a los instructores con sus disciplinas y categorías, registra las clases con su ocupación y sus covers, importa desde Excel con validación y calcula los pagos con bonos, penalizaciones y periodos configurables.",
+        "reto": "AmbientalPE hace monitoreo ambiental y ocupacional, y además vende y alquila equipos de medición. Necesitaba ordenar lo que pasa detrás de escena: clientes con línea de crédito, proveedores, equipos con su serie, su calibración y su estado, y cotizaciones que terminan en órdenes de servicio.",
+        "hicimos": "Un sistema de gestión en React y NestJS, con un módulo para cada pieza y un panel que las reúne. El inventario de equipos se filtra por estado y se exporta en PDF. Se construyó junto con su web, ambientalpe.com, y su estrategia en redes.",
         "incluyo": [
-          "Gestión de instructores",
-          "Registro de clases",
-          "Importación masiva desde Excel",
-          "Cálculo automático de pagos",
-          "Bonos y penalizaciones",
-          "Configuración de periodos y tarifas"
+          "Panel de gestión",
+          "Clientes con línea de crédito",
+          "Proveedores",
+          "Inventario y calibración de equipos",
+          "Cotizaciones y órdenes",
+          "Web institucional"
         ]
       },
       "stack": {
@@ -2536,24 +2568,70 @@
             ]
           },
           {
-            "titulo": "ERP a medida frente a SAP u Odoo: cuándo cada uno",
+            "titulo": "ERP a medida o ERP de mercado: cuándo conviene cada uno",
+            "ancla": "erp-a-medida-o-erp-de-mercado",
             "parrafos": [
-              "No siempre conviene construir. Esta es la comparación honesta que hacemos antes de cotizar."
+              "Un ERP de mercado, como Odoo o SAP Business One, es un producto que ya existe: se contrata una licencia, un partner lo configura con tus datos y tu equipo aprende sus pantallas. Un ERP a medida se construye sobre tu proceso, módulo por módulo. Esta es la comparación que hacemos antes de cotizar, y donde gana el ERP de mercado, lo decimos."
             ],
-            "items": [
-              {
-                "titulo": "SAP",
-                "texto": "Pensado para empresas grandes con procesos estándar y presupuesto para implementarlo y mantenerlo. Muy completo, y por eso pesado para una mediana empresa."
+            "items": [],
+            "tabla": {
+              "cabecera": {
+                "criterio": "Punto",
+                "a": "ERP de mercado (Odoo, SAP Business One)",
+                "b": "ERP a medida"
               },
-              {
-                "titulo": "Odoo y similares",
-                "texto": "Un buen punto de partida si tu proceso encaja en sus módulos. Cuando hay que adaptarlo mucho, cada cambio depende de módulos de terceros y de cada actualización."
-              },
-              {
-                "titulo": "ERP a medida",
-                "texto": "Conviene cuando el proceso es lo que te diferencia. Se construye por etapas, solo con lo que usas, y el código es tuyo."
-              }
-            ]
+              "ventaja": "Aquí gana",
+              "filas": [
+                {
+                  "criterio": "Tiempo de arranque",
+                  "gana": "a",
+                  "a": "Si tu proceso encaja en sus módulos, se configura sin escribir código. Lo que más tarda es cargar los datos y capacitar.",
+                  "b": "El primer módulo entra en uso tras unas semanas de desarrollo y el resto llega por etapas."
+                },
+                {
+                  "criterio": "Procesos estándar",
+                  "gana": "a",
+                  "a": "Contabilidad, planilla y compras básicas ya están resueltas y probadas por miles de empresas.",
+                  "b": "Rehacer una contabilidad rara vez tiene sentido: se conecta con el sistema contable que ya usas."
+                },
+                {
+                  "criterio": "Ajuste a tu proceso",
+                  "gana": "b",
+                  "a": "Tu equipo se adapta a sus pantallas. Lo que no cabe se resuelve con módulos de terceros o desarrollo encima del ERP, que hay que revisar en cada cambio de versión.",
+                  "b": "El sistema sigue tus reglas de precios, aprobaciones, comisiones y estados, y solo tiene las pantallas que tu equipo usa."
+                },
+                {
+                  "criterio": "Licencias por usuario",
+                  "gana": "b",
+                  "a": "SAP Business One y Odoo Enterprise se licencian por usuario: cada persona suma una licencia. Odoo Community es libre, con menos módulos.",
+                  "b": "No hay licencia por usuario. Lo recurrente es el alojamiento y el soporte."
+                },
+                {
+                  "criterio": "Integración con SUNAT",
+                  "a": "Llega con la localización peruana o el complemento de un partner, conectado a un OSE o PSE. Los cambios de SUNAT los publica quien mantiene esa localización.",
+                  "b": "Se conecta con tu facturador o un OSE, y el comprobante (UBL 2.1) con su IGV y su detracción pasa a la contabilidad. Los cambios de SUNAT los aplica el equipo que lo mantiene."
+                },
+                {
+                  "criterio": "De quién es el código",
+                  "gana": "b",
+                  "a": "Del fabricante (Odoo Community es abierto, pero lo mantiene Odoo). Tienes la licencia de uso y tus datos; tus adaptaciones viven encima de su versión.",
+                  "b": "Tuyo, en tu repositorio desde el primer día. Otro equipo puede continuarlo."
+                },
+                {
+                  "criterio": "Si la empresa crece",
+                  "a": "Sumas usuarios y módulos de su catálogo; otra sede o más almacenes suelen estar resueltos. Cada persona nueva es otra licencia.",
+                  "b": "Sumas módulos sobre la misma base. Cada uno es desarrollo, sin licencias nuevas ni migraciones de versión."
+                }
+              ]
+            },
+            "despues": [
+              "Si tu operación se parece a la de cualquier empresa de tu rubro y necesitas empezar ya, elige un ERP de mercado. Si tu forma de trabajar no cabe en sus pantallas y el proceso se termina en Excel, conviene construir, empezando por el módulo que más horas quita.",
+              "Así fue con AmbientalPE: su inventario son equipos de medición, cada uno con su serie, su calibración y su estado."
+            ],
+            "enlace": {
+              "texto": "Cómo lo resolvimos para AmbientalPE",
+              "href": "#proyecto"
+            }
           }
         ],
         "proceso": [
