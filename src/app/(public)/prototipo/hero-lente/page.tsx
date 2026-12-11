@@ -4,6 +4,7 @@ import { AboutSection } from "~/components/axium/about-section";
 import { CaseContactCTA } from "~/components/axium/case-contact-cta";
 import { HeroLensStrip } from "~/components/axium/hero-lens-strip";
 import { ServiciosSeis } from "~/components/axium/servicios-seis";
+import { TrabajoDestacado } from "~/components/axium/trabajo-destacado";
 
 // Prototype of a Parallel-style home hero (2026-12-11). Development only, never indexed.
 export const metadata: Metadata = {
@@ -18,6 +19,7 @@ export default function HeroLensPrototype() {
       <HeroLensStrip />
       <AboutSection />
       <ServiciosSeis />
+      <TrabajoDestacado />
       <CaseContactCTA />
     </div>
   );

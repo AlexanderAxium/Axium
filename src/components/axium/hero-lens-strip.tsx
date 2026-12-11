@@ -118,7 +118,7 @@ const CASES: Case[] = [
 // baked texture of one card: the cover (3:2) with rounded corners and its caption underneath
 const TEX_W = 720;
 const TEX_IMG_H = 480;
-const TEX_H = 566;
+const TEX_H = 480; // image only, no caption (Alexander: the cards carry no text)
 const RATIO = TEX_H / TEX_W;
 const PAD = 70; // room above and below the cards for the vertical stretch of the lens
 
@@ -202,14 +202,6 @@ function compile(gl: WebGLRenderingContext, vs: string, fs: string) {
   return prog;
 }
 
-function fitText(ctx: CanvasRenderingContext2D, text: string, max: number) {
-  if (ctx.measureText(text).width <= max) return text;
-  let s = text;
-  while (s.length > 1 && ctx.measureText(`${s}…`).width > max)
-    s = s.slice(0, -1);
-  return `${s}…`;
-}
-
 function bake(img: HTMLImageElement, c: Case) {
   const cv = document.createElement("canvas");
   cv.width = TEX_W;
@@ -225,12 +217,6 @@ function bake(img: HTMLImageElement, c: Case) {
   const h = img.naturalHeight * s;
   ctx.drawImage(img, (TEX_W - w) / 2, (TEX_IMG_H - h) / 2, w, h);
   ctx.restore();
-  ctx.fillStyle = "#fff";
-  ctx.font = "30px GuarujaTitle, sans-serif";
-  ctx.fillText(fitText(ctx, c.name, TEX_W - 8), 4, TEX_IMG_H + 42);
-  ctx.fillStyle = "rgba(255,255,255,0.55)";
-  ctx.font = "500 22px Gilroy, sans-serif";
-  ctx.fillText(fitText(ctx, c.tag, TEX_W - 8), 4, TEX_IMG_H + 76);
   return cv;
 }
 
@@ -674,15 +660,10 @@ function CardLink({ c, hidden = false }: { c: Case; hidden?: boolean }) {
           loading="eager"
           className="aspect-[3/2] w-full rounded-[14px] object-cover"
         />
-        <span
-          style={display}
-          className="mt-3 block truncate text-[15px] text-white"
-        >
+        <span style={display} className="sr-only">
           {c.name}
         </span>
-        <span className="block truncate text-[12px] text-white/55">
-          {c.tag}
-        </span>
+        <span className="sr-only">{c.tag}</span>
       </span>
     </Link>
   );
