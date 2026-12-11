@@ -11,7 +11,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Botones, display } from "~/components/axium/hero-3d";
+import { display } from "~/components/axium/hero-3d";
 import { useTranslation } from "~/hooks/useTranslation";
 
 type Case = { slug: string; name: string; tag: string; src: string };
@@ -132,20 +132,24 @@ const CARD_FRAG = `precision mediump float;uniform sampler2D img;uniform float a
 void main(){gl_FragColor=texture2D(img,vUv)*alpha;}`;
 
 // the lens: strongest at the left edge, gone at `zone` px
+// the lens: a curved glass on BOTH edges, strongest at the border and gone `zone` px inside
 const LENS_FRAG = `precision highp float;
 uniform sampler2D tex;uniform vec2 res;uniform float dpr,zone,yb,t;varying vec2 vUv;
 vec4 smp(vec2 p){return texture2D(tex,vec2(p.x/res.x,1.-p.y/res.y));}
 void main(){
   vec2 p=vec2(gl_FragCoord.x,res.y*dpr-gl_FragCoord.y)/dpr;
-  float rightFade=smoothstep(res.x,res.x-110.,p.x);
-  float e=1.-smoothstep(0.,zone,p.x);
-  if(e<=0.){gl_FragColor=smp(p)*rightFade;return;}
+  float eL=1.-smoothstep(0.,zone,p.x);
+  float eR=1.-smoothstep(0.,zone,res.x-p.x);
+  float e=max(eL,eR);
+  if(e<=0.){gl_FragColor=smp(p);return;}
+  float sg=eL>eR?1.:-1.;
+  float d=eL>eR?p.x:res.x-p.x;
   float e2=e*e;
   float S=1.+.42*pow(e,1.6);
-  float shift=e2*e*zone*.42;
+  float shift=sg*e2*e*zone*.42;
   float wave=sin(p.y*.032-t*1.4)*e2*9.;
   float blur=e2*46.;
-  float ca=e2*3.5;
+  float ca=sg*e2*3.5;
   vec4 acc=vec4(0.);
   for(int i=0;i<16;i++){
     float f=float(i)/15.-.5;
@@ -158,9 +162,9 @@ void main(){
   }
   vec4 c=acc/16.;
   c.rgb=mix(c.rgb,vec3(.0,.45,.81)*c.a,.24*e2);
-  float glint=exp(-pow((p.x-zone*.58)/16.,2.))*.07;
+  float glint=exp(-pow((d-zone*.58)/16.,2.))*.07;
   c.rgb+=vec3(.75,.9,1.)*glint*c.a;
-  c*=smoothstep(0.,zone*.16,p.x);
+  c*=smoothstep(0.,zone*.16,d);
   gl_FragColor=c;
 }`;
 
@@ -607,6 +611,54 @@ function LensStrip() {
   );
 }
 
+function ArrowCircle() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      className="h-6 w-6 shrink-0 transition-transform duration-500 group-hover:rotate-45"
+    >
+      <path
+        d="M9.45 14.55l5.1-5.1m0 0h-4.46m4.46 0v4.46M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+// primary CTA with a light that runs around its border (the Povio "Let's talk" idea, in Axium blue)
+function HeroButtons() {
+  const { t } = useTranslation("landing");
+  return (
+    <div className="flex flex-col items-center gap-3 sm:flex-row">
+      <button
+        type="button"
+        onClick={() =>
+          document
+            .getElementById("contacto")
+            ?.scrollIntoView({ behavior: "smooth" })
+        }
+        className="cta-shine group inline-flex min-h-[56px] items-center justify-center gap-3 px-7 text-[16px] font-medium"
+      >
+        <span className="relative">{t("home.hero.cta")}</span>
+        <span className="relative">
+          <ArrowCircle />
+        </span>
+      </button>
+      <Link
+        href="/portafolio"
+        className="inline-flex min-h-[56px] items-center justify-center rounded-full border border-white/20 px-7 text-[16px] font-medium text-white/85 transition-colors hover:border-white/50 hover:text-white"
+      >
+        {t("home.hero.ctaSecondary")}
+      </Link>
+    </div>
+  );
+}
+
 function CardLink({ c, hidden = false }: { c: Case; hidden?: boolean }) {
   return (
     <Link
@@ -636,10 +688,29 @@ function CardLink({ c, hidden = false }: { c: Case; hidden?: boolean }) {
   );
 }
 
+const CTA_CSS = `
+@property --cta-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
+@property --cta-offset{syntax:"<angle>";inherits:false;initial-value:0deg}
+@property --cta-pct{syntax:"<percentage>";inherits:false;initial-value:5%}
+@property --cta-shine{syntax:"<color>";inherits:false;initial-value:#fff}
+.cta-shine{--fill:#060c20;--hl:#0072cf;position:relative;isolation:isolate;overflow:hidden;border-radius:999px;border:1px solid transparent;color:#fff;
+background:linear-gradient(var(--fill),var(--fill)) padding-box,conic-gradient(from calc(var(--cta-angle) - var(--cta-offset)),transparent,var(--hl) var(--cta-pct),var(--cta-shine) calc(var(--cta-pct)*2),var(--hl) calc(var(--cta-pct)*3),transparent calc(var(--cta-pct)*4)) border-box;
+box-shadow:inset 0 0 0 1px #0b1430,0 0 40px -14px rgba(0,114,207,.6);
+animation:cta-spin 3s linear infinite;
+transition:--cta-offset .8s cubic-bezier(.25,1,.5,1),--cta-pct .8s cubic-bezier(.25,1,.5,1),--cta-shine .8s cubic-bezier(.25,1,.5,1),box-shadow .4s}
+.cta-shine::after{content:"";position:absolute;inset:0;margin:auto;width:100%;aspect-ratio:1;background:linear-gradient(-50deg,transparent,var(--hl),transparent);mask-image:radial-gradient(circle at center bottom,transparent 40%,#000);opacity:.55;z-index:-1;pointer-events:none;animation:cta-shimmer 3s linear infinite}
+.cta-shine:hover,.cta-shine:focus-visible{--cta-pct:20%;--cta-offset:95deg;--cta-shine:rgba(126,207,195,.5);box-shadow:inset 0 -22px 48px rgba(0,114,207,.55),inset 0 0 0 1px #0b1430,0 0 50px -10px rgba(0,114,207,.8)}
+.cta-shine:focus-visible{outline:2px solid #7ecfc3;outline-offset:4px}
+@keyframes cta-spin{to{--cta-angle:360deg}}
+@keyframes cta-shimmer{to{rotate:360deg}}
+@media (prefers-reduced-motion:reduce){.cta-shine,.cta-shine::after{animation:none}}
+`;
+
 export function HeroLensStrip() {
   const { t } = useTranslation("landing");
   return (
     <section className="fondo-noche relative isolate flex min-h-[100svh] w-full flex-col overflow-hidden">
+      <style>{CTA_CSS}</style>
       <span
         aria-hidden="true"
         className="fondo-noche-veta pointer-events-none absolute -z-[6] hidden lg:block"
@@ -649,10 +720,6 @@ export function HeroLensStrip() {
         className="grano-hero pointer-events-none absolute inset-0 -z-[5]"
       />
       <div className="container-section flex flex-1 flex-col items-center justify-center px-5 pt-24 pb-8 text-center lg:pt-28">
-        <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-[13px] text-white/70 backdrop-blur">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#7ECFC3]" />
-          {t("home.hero.subtitle")}
-        </p>
         <h1
           style={display}
           className="max-w-[16ch] text-balance text-[clamp(38px,8.6vw,48px)] leading-[0.98] tracking-[-0.035em] text-white sm:text-[64px] xl:text-[78px]"
@@ -663,7 +730,7 @@ export function HeroLensStrip() {
           {t("home.hero.description")}
         </p>
         <div className="mt-7 flex justify-center">
-          <Botones />
+          <HeroButtons />
         </div>
       </div>
       <div className="pb-[6svh]">
