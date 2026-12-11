@@ -669,18 +669,17 @@ function CardLink({ c, hidden = false }: { c: Case; hidden?: boolean }) {
   );
 }
 
+// light version: white pill, a faint blue light that runs slowly around the border
 const CTA_CSS = `
 @property --cta-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
-@property --cta-offset{syntax:"<angle>";inherits:false;initial-value:0deg}
-@property --cta-pct{syntax:"<percentage>";inherits:false;initial-value:5%}
-@property --cta-shine{syntax:"<color>";inherits:false;initial-value:#fff}
-.cta-shine{--fill:#060c20;--hl:#0072cf;position:relative;isolation:isolate;overflow:hidden;border-radius:999px;border:1px solid transparent;color:#fff;
-background:linear-gradient(var(--fill),var(--fill)) padding-box,conic-gradient(from calc(var(--cta-angle) - var(--cta-offset)),transparent,var(--hl) var(--cta-pct),var(--cta-shine) calc(var(--cta-pct)*2),var(--hl) calc(var(--cta-pct)*3),transparent calc(var(--cta-pct)*4)) border-box;
-box-shadow:inset 0 0 0 1px #0b1430,0 0 40px -14px rgba(0,114,207,.6);
-animation:cta-spin 3s linear infinite;
-transition:--cta-offset .8s cubic-bezier(.25,1,.5,1),--cta-pct .8s cubic-bezier(.25,1,.5,1),--cta-shine .8s cubic-bezier(.25,1,.5,1),box-shadow .4s}
-.cta-shine::after{content:"";position:absolute;inset:0;margin:auto;width:100%;aspect-ratio:1;background:linear-gradient(-50deg,transparent,var(--hl),transparent);mask-image:radial-gradient(circle at center bottom,transparent 40%,#000);opacity:.55;z-index:-1;pointer-events:none;animation:cta-shimmer 3s linear infinite}
-.cta-shine:hover,.cta-shine:focus-visible{--cta-pct:20%;--cta-offset:95deg;--cta-shine:rgba(126,207,195,.5);box-shadow:inset 0 -22px 48px rgba(0,114,207,.55),inset 0 0 0 1px #0b1430,0 0 50px -10px rgba(0,114,207,.8)}
+@property --cta-pct{syntax:"<percentage>";inherits:false;initial-value:6%}
+.cta-shine{--fill:#fff;--hl:rgba(0,114,207,.55);position:relative;isolation:isolate;overflow:hidden;border-radius:999px;border:1.5px solid transparent;color:#0a1020;
+background:linear-gradient(var(--fill),var(--fill)) padding-box,conic-gradient(from var(--cta-angle),rgba(255,255,255,.35),var(--hl) var(--cta-pct),#7ecfc3 calc(var(--cta-pct)*2),var(--hl) calc(var(--cta-pct)*3),rgba(255,255,255,.35) calc(var(--cta-pct)*4)) border-box;
+box-shadow:0 0 0 1px rgba(255,255,255,.08),0 8px 30px -12px rgba(0,114,207,.45);
+animation:cta-spin 6s linear infinite;
+transition:--cta-pct .8s cubic-bezier(.25,1,.5,1),box-shadow .5s,background-color .3s}
+.cta-shine::after{content:"";position:absolute;inset:0;margin:auto;width:100%;aspect-ratio:1;background:linear-gradient(-50deg,transparent,rgba(0,114,207,.10),transparent);mask-image:radial-gradient(circle at center bottom,transparent 40%,#000);z-index:-1;pointer-events:none;animation:cta-shimmer 6s linear infinite}
+.cta-shine:hover,.cta-shine:focus-visible{--cta-pct:14%;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 10px 36px -10px rgba(0,114,207,.6)}
 .cta-shine:focus-visible{outline:2px solid #7ecfc3;outline-offset:4px}
 @keyframes cta-spin{to{--cta-angle:360deg}}
 @keyframes cta-shimmer{to{rotate:360deg}}
