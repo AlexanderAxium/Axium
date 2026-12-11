@@ -1,0 +1,128 @@
+{
+  "fuente": {
+    "nombre": "Ranking Merco Empresas Perú 2026",
+    "url": "https://www.merco.info/pe/ranking-merco-empresas",
+    "consultado": "2026-12-11"
+  },
+  "medicion": {
+    "desde": "2026-12-11",
+    "hasta": "2026-12-11"
+  },
+  "muestra": {
+    "ranking": 100,
+    "incluidas": 88,
+    "excluidas": 12,
+    "conResultado": 86,
+    "cargaron": 65,
+    "rechazaron": 21,
+    "noLeidas": 23,
+    "bloqueo403": 19,
+    "certificado": 2,
+    "conUsuariosReales": 75,
+    "peru": 52
+  },
+  "cifras": {
+    "cwvNoPasa": {
+      "k": 68,
+      "n": 74,
+      "pct": 91.9
+    },
+    "lcpCampoLento": {
+      "k": 51,
+      "n": 75,
+      "pct": 68.0
+    },
+    "lcpLabMalo": {
+      "k": 49,
+      "n": 65,
+      "pct": 75.4
+    },
+    "libro": {
+      "k": 25,
+      "n": 52,
+      "pct": 48.1
+    },
+    "libroSinVerificar": {
+      "k": 31,
+      "n": 52,
+      "pct": 59.6
+    },
+    "privacidad": {
+      "k": 7,
+      "n": 52,
+      "pct": 13.5
+    },
+    "privacidadSinVerificar": {
+      "k": 12,
+      "n": 52,
+      "pct": 23.1
+    },
+    "ruc": {
+      "k": 37,
+      "n": 52,
+      "pct": 71.2
+    },
+    "jsonld": {
+      "k": 47,
+      "n": 65,
+      "pct": 72.3
+    },
+    "wwwRoto": {
+      "k": 9,
+      "n": 65,
+      "pct": 13.8
+    },
+    "httpNoRedirige": {
+      "k": 7,
+      "n": 65,
+      "pct": 10.8
+    },
+    "sinHttps": {
+      "k": 0,
+      "n": 65,
+      "pct": 0.0
+    },
+    "tituloDuplicado": {
+      "k": 12,
+      "n": 65,
+      "pct": 18.5
+    },
+    "descripcionFalta": {
+      "k": 41,
+      "n": 65,
+      "pct": 63.1
+    },
+    "analiticaFalta": {
+      "k": 14,
+      "n": 65,
+      "pct": 21.5
+    },
+    "noindexPortada": {
+      "k": 1,
+      "n": 65,
+      "pct": 1.5
+    },
+    "robotsBloquea": {
+      "k": 0,
+      "n": 65,
+      "pct": 0.0
+    },
+    "sitemapFalta": {
+      "k": 17,
+      "n": 65,
+      "pct": 26.2
+    },
+    "soloJs": {
+      "k": 9,
+      "n": 65,
+      "pct": 13.8
+    }
+  },
+  "lcpCampo": {
+    "bueno": 24,
+    "mejorable": 26,
+    "malo": 25,
+    "n": 75,
+    "mediana": 3335.0
+  }
+}

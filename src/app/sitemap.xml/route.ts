@@ -55,6 +55,13 @@ export function GET() {
     })),
     // SEO-131 (2026-12-07): el analizador SEO gratis
     { ruta: "/herramientas", fecha: "2026-12-07", prioridad: 0.6 },
+    // SEO-120 (2026-12-11): studies with Axium's own data
+    { ruta: "/estudios", fecha: "2026-12-11", prioridad: 0.5 },
+    {
+      ruta: "/estudios/webs-empresas-peru-2026",
+      fecha: "2026-12-11",
+      prioridad: 0.7,
+    },
     { ruta: "/portafolio", fecha: REVISION, prioridad: 0.8 },
     ...casos().map((c) => ({
       ruta: `/casos-de-exito/${c.slug}`,
