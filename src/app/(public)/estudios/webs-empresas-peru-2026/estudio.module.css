@@ -1,0 +1,213 @@
+/*
+ * The study's unit charts (SEO-120, 2026-12-11). One unit per measured website: outlined in the
+ * site's thin line, and filled with Axium's iridescent (the same stops as the solid pieces of
+ * servicios-seis) when the figure counts it. Units fill one by one, once, when the shared Revelar
+ * observer marks the chart with data-visto; the hero drawing settles with the first paint (under
+ * 0.9 s). Without JavaScript or with reduced motion, every chart is complete.
+ */
+
+.grid {
+  --gap: 4px;
+  display: grid;
+  grid-template-columns: repeat(var(--cols-m), minmax(0, 1fr));
+  gap: var(--gap);
+}
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  }
+}
+
+.u {
+  position: relative;
+  display: block;
+  border: 1.25px solid var(--linea);
+}
+.u::after {
+  content: "";
+  position: absolute;
+  inset: -1.25px;
+  border-radius: inherit;
+  background: var(--ir);
+  opacity: 0;
+}
+.u.on::after {
+  opacity: 1;
+}
+
+/* Tones: on navy the full iridescent; on white a deeper one that keeps 3:1 against the page */
+.oscuro {
+  --linea: rgba(255, 255, 255, 0.32);
+  --ir: linear-gradient(
+    155deg,
+    #005bea 0%,
+    #2f8fe3 38%,
+    #7ecfc3 74%,
+    #cdd6f4 100%
+  );
+  --ir-fuerte: linear-gradient(155deg, #cdd6f4 0%, #7ecfc3 100%);
+}
+/* On the Axium-blue chapter: white units with a pale iridescent */
+.azul {
+  --linea: rgba(255, 255, 255, 0.5);
+  --ir: linear-gradient(155deg, #ffffff 0%, #cdd6f4 45%, #7ecfc3 100%);
+  --ir-fuerte: var(--ir);
+}
+.claro {
+  --linea: rgba(6, 12, 32, 0.3);
+  --ir: linear-gradient(155deg, #0a2a6e 0%, #005bea 55%, #2b97cf 100%);
+  --ir-fuerte: linear-gradient(155deg, #060c20 0%, #0a2a6e 100%);
+}
+
+/* Shapes */
+.celular {
+  aspect-ratio: 9 / 16;
+  border-radius: 3px;
+}
+.celular::before {
+  content: "";
+  position: absolute;
+  top: 12%;
+  left: 32%;
+  right: 32%;
+  height: 1.25px;
+  background: var(--linea);
+  z-index: 1;
+}
+.on.celular::before {
+  background: rgba(255, 255, 255, 0.55);
+}
+.pagina {
+  aspect-ratio: 3 / 4;
+  border-radius: 2px;
+}
+.pagina::before {
+  content: "";
+  position: absolute;
+  inset: 22% 20% auto 20%;
+  height: 38%;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--linea) 0 1.25px,
+    transparent 1.25px 6px
+  );
+  z-index: 1;
+}
+.fuerte::after {
+  background: var(--ir-fuerte);
+}
+/* the swatch in a legend: one unit at text size */
+.muestra.celular {
+  width: 9px;
+}
+.muestra.pagina {
+  width: 11px;
+}
+
+/* The LCP piles: three equal columns, phones stacked from the bottom (the grid is flipped so the
+   incomplete row ends up on top, and each phone flipped back) */
+.tramo {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  align-content: start;
+  transform: scaleY(-1);
+  gap: 3px;
+  padding: 10px 8px;
+  min-height: 132px;
+}
+.tramo > .u {
+  transform: scaleY(-1);
+}
+@media (min-width: 768px) {
+  .tramo {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 5px;
+    padding: 14px 12px;
+    min-height: 150px;
+  }
+}
+/* Google's three bands, tinted from neutral to deep blue */
+.banda0 {
+  background: rgba(6, 12, 32, 0.025);
+}
+.banda1 {
+  background: rgba(0, 91, 234, 0.06);
+}
+.banda2 {
+  background: rgba(10, 42, 110, 0.1);
+}
+
+/* The hero drawing: the filled phones settle onto the table with the first paint (CSS, under 0.9 s) */
+@keyframes asentar {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+}
+.iso .solido {
+  animation: asentar 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i) * 6ms + 0.08s);
+}
+
+/* The chart itself stays put (Revelar would fade and lift it): only its units fill */
+.llena {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Filling, further down: once the chart is in view (Revelar sets data-visto) */
+.llena .u.on::after {
+  transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s
+    cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--i) * 11ms + 0.25s);
+}
+html[class~="con-aparecer"] .llena:not([data-visto]) .u.on::after {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iso .solido {
+    animation: none;
+  }
+  .llena .u.on::after {
+    transition: none;
+  }
+  html[class~="con-aparecer"] .llena:not([data-visto]) .u.on::after {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The method blocks: a plus that turns into a minus */
+.plegable > summary {
+  list-style: none;
+  cursor: pointer;
+}
+.plegable > summary::-webkit-details-marker {
+  display: none;
+}
+.signo {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+.signo::before,
+.signo::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1.5px;
+  margin-top: -0.75px;
+  background: currentColor;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.signo::after {
+  transform: rotate(90deg);
+}
+.plegable[open] .signo::after {
+  transform: rotate(0deg);
+}
