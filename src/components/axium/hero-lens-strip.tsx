@@ -1,0 +1,674 @@
+"use client";
+
+/*
+ * Prototype (2026-12-11): a home hero in the spirit of parallelhq.com. Centered headline and, under
+ * it, a horizontal strip of real case covers that drifts on its own and bends through a glass lens on
+ * the LEFT edge as the cards leave the screen. Not a copy: the lens is our own shader (vertical
+ * stretch, horizontal smear, split color and a ripple), tinted with Axium blue over the night
+ * background. The DOM cards stay as the real links (focus, clicks, no-WebGL and reduced motion);
+ * WebGL only paints them.
+ */
+
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { Botones, display } from "~/components/axium/hero-3d";
+import { useTranslation } from "~/hooks/useTranslation";
+
+type Case = { slug: string; name: string; tag: string; src: string };
+
+const CASES: Case[] = [
+  {
+    slug: "aurore",
+    name: "Aurore",
+    tag: "Marca y tienda · Perfumería",
+    src: "/images/proyects/aurore/aurore-portada-laptop.jpg",
+  },
+  {
+    slug: "rematch",
+    name: "Rematch",
+    tag: "SaaS · Deportes",
+    src: "/images/proyects/rematch/rematch-portada-noche-v2.jpg",
+  },
+  {
+    slug: "capptura",
+    name: "Capptura",
+    tag: "Web y reservas · Fotografía",
+    src: "/images/proyects/capptura/capptura-portada-horizontal.jpg",
+  },
+  {
+    slug: "vendiq",
+    name: "Vendiq",
+    tag: "SaaS · E-commerce",
+    src: "/images/proyects/vendiq/vendiq-portada-laptop.jpg",
+  },
+  {
+    slug: "cesaracosta",
+    name: "Academia César Acosta",
+    tag: "Web · Academia de tenis",
+    src: "/images/proyects/cesaracosta/cesaracosta-portada.jpg",
+  },
+  {
+    slug: "toliveagain",
+    name: "To Live Again",
+    tag: "Web · ONG",
+    src: "/images/proyects/toliveagain/tla-portada.jpg",
+  },
+  {
+    slug: "sportt",
+    name: "Sportt",
+    tag: "Tienda online · Deportes",
+    src: "/images/proyects/sportt/sportt-portada-celular.jpg",
+  },
+  {
+    slug: "lumiolearn",
+    name: "Lumio",
+    tag: "SaaS · Educación",
+    src: "/images/proyects/lumiolearn/lumio-portada-silueta.jpg",
+  },
+  {
+    slug: "jcpingenieros",
+    name: "JCP Ingenieros",
+    tag: "Web · Ingeniería",
+    src: "/images/proyects/jcpingenieros/jcp-portada-monitor.jpg",
+  },
+  {
+    slug: "bookit",
+    name: "Bookit",
+    tag: "SaaS · Citas",
+    src: "/images/proyects/bookit/bk-celular-silla.jpg",
+  },
+  {
+    slug: "ambientalpe",
+    name: "AmbientalPE",
+    tag: "Sistema · Medio ambiente",
+    src: "/images/proyects/ambientalpe/ambientalpe-portada-celular.jpg",
+  },
+  {
+    slug: "blendet",
+    name: "Blendet",
+    tag: "Web y reservas · Belleza",
+    src: "/images/proyects/blendet/blendet-portada-celular.jpg",
+  },
+  {
+    slug: "alyer",
+    name: "Alyer",
+    tag: "Marca · Fabricación metálica",
+    src: "/images/proyects/alyer/al-portada-poster.jpg",
+  },
+  {
+    slug: "lifetoursfl",
+    name: "Travel Life",
+    tag: "Web · Turismo",
+    src: "/images/proyects/lifetoursfl/travellife-portada-piscina.jpg",
+  },
+  {
+    slug: "anjsports",
+    name: "ANJ Sports",
+    tag: "Tienda online · Tenis de mesa",
+    src: "/images/proyects/anjsports/anj-portada-celulares.jpg",
+  },
+  {
+    slug: "qintitec",
+    name: "Qintitec",
+    tag: "Web · Fintech",
+    src: "/images/proyects/qintitec/qintitec-portada.jpg",
+  },
+];
+
+// baked texture of one card: the cover (3:2) with rounded corners and its caption underneath
+const TEX_W = 720;
+const TEX_IMG_H = 480;
+const TEX_H = 566;
+const RATIO = TEX_H / TEX_W;
+const PAD = 70; // room above and below the cards for the vertical stretch of the lens
+
+const optimized = (src: string) =>
+  `/_next/image?url=${encodeURIComponent(src)}&w=828&q=75`;
+
+const VERT = `attribute vec2 a;uniform vec4 rect;uniform vec2 res;varying vec2 vUv;
+void main(){vUv=a;vec2 p=rect.xy+a*rect.zw;gl_Position=vec4(p.x/res.x*2.-1.,1.-p.y/res.y*2.,0.,1.);}`;
+
+const CARD_FRAG = `precision mediump float;uniform sampler2D img;uniform float alpha;varying vec2 vUv;
+void main(){gl_FragColor=texture2D(img,vUv)*alpha;}`;
+
+// the lens: strongest at the left edge, gone at `zone` px
+const LENS_FRAG = `precision highp float;
+uniform sampler2D tex;uniform vec2 res;uniform float dpr,zone,yb,t;varying vec2 vUv;
+vec4 smp(vec2 p){return texture2D(tex,vec2(p.x/res.x,1.-p.y/res.y));}
+void main(){
+  vec2 p=vec2(gl_FragCoord.x,res.y*dpr-gl_FragCoord.y)/dpr;
+  float rightFade=smoothstep(res.x,res.x-110.,p.x);
+  float e=1.-smoothstep(0.,zone,p.x);
+  if(e<=0.){gl_FragColor=smp(p)*rightFade;return;}
+  float e2=e*e;
+  float S=1.+.42*pow(e,1.6);
+  float shift=e2*e*zone*.42;
+  float wave=sin(p.y*.032-t*1.4)*e2*9.;
+  float blur=e2*46.;
+  float ca=e2*3.5;
+  vec4 acc=vec4(0.);
+  for(int i=0;i<16;i++){
+    float f=float(i)/15.-.5;
+    float qx=p.x+shift+wave+f*blur;
+    float dy=p.y-yb;
+    vec4 g=smp(vec2(qx,yb+dy/S));
+    float r=smp(vec2(qx+ca,yb+dy/(S*1.015))).r;
+    float b=smp(vec2(qx-ca,yb+dy/(S*.985))).b;
+    acc+=vec4(r,g.g,b,max(g.a,max(r,b)));
+  }
+  vec4 c=acc/16.;
+  c.rgb=mix(c.rgb,vec3(.0,.45,.81)*c.a,.24*e2);
+  float glint=exp(-pow((p.x-zone*.58)/16.,2.))*.07;
+  c.rgb+=vec3(.75,.9,1.)*glint*c.a;
+  c*=smoothstep(0.,zone*.16,p.x);
+  gl_FragColor=c;
+}`;
+
+function hasRealGpu(): WebGLRenderingContext | null {
+  const canvas = document.createElement("canvas");
+  const gl = canvas.getContext("webgl", {
+    premultipliedAlpha: true,
+    antialias: false,
+    failIfMajorPerformanceCaveat: true,
+  });
+  if (!gl) return null;
+  const info = gl.getExtension("WEBGL_debug_renderer_info");
+  const name = info
+    ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL))
+    : "";
+  if (/swiftshader|llvmpipe|software|basic render/i.test(name)) return null;
+  return gl;
+}
+
+function compile(gl: WebGLRenderingContext, vs: string, fs: string) {
+  const make = (type: number, src: string) => {
+    const s = gl.createShader(type);
+    if (!s) throw new Error("shader");
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS))
+      throw new Error(gl.getShaderInfoLog(s) ?? "shader");
+    return s;
+  };
+  const prog = gl.createProgram();
+  if (!prog) throw new Error("program");
+  gl.attachShader(prog, make(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, make(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  return prog;
+}
+
+function fitText(ctx: CanvasRenderingContext2D, text: string, max: number) {
+  if (ctx.measureText(text).width <= max) return text;
+  let s = text;
+  while (s.length > 1 && ctx.measureText(`${s}…`).width > max)
+    s = s.slice(0, -1);
+  return `${s}…`;
+}
+
+function bake(img: HTMLImageElement, c: Case) {
+  const cv = document.createElement("canvas");
+  cv.width = TEX_W;
+  cv.height = TEX_H;
+  const ctx = cv.getContext("2d");
+  if (!ctx) return cv;
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(0, 0, TEX_W, TEX_IMG_H, 26);
+  ctx.clip();
+  const s = Math.max(TEX_W / img.naturalWidth, TEX_IMG_H / img.naturalHeight);
+  const w = img.naturalWidth * s;
+  const h = img.naturalHeight * s;
+  ctx.drawImage(img, (TEX_W - w) / 2, (TEX_IMG_H - h) / 2, w, h);
+  ctx.restore();
+  ctx.fillStyle = "#fff";
+  ctx.font = "30px GuarujaTitle, sans-serif";
+  ctx.fillText(fitText(ctx, c.name, TEX_W - 8), 4, TEX_IMG_H + 42);
+  ctx.fillStyle = "rgba(255,255,255,0.55)";
+  ctx.font = "500 22px Gilroy, sans-serif";
+  ctx.fillText(fitText(ctx, c.tag, TEX_W - 8), 4, TEX_IMG_H + 76);
+  return cv;
+}
+
+function useReducedMotion() {
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReduced(mq.matches);
+    const on = () => setReduced(mq.matches);
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  return reduced;
+}
+
+function LensStrip() {
+  const wrap = useRef<HTMLDivElement>(null);
+  const track = useRef<HTMLUListElement>(null);
+  const canvasHolder = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+  const [gl, setGl] = useState(false);
+
+  useEffect(() => {
+    if (reduced) return;
+    const box = wrap.current;
+    const list = track.current;
+    const holder = canvasHolder.current;
+    if (!box || !list || !holder) return;
+    const items = [...list.children] as HTMLLIElement[];
+    const anchors = items.map(
+      (li) => li.firstElementChild as HTMLAnchorElement
+    );
+
+    let W = 0;
+    let cardW = 0;
+    let cardH = 0;
+    let gap = 0;
+    let loop = 0;
+    let offset = 0;
+    let speed = 0;
+    let target = 1;
+    let hovered = -1;
+    const lift = CASES.map(() => 0);
+    let dragging = false;
+    let dragX = 0;
+    let dragV = 0;
+    let moved = 0;
+    let visible = true;
+
+    const measure = () => {
+      W = box.clientWidth;
+      cardW =
+        W < 640
+          ? Math.round(W * 0.58)
+          : Math.round(Math.min(320, Math.max(230, W * 0.2)));
+      cardH = Math.round(cardW * RATIO);
+      gap = W < 640 ? 14 : 22;
+      loop = CASES.length * (cardW + gap);
+      box.style.height = `${cardH}px`;
+      for (const li of items) {
+        li.style.width = `${cardW}px`;
+      }
+    };
+    measure();
+
+    const xOf = (i: number) => {
+      const step = cardW + gap;
+      const raw = (((i * step - offset) % loop) + loop) % loop;
+      return raw - step;
+    };
+
+    // WebGL, only with a real GPU
+    let ctx: WebGLRenderingContext | null = null;
+    let canvas: HTMLCanvasElement | null = null;
+    let cardProg: WebGLProgram | null = null;
+    let lensProg: WebGLProgram | null = null;
+    let fbo: WebGLFramebuffer | null = null;
+    let fboTex: WebGLTexture | null = null;
+    const textures: (WebGLTexture | null)[] = CASES.map(() => null);
+    let dpr = 1;
+    let zone = 0;
+
+    const sizeCanvas = () => {
+      if (!ctx || !canvas) return;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const h = cardH + PAD * 2;
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(h * dpr);
+      canvas.style.cssText = `position:absolute;left:0;top:${-PAD}px;width:${W}px;height:${h}px;pointer-events:none`;
+      zone = W < 640 ? W * 0.4 : Math.min(400, W * 0.26);
+      if (fboTex) ctx.deleteTexture(fboTex);
+      if (fbo) ctx.deleteFramebuffer(fbo);
+      fboTex = ctx.createTexture();
+      ctx.bindTexture(ctx.TEXTURE_2D, fboTex);
+      ctx.texImage2D(
+        ctx.TEXTURE_2D,
+        0,
+        ctx.RGBA,
+        canvas.width,
+        canvas.height,
+        0,
+        ctx.RGBA,
+        ctx.UNSIGNED_BYTE,
+        null
+      );
+      ctx.texParameteri(ctx.TEXTURE_2D, ctx.TEXTURE_MIN_FILTER, ctx.LINEAR);
+      ctx.texParameteri(ctx.TEXTURE_2D, ctx.TEXTURE_MAG_FILTER, ctx.LINEAR);
+      ctx.texParameteri(ctx.TEXTURE_2D, ctx.TEXTURE_WRAP_S, ctx.CLAMP_TO_EDGE);
+      ctx.texParameteri(ctx.TEXTURE_2D, ctx.TEXTURE_WRAP_T, ctx.CLAMP_TO_EDGE);
+      fbo = ctx.createFramebuffer();
+      ctx.bindFramebuffer(ctx.FRAMEBUFFER, fbo);
+      ctx.framebufferTexture2D(
+        ctx.FRAMEBUFFER,
+        ctx.COLOR_ATTACHMENT0,
+        ctx.TEXTURE_2D,
+        fboTex,
+        0
+      );
+      ctx.bindFramebuffer(ctx.FRAMEBUFFER, null);
+    };
+
+    const g = hasRealGpu();
+    if (g) {
+      try {
+        ctx = g;
+        canvas = g.canvas as HTMLCanvasElement;
+        cardProg = compile(g, VERT, CARD_FRAG);
+        lensProg = compile(g, VERT, LENS_FRAG);
+        const buf = g.createBuffer();
+        g.bindBuffer(g.ARRAY_BUFFER, buf);
+        g.bufferData(
+          g.ARRAY_BUFFER,
+          new Float32Array([0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 1]),
+          g.STATIC_DRAW
+        );
+        g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+        holder.appendChild(canvas);
+        sizeCanvas();
+        setGl(true);
+        document.fonts.ready.then(() => {
+          items.forEach((li, i) => {
+            const img = li.querySelector("img");
+            const c = CASES[i];
+            if (!img || !c) return;
+            const upload = () => {
+              if (!ctx) return;
+              const tex = ctx.createTexture();
+              ctx.bindTexture(ctx.TEXTURE_2D, tex);
+              ctx.texImage2D(
+                ctx.TEXTURE_2D,
+                0,
+                ctx.RGBA,
+                ctx.RGBA,
+                ctx.UNSIGNED_BYTE,
+                bake(img, c)
+              );
+              ctx.texParameteri(
+                ctx.TEXTURE_2D,
+                ctx.TEXTURE_MIN_FILTER,
+                ctx.LINEAR
+              );
+              ctx.texParameteri(
+                ctx.TEXTURE_2D,
+                ctx.TEXTURE_WRAP_S,
+                ctx.CLAMP_TO_EDGE
+              );
+              ctx.texParameteri(
+                ctx.TEXTURE_2D,
+                ctx.TEXTURE_WRAP_T,
+                ctx.CLAMP_TO_EDGE
+              );
+              textures[i] = tex;
+            };
+            if (img.complete && img.naturalWidth) upload();
+            else img.addEventListener("load", upload, { once: true });
+          });
+        });
+      } catch {
+        ctx = null;
+        canvas?.remove();
+        setGl(false);
+      }
+    }
+
+    const draw = (time: number) => {
+      if (!ctx || !canvas || !cardProg || !lensProg) return;
+      const cssH = cardH + PAD * 2;
+      ctx.bindFramebuffer(ctx.FRAMEBUFFER, fbo);
+      ctx.viewport(0, 0, canvas.width, canvas.height);
+      ctx.clearColor(0, 0, 0, 0);
+      ctx.clear(ctx.COLOR_BUFFER_BIT);
+      ctx.enable(ctx.BLEND);
+      ctx.blendFunc(ctx.ONE, ctx.ONE_MINUS_SRC_ALPHA);
+      ctx.useProgram(cardProg);
+      const aCard = ctx.getAttribLocation(cardProg, "a");
+      ctx.enableVertexAttribArray(aCard);
+      ctx.vertexAttribPointer(aCard, 2, ctx.FLOAT, false, 0, 0);
+      ctx.uniform2f(ctx.getUniformLocation(cardProg, "res"), W, cssH);
+      ctx.uniform1f(ctx.getUniformLocation(cardProg, "alpha"), 1);
+      const rect = ctx.getUniformLocation(cardProg, "rect");
+      for (let i = 0; i < CASES.length; i++) {
+        const tex = textures[i];
+        const x = xOf(i);
+        if (!tex || x > W || x + cardW < 0) continue;
+        const l = lift[i] ?? 0;
+        const grow = l * 0.03;
+        ctx.bindTexture(ctx.TEXTURE_2D, tex);
+        ctx.uniform4f(
+          rect,
+          x - (cardW * grow) / 2,
+          PAD - l * 8 - (cardH * grow) / 2,
+          cardW * (1 + grow),
+          cardH * (1 + grow)
+        );
+        ctx.drawArrays(ctx.TRIANGLES, 0, 6);
+      }
+      ctx.bindFramebuffer(ctx.FRAMEBUFFER, null);
+      ctx.viewport(0, 0, canvas.width, canvas.height);
+      ctx.clear(ctx.COLOR_BUFFER_BIT);
+      ctx.useProgram(lensProg);
+      const aLens = ctx.getAttribLocation(lensProg, "a");
+      ctx.enableVertexAttribArray(aLens);
+      ctx.vertexAttribPointer(aLens, 2, ctx.FLOAT, false, 0, 0);
+      ctx.uniform4f(ctx.getUniformLocation(lensProg, "rect"), 0, 0, W, cssH);
+      ctx.uniform2f(ctx.getUniformLocation(lensProg, "res"), W, cssH);
+      ctx.uniform1f(ctx.getUniformLocation(lensProg, "dpr"), dpr);
+      ctx.uniform1f(ctx.getUniformLocation(lensProg, "zone"), zone);
+      ctx.uniform1f(
+        ctx.getUniformLocation(lensProg, "yb"),
+        PAD + (cardH * TEX_IMG_H) / TEX_H / 2
+      );
+      ctx.uniform1f(ctx.getUniformLocation(lensProg, "t"), time / 1000);
+      ctx.bindTexture(ctx.TEXTURE_2D, fboTex);
+      ctx.drawArrays(ctx.TRIANGLES, 0, 6);
+    };
+
+    let raf = 0;
+    let last = performance.now();
+    const tick = (now: number) => {
+      raf = requestAnimationFrame(tick);
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      if (!visible) return;
+      if (!dragging) {
+        speed += (target - speed) * Math.min(1, dt * 3);
+        offset += speed * 42 * dt + dragV;
+        dragV *= 0.92;
+        if (Math.abs(dragV) < 0.05) dragV = 0;
+      }
+      for (let i = 0; i < CASES.length; i++) {
+        const want = i === hovered ? 1 : 0;
+        lift[i] =
+          (lift[i] ?? 0) + (want - (lift[i] ?? 0)) * Math.min(1, dt * 10);
+        const li = items[i];
+        if (li) li.style.transform = `translate3d(${xOf(i)}px,0,0)`;
+      }
+      draw(now);
+    };
+    raf = requestAnimationFrame(tick);
+
+    const io = new IntersectionObserver(([en]) => {
+      visible = !!en?.isIntersecting && !document.hidden;
+    });
+    io.observe(box);
+
+    const onResize = () => {
+      measure();
+      sizeCanvas();
+    };
+    window.addEventListener("resize", onResize);
+
+    const enter = () => {
+      target = 0.12;
+    };
+    const leave = () => {
+      target = 1;
+      hovered = -1;
+    };
+    const down = (e: PointerEvent) => {
+      dragging = true;
+      dragX = e.clientX;
+      dragV = 0;
+      moved = 0;
+    };
+    const move = (e: PointerEvent) => {
+      if (!dragging) return;
+      const dx = e.clientX - dragX;
+      dragX = e.clientX;
+      moved += Math.abs(dx);
+      offset -= dx;
+      dragV = -dx;
+    };
+    const up = () => {
+      dragging = false;
+    };
+    const blockClickAfterDrag = (e: MouseEvent) => {
+      if (moved > 6) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    };
+    box.addEventListener("pointerenter", enter);
+    box.addEventListener("pointerleave", leave);
+    box.addEventListener("pointerdown", down);
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+    box.addEventListener("click", blockClickAfterDrag, true);
+    const hoverHandlers = anchors.map((a, i) => {
+      const on = () => {
+        hovered = i;
+      };
+      a.addEventListener("pointerenter", on);
+      a.addEventListener("focus", on);
+      return [a, on] as const;
+    });
+
+    return () => {
+      cancelAnimationFrame(raf);
+      io.disconnect();
+      window.removeEventListener("resize", onResize);
+      box.removeEventListener("pointerenter", enter);
+      box.removeEventListener("pointerleave", leave);
+      box.removeEventListener("pointerdown", down);
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      box.removeEventListener("click", blockClickAfterDrag, true);
+      for (const [a, on] of hoverHandlers) {
+        a.removeEventListener("pointerenter", on);
+        a.removeEventListener("focus", on);
+      }
+      ctx?.getExtension("WEBGL_lose_context")?.loseContext();
+      canvas?.remove();
+    };
+  }, [reduced]);
+
+  // reduced motion: a plain row you scroll by hand, no drift and no lens
+  if (reduced) {
+    return (
+      <ul className="flex snap-x gap-4 overflow-x-auto px-5 pb-2 lg:px-10">
+        {CASES.map((c) => (
+          <li
+            key={c.slug}
+            className="w-[64vw] shrink-0 snap-start sm:w-[300px]"
+          >
+            <CardLink c={c} />
+          </li>
+        ))}
+      </ul>
+    );
+  }
+
+  return (
+    <div
+      ref={wrap}
+      className="relative w-full cursor-grab touch-pan-y select-none active:cursor-grabbing"
+      style={{
+        // without WebGL the DOM cards are what you see: a soft fade on both edges
+        maskImage: gl
+          ? undefined
+          : "linear-gradient(90deg,transparent,#000 12%,#000 90%,transparent)",
+        WebkitMaskImage: gl
+          ? undefined
+          : "linear-gradient(90deg,transparent,#000 12%,#000 90%,transparent)",
+      }}
+    >
+      <div ref={canvasHolder} aria-hidden="true" />
+      <ul ref={track} className="absolute inset-0">
+        {CASES.map((c) => (
+          <li
+            key={c.slug}
+            className="absolute top-0 left-0 will-change-transform"
+          >
+            <CardLink c={c} hidden={gl} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function CardLink({ c, hidden = false }: { c: Case; hidden?: boolean }) {
+  return (
+    <Link
+      href={`/casos-de-exito/${c.slug}`}
+      draggable={false}
+      className="block rounded-[14px] outline-none focus-visible:ring-2 focus-visible:ring-[#7ECFC3] focus-visible:ring-offset-4 focus-visible:ring-offset-[#041034]"
+    >
+      <span className={`block ${hidden ? "opacity-0" : ""}`}>
+        <img
+          src={optimized(c.src)}
+          alt={`${c.name}: ${c.tag}`}
+          draggable={false}
+          loading="eager"
+          className="aspect-[3/2] w-full rounded-[14px] object-cover"
+        />
+        <span
+          style={display}
+          className="mt-3 block truncate text-[15px] text-white"
+        >
+          {c.name}
+        </span>
+        <span className="block truncate text-[12px] text-white/55">
+          {c.tag}
+        </span>
+      </span>
+    </Link>
+  );
+}
+
+export function HeroLensStrip() {
+  const { t } = useTranslation("landing");
+  return (
+    <section className="fondo-noche relative isolate flex min-h-[100svh] w-full flex-col overflow-hidden">
+      <span
+        aria-hidden="true"
+        className="fondo-noche-veta pointer-events-none absolute -z-[6] hidden lg:block"
+      />
+      <span
+        aria-hidden="true"
+        className="grano-hero pointer-events-none absolute inset-0 -z-[5]"
+      />
+      <div className="container-section flex flex-1 flex-col items-center justify-center px-5 pt-24 pb-8 text-center lg:pt-28">
+        <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-[13px] text-white/70 backdrop-blur">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#7ECFC3]" />
+          {t("home.hero.subtitle")}
+        </p>
+        <h1
+          style={display}
+          className="max-w-[16ch] text-balance text-[clamp(38px,8.6vw,48px)] leading-[0.98] tracking-[-0.035em] text-white sm:text-[64px] xl:text-[78px]"
+        >
+          {t("home.hero.title")}
+        </h1>
+        <p className="mt-4 max-w-[52ch] text-[16px] leading-[1.6] text-white/65 md:text-[17px]">
+          {t("home.hero.description")}
+        </p>
+        <div className="mt-7 flex justify-center">
+          <Botones />
+        </div>
+      </div>
+      <div className="pb-[6svh]">
+        <LensStrip />
+      </div>
+    </section>
+  );
+}
