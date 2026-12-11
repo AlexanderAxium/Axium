@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AboutSection } from "~/components/axium/about-section";
+import { BlogSection } from "~/components/axium/blog-section";
 import { CaseContactCTA } from "~/components/axium/case-contact-cta";
+import { FaqInicio } from "~/components/axium/faq-inicio";
 import { HeroLensStrip } from "~/components/axium/hero-lens-strip";
+import { ProcessSection } from "~/components/axium/process-section";
 import { ServiciosSeis } from "~/components/axium/servicios-seis";
 import { TrabajoDestacado } from "~/components/axium/trabajo-destacado";
 
@@ -19,7 +22,10 @@ export default function HeroLensPrototype() {
       <HeroLensStrip />
       <AboutSection />
       <ServiciosSeis />
+      <ProcessSection />
       <TrabajoDestacado />
+      <BlogSection />
+      <FaqInicio />
       <CaseContactCTA />
     </div>
   );
