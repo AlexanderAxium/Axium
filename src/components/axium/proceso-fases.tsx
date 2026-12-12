@@ -249,7 +249,7 @@ export function ProcesoFases() {
       className="relative bg-white text-ink"
     >
       <div className="container-section">
-        <div className="content-section pt-20 pb-20 md:pt-28 lg:pb-28">
+        <div className="content-section pt-20 pb-10 md:pt-28 lg:pb-12">
           <h2 className="aparecer titulo-seccion max-w-[22ch]">
             {t(`${K}.titulo`)}
           </h2>
