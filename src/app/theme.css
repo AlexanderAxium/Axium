@@ -1,0 +1,22 @@
+/* Generated from DESIGN.md with export-theme.mjs. Do not edit by hand: edit DESIGN.md and export again. */
+@theme static {
+  /* Color by role */
+  --color-ink: #060c20;
+  --color-ink-hover: #0b1838;
+  --color-brand: #0072cf;
+  --color-mark: #0092d1;
+  --color-signal: #7ecfc3;
+  --color-canvas-soft: #f2f4f8;
+  --color-canvas-deep: #04050a;
+  --color-surface-deep: #0b0f1a;
+  --color-field-deep: #0d1a30;
+  --color-placeholder: #7f8aa3;
+  /* Radii */
+  --radius-field-inner: 7px;
+  --radius-thumb: 14px;
+  --radius-tile: 18px;
+  --radius-card: 20px;
+  /* Shadows */
+  --shadow-lift: 0 10px 30px -14px rgb(6 12 32 / 0.55);
+  --shadow-lift-hover: 0 18px 40px -14px rgb(6 12 32 / 0.6);
+}

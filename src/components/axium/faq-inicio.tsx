@@ -25,7 +25,7 @@ export function FaqInicio() {
       pie={
         <Link
           href="#contacto"
-          className="inline-flex h-12 items-center rounded-full border border-[#060C20]/20 px-6 text-[15px] font-medium text-[#060C20] transition-colors hover:bg-[#060C20]/[0.04]"
+          className="inline-flex h-12 items-center rounded-full border border-ink/20 px-6 text-button text-ink transition-colors hover:bg-ink/[0.04]"
         >
           {t(`${K}.otra`)}
         </Link>

@@ -686,7 +686,7 @@ function HeroButtons({ light = false }: { light?: boolean }) {
             .getElementById("contacto")
             ?.scrollIntoView({ behavior: "smooth" })
         }
-        className={`cta-shine ${light ? "cta-dark" : ""} group inline-flex min-h-[52px] items-center justify-center gap-3 px-7 text-[16px] font-medium sm:min-h-[56px]`}
+        className={`cta-shine ${light ? "cta-dark" : ""} group inline-flex min-h-[52px] items-center justify-center gap-3 px-7 text-button-lg sm:min-h-[56px]`}
       >
         <span className="relative">{t("home.hero.cta")}</span>
         <span className="relative">
@@ -696,7 +696,7 @@ function HeroButtons({ light = false }: { light?: boolean }) {
       <Link
         href="/portafolio"
         {...intent("/portafolio")}
-        className={`inline-flex min-h-[52px] items-center justify-center rounded-full border px-7 text-[16px] font-medium transition-colors sm:min-h-[56px] ${light ? "border-[#0A1020]/15 text-[#0A1020]/80 hover:border-[#0A1020]/40 hover:text-[#0A1020]" : "border-white/20 text-white/85 hover:border-white/50 hover:text-white"}`}
+        className={`inline-flex min-h-[52px] items-center justify-center rounded-full border px-7 text-button-lg transition-colors sm:min-h-[56px] ${light ? "border-ink/15 text-ink/80 hover:border-ink/40 hover:text-ink" : "border-white/20 text-white/85 hover:border-white/50 hover:text-white"}`}
       >
         {t("home.hero.ctaSecondary")}
       </Link>
@@ -721,7 +721,7 @@ function CardLink({
       href={href}
       {...intent(href)}
       draggable={false}
-      className="block rounded-[14px] outline-none focus-visible:ring-2 focus-visible:ring-[#7ECFC3] focus-visible:ring-offset-4 focus-visible:ring-offset-[#041034]"
+      className="block rounded-thumb outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-4 focus-visible:ring-offset-transparent"
     >
       <span
         className={`block transition-opacity duration-500 ${hidden ? "opacity-0" : ""}`}
@@ -732,7 +732,7 @@ function CardLink({
           draggable={false}
           loading="eager"
           fetchPriority={first ? "high" : "low"}
-          className="aspect-[3/2] w-full rounded-[14px] bg-[#7f8aa3]/15 object-cover"
+          className="aspect-[3/2] w-full rounded-thumb bg-placeholder/15 object-cover"
         />
         <span style={display} className="sr-only">
           {c.name}
@@ -747,15 +747,15 @@ function CardLink({
 const CTA_CSS = `
 @property --cta-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
 @property --cta-pct{syntax:"<percentage>";inherits:false;initial-value:6%}
-.cta-shine{--fill:#fff;--hl:rgba(0,114,207,.55);position:relative;isolation:isolate;overflow:hidden;border-radius:999px;border:1.5px solid transparent;color:#0a1020;
+.cta-shine{--fill:#fff;--hl:color-mix(in srgb,var(--color-brand) 55%,transparent);position:relative;isolation:isolate;overflow:hidden;border-radius:999px;border:1.5px solid transparent;color:var(--color-ink);
 background:linear-gradient(var(--fill),var(--fill)) padding-box,conic-gradient(from var(--cta-angle),rgba(255,255,255,.35),var(--hl) var(--cta-pct),#7ecfc3 calc(var(--cta-pct)*2),var(--hl) calc(var(--cta-pct)*3),rgba(255,255,255,.35) calc(var(--cta-pct)*4)) border-box;
 box-shadow:0 0 0 1px rgba(255,255,255,.08),0 8px 30px -12px rgba(0,114,207,.45);
 animation:cta-spin 6s linear infinite;
 transition:--cta-pct .8s cubic-bezier(.25,1,.5,1),box-shadow .5s,background-color .3s}
 .cta-shine::after{content:"";position:absolute;inset:0;margin:auto;width:100%;aspect-ratio:1;background:linear-gradient(-50deg,transparent,rgba(0,114,207,.10),transparent);mask-image:radial-gradient(circle at center bottom,transparent 40%,#000);z-index:-1;pointer-events:none;animation:cta-shimmer 6s linear infinite}
 .cta-shine:hover,.cta-shine:focus-visible{--cta-pct:14%;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 10px 36px -10px rgba(0,114,207,.6)}
-.cta-shine:focus-visible{outline:2px solid #7ecfc3;outline-offset:4px}
-.cta-dark{--fill:#0a1020;color:#fff;box-shadow:0 10px 30px -14px rgba(10,16,32,.55)}
+.cta-shine:focus-visible{outline:2px solid var(--color-signal);outline-offset:4px}
+.cta-dark{--fill:var(--color-ink);color:#fff;box-shadow:var(--shadow-lift)}
 .cta-dark:hover,.cta-dark:focus-visible{box-shadow:0 12px 36px -12px rgba(0,114,207,.55)}
 .lens-strip{--cw:70vw;--gap:14px;height:calc(var(--cw) * 2 / 3)}
 @media (min-width:640px){.lens-strip{--cw:clamp(230px,20vw,320px);--gap:22px}}
@@ -768,7 +768,7 @@ transition:--cta-pct .8s cubic-bezier(.25,1,.5,1),box-shadow .5s,background-colo
 // two tones to compare (2026-12-12): almost black, and light. The night blue one was dropped.
 const BG = {
   black:
-    "radial-gradient(60% 45% at 50% 30%, rgba(0,114,207,0.16) 0%, rgba(0,60,130,0.07) 45%, transparent 75%), radial-gradient(40% 30% at 50% 100%, rgba(0,114,207,0.08) 0%, transparent 70%), #04050a",
+    "radial-gradient(60% 45% at 50% 30%, rgba(0,114,207,0.16) 0%, rgba(0,60,130,0.07) 45%, transparent 75%), radial-gradient(40% 30% at 50% 100%, rgba(0,114,207,0.08) 0%, transparent 70%), var(--color-canvas-deep)",
   light:
     "radial-gradient(60% 45% at 50% 28%, rgba(0,114,207,0.10) 0%, rgba(126,207,195,0.06) 45%, transparent 75%), linear-gradient(180deg, #f7f9fc 0%, #eef2f8 100%)",
 };
@@ -797,18 +797,18 @@ export function HeroLensStrip({
       <div className="container-section flex flex-1 flex-col items-center justify-end px-5 pt-24 pb-10 text-center sm:justify-center sm:pb-9 lg:pt-28">
         <h1
           style={display}
-          className={`max-w-[16ch] text-balance text-[clamp(36px,10vw,48px)] leading-[1.02] tracking-[-0.035em] sm:text-[64px] xl:text-[78px] ${light ? "text-[#0A1020]" : "text-white"}`}
+          className={`max-w-[16ch] text-balance text-hero ${light ? "text-ink" : "text-white"}`}
         >
           {t("home.hero.title")}
         </h1>
         {/* on a phone the long paragraph pushed the work off the screen: one short line instead */}
         <p
-          className={`mt-4 text-[17px] leading-[1.45] sm:hidden ${light ? "text-[#0A1020]/70" : "text-white/75"}`}
+          className={`mt-4 text-hero-lead sm:hidden ${light ? "text-ink/70" : "text-white/75"}`}
         >
           {t("home.hero.subtitle")}
         </p>
         <p
-          className={`mt-4 hidden max-w-[52ch] text-[16px] leading-[1.6] sm:block md:text-[17px] ${light ? "text-[#0A1020]/65" : "text-white/65"}`}
+          className={`mt-4 hidden max-w-[52ch] text-lead sm:block ${light ? "text-ink/65" : "text-white/65"}`}
         >
           {t("home.hero.description")}
         </p>

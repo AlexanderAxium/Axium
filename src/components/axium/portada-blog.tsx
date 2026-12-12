@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { ISOTIPO } from "~/components/axium/tres/isotipo";
 import type { BlogSlug } from "~/data/blog-data";
 import { useTranslation } from "~/hooks/useTranslation";
@@ -16,9 +16,7 @@ import { type AltPorIdioma, altEn } from "~/lib/alt";
  * facturación: su titular y una estela de piezas del isotipo. Todo se mide en cqw.
  */
 
-const NOCHE = "#060C20";
-const AZUL = "#0092D1";
-const titular: CSSProperties = { fontFamily: "var(--font-family-heading)" };
+const NOCHE = "var(--color-ink)";
 
 /** Qué color de cursor le va a cada portada (el círculo «leer artículo»). */
 export const TONO_PORTADA: Record<BlogSlug, "claro" | "oscuro"> = {
@@ -76,14 +74,7 @@ function Titular({
   children,
   className,
 }: { children: ReactNode; className: string }) {
-  return (
-    <p
-      className={`absolute text-white leading-[1.02] tracking-[-0.035em] ${className}`}
-      style={titular}
-    >
-      {children}
-    </p>
-  );
+  return <p className={`absolute text-white ${className}`}>{children}</p>;
 }
 
 /**
@@ -116,7 +107,7 @@ export function PiezaIsotipo({
       className="absolute inset-0 size-full"
       aria-hidden="true"
     >
-      <path d={d} fill={AZUL} />
+      <path d={d} className="fill-mark" />
     </svg>
   );
 }
@@ -160,7 +151,7 @@ function Venta({ alt }: { alt: string }) {
       <PiezaIsotipo nombre="izquierda" x={70.5} y={16.5} lado={4.6} />
       <PiezaIsotipo nombre="arriba" x={78} y={7} lado={6.6} />
       <PiezaIsotipo nombre="abajo" x={88} y={-1.5} lado={9} />
-      <Titular className="top-[5.5cqw] left-[5cqw] max-w-[50cqw] text-[5.8cqw]">
+      <Titular className="top-[5.5cqw] left-[5cqw] max-w-[50cqw] text-cover-sm">
         {t("posts.facturacion-electronica-tienda-online.portada")}
       </Titular>
     </Caja>
@@ -208,7 +199,7 @@ function Guia({ slug }: { slug: BlogSlug }) {
       <PiezaIsotipo nombre="abajo" x={72} y={50} lado={5} />
       <PiezaIsotipo nombre="izquierda" x={79} y={38} lado={7.5} />
       <PiezaIsotipo nombre="arriba" x={88} y={22} lado={10.5} />
-      <Titular className="bottom-[6cqw] left-[5cqw] max-w-[62cqw] text-[6.4cqw]">
+      <Titular className="bottom-[6cqw] left-[5cqw] max-w-[62cqw] text-cover">
         {t(`posts.${slug}.portada`)}
       </Titular>
     </Caja>

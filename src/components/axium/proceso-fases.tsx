@@ -246,14 +246,11 @@ export function ProcesoFases() {
     <section
       id="como-trabajamos"
       data-nav-theme="light"
-      className="relative bg-white text-[#060C20]"
+      className="relative bg-white text-ink"
     >
       <div className="container-section">
         <div className="content-section pt-20 pb-20 md:pt-28 lg:pb-28">
-          <h2
-            className="aparecer titulo-seccion max-w-[22ch]"
-            style={{ fontFamily: "var(--font-family-heading)" }}
-          >
+          <h2 className="aparecer titulo-seccion max-w-[22ch]">
             {t(`${K}.titulo`)}
           </h2>
 
@@ -283,7 +280,7 @@ export function ProcesoFases() {
                     }}
                     className="basis-[84%] cursor-grab touch-pan-y select-none pl-3 active:cursor-grabbing sm:basis-[58%] md:basis-[44%] lg:row-span-5 lg:grid lg:cursor-auto lg:select-auto lg:grid-rows-subgrid lg:pl-0"
                   >
-                    <div className="flex h-full flex-col bg-[#F3F5F9] p-6 sm:p-8 lg:row-span-5 lg:grid lg:grid-rows-subgrid lg:gap-y-0">
+                    <div className="flex h-full flex-col bg-canvas-soft p-6 sm:p-8 lg:row-span-5 lg:grid lg:grid-rows-subgrid lg:gap-y-0">
                       {/* un poco más grandes desde el 2026-10-24 («has ligeramente más grande los íconos») */}
                       <div className="aspect-square w-[112px] sm:w-[128px]">
                         <Grafico
@@ -299,25 +296,19 @@ export function ProcesoFases() {
                           toque={toques[i] ?? 0}
                         />
                       </div>
-                      <p className="mt-10 text-[14px] text-[#060C20]/60">
+                      <p className="mt-10 text-small text-ink/60">
                         {t(`${K}.fase`)} {i + 1}
                       </p>
-                      <h3
-                        className="mt-2 text-[26px] leading-[1.1] tracking-[-0.02em] lg:text-[28px]"
-                        style={{ fontFamily: "var(--font-family-heading)" }}
-                      >
+                      <h3 className="mt-2 text-step-title">
                         {t(`${K}.pasos.${i}.titulo`)}
                       </h3>
-                      <p className="mt-3 text-[16px] leading-[1.55] text-[#060C20]/70">
+                      <p className="mt-3 text-copy text-ink/70">
                         {t(`${K}.pasos.${i}.texto`)}
                       </p>
-                      <ul className="mt-6 space-y-3 border-t border-[#060C20]/10 pt-6 text-[15px] leading-[1.45] text-[#060C20]/70">
+                      <ul className="mt-6 space-y-3 border-t border-ink/10 pt-6 text-copy-sm text-ink/70">
                         {[0, 1, 2].map((j) => (
                           <li key={j} className="flex gap-4">
-                            <span
-                              aria-hidden="true"
-                              className="text-[#060C20]/30"
-                            >
+                            <span aria-hidden="true" className="text-ink/30">
                               —
                             </span>
                             {t(`${K}.pasos.${i}.puntos.${j}`)}
@@ -340,8 +331,8 @@ export function ProcesoFases() {
                 160 px, «no cuadraba bien») */}
             <CarouselProgress
               deslizante
-              className="mt-8 h-0.5 w-full overflow-hidden rounded-full bg-[#060C20]/10 lg:hidden"
-              barClassName="rounded-full bg-[#060C20]/70"
+              className="mt-8 h-0.5 w-full overflow-hidden rounded-full bg-ink/10 lg:hidden"
+              barClassName="rounded-full bg-ink/70"
             />
           </Carousel>
         </div>

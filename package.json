@@ -31,7 +31,9 @@
     "preview": "next build && next start",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "prepare": "husky"
+    "prepare": "husky",
+    "design:check": "node scripts/probe-system.mjs src --base=.design-system-base.json",
+    "design:save": "node scripts/probe-system.mjs src --save=.design-system-base.json"
   },
   "dependencies": {
     "@gsap/react": "2.1.2",

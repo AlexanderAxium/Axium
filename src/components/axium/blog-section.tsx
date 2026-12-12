@@ -32,12 +32,12 @@ function Mandos({
   const { scrollPrev, scrollNext, canScrollPrev, canScrollNext } =
     useCarousel();
   const boton =
-    "grid size-11 place-items-center rounded-full border border-[#060C20]/20 text-[#060C20] transition-colors hover:bg-[#060C20]/[0.06] disabled:pointer-events-none disabled:opacity-30";
+    "grid size-11 place-items-center rounded-full border border-ink/20 text-ink transition-colors hover:bg-ink/[0.06] disabled:pointer-events-none disabled:opacity-30";
   return (
     <div className={`items-center gap-5 ${className}`}>
       <CarouselProgress
-        className="h-0.5 w-full max-w-[160px] overflow-hidden rounded-full bg-[#060C20]/12"
-        barClassName="rounded-full bg-[#060C20]"
+        className="h-0.5 w-full max-w-[160px] overflow-hidden rounded-full bg-ink/12"
+        barClassName="rounded-full bg-ink"
       />
       <div className="flex gap-2">
         <button
@@ -70,7 +70,7 @@ export function BlogSection() {
   const todos = (
     <Link
       href="/blog"
-      className="group inline-flex items-center gap-2 text-[16px] text-[#060C20]/70 transition-colors hover:text-[#060C20]"
+      className="group inline-flex items-center gap-2 text-copy text-ink/70 transition-colors hover:text-ink"
     >
       [ {t("meta.allPosts")} ]
       <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -96,9 +96,7 @@ export function BlogSection() {
           >
             <div className="aparecer mb-10 flex flex-col gap-6 md:mb-12 md:flex-row md:items-end md:justify-between">
               <div>
-                <h2 className="titulo-seccion text-[#060C20]">
-                  {t("meta.title")}
-                </h2>
+                <h2 className="titulo-seccion text-ink">{t("meta.title")}</h2>
                 <p className="text-body mt-3 max-w-xl text-gray-500">
                   {t("meta.subtitle")}
                 </p>
@@ -134,7 +132,7 @@ export function BlogSection() {
                       <article>
                         <MagneticCursorArrow
                           label={t("meta.leerCursor")}
-                          arrowColor={oscuro ? "text-white" : "text-[#060C20]"}
+                          arrowColor={oscuro ? "text-white" : "text-ink"}
                           labelColor={
                             oscuro
                               ? "rgba(255,255,255,0.8)"
@@ -152,10 +150,10 @@ export function BlogSection() {
                             </div>
                           </Link>
                         </MagneticCursorArrow>
-                        <p className="mt-4 text-[13px] text-gray-500">
+                        <p className="mt-4 text-caption text-ink/60">
                           {t(`posts.${slug}.categoria`)}
                         </p>
-                        <h3 className="mt-1.5 pr-4 text-[19px] leading-[1.3] text-[#060C20] md:text-[20px]">
+                        <h3 className="mt-1.5 pr-4 text-post-title text-ink">
                           <Link
                             href={`/blog/${slug}`}
                             draggable={false}

@@ -59,7 +59,7 @@ export function CtaProceso() {
     <section
       aria-labelledby="cta-taller"
       data-nav-theme="dark"
-      className="relative overflow-hidden bg-[#060C20] text-white"
+      className="relative overflow-hidden bg-ink text-white"
     >
       {/* la foto, recortada sin su pared oscura, ocupa la derecha y sale del navy del texto */}
       <div className="relative aspect-[4/3] md:absolute md:inset-y-0 md:right-0 md:aspect-auto md:w-[62%]">
@@ -90,20 +90,16 @@ export function CtaProceso() {
       <div className="container-section relative">
         <div className="content-section pt-4 pb-10 md:flex md:h-[clamp(420px,32vw,520px)] md:items-center md:py-0">
           <div className="aparecer md:max-w-[46%]">
-            <h2
-              id="cta-taller"
-              className="titulo-seccion max-w-[16ch]"
-              style={{ fontFamily: "var(--font-family-heading)" }}
-            >
+            <h2 id="cta-taller" className="titulo-seccion max-w-[16ch]">
               {t(`${K}.titulo`)}
             </h2>
-            <p className="mt-5 max-w-[38ch] text-[16px] leading-[1.55] text-white/75 md:text-[17px]">
+            <p className="mt-5 max-w-[38ch] text-lead text-white/75">
               {t(`${K}.texto`)}
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 href="#contacto"
-                className="inline-flex h-12 items-center rounded-full bg-white px-6 text-[15px] font-medium text-[#060C20] transition-colors hover:bg-white/85"
+                className="inline-flex h-12 items-center rounded-full bg-white px-6 text-button text-ink transition-colors hover:bg-white/85"
               >
                 {t(`${K}.reunion`)}
               </Link>
@@ -112,7 +108,7 @@ export function CtaProceso() {
                 data-lead="cierre-del-inicio"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-12 items-center rounded-full border border-white/30 px-6 text-[15px] font-medium text-white transition-colors hover:bg-white/10"
+                className="inline-flex h-12 items-center rounded-full border border-white/30 px-6 text-button text-white transition-colors hover:bg-white/10"
               >
                 {t(`${K}.whatsapp`)}
               </a>

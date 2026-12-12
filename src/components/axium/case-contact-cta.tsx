@@ -318,10 +318,7 @@ export function CaseContactCTA() {
               >
                 {/* Honeypot: fuera de la vista y del tabulador. Una persona no lo ve ni lo llena;
                     un bot que completa todo, sí, y /api/contacto lo descarta */}
-                <div
-                  aria-hidden="true"
-                  className="absolute -left-[9999px] top-0 h-px w-px overflow-hidden"
-                >
+                <div aria-hidden="true" className="honeypot">
                   <label>
                     Sitio web
                     <input
@@ -338,7 +335,7 @@ export function CaseContactCTA() {
                   variants={itemVariants}
                   className="flex flex-col sm:flex-row gap-3.5"
                 >
-                  <div className="relative flex-1 group rounded-lg p-[1px] transition-all duration-300 bg-white/10 hover:bg-gradient-to-r hover:from-secondary hover:via-transparent hover:to-accent focus-within:bg-gradient-to-r focus-within:from-secondary focus-within:via-transparent focus-within:to-accent">
+                  <div className="relative flex-1 group rounded-lg p-px transition-all duration-300 bg-white/10 hover:bg-gradient-to-r hover:from-secondary hover:via-transparent hover:to-accent focus-within:bg-gradient-to-r focus-within:from-secondary focus-within:via-transparent focus-within:to-accent">
                     <input
                       type="text"
                       placeholder={t("home.contactCta.form.namePlaceholder")}
@@ -347,11 +344,11 @@ export function CaseContactCTA() {
                         setFormData({ ...formData, name: e.target.value })
                       }
                       required
-                      className="text-body h-11 md:h-12 w-full rounded-[7px] bg-[#0d1a30] px-4 text-white placeholder:text-gray-400 outline-none"
+                      className="text-body h-11 md:h-12 w-full rounded-field-inner bg-field-deep px-4 text-white placeholder:text-gray-400 outline-none"
                       name="name"
                     />
                   </div>
-                  <div className="relative flex-1 group rounded-lg p-[1px] transition-all duration-300 bg-white/10 hover:bg-gradient-to-r hover:from-secondary hover:via-transparent hover:to-accent focus-within:bg-gradient-to-r focus-within:from-secondary focus-within:via-transparent focus-within:to-accent">
+                  <div className="relative flex-1 group rounded-lg p-px transition-all duration-300 bg-white/10 hover:bg-gradient-to-r hover:from-secondary hover:via-transparent hover:to-accent focus-within:bg-gradient-to-r focus-within:from-secondary focus-within:via-transparent focus-within:to-accent">
                     <input
                       type="email"
                       placeholder={t("home.contactCta.form.emailPlaceholder")}
@@ -361,7 +358,7 @@ export function CaseContactCTA() {
                       }
                       required
                       autoComplete="email"
-                      className="text-body h-11 md:h-12 w-full rounded-[7px] bg-[#0d1a30] px-4 text-white placeholder:text-gray-400 outline-none"
+                      className="text-body h-11 md:h-12 w-full rounded-field-inner bg-field-deep px-4 text-white placeholder:text-gray-400 outline-none"
                       name="email"
                     />
                   </div>
@@ -369,7 +366,7 @@ export function CaseContactCTA() {
 
                 <motion.div
                   variants={itemVariants}
-                  className="relative group rounded-lg p-[1px] transition-all duration-300 bg-white/10 hover:bg-gradient-to-r hover:from-secondary hover:via-transparent hover:to-accent focus-within:bg-gradient-to-r focus-within:from-secondary focus-within:via-transparent focus-within:to-accent"
+                  className="relative group rounded-lg p-px transition-all duration-300 bg-white/10 hover:bg-gradient-to-r hover:from-secondary hover:via-transparent hover:to-accent focus-within:bg-gradient-to-r focus-within:from-secondary focus-within:via-transparent focus-within:to-accent"
                 >
                   <textarea
                     placeholder={t("home.contactCta.form.messagePlaceholder")}
@@ -379,7 +376,7 @@ export function CaseContactCTA() {
                     }
                     required
                     rows={4}
-                    className="text-body w-full min-h-[110px] rounded-[7px] bg-[#0d1a30] px-4 py-3 text-white placeholder:text-gray-400 outline-none resize-none"
+                    className="text-body w-full min-h-[110px] rounded-field-inner bg-field-deep px-4 py-3 text-white placeholder:text-gray-400 outline-none resize-none"
                     name="message"
                   />
                 </motion.div>

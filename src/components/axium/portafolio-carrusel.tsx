@@ -73,7 +73,7 @@ export function PortafolioCarrusel({
       tabIndex={clone ? -1 : undefined}
       aria-hidden={clone || undefined}
       aria-label={clone ? undefined : `${c.nombre}: ${c.titular}`}
-      className={`pf-card group relative block shrink-0 overflow-hidden rounded-[20px] bg-[#0b0f1a] outline-none ring-[#7ecfc3] focus-visible:ring-2 ${clone ? "pf-clone" : ""}`}
+      className={`pf-card group relative block shrink-0 overflow-hidden rounded-card bg-surface-deep outline-none ring-signal focus-visible:ring-2 ${clone ? "pf-clone" : ""}`}
     >
       {/* the cover and its two blurred copies scale together, so the blur stays aligned */}
       <div className="absolute inset-0 transition-transform duration-[1100ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04]">
@@ -117,28 +117,20 @@ export function PortafolioCarrusel({
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[36%] bg-gradient-to-t from-black/75 via-black/35 to-transparent"
       />
 
-      <span
-        className="absolute top-0 left-0 p-6 text-[26px] leading-none tracking-[-0.03em] text-white sm:p-8 sm:text-[34px]"
-        style={{
-          fontFamily: "var(--font-family-heading)",
-          textShadow: "0 1px 16px rgba(0,0,0,.35)",
-        }}
-      >
+      <span className="on-photo absolute top-0 left-0 p-6 text-case-name text-white sm:p-8">
         {c.nombre}
       </span>
 
       <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-5 p-6 sm:p-8">
         <span className="flex flex-col gap-2">
-          <span className="text-[12px] tracking-[0.08em] text-white/60 uppercase">
-            {c.sector}
-          </span>
-          <span className="max-w-[34ch] text-[16px] leading-[1.45] text-white sm:text-[18px]">
+          <span className="text-eyebrow text-white/60">{c.sector}</span>
+          <span className="max-w-[34ch] text-card-copy text-white">
             {c.titular}
           </span>
         </span>
         <span
           aria-hidden
-          className="grid size-10 shrink-0 place-items-center rounded-full bg-white/15 text-white backdrop-blur-sm transition-colors duration-300 group-hover:bg-white group-hover:text-[#0a1020]"
+          className="grid size-10 shrink-0 place-items-center rounded-full bg-white/15 text-white backdrop-blur-sm transition-colors duration-300 group-hover:bg-white group-hover:text-ink"
         >
           <ArrowUpRight className="size-4" />
         </span>
@@ -155,7 +147,7 @@ export function PortafolioCarrusel({
       draggable={false}
       tabIndex={clone ? -1 : undefined}
       aria-hidden={clone || undefined}
-      className={`pf-card group relative block shrink-0 overflow-hidden rounded-[20px] bg-[#1b1d22] outline-none ring-[#7ecfc3] focus-visible:ring-2 ${clone ? "pf-clone" : ""}`}
+      className={`pf-card group relative block shrink-0 overflow-hidden rounded-card bg-surface-deep outline-none ring-signal focus-visible:ring-2 ${clone ? "pf-clone" : ""}`}
     >
       <div className="absolute inset-0 transition-transform duration-[1100ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04]">
         <Image
@@ -174,17 +166,12 @@ export function PortafolioCarrusel({
       />
       <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 sm:p-8">
         <span className="flex flex-col text-white">
-          <span
-            className="text-[56px] leading-[0.9] tracking-[-0.04em] sm:text-[80px]"
-            style={{ fontFamily: "var(--font-family-heading)" }}
-          >
-            {total}
-          </span>
-          <span className="mt-1 text-[15px] text-white/75 sm:text-[17px]">
+          <span className="text-metric">{total}</span>
+          <span className="mt-1 text-lead text-white/75">
             {t("highlights.cierreProyectos")}
           </span>
         </span>
-        <span className="inline-flex min-h-11 items-center rounded-full border border-white/70 px-5 text-[12px] tracking-[0.12em] text-white uppercase transition-colors duration-300 group-hover:bg-white group-hover:text-[#060C20] sm:px-6 sm:text-[13px]">
+        <span className="inline-flex min-h-11 items-center rounded-full border border-white/70 px-5 text-eyebrow text-white transition-colors duration-300 group-hover:bg-white group-hover:text-ink sm:px-6">
           {t("highlights.cierreBoton")}
         </span>
       </span>
@@ -195,20 +182,15 @@ export function PortafolioCarrusel({
     <section
       id="casos"
       data-nav-theme={light ? "light" : "dark"}
-      className={light ? "bg-white text-[#060C20]" : "bg-[#04050a] text-white"}
+      className={light ? "bg-white text-ink" : "bg-canvas-deep text-white"}
     >
       <style>{CSS}</style>
       <div className="container-section">
         <div className="content-section pt-20 md:pt-28">
           <div className="aparecer flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
-            <h2
-              className="titulo-seccion"
-              style={{ fontFamily: "var(--font-family-heading)" }}
-            >
-              {t("highlights.title")}
-            </h2>
+            <h2 className="titulo-seccion">{t("highlights.title")}</h2>
             <p
-              className={`max-w-[40ch] text-[16px] leading-[1.6] md:text-[17px] lg:pb-2 lg:text-right ${light ? "text-[#060C20]/65" : "text-white/60"}`}
+              className={`max-w-[40ch] text-lead lg:pb-2 lg:text-right ${light ? "text-ink/65" : "text-white/60"}`}
             >
               {t("highlights.introCarrusel")}
             </p>
@@ -236,12 +218,12 @@ export function PortafolioCarrusel({
           <Link
             href="/portafolio"
             {...intent("/portafolio")}
-            className={`group inline-flex min-h-14 items-center gap-4 rounded-full py-2 pr-2 pl-7 text-[16px] font-medium transition-[transform,box-shadow,background-color] duration-300 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-0.5 sm:text-[17px] ${light ? "bg-[#060C20] text-white shadow-[0_10px_30px_-12px_rgba(6,12,32,.55)] hover:shadow-[0_18px_40px_-14px_rgba(6,12,32,.6)]" : "bg-white text-[#060C20] hover:bg-white/90"}`}
+            className={`group inline-flex min-h-14 items-center gap-4 rounded-full py-2 pr-2 pl-7 text-button-lg transition-[transform,box-shadow,background-color] duration-300 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-0.5 ${light ? "bg-ink text-white shadow-lift hover:shadow-lift-hover" : "bg-white text-ink hover:bg-white/90"}`}
           >
             {t("portfolio.verTodos")}
             <span
               aria-hidden
-              className={`grid size-10 place-items-center rounded-full transition-transform duration-300 group-hover:rotate-45 ${light ? "bg-[#7ecfc3] text-[#060C20]" : "bg-[#060C20] text-white"}`}
+              className={`grid size-10 place-items-center rounded-full transition-transform duration-300 group-hover:rotate-45 ${light ? "bg-signal text-ink" : "bg-ink text-white"}`}
             >
               <ArrowUpRight className="size-4" />
             </span>

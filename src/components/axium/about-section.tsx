@@ -89,13 +89,13 @@ export function AboutSection() {
                   <div className="flex flex-wrap items-center gap-3">
                     <Link
                       href="#contacto"
-                      className="inline-flex h-12 items-center rounded-full bg-[#060C20] px-6 text-[15px] font-medium text-white transition-colors hover:bg-[#0B1838]"
+                      className="inline-flex h-12 items-center rounded-full bg-ink px-6 text-button text-white transition-colors hover:bg-ink-hover"
                     >
                       {t("home.about.cta")}
                     </Link>
                     <Link
                       href="#como-trabajamos"
-                      className="inline-flex h-12 items-center rounded-full border border-[#060C20]/20 px-6 text-[15px] font-medium text-[#060C20] transition-colors hover:bg-[#060C20]/[0.04]"
+                      className="inline-flex h-12 items-center rounded-full border border-ink/20 px-6 text-button text-ink transition-colors hover:bg-ink/[0.04]"
                     >
                       {t("home.about.ctaSecundario")}
                     </Link>
@@ -113,7 +113,7 @@ export function AboutSection() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.6, delay: 0.3, ease: smoothEase }}
-                className="hidden xl:flex flex-shrink-0 w-full lg:w-[230px] h-[200px] lg:h-[230px] bg-[#f2f3f5] rounded-2xl items-center justify-center relative"
+                className="hidden xl:flex flex-shrink-0 w-full lg:w-[230px] h-[200px] lg:h-[230px] bg-canvas-soft rounded-2xl items-center justify-center relative"
               >
                 <div className="absolute w-[158px] h-[158px] lg:w-[182px] lg:h-[182px] rounded-full border border-gray-200 pointer-events-none" />
                 <div className="absolute w-[86px] h-[86px] lg:w-[99px] lg:h-[99px] rounded-full border border-gray-200 pointer-events-none" />
@@ -191,7 +191,7 @@ export function AboutSection() {
                     <a
                       href="#contacto"
                       aria-label="Contactar"
-                      className="w-12 h-12 bg-[#060c20] rounded-lg flex items-center justify-center flex-shrink-0 hover:bg-secondary transition-colors duration-200 group"
+                      className="w-12 h-12 bg-ink rounded-lg flex items-center justify-center flex-shrink-0 hover:bg-secondary transition-colors duration-200 group"
                     >
                       <ArrowUpRight className="w-5 h-5 text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
                     </a>

@@ -60,7 +60,7 @@ export function ServiciosCarrusel({
       href={s.href}
       {...intent(s.href)}
       draggable={false}
-      className="svc-card group relative block shrink-0 overflow-hidden rounded-[18px] bg-[#1a2033] outline-none ring-[#7ecfc3] focus-visible:ring-2"
+      className="svc-card group relative block shrink-0 overflow-hidden rounded-tile bg-surface-deep outline-none ring-signal focus-visible:ring-2"
     >
       <img
         src={IMG[s.id]}
@@ -80,20 +80,14 @@ export function ServiciosCarrusel({
         aria-hidden
         className="svc-desc pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-black/75 via-black/35 to-transparent"
       />
-      <h3
-        className="absolute inset-x-0 top-0 mx-auto max-w-[15ch] px-5 pt-6 text-center text-[22px] leading-[1.12] tracking-[-0.02em] text-white sm:pt-7 sm:text-[25px]"
-        style={{
-          fontFamily: "var(--font-family-heading)",
-          textShadow: "0 1px 14px rgba(0,0,0,.35)",
-        }}
-      >
+      <h3 className="on-photo absolute inset-x-0 top-0 mx-auto max-w-[15ch] px-5 pt-6 text-center text-card-title text-white sm:pt-7">
         {t(`${K}.items.${s.id}.titulo`)}
       </h3>
-      <span className="svc-desc absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-left text-[14px] leading-[1.5] text-white/90 sm:p-6">
+      <span className="svc-desc absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-left text-small text-white/90 sm:p-6">
         <span className="line-clamp-3">{t(`${K}.items.${s.id}.texto`)}</span>
         <span
           aria-hidden
-          className="grid size-9 shrink-0 place-items-center rounded-full bg-white text-[#0a1020]"
+          className="grid size-9 shrink-0 place-items-center rounded-full bg-white text-ink"
         >
           <svg
             width="14"
@@ -120,21 +114,16 @@ export function ServiciosCarrusel({
       id="servicios"
       data-nav-theme={light ? "light" : "dark"}
       className={
-        light ? "bg-[#F2F4F8] text-[#060C20]" : "bg-[#04050a] text-white"
+        light ? "bg-canvas-soft text-ink" : "bg-canvas-deep text-white"
       }
     >
       <style>{CSS}</style>
       <div className="container-section">
         <div className="content-section pt-20 md:pt-28">
           <div className="aparecer flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
-            <h2
-              className="titulo-seccion max-w-[17ch]"
-              style={{ fontFamily: "var(--font-family-heading)" }}
-            >
-              {t(`${K}.titulo`)}
-            </h2>
+            <h2 className="titulo-seccion max-w-[17ch]">{t(`${K}.titulo`)}</h2>
             <p
-              className={`max-w-[40ch] text-[16px] leading-[1.6] md:text-[17px] lg:pb-2 ${light ? "text-[#060C20]/65" : "text-white/60"}`}
+              className={`max-w-[40ch] text-lead lg:pb-2 ${light ? "text-ink/65" : "text-white/60"}`}
             >
               {t(`${K}.bajada`)}
             </p>

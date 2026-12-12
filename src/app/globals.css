@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./theme.css";
 
 @variant dark (&:where(.dark *));
 
@@ -52,6 +53,8 @@
 @theme {
   --font-family-sans: "Gilroy", "sans-serif";
   --font-family-heading: "GuarujaTitle", "sans-serif";
+  /* font-heading: the class for titles that are not h1-h6 (DESIGN.md) */
+  --font-heading: var(--font-family-heading);
 
   /* Colors for light mode */
   --color-background: #f8fafb;
@@ -247,12 +250,6 @@ html.lenis body {
   /* Label - Form labels, tags */
   .text-label {
     @apply text-[12px] sm:text-[13px] font-medium leading-[1.5];
-  }
-
-  /* Metric - Large numbers, stats */
-  .text-metric {
-    @apply text-[32px] sm:text-[36px] md:text-[40px] leading-[1.1];
-    font-family: var(--font-family-heading);
   }
 
   /* Pill - Small tags, badges */
@@ -510,5 +507,144 @@ body {
     .titulo-seccion {
       font-size: 52px;
     }
+  }
+}
+
+/* Type roles from DESIGN.md (typeRoles). One class per role, with its steps per screen: Tailwind tokens
+   cannot carry breakpoints. A new size is a new role here and in DESIGN.md, never a text-[17px] in a component. */
+@layer components {
+  .text-hero {
+    font-family: var(--font-family-heading);
+    font-size: clamp(36px, 10vw, 48px);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+  }
+  .text-hero-lead {
+    font-size: 17px;
+    line-height: 1.45;
+  }
+  .text-lead {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .text-copy {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .text-copy-sm {
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .text-card-copy {
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  .text-small {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .text-caption {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .text-eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .text-button {
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .text-button-lg {
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .text-card-title {
+    font-family: var(--font-family-heading);
+    font-size: 22px;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+  .text-step-title {
+    font-family: var(--font-family-heading);
+    font-size: 26px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .text-post-title {
+    font-family: var(--font-family-heading);
+    font-size: 19px;
+    line-height: 1.3;
+  }
+  .text-case-name {
+    font-family: var(--font-family-heading);
+    font-size: 26px;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .text-metric {
+    font-family: var(--font-family-heading);
+    font-size: 56px;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+  }
+  .text-cover,
+  .text-cover-sm {
+    font-family: var(--font-family-heading);
+    font-size: 6.4cqw;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+  }
+  .text-cover-sm {
+    font-size: 5.8cqw;
+  }
+  @media (min-width: 640px) {
+    .text-hero {
+      font-size: 64px;
+    }
+    .text-card-copy {
+      font-size: 18px;
+    }
+    .text-card-title {
+      font-size: 25px;
+    }
+    .text-case-name {
+      font-size: 34px;
+    }
+    .text-metric {
+      font-size: 80px;
+    }
+  }
+  @media (min-width: 768px) {
+    .text-lead {
+      font-size: 17px;
+    }
+    .text-post-title {
+      font-size: 20px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .text-step-title {
+      font-size: 28px;
+    }
+  }
+  @media (min-width: 1280px) {
+    .text-hero {
+      font-size: 78px;
+    }
+  }
+  /* text set straight on a photo: a soft shadow keeps it legible */
+  .on-photo {
+    text-shadow: 0 1px 16px rgb(0 0 0 / 0.35);
+  }
+  /* spam trap field: out of view but still in the form */
+  .honeypot {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
   }
 }
