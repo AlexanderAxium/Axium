@@ -689,15 +689,27 @@ transition:--cta-pct .8s cubic-bezier(.25,1,.5,1),box-shadow .5s,background-colo
 @media (prefers-reduced-motion:reduce){.cta-shine,.cta-shine::after{animation:none}}
 `;
 
-export function HeroLensStrip() {
+// "black": almost black with a faint blue light behind the headline (variant to compare, 2026-12-12)
+const BLACK_BG =
+  "radial-gradient(60% 45% at 50% 30%, rgba(0,114,207,0.16) 0%, rgba(0,60,130,0.07) 45%, transparent 75%), radial-gradient(40% 30% at 50% 100%, rgba(0,114,207,0.08) 0%, transparent 70%), #04050a";
+
+export function HeroLensStrip({
+  tone = "night",
+}: { tone?: "night" | "black" }) {
   const { t } = useTranslation("landing");
+  const black = tone === "black";
   return (
-    <section className="fondo-noche relative isolate flex min-h-[100svh] w-full flex-col overflow-hidden">
+    <section
+      className={`${black ? "" : "fondo-noche"} relative isolate flex min-h-[100svh] w-full flex-col overflow-hidden`}
+      style={black ? { background: BLACK_BG } : undefined}
+    >
       <style>{CTA_CSS}</style>
-      <span
-        aria-hidden="true"
-        className="fondo-noche-veta pointer-events-none absolute -z-[6] hidden lg:block"
-      />
+      {!black && (
+        <span
+          aria-hidden="true"
+          className="fondo-noche-veta pointer-events-none absolute -z-[6] hidden lg:block"
+        />
+      )}
       <span
         aria-hidden="true"
         className="grano-hero pointer-events-none absolute inset-0 -z-[5]"
