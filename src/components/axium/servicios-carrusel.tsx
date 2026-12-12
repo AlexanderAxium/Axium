@@ -3,17 +3,17 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { SERVICIOS } from "~/components/axium/servicios-seis";
-import { useDriftCarousel } from "~/hooks/useDriftCarousel";
+import { useDragScroll } from "~/hooks/useDragScroll";
 import { useTranslation } from "~/hooks/useTranslation";
 
 /**
- * Services as a drifting ticker of tall photo cards, after designindc.com ("Beyond Websites"),
- * 2026-12-12. Each card is a real stock photo (Unsplash) with the service title on top; device
- * screens are filled with real captures of Axium projects (see public/images/servicios/FUENTES.md).
+ * Services as a row of tall photo cards, after designindc.com ("Beyond Websites"), 2026-12-12. Each card
+ * is a real stock photo (Unsplash) with the service title on top; device screens are filled with real
+ * captures of Axium projects (see public/images/servicios/FUENTES.md).
  *
- * Behaviour: drifts on its own, eases to a stop on hover or focus, can be dragged (with inertia),
- * and a drag never fires the link underneath. Card size and track height come from CSS, so nothing
- * moves when the script starts. With reduced motion it is a plain horizontal scroller.
+ * Behaviour: it does not move on its own (Alexander, 2026-12-12: "only with scroll or dragging"). It is a
+ * native horizontal scroller, so trackpad, touch and keyboard work as usual, and a mouse can drag it
+ * (useDragScroll). Card size comes from CSS, so nothing moves when the script starts.
  */
 
 const IMG: Record<(typeof SERVICIOS)[number]["id"], string> = {
@@ -25,18 +25,15 @@ const IMG: Record<(typeof SERVICIOS)[number]["id"], string> = {
   marca: "/images/servicios/marca.webp",
 };
 
-const SPEED = 34; // px per second
 const CSS = `
 .svc-track{--svc-w:72vw;--svc-gap:12px}
 @media (min-width:640px){.svc-track{--svc-w:clamp(260px,25vw,370px);--svc-gap:18px}}
 .svc-card{width:var(--svc-w);aspect-ratio:3/4}
 .svc-desc{opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s cubic-bezier(.22,1,.36,1)}
 @media (hover:hover){.svc-card:hover .svc-desc,.svc-card:focus-visible .svc-desc{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){
-  .svc-viewport{overflow-x:auto;scroll-snap-type:x mandatory}
-  .svc-card{scroll-snap-align:start}
-  .svc-clone{display:none}
-}
+.svc-viewport{scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:var(--svc-gap)}
+.svc-viewport::-webkit-scrollbar{display:none}
+.svc-card{scroll-snap-align:start}
 `;
 
 export function ServiciosCarrusel({
@@ -47,25 +44,16 @@ export function ServiciosCarrusel({
   const { t } = useTranslation("landing");
   const K = "home.serviciosSeis";
   const viewport = useRef<HTMLDivElement>(null);
-  const track = useRef<HTMLDivElement>(null);
   const light = tone === "light";
 
-  useDriftCarousel({
-    viewport,
-    track,
-    count: SERVICIOS.length,
-    cardSelector: ".svc-card",
-    speed: SPEED,
-  });
+  useDragScroll(viewport);
 
-  const card = (s: (typeof SERVICIOS)[number], clone: boolean) => (
+  const card = (s: (typeof SERVICIOS)[number]) => (
     <Link
-      key={`${s.id}${clone ? "-c" : ""}`}
+      key={s.id}
       href={s.href}
       draggable={false}
-      tabIndex={clone ? -1 : undefined}
-      aria-hidden={clone || undefined}
-      className={`svc-card group relative block shrink-0 overflow-hidden rounded-[18px] bg-[#1a2033] outline-none ring-[#7ecfc3] focus-visible:ring-2 ${clone ? "svc-clone" : ""}`}
+      className="svc-card group relative block shrink-0 overflow-hidden rounded-[18px] bg-[#1a2033] outline-none ring-[#7ecfc3] focus-visible:ring-2"
     >
       <img
         src={IMG[s.id]}
@@ -149,15 +137,9 @@ export function ServiciosCarrusel({
 
       <div
         ref={viewport}
-        className="svc-viewport mt-12 cursor-grab touch-pan-y overflow-hidden pb-20 select-none active:cursor-grabbing md:mt-16 lg:pb-32"
+        className="svc-viewport svc-track mt-12 flex cursor-grab gap-[var(--svc-gap)] overflow-x-auto overscroll-x-contain px-[var(--svc-gap)] pb-20 select-none active:cursor-grabbing md:mt-16 lg:pb-32"
       >
-        <div
-          ref={track}
-          className="svc-track flex w-max gap-[var(--svc-gap)] px-[var(--svc-gap)] will-change-transform"
-        >
-          {SERVICIOS.map((s) => card(s, false))}
-          {SERVICIOS.map((s) => card(s, true))}
-        </div>
+        {SERVICIOS.map((s) => card(s))}
       </div>
     </section>
   );

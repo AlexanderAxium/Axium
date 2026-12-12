@@ -37,8 +37,8 @@ const CSS = `
 .pf-track{--pf-w:84vw;--pf-gap:12px}
 @media (min-width:640px){.pf-track{--pf-w:clamp(320px,41vw,600px);--pf-gap:24px}}
 .pf-card{width:var(--pf-w);aspect-ratio:1/1}
-.pf-blur-1{filter:blur(8px);-webkit-mask-image:linear-gradient(to bottom,transparent 52%,#000 72%);mask-image:linear-gradient(to bottom,transparent 52%,#000 72%)}
-.pf-blur-2{filter:blur(26px);-webkit-mask-image:linear-gradient(to bottom,transparent 68%,#000 88%);mask-image:linear-gradient(to bottom,transparent 68%,#000 88%)}
+.pf-blur-1{filter:blur(8px);-webkit-mask-image:linear-gradient(to bottom,transparent 68%,#000 84%);mask-image:linear-gradient(to bottom,transparent 68%,#000 84%)}
+.pf-blur-2{filter:blur(26px);-webkit-mask-image:linear-gradient(to bottom,transparent 80%,#000 95%);mask-image:linear-gradient(to bottom,transparent 80%,#000 95%)}
 @media (prefers-reduced-motion:reduce){
   .pf-viewport{overflow-x:auto;scroll-snap-type:x mandatory}
   .pf-card{scroll-snap-align:start}
@@ -47,7 +47,7 @@ const CSS = `
 `;
 
 export function PortafolioCarrusel({
-  tone = "black",
+  tone = "light",
 }: {
   tone?: "black" | "light";
 }) {
@@ -128,7 +128,7 @@ export function PortafolioCarrusel({
       />
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[50%] bg-gradient-to-t from-black/80 via-black/45 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[36%] bg-gradient-to-t from-black/75 via-black/35 to-transparent"
       />
 
       <span

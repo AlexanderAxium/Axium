@@ -24,7 +24,7 @@ export default function HeroLensLightPrototype() {
       <AboutSection />
       <ServiciosCarrusel tone="light" />
       <ProcesoFases />
-      <PortafolioCarrusel tone="light" />
+      <PortafolioCarrusel />
       <CtaProceso />
       <BlogSection />
       <FaqInicio />
