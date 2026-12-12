@@ -24,7 +24,7 @@ shadows:
 typeRoles:
   # Responsive role classes defined in src/app/globals.css (Tailwind tokens cannot carry breakpoints).
   # Sizes: base / sm 640 / md 768 / lg 1024 / xl 1280. Only the steps that change are listed.
-  titulo-seccion: { family: heading, size: "32 / md 42 / lg 52", lineHeight: 1.05, tracking: -0.03em }
+  titulo-seccion: { family: heading, size: "29 / md 39 / lg 49", lineHeight: 1.05, tracking: -0.03em }
   text-hero: { family: heading, size: "clamp(36px,10vw,48px) / sm 64 / xl 78", lineHeight: 1.02, tracking: -0.035em }
   text-hero-lead: { size: 17, lineHeight: 1.45 }
   text-lead: { size: "16 / md 17", lineHeight: 1.6 }
@@ -148,7 +148,7 @@ sombras. Hay una sola sombra, `lift`, para el botón relleno que flota sobre fon
 ## Pantallas
 
 Celular primero (390 px). Lo que cambia: el héroe pasa de `clamp` a 64 px en 640 y 78 px en 1280; los
-carruseles muestran una tarjeta y media en celular; los títulos de sección suben de 32 a 52 px.
+carruseles muestran una tarjeta y media en celular; los títulos de sección suben de 29 a 49 px.
 
 ## Cómo iterar
 

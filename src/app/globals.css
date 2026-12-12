@@ -489,23 +489,24 @@ body {
 /* El título de sección, uno solo para todo el sitio (2026-10-23, Alexander: «los títulos, tanto en
    móvil como en desktop, no están estandarizados: unos son más grandes que otros y se ve raro»).
    Antes cada sección tenía el suyo: de 26 a 44 px en el celular y de 38 a 84 en escritorio. Un par de
-   píxeles menos el mismo día (Alexander: «se ve demasiado grande»): 34/44/56 → 32/42/52 */
+   píxeles menos el mismo día (Alexander: «se ve demasiado grande»): 34/44/56 → 32/42/52.
+   2026-12-12, otros 3 px menos (Alexander): 32/42/52 → 29/39/49 */
 @layer components {
   .titulo-seccion {
     font-family: var(--font-family-heading);
-    font-size: 32px;
+    font-size: 29px;
     line-height: 1.05;
     letter-spacing: -0.03em;
     text-wrap: balance;
   }
   @media (min-width: 768px) {
     .titulo-seccion {
-      font-size: 42px;
+      font-size: 39px;
     }
   }
   @media (min-width: 1024px) {
     .titulo-seccion {
-      font-size: 52px;
+      font-size: 49px;
     }
   }
 }
