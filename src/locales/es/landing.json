@@ -291,6 +291,8 @@
         "description": "Web, reservas online, agenda y cobros para consultorios, salones y estudios. Cada negocio recibe reservas en su propia web, con su marca: sus clientes eligen profesional y horario, pueden pagar al reservar y la cita llega a la agenda del equipo, sin comisiones por reserva."
       }
     },
-    "introCarrusel": "Una selección de lo que diseñamos, construimos y pusimos en marcha: productos propios y proyectos de clientes."
+    "introCarrusel": "Una selección de lo que diseñamos, construimos y pusimos en marcha: productos propios y proyectos de clientes.",
+    "cierreProyectos": "proyectos",
+    "cierreBoton": "Ver más proyectos"
   }
 }

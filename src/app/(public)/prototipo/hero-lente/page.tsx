@@ -7,7 +7,10 @@ import { CtaProceso } from "~/components/axium/cta-proceso";
 import { FaqInicio } from "~/components/axium/faq-inicio";
 import { HeroLensStrip } from "~/components/axium/hero-lens-strip";
 import { PortafolioCarrusel } from "~/components/axium/portafolio-carrusel";
-import { casosCarrusel } from "~/components/axium/portafolio-carrusel-datos";
+import {
+  casosCarrusel,
+  totalProyectos,
+} from "~/components/axium/portafolio-carrusel-datos";
 import { ProcesoFases } from "~/components/axium/proceso-fases";
 import { ServiciosCarrusel } from "~/components/axium/servicios-carrusel";
 
@@ -25,7 +28,7 @@ export default function HeroLensPrototype() {
       <AboutSection />
       <ServiciosCarrusel />
       <ProcesoFases />
-      <PortafolioCarrusel casos={casosCarrusel()} />
+      <PortafolioCarrusel casos={casosCarrusel()} total={totalProyectos()} />
       <CtaProceso />
       <BlogSection />
       <FaqInicio />

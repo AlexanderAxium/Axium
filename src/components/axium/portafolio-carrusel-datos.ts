@@ -9,6 +9,7 @@ import lumiolearn from "~/data/cases/lumiolearn.json";
 import maintech from "~/data/cases/maintech.json";
 import rematch from "~/data/cases/rematch.json";
 import vendiq from "~/data/cases/vendiq.json";
+import { CASE_ORDER } from "~/data/orden-casos";
 import { titularDe } from "~/data/portafolio-titulares";
 
 /**
@@ -65,3 +66,6 @@ export function casosCarrusel(): CasoCarrusel[] {
     return { slug, nombre, imagen: base.image, textos };
   });
 }
+
+/** how many projects the portfolio shows, for the closing card */
+export const totalProyectos = () => CASE_ORDER.length;
