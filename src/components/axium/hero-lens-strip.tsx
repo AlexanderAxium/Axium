@@ -675,6 +675,8 @@ function ArrowCircle() {
 // primary CTA with a light that runs around its border (the Povio "Let's talk" idea, in Axium blue)
 function HeroButtons({ light = false }: { light?: boolean }) {
   const { t } = useTranslation("landing");
+  // /portafolio pulls the full case list (~300 KB): fetch it on intent, not on first paint
+  const intent = usePrefetchOnIntent();
   return (
     <div className="flex w-full max-w-[340px] flex-col items-stretch gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:items-center">
       <button
@@ -693,6 +695,7 @@ function HeroButtons({ light = false }: { light?: boolean }) {
       </button>
       <Link
         href="/portafolio"
+        {...intent("/portafolio")}
         className={`inline-flex min-h-[52px] items-center justify-center rounded-full border px-7 text-[16px] font-medium transition-colors sm:min-h-[56px] ${light ? "border-[#0A1020]/15 text-[#0A1020]/80 hover:border-[#0A1020]/40 hover:text-[#0A1020]" : "border-white/20 text-white/85 hover:border-white/50 hover:text-white"}`}
       >
         {t("home.hero.ctaSecondary")}
