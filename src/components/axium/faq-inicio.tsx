@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ButtonLink } from "~/components/axium/button";
 import { Preguntas } from "~/components/axium/preguntas";
 import { useTranslation } from "~/hooks/useTranslation";
 
@@ -23,12 +24,9 @@ export function FaqInicio() {
       intro={t(`${K}.intro`)}
       faqs={faqs}
       pie={
-        <Link
-          href="#contacto"
-          className="inline-flex h-12 items-center rounded-full border border-ink/20 px-6 text-button text-ink transition-colors hover:bg-ink/[0.04]"
-        >
+        <ButtonLink href="#contacto" variant="outline">
           {t(`${K}.otra`)}
-        </Link>
+        </ButtonLink>
       }
     />
   );

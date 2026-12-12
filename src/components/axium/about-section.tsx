@@ -11,6 +11,7 @@ import { motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { type CSSProperties, useRef } from "react";
+import { ButtonLink } from "~/components/axium/button";
 import { usePauseOffscreen } from "~/hooks/usePauseOffscreen";
 import { useTranslation } from "~/hooks/useTranslation";
 
@@ -87,18 +88,12 @@ export function AboutSection() {
                   {/* botones en vez del «40+ Proyectos» (Alexander, 2026-10-22): el número grande
                       con etiqueta chica era relleno y contradecía los 45 del hero */}
                   <div className="flex flex-wrap items-center gap-3">
-                    <Link
-                      href="#contacto"
-                      className="inline-flex h-12 items-center rounded-full bg-ink px-6 text-button text-white transition-colors hover:bg-ink-hover"
-                    >
+                    <ButtonLink href="#contacto">
                       {t("home.about.cta")}
-                    </Link>
-                    <Link
-                      href="#como-trabajamos"
-                      className="inline-flex h-12 items-center rounded-full border border-ink/20 px-6 text-button text-ink transition-colors hover:bg-ink/[0.04]"
-                    >
+                    </ButtonLink>
+                    <ButtonLink href="#como-trabajamos" variant="outline">
                       {t("home.about.ctaSecundario")}
-                    </Link>
+                    </ButtonLink>
                   </div>
                 </motion.div>
               </div>

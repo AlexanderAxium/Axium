@@ -4,6 +4,7 @@ import { WheelGesturesPlugin } from "embla-carousel-wheel-gestures";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { useMemo } from "react";
+import { ButtonLink } from "~/components/axium/button";
 import { MagneticCursorArrow } from "~/components/axium/magnetic-cursor-arrow";
 import { PortadaBlog, TONO_PORTADA } from "~/components/axium/portada-blog";
 import {
@@ -68,13 +69,9 @@ export function BlogSection() {
   const plugins = useMemo(() => [WheelGesturesPlugin()], []);
 
   const todos = (
-    <Link
-      href="/blog"
-      className="group inline-flex items-center gap-2 text-copy text-ink/70 transition-colors hover:text-ink"
-    >
-      [ {t("meta.allPosts")} ]
-      <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-    </Link>
+    <ButtonLink href="/blog" variant="outline">
+      {t("meta.allPosts")}
+    </ButtonLink>
   );
 
   return (

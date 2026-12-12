@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { PiezaIsotipo } from "~/components/axium/portada-blog";
+import { ButtonAnchor, ButtonLink } from "~/components/axium/button";
 import { useTranslation } from "~/hooks/useTranslation";
 import { type AltPorIdioma, altEn } from "~/lib/alt";
 
@@ -14,7 +14,7 @@ import { type AltPorIdioma, altEn } from "~/lib/alt";
  *
  * El sistema es el de esas portadas: una foto oscura en navy y azul con el bloque de estilo del
  * blog (OpenAI, taller-inicio/2026-10/cta-taller.txt), las caras suavizadas por el movimiento, el
- * titular blanco en la letra de la marca y una estela de piezas del isotipo. La escena es la
+ * titular blanco en la letra de la marca (sin piezas del isotipo desde 2026-12-12). La escena es la
  * primera fase del proceso, el taller con el equipo, y el titular invita justo a eso.
  *
  * A ancho completo y de bordes rectos entre dos láminas claras. El degradado va de lo oscuro a la
@@ -79,12 +79,6 @@ export function CtaProceso() {
           className="absolute inset-x-0 bottom-0 h-1/3 md:hidden"
           style={{ background: fundido("top") }}
         />
-        {/* la estela del isotipo, sobre la pared de los pliegos */}
-        <div className="absolute top-[14%] right-[3.5%] hidden aspect-square w-[7vw] md:block">
-          <PiezaIsotipo nombre="abajo" x={0} y={66} lado={15} alto={100} />
-          <PiezaIsotipo nombre="izquierda" x={30} y={36} lado={22} alto={100} />
-          <PiezaIsotipo nombre="arriba" x={65} y={0} lado={31} alto={100} />
-        </div>
       </div>
 
       <div className="container-section relative">
@@ -97,21 +91,19 @@ export function CtaProceso() {
               {t(`${K}.texto`)}
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link
-                href="#contacto"
-                className="inline-flex h-12 items-center rounded-full bg-white px-6 text-button text-ink transition-colors hover:bg-white/85"
-              >
+              <ButtonLink href="#contacto" tone="dark">
                 {t(`${K}.reunion`)}
-              </Link>
-              <a
+              </ButtonLink>
+              <ButtonAnchor
                 href={wa}
                 data-lead="cierre-del-inicio"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-12 items-center rounded-full border border-white/30 px-6 text-button text-white transition-colors hover:bg-white/10"
+                variant="outline"
+                tone="dark"
               >
                 {t(`${K}.whatsapp`)}
-              </a>
+              </ButtonAnchor>
             </div>
           </div>
         </div>

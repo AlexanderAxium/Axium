@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
+import { ButtonLink, buttonClass } from "~/components/axium/button";
 import type { CasoCarrusel } from "~/components/axium/portafolio-carrusel-datos";
 import { useDriftCarousel } from "~/hooks/useDriftCarousel";
 import { usePrefetchOnIntent } from "~/hooks/usePrefetchOnIntent";
@@ -171,7 +172,7 @@ export function PortafolioCarrusel({
             {t("highlights.cierreProyectos")}
           </span>
         </span>
-        <span className="inline-flex min-h-11 items-center rounded-full border border-white/70 px-5 text-eyebrow text-white transition-colors duration-300 group-hover:bg-white group-hover:text-ink sm:px-6">
+        <span className={buttonClass({ variant: "outline", tone: "dark" })}>
           {t("highlights.cierreBoton")}
         </span>
       </span>
@@ -215,19 +216,13 @@ export function PortafolioCarrusel({
 
       <div className="container-section">
         <div className="content-section pt-8 pb-20 lg:pb-32">
-          <Link
+          <ButtonLink
             href="/portafolio"
             {...intent("/portafolio")}
-            className={`group inline-flex min-h-14 items-center gap-4 rounded-full py-2 pr-2 pl-7 text-button-lg transition-[transform,box-shadow,background-color] duration-300 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-0.5 ${light ? "bg-ink text-white shadow-lift hover:shadow-lift-hover" : "bg-white text-ink hover:bg-white/90"}`}
+            tone={light ? "light" : "dark"}
           >
             {t("portfolio.verTodos")}
-            <span
-              aria-hidden
-              className={`grid size-10 place-items-center rounded-full transition-transform duration-300 group-hover:rotate-45 ${light ? "bg-signal text-ink" : "bg-ink text-white"}`}
-            >
-              <ArrowUpRight className="size-4" />
-            </span>
-          </Link>
+          </ButtonLink>
         </div>
       </div>
     </section>

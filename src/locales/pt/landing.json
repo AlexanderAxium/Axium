@@ -77,7 +77,7 @@
         "emailPlaceholder": "Email",
         "messagePlaceholder": "Como podemos ajudá-lo?",
         "attachFileLabel": "Anexar arquivo",
-        "submitLabel": "ENVIAR",
+        "submitLabel": "Enviar",
         "submitting": "Enviando...",
         "success": "Obrigado, recebemos sua mensagem. Responderemos no seu e-mail em breve.",
         "errorGeneric": "Não conseguimos enviar sua mensagem. Tente novamente em alguns minutos ou escreva para {email}.",

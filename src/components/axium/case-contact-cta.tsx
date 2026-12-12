@@ -4,6 +4,7 @@ import { Mail, Paperclip, Send, X } from "lucide-react";
 import { motion } from "motion/react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { ButtonArrow, buttonClass } from "~/components/axium/button";
 import { Correo } from "~/components/axium/correo";
 import contactData from "~/data/contact-cta-data.json";
 import { useTranslation } from "~/hooks/useTranslation";
@@ -396,14 +397,18 @@ export function CaseContactCTA() {
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="text-body-sm flex h-10 max-w-full items-center gap-2 rounded-lg bg-secondary px-4 font-medium text-white transition-all duration-300 hover:bg-accent hover:text-primary"
+                    className={buttonClass({
+                      variant: "outline",
+                      tone: "dark",
+                      className: "max-w-full",
+                    })}
                   >
                     <span className="truncate">
                       {formData.file
                         ? formData.file.name
                         : t("home.contactCta.form.attachFileLabel")}
                     </span>
-                    <Paperclip className="h-3.5 w-3.5 shrink-0" />
+                    <Paperclip className="size-4 shrink-0" />
                   </button>
                   {formData.file ? (
                     <button
@@ -452,14 +457,14 @@ export function CaseContactCTA() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="text-body-sm group flex h-11 md:h-12 items-center justify-center gap-2 rounded-lg bg-white/10 border border-white/10 px-7 font-semibold uppercase tracking-wider text-white transition-all duration-300 hover:bg-white/20 disabled:opacity-70 disabled:cursor-not-allowed"
+                    className={buttonClass({ tone: "dark" })}
                   >
                     {isSubmitting ? (
                       t("home.contactCta.form.submitting")
                     ) : (
                       <>
-                        {t("home.contactCta.form.submitLabel")}
-                        <Send className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        <span>{t("home.contactCta.form.submitLabel")}</span>
+                        <ButtonArrow />
                       </>
                     )}
                   </button>

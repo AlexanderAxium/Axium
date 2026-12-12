@@ -18,9 +18,6 @@ rounded:
   thumb: 14px
   tile: 18px
   card: 20px
-shadows:
-  lift: "0 10px 30px -14px rgb(6 12 32 / 0.55)"
-  lift-hover: "0 18px 40px -14px rgb(6 12 32 / 0.6)"
 typeRoles:
   # Responsive role classes defined in src/app/globals.css (Tailwind tokens cannot carry breakpoints).
   # Sizes: base / sm 640 / md 768 / lg 1024 / xl 1280. Only the steps that change are listed.
@@ -45,10 +42,11 @@ typeRoles:
   text-cover-sm: { family: heading, size: 5.8cqw, lineHeight: 1.02, tracking: -0.035em }
   legacy: "text-display, text-heading-1/2/3, text-overline, text-body(-lg/-sm), text-label, text-pill: the older scale, still used across the site"
 components:
-  button-primary: { backgroundColor: "{colors.ink}", textColor: "#FFFFFF", typography: "{typeRoles.text-button}", rounded: full, height: 48px, hover: "{colors.ink-hover}" }
-  button-outline: { borderColor: "{colors.ink} 20%", textColor: "{colors.ink}", typography: "{typeRoles.text-button}", rounded: full, height: 48px }
-  button-hero: { component: cta-shine, typography: "{typeRoles.text-button-lg}", height: "52px / sm 56px" }
-  button-see-all: { backgroundColor: "{colors.ink}", textColor: "#FFFFFF", typography: "{typeRoles.text-button-lg}", rounded: full, shadow: "{shadows.lift}", icon: "{colors.signal} circle" }
+  button: { component: "src/components/axium/button.tsx (ButtonLink, ButtonAnchor, buttonClass)", variants: "primary | outline", tones: "light | dark", sizes: "md 48px text-button | lg 52/56px text-button-lg (hero only)", rounded: full, arrow: "primary only", focus: "{colors.signal} outline" }
+  button-primary-light: { backgroundColor: "{colors.ink}", textColor: "#FFFFFF", hover: "{colors.ink-hover}" }
+  button-primary-dark: { backgroundColor: "#FFFFFF", textColor: "{colors.ink}", hover: "white 85%" }
+  button-outline-light: { borderColor: "{colors.ink} 20%", textColor: "{colors.ink}", hover: "{colors.ink} 4%" }
+  button-outline-dark: { borderColor: "white 30%", textColor: "#FFFFFF", hover: "white 10%" }
   case-card: { rounded: "{rounded.card}", placeholder: "{colors.surface-deep}", focusRing: "{colors.signal}" }
   service-card: { rounded: "{rounded.tile}", placeholder: "{colors.surface-deep}", focusRing: "{colors.signal}" }
   hero-thumb: { rounded: "{rounded.thumb}", placeholder: "{colors.placeholder} 15%" }
@@ -114,14 +112,14 @@ pantalla y un token de Tailwind no lleva breakpoints. La tabla completa está en
 
 ## Profundidad
 
-Casi plana. La profundidad viene de la foto y del contraste de bandas (blanco, `canvas-soft`, `ink`), no de
-sombras. Hay una sola sombra, `lift`, para el botón relleno que flota sobre fondo claro, y `lift-hover`.
+Plana. La profundidad viene de la foto y del contraste de bandas (blanco, `canvas-soft`, `ink`), no de
+sombras ni de brillos: el CTA del héroe perdió su luz en el borde el 2026-12-12 (Alexander: «que sea simple»).
 
 ## Formas
 
 | Componente | Radio |
 |---|---|
-| Botones y píldoras | `rounded-full` |
+| Botones | `rounded-full`, siempre |
 | Tarjeta de caso (cuadrada) | `rounded-card` (20 px) |
 | Tarjeta de servicio (alta) | `rounded-tile` (18 px) |
 | Miniaturas del héroe | `rounded-thumb` (14 px) |
@@ -129,14 +127,15 @@ sombras. Hay una sola sombra, `lift`, para el botón relleno que flota sobre fon
 
 ## Componentes
 
-- **Botón principal:** `ink`, texto blanco, `text-button`, alto 48 px, píldora; hover `ink-hover`.
-- **Botón contorno:** borde `ink` al 20 %, texto `ink`; hover fondo `ink` al 4 %.
-- **CTA del héroe (`cta-shine`):** borde con luz que recorre (`brand` → `signal`), relleno blanco o `ink`.
-- **«Ver todos los proyectos»:** relleno `ink`, `text-button-lg`, sombra `lift`, círculo `signal` con flecha
-  que gira 45° en hover.
+- **Botón: uno solo** (`src/components/axium/button.tsx`). Relleno (`primary`, lleva la flecha que gira 45° en
+  hover) o contorno (`outline`); cada uno para fondo claro u oscuro; 48 px en todo el sitio y 52/56 px solo en el
+  héroe. Texto en minúscula normal, nunca en mayúsculas. Un relleno por vista es la acción principal; a su lado,
+  el contorno. Los «ver todos» de una sección: relleno si es la acción de la sección (portafolio), contorno si es
+  secundaria (blog, preguntas). Ningún botón escrito a mano con sus clases: 2026-12-12 había 7 estilos distintos
+  y Alexander lo notó a simple vista.
 - **Tarjeta de caso:** foto a sangre, nombre arriba (`text-case-name`), sector (`text-eyebrow`) y titular
   (`text-card-copy`) abajo sobre un desenfoque degradado.
-- **Tarjeta de cierre del carrusel:** foto de dispositivos, cifra real (`text-metric`) y píldora de contorno.
+- **Tarjeta de cierre del carrusel:** foto de dispositivos, cifra real (`text-metric`) y el botón de contorno oscuro.
 
 ## Sí y no
 

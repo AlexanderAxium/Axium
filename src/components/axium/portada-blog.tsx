@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { ISOTIPO } from "~/components/axium/tres/isotipo";
 import type { BlogSlug } from "~/data/blog-data";
 import { useTranslation } from "~/hooks/useTranslation";
 import { type AltPorIdioma, altEn } from "~/lib/alt";
@@ -13,7 +12,7 @@ import { type AltPorIdioma, altEn } from "~/lib/alt";
  * artículo debe ser la imagen». Cada portada es una foto del tema mismo (OpenAI, taller-blog/
  * 2026-10, con un mismo bloque de estilo: sobrio, frío, con grano), y cuando sale una pantalla, la
  * interfaz es real y está montada encima (componer_pantalla.py). La única con algo encima es la de
- * facturación: su titular y una estela de piezas del isotipo. Todo se mide en cqw.
+ * facturación: su titular. Todo se mide en cqw.
  */
 
 const NOCHE = "var(--color-ink)";
@@ -77,41 +76,6 @@ function Titular({
   return <p className={`absolute text-white ${className}`}>{children}</p>;
 }
 
-/**
- * Una pieza del isotipo como acento (lo que en Code and Theory son los bloques rojos). Se coloca
- * en una vista de 100 de ancho por `alto` (75, la de las portadas 4:3); la usa también el CTA del
- * proceso del inicio, que es 2:1.
- */
-export function PiezaIsotipo({
-  nombre,
-  x,
-  y,
-  lado,
-  alto = 75,
-}: {
-  nombre: keyof typeof ISOTIPO.piezas;
-  x: number;
-  y: number;
-  lado: number;
-  alto?: number;
-}) {
-  const pts = ISOTIPO.piezas[nombre] as unknown as [number, number][];
-  const xs = pts.map((p) => p[0]);
-  const ys = pts.map((p) => p[1]);
-  const [x0, y0] = [Math.min(...xs), Math.min(...ys)];
-  const s = lado / Math.max(Math.max(...xs) - x0, Math.max(...ys) - y0);
-  const d = `M${pts.map(([px, py]) => `${(x + (px - x0) * s).toFixed(2)} ${(y + (py - y0) * s).toFixed(2)}`).join(" L")} Z`;
-  return (
-    <svg
-      viewBox={`0 0 100 ${alto}`}
-      className="absolute inset-0 size-full"
-      aria-hidden="true"
-    >
-      <path d={d} className="fill-mark" />
-    </svg>
-  );
-}
-
 // ── Las tres primeras: solo la foto, sin texto (Alexander: «no necesitas que la imagen tenga
 //    texto explicativo, se debe entender por sí sola») ────────────────────────────────────────
 /** Agentes en producción: la sala de operaciones de noche, alguien que pasa; el sistema trabaja. */
@@ -124,33 +88,13 @@ function Operaciones({ alt }: { alt: string }) {
 }
 
 /**
- * Facturación: la venta en movimiento, con una estela de piezas del isotipo que sale de la bolsa
- * (lo que en las referencias de Code and Theory son los bloques rojos) y el titular.
+ * Facturación: la venta en movimiento y el titular. (2026-12-12: sin las piezas del isotipo, que
+ * Alexander leía como «el logo roto».)
  */
 function Venta({ alt }: { alt: string }) {
   const { t } = useTranslation("blog");
   return (
     <Caja fondo="#071022" foto="/blog/portada-venta.jpg" alt={alt}>
-      <svg
-        viewBox="0 0 100 75"
-        className="absolute inset-0 size-full"
-        aria-hidden="true"
-      >
-        <rect
-          x="47.5"
-          y="29"
-          width="17"
-          height="22.5"
-          fill="none"
-          stroke="rgba(255,255,255,.55)"
-          strokeWidth="0.14"
-          strokeDasharray="0.8 0.6"
-        />
-      </svg>
-      <PiezaIsotipo nombre="abajo" x={65} y={24} lado={3} />
-      <PiezaIsotipo nombre="izquierda" x={70.5} y={16.5} lado={4.6} />
-      <PiezaIsotipo nombre="arriba" x={78} y={7} lado={6.6} />
-      <PiezaIsotipo nombre="abajo" x={88} y={-1.5} lado={9} />
       <Titular className="top-[5.5cqw] left-[5cqw] max-w-[50cqw] text-cover-sm">
         {t("posts.facturacion-electronica-tienda-online.portada")}
       </Titular>
@@ -190,15 +134,12 @@ function Asistente({ alt }: { alt: string }) {
 
 /**
  * Las guías de 2026-12-07 (SEO-110, SEO-119, SEO-122): sin foto nueva (no se generan imágenes), el
- * titular corto de la guía sobre el navy con la estela del isotipo, como la de facturación.
+ * titular corto de la guía sobre el navy.
  */
 function Guia({ slug }: { slug: BlogSlug }) {
   const { t } = useTranslation("blog");
   return (
     <Caja fondo={NOCHE}>
-      <PiezaIsotipo nombre="abajo" x={72} y={50} lado={5} />
-      <PiezaIsotipo nombre="izquierda" x={79} y={38} lado={7.5} />
-      <PiezaIsotipo nombre="arriba" x={88} y={22} lado={10.5} />
       <Titular className="bottom-[6cqw] left-[5cqw] max-w-[62cqw] text-cover">
         {t(`posts.${slug}.portada`)}
       </Titular>

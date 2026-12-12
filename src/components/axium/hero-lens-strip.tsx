@@ -11,8 +11,12 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import {
+  ButtonArrow,
+  ButtonLink,
+  buttonClass,
+} from "~/components/axium/button";
 import { display } from "~/components/axium/hero-3d";
-import { usePauseOffscreen } from "~/hooks/usePauseOffscreen";
 import { usePrefetchOnIntent } from "~/hooks/usePrefetchOnIntent";
 import { useTranslation } from "~/hooks/useTranslation";
 
@@ -653,25 +657,6 @@ function LensStrip() {
   );
 }
 
-function ArrowCircle() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden="true"
-      className="h-6 w-6 shrink-0 transition-transform duration-500 group-hover:rotate-45"
-    >
-      <path
-        d="M9.45 14.55l5.1-5.1m0 0h-4.46m4.46 0v4.46M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
 // primary CTA with a light that runs around its border (the Povio "Let's talk" idea, in Axium blue)
 function HeroButtons({ light = false }: { light?: boolean }) {
   const { t } = useTranslation("landing");
@@ -686,20 +671,20 @@ function HeroButtons({ light = false }: { light?: boolean }) {
             .getElementById("contacto")
             ?.scrollIntoView({ behavior: "smooth" })
         }
-        className={`cta-shine ${light ? "cta-dark" : ""} group inline-flex min-h-[52px] items-center justify-center gap-3 px-7 text-button-lg sm:min-h-[56px]`}
+        className={buttonClass({ size: "lg", tone: light ? "light" : "dark" })}
       >
-        <span className="relative">{t("home.hero.cta")}</span>
-        <span className="relative">
-          <ArrowCircle />
-        </span>
+        <span>{t("home.hero.cta")}</span>
+        <ButtonArrow size="lg" />
       </button>
-      <Link
+      <ButtonLink
         href="/portafolio"
         {...intent("/portafolio")}
-        className={`inline-flex min-h-[52px] items-center justify-center rounded-full border px-7 text-button-lg transition-colors sm:min-h-[56px] ${light ? "border-ink/15 text-ink/80 hover:border-ink/40 hover:text-ink" : "border-white/20 text-white/85 hover:border-white/50 hover:text-white"}`}
+        variant="outline"
+        size="lg"
+        tone={light ? "light" : "dark"}
       >
         {t("home.hero.ctaSecondary")}
-      </Link>
+      </ButtonLink>
     </div>
   );
 }
@@ -743,26 +728,9 @@ function CardLink({
   );
 }
 
-// light version: white pill, a faint blue light that runs slowly around the border
-const CTA_CSS = `
-@property --cta-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
-@property --cta-pct{syntax:"<percentage>";inherits:false;initial-value:6%}
-.cta-shine{--fill:#fff;--hl:color-mix(in srgb,var(--color-brand) 55%,transparent);position:relative;isolation:isolate;overflow:hidden;border-radius:999px;border:1.5px solid transparent;color:var(--color-ink);
-background:linear-gradient(var(--fill),var(--fill)) padding-box,conic-gradient(from var(--cta-angle),rgba(255,255,255,.35),var(--hl) var(--cta-pct),#7ecfc3 calc(var(--cta-pct)*2),var(--hl) calc(var(--cta-pct)*3),rgba(255,255,255,.35) calc(var(--cta-pct)*4)) border-box;
-box-shadow:0 0 0 1px rgba(255,255,255,.08),0 8px 30px -12px rgba(0,114,207,.45);
-animation:cta-spin 6s linear infinite;
-transition:--cta-pct .8s cubic-bezier(.25,1,.5,1),box-shadow .5s,background-color .3s}
-.cta-shine::after{content:"";position:absolute;inset:0;margin:auto;width:100%;aspect-ratio:1;background:linear-gradient(-50deg,transparent,rgba(0,114,207,.10),transparent);mask-image:radial-gradient(circle at center bottom,transparent 40%,#000);z-index:-1;pointer-events:none;animation:cta-shimmer 6s linear infinite}
-.cta-shine:hover,.cta-shine:focus-visible{--cta-pct:14%;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 10px 36px -10px rgba(0,114,207,.6)}
-.cta-shine:focus-visible{outline:2px solid var(--color-signal);outline-offset:4px}
-.cta-dark{--fill:var(--color-ink);color:#fff;box-shadow:var(--shadow-lift)}
-.cta-dark:hover,.cta-dark:focus-visible{box-shadow:0 12px 36px -12px rgba(0,114,207,.55)}
+const STRIP_CSS = `
 .lens-strip{--cw:70vw;--gap:14px;height:calc(var(--cw) * 2 / 3)}
 @media (min-width:640px){.lens-strip{--cw:clamp(230px,20vw,320px);--gap:22px}}
-@keyframes cta-spin{to{--cta-angle:360deg}}
-@keyframes cta-shimmer{to{rotate:360deg}}
-[data-offscreen] .cta-shine,[data-offscreen] .cta-shine::after{animation-play-state:paused}
-@media (prefers-reduced-motion:reduce){.cta-shine,.cta-shine::after{animation:none}}
 `;
 
 // two tones to compare (2026-12-12): almost black, and light. The night blue one was dropped.
@@ -778,16 +746,13 @@ export function HeroLensStrip({
 }: { tone?: "black" | "light" }) {
   const { t } = useTranslation("landing");
   const light = tone === "light";
-  const section = useRef<HTMLElement>(null);
-  usePauseOffscreen(section);
   return (
     <section
-      ref={section}
       data-nav-theme={light ? "light" : "dark"}
       className="relative isolate flex min-h-[100svh] w-full flex-col overflow-hidden"
       style={{ background: BG[tone] }}
     >
-      <style>{CTA_CSS}</style>
+      <style>{STRIP_CSS}</style>
       {!light && (
         <span
           aria-hidden="true"
