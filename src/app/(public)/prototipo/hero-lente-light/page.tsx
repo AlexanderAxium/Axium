@@ -11,15 +11,15 @@ import { TrabajoDestacado } from "~/components/axium/trabajo-destacado";
 
 // Prototype of a Parallel-style home hero (2026-12-11). Development only, never indexed.
 export const metadata: Metadata = {
-  title: "Prototipo de portada (negro) · Axium",
+  title: "Prototipo de portada (light) · Axium",
   robots: { index: false, follow: false },
 };
 
-export default function HeroLensBlackPrototype() {
+export default function HeroLensLightPrototype() {
   if (process.env.NODE_ENV === "production") notFound();
   return (
     <div className="min-h-screen bg-white">
-      <HeroLensStrip tone="black" />
+      <HeroLensStrip tone="light" />
       <AboutSection />
       <ServiciosSeis />
       <ProcessSection />

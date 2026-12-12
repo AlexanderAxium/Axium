@@ -145,27 +145,28 @@ void main(){
   float sg=eL>eR?1.:-1.;
   float d=eL>eR?p.x:res.x-p.x;
   e*=amt;
+  e=e*e*(3.-2.*e); // a second ease: the bend starts softly instead of at a visible line
   float e2=e*e;
-  float S=1.+.42*pow(e,1.6);
-  float shift=sg*e2*e*zone*.42;
-  float wave=sin(p.y*.032-t*1.4)*e2*9.;
-  float blur=e2*46.;
-  float ca=sg*e2*3.5;
+  float S=1.+.34*e2;
+  float shift=sg*e2*zone*.3;
+  float wave=sin(p.y*.028-t*1.1)*e2*5.;
+  float blur=e2*30.;
+  float ca=sg*e2*2.5;
   vec4 acc=vec4(0.);
   for(int i=0;i<16;i++){
     float f=float(i)/15.-.5;
     float qx=p.x+shift+wave+f*blur;
     float dy=p.y-yb;
     vec4 g=smp(vec2(qx,yb+dy/S));
-    float r=smp(vec2(qx+ca,yb+dy/(S*1.006))).r;
-    float b=smp(vec2(qx-ca,yb+dy/(S*.994))).b;
+    float r=smp(vec2(qx+ca,yb+dy/S)).r;
+    float b=smp(vec2(qx-ca,yb+dy/S)).b;
     acc+=vec4(r,g.g,b,max(g.a,max(r,b)));
   }
   vec4 c=acc/16.;
   c.rgb=mix(c.rgb,vec3(.0,.45,.81)*c.a,.24*e2);
-  float glint=exp(-pow((d-zone*.58)/16.,2.))*.07;
+  float glint=exp(-pow((d-zone*.5)/22.,2.))*.045;
   c.rgb+=vec3(.75,.9,1.)*glint*c.a;
-  c*=smoothstep(0.,zone*.16,d);
+  c*=smoothstep(0.,zone*.32,d);
   gl_FragColor=c;
 }`;
 
@@ -308,7 +309,7 @@ function LensStrip() {
       canvas.height = Math.round(h * dpr);
       canvas.style.cssText = `position:absolute;left:0;top:${-PAD}px;width:${W}px;height:${h}px;pointer-events:none`;
       // on a phone the two lenses must not meet: narrow and softer, the middle card stays clean
-      zone = W < 640 ? W * 0.15 : Math.min(400, W * 0.26);
+      zone = W < 640 ? W * 0.17 : Math.min(460, W * 0.3);
       if (fboTex) ctx.deleteTexture(fboTex);
       if (fbo) ctx.deleteFramebuffer(fbo);
       fboTex = ctx.createTexture();
@@ -620,7 +621,7 @@ function ArrowCircle() {
 }
 
 // primary CTA with a light that runs around its border (the Povio "Let's talk" idea, in Axium blue)
-function HeroButtons() {
+function HeroButtons({ light = false }: { light?: boolean }) {
   const { t } = useTranslation("landing");
   return (
     <div className="flex w-full max-w-[340px] flex-col items-stretch gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:items-center">
@@ -631,7 +632,7 @@ function HeroButtons() {
             .getElementById("contacto")
             ?.scrollIntoView({ behavior: "smooth" })
         }
-        className="cta-shine group inline-flex min-h-[52px] items-center justify-center gap-3 px-7 text-[16px] font-medium sm:min-h-[56px]"
+        className={`cta-shine ${light ? "cta-dark" : ""} group inline-flex min-h-[52px] items-center justify-center gap-3 px-7 text-[16px] font-medium sm:min-h-[56px]`}
       >
         <span className="relative">{t("home.hero.cta")}</span>
         <span className="relative">
@@ -640,7 +641,7 @@ function HeroButtons() {
       </button>
       <Link
         href="/portafolio"
-        className="inline-flex min-h-[52px] items-center justify-center rounded-full border sm:min-h-[56px] border-white/20 px-7 text-[16px] font-medium text-white/85 transition-colors hover:border-white/50 hover:text-white"
+        className={`inline-flex min-h-[52px] items-center justify-center rounded-full border px-7 text-[16px] font-medium transition-colors sm:min-h-[56px] ${light ? "border-[#0A1020]/15 text-[#0A1020]/80 hover:border-[#0A1020]/40 hover:text-[#0A1020]" : "border-white/20 text-white/85 hover:border-white/50 hover:text-white"}`}
       >
         {t("home.hero.ctaSecondary")}
       </Link>
@@ -684,52 +685,59 @@ transition:--cta-pct .8s cubic-bezier(.25,1,.5,1),box-shadow .5s,background-colo
 .cta-shine::after{content:"";position:absolute;inset:0;margin:auto;width:100%;aspect-ratio:1;background:linear-gradient(-50deg,transparent,rgba(0,114,207,.10),transparent);mask-image:radial-gradient(circle at center bottom,transparent 40%,#000);z-index:-1;pointer-events:none;animation:cta-shimmer 6s linear infinite}
 .cta-shine:hover,.cta-shine:focus-visible{--cta-pct:14%;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 10px 36px -10px rgba(0,114,207,.6)}
 .cta-shine:focus-visible{outline:2px solid #7ecfc3;outline-offset:4px}
+.cta-dark{--fill:#0a1020;color:#fff;box-shadow:0 10px 30px -14px rgba(10,16,32,.55)}
+.cta-dark:hover,.cta-dark:focus-visible{box-shadow:0 12px 36px -12px rgba(0,114,207,.55)}
 @keyframes cta-spin{to{--cta-angle:360deg}}
 @keyframes cta-shimmer{to{rotate:360deg}}
 @media (prefers-reduced-motion:reduce){.cta-shine,.cta-shine::after{animation:none}}
 `;
 
-// "black": almost black with a faint blue light behind the headline (variant to compare, 2026-12-12)
-const BLACK_BG =
-  "radial-gradient(60% 45% at 50% 30%, rgba(0,114,207,0.16) 0%, rgba(0,60,130,0.07) 45%, transparent 75%), radial-gradient(40% 30% at 50% 100%, rgba(0,114,207,0.08) 0%, transparent 70%), #04050a";
+// two tones to compare (2026-12-12): almost black, and light. The night blue one was dropped.
+const BG = {
+  black:
+    "radial-gradient(60% 45% at 50% 30%, rgba(0,114,207,0.16) 0%, rgba(0,60,130,0.07) 45%, transparent 75%), radial-gradient(40% 30% at 50% 100%, rgba(0,114,207,0.08) 0%, transparent 70%), #04050a",
+  light:
+    "radial-gradient(60% 45% at 50% 28%, rgba(0,114,207,0.10) 0%, rgba(126,207,195,0.06) 45%, transparent 75%), linear-gradient(180deg, #f7f9fc 0%, #eef2f8 100%)",
+};
 
 export function HeroLensStrip({
-  tone = "night",
-}: { tone?: "night" | "black" }) {
+  tone = "black",
+}: { tone?: "black" | "light" }) {
   const { t } = useTranslation("landing");
-  const black = tone === "black";
+  const light = tone === "light";
   return (
     <section
-      className={`${black ? "" : "fondo-noche"} relative isolate flex min-h-[100svh] w-full flex-col overflow-hidden`}
-      style={black ? { background: BLACK_BG } : undefined}
+      data-nav-theme={light ? "light" : "dark"}
+      className="relative isolate flex min-h-[100svh] w-full flex-col overflow-hidden"
+      style={{ background: BG[tone] }}
     >
       <style>{CTA_CSS}</style>
-      {!black && (
+      {!light && (
         <span
           aria-hidden="true"
-          className="fondo-noche-veta pointer-events-none absolute -z-[6] hidden lg:block"
+          className="grano-hero pointer-events-none absolute inset-0 -z-[5]"
         />
       )}
-      <span
-        aria-hidden="true"
-        className="grano-hero pointer-events-none absolute inset-0 -z-[5]"
-      />
-      <div className="container-section flex flex-1 flex-col items-center justify-end px-5 pt-24 pb-10 sm:justify-center sm:pb-9 text-center lg:pt-28">
+      <div className="container-section flex flex-1 flex-col items-center justify-end px-5 pt-24 pb-10 text-center sm:justify-center sm:pb-9 lg:pt-28">
         <h1
           style={display}
-          className="max-w-[16ch] text-balance text-[clamp(36px,10vw,48px)] leading-[1.02] tracking-[-0.035em] text-white sm:text-[64px] xl:text-[78px]"
+          className={`max-w-[16ch] text-balance text-[clamp(36px,10vw,48px)] leading-[1.02] tracking-[-0.035em] sm:text-[64px] xl:text-[78px] ${light ? "text-[#0A1020]" : "text-white"}`}
         >
           {t("home.hero.title")}
         </h1>
         {/* on a phone the long paragraph pushed the work off the screen: one short line instead */}
-        <p className="mt-4 text-[17px] leading-[1.45] text-white/75 sm:hidden">
+        <p
+          className={`mt-4 text-[17px] leading-[1.45] sm:hidden ${light ? "text-[#0A1020]/70" : "text-white/75"}`}
+        >
           {t("home.hero.subtitle")}
         </p>
-        <p className="mt-4 hidden max-w-[52ch] text-[16px] leading-[1.6] text-white/65 sm:block md:text-[17px]">
+        <p
+          className={`mt-4 hidden max-w-[52ch] text-[16px] leading-[1.6] sm:block md:text-[17px] ${light ? "text-[#0A1020]/65" : "text-white/65"}`}
+        >
           {t("home.hero.description")}
         </p>
         <div className="mt-7 flex w-full justify-center">
-          <HeroButtons />
+          <HeroButtons light={light} />
         </div>
       </div>
       <div className="pb-[6svh]">
