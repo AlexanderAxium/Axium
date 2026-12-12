@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import { SERVICIOS } from "~/components/axium/servicios-seis";
 import { useDragScroll } from "~/hooks/useDragScroll";
+import { usePrefetchOnIntent } from "~/hooks/usePrefetchOnIntent";
 import { useTranslation } from "~/hooks/useTranslation";
 
 /**
@@ -31,7 +32,11 @@ const CSS = `
 .svc-card{width:var(--svc-w);aspect-ratio:3/4}
 .svc-desc{opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s cubic-bezier(.22,1,.36,1)}
 @media (hover:hover){.svc-card:hover .svc-desc,.svc-card:focus-visible .svc-desc{opacity:1;transform:none}}
-.svc-viewport{scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:var(--svc-gap)}
+/* the first card lines up with the heading: the .container-section padding (16/24/32/64 px) inside a 1536 px max width */
+.svc-viewport{--svc-pad:16px;--svc-edge:max(var(--svc-pad),calc((100% - 1536px) / 2));padding-inline:var(--svc-edge);scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:var(--svc-edge)}
+@media (min-width:640px){.svc-viewport{--svc-pad:24px}}
+@media (min-width:1024px){.svc-viewport{--svc-pad:32px}}
+@media (min-width:1280px){.svc-viewport{--svc-pad:64px}}
 .svc-viewport::-webkit-scrollbar{display:none}
 .svc-card{scroll-snap-align:start}
 `;
@@ -48,10 +53,12 @@ export function ServiciosCarrusel({
 
   useDragScroll(viewport);
 
+  const intent = usePrefetchOnIntent();
   const card = (s: (typeof SERVICIOS)[number]) => (
     <Link
       key={s.id}
       href={s.href}
+      {...intent(s.href)}
       draggable={false}
       className="svc-card group relative block shrink-0 overflow-hidden rounded-[18px] bg-[#1a2033] outline-none ring-[#7ecfc3] focus-visible:ring-2"
     >
@@ -137,7 +144,7 @@ export function ServiciosCarrusel({
 
       <div
         ref={viewport}
-        className="svc-viewport svc-track mt-12 flex cursor-grab gap-[var(--svc-gap)] overflow-x-auto overscroll-x-contain px-[var(--svc-gap)] pb-20 select-none active:cursor-grabbing md:mt-16 lg:pb-32"
+        className="svc-viewport svc-track mt-12 flex cursor-grab gap-[var(--svc-gap)] overflow-x-auto overscroll-x-contain pb-20 select-none active:cursor-grabbing md:mt-16 lg:pb-32"
       >
         {SERVICIOS.map((s) => card(s))}
       </div>

@@ -10,7 +10,8 @@ import {
 import { motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
+import { type CSSProperties, useRef } from "react";
+import { usePauseOffscreen } from "~/hooks/usePauseOffscreen";
 import { useTranslation } from "~/hooks/useTranslation";
 
 const ORBIT_ICONS = [
@@ -26,9 +27,15 @@ const smoothEase = [0.4, 0, 0.2, 1] as const;
 
 export function AboutSection() {
   const { t } = useTranslation("landing");
+  const section = useRef<HTMLElement>(null);
+  usePauseOffscreen(section);
 
   return (
-    <section id="nosotros" className="py-20 md:py-28 overflow-hidden bg-white">
+    <section
+      ref={section}
+      id="nosotros"
+      className="py-20 md:py-28 overflow-hidden bg-white"
+    >
       <div className="container-section">
         <div className="content-section">
           <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] xl:grid-cols-2 gap-12 xl:gap-20">
@@ -126,7 +133,7 @@ export function AboutSection() {
                     estuviera fuera de pantalla, y la página entera se repintaba sin parar. Una
                     animación CSS de transform corre en el compositor, sin tocar el hilo principal */}
                 <div
-                  className="absolute animate-[spin_var(--orbita)_linear_infinite] motion-reduce:animate-none"
+                  className="absolute animate-[spin_var(--orbita)_linear_infinite] motion-reduce:animate-none [[data-offscreen]_&]:[animation-play-state:paused]"
                   style={
                     {
                       width: 182,
@@ -142,7 +149,7 @@ export function AboutSection() {
                     return (
                       <div
                         key={label}
-                        className="absolute w-7 h-7 bg-primary rounded-full flex items-center justify-center shadow animate-[spin_var(--orbita)_linear_infinite_reverse] motion-reduce:animate-none"
+                        className="absolute w-7 h-7 bg-primary rounded-full flex items-center justify-center shadow animate-[spin_var(--orbita)_linear_infinite_reverse] motion-reduce:animate-none [[data-offscreen]_&]:[animation-play-state:paused]"
                         style={{
                           left: `calc(50% + ${x}px - 14px)`,
                           top: `calc(50% + ${y}px - 14px)`,

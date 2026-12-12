@@ -12,6 +12,8 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { display } from "~/components/axium/hero-3d";
+import { usePauseOffscreen } from "~/hooks/usePauseOffscreen";
+import { usePrefetchOnIntent } from "~/hooks/usePrefetchOnIntent";
 import { useTranslation } from "~/hooks/useTranslation";
 
 type Case = { slug: string; name: string; tag: string; src: string };
@@ -123,7 +125,7 @@ const RATIO = TEX_H / TEX_W;
 const PAD = 70; // room above and below the cards for the vertical stretch of the lens
 
 const optimized = (src: string) =>
-  `/_next/image?url=${encodeURIComponent(src)}&w=828&q=75`;
+  `/_next/image?url=${encodeURIComponent(src)}&w=750&q=75`;
 
 const VERT = `attribute vec2 a;uniform vec4 rect;uniform vec2 res;varying vec2 vUv;
 void main(){vUv=a;vec2 p=rect.xy+a*rect.zw;gl_Position=vec4(p.x/res.x*2.-1.,1.-p.y/res.y*2.,0.,1.);}`;
@@ -204,7 +206,7 @@ function compile(gl: WebGLRenderingContext, vs: string, fs: string) {
   return prog;
 }
 
-function bake(img: HTMLImageElement, c: Case) {
+function bake(img: HTMLImageElement, _c: Case) {
   const cv = document.createElement("canvas");
   cv.width = TEX_W;
   cv.height = TEX_H;
@@ -269,6 +271,10 @@ function LensStrip() {
     let visible = true;
     let loaded = 0;
     let shown = false;
+    // Once WebGL paints the strip, the DOM cards are invisible and only serve hit-testing (hover, click,
+    // focus). Writing 16 transforms every frame cost ~80 % of an idle phone's main thread in style
+    // recalculation (measured 2026-12-12), so they follow only while the pointer or focus is on the strip.
+    let interactive = false;
 
     const measure = () => {
       W = box.clientWidth;
@@ -462,10 +468,14 @@ function LensStrip() {
     let raf = 0;
     let last = performance.now();
     const tick = (now: number) => {
+      // offscreen the loop stops entirely; the observer below restarts it
+      if (!visible) {
+        raf = 0;
+        return;
+      }
       raf = requestAnimationFrame(tick);
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
-      if (!visible) return;
       if (!dragging) {
         speed += (target - speed) * Math.min(1, dt * 3);
         offset += speed * 42 * dt + dragV;
@@ -477,7 +487,8 @@ function LensStrip() {
         lift[i] =
           (lift[i] ?? 0) + (want - (lift[i] ?? 0)) * Math.min(1, dt * 10);
         const li = items[i];
-        if (li) li.style.transform = `translate3d(${xOf(i)}px,0,0)`;
+        if (li && (!shown || interactive))
+          li.style.transform = `translate3d(${xOf(i)}px,0,0)`;
       }
       draw(now);
       // the WebGL strip takes over only once every card is painted: until then the DOM cards stay
@@ -491,6 +502,10 @@ function LensStrip() {
 
     const io = new IntersectionObserver(([en]) => {
       visible = !!en?.isIntersecting && !document.hidden;
+      if (visible && !raf) {
+        last = performance.now();
+        raf = requestAnimationFrame(tick);
+      }
     });
     io.observe(box);
 
@@ -500,12 +515,30 @@ function LensStrip() {
     };
     window.addEventListener("resize", onResize);
 
+    const sync = () => {
+      items.forEach((li, i) => {
+        li.style.transform = `translate3d(${xOf(i)}px,0,0)`;
+      });
+    };
     const enter = () => {
       target = 0.12;
+      interactive = true;
+      sync();
     };
     const leave = () => {
       target = 1;
       hovered = -1;
+      // only keyboard focus keeps the strip interactive: a mouse press also focuses the link
+      const el = document.activeElement;
+      if (!(el && box.contains(el) && el.matches(":focus-visible")))
+        interactive = false;
+    };
+    const focusIn = () => {
+      interactive = true;
+      sync();
+    };
+    const focusOut = (e: FocusEvent) => {
+      if (!box.contains(e.relatedTarget as Node | null)) interactive = false;
     };
     const down = (e: PointerEvent) => {
       dragging = true;
@@ -532,6 +565,8 @@ function LensStrip() {
     };
     box.addEventListener("pointerenter", enter);
     box.addEventListener("pointerleave", leave);
+    box.addEventListener("focusin", focusIn);
+    box.addEventListener("focusout", focusOut);
     box.addEventListener("pointerdown", down);
     window.addEventListener("pointermove", move);
     window.addEventListener("pointerup", up);
@@ -551,6 +586,8 @@ function LensStrip() {
       window.removeEventListener("resize", onResize);
       box.removeEventListener("pointerenter", enter);
       box.removeEventListener("pointerleave", leave);
+      box.removeEventListener("focusin", focusIn);
+      box.removeEventListener("focusout", focusOut);
       box.removeEventListener("pointerdown", down);
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", up);
@@ -608,7 +645,7 @@ function LensStrip() {
               transform: `translate3d(calc((var(--cw) + var(--gap)) * ${i - 1}),0,0)`,
             }}
           >
-            <CardLink c={c} hidden={gl} />
+            <CardLink c={c} hidden={gl} first={i >= 1 && i <= 4} />
           </li>
         ))}
       </ul>
@@ -664,10 +701,22 @@ function HeroButtons({ light = false }: { light?: boolean }) {
   );
 }
 
-function CardLink({ c, hidden = false }: { c: Case; hidden?: boolean }) {
+function CardLink({
+  c,
+  hidden = false,
+  first = false,
+}: {
+  c: Case;
+  hidden?: boolean;
+  /** one of the cards in view on load: fetched first, the rest after (the LCP is one of these) */
+  first?: boolean;
+}) {
+  const intent = usePrefetchOnIntent();
+  const href = `/casos-de-exito/${c.slug}`;
   return (
     <Link
-      href={`/casos-de-exito/${c.slug}`}
+      href={href}
+      {...intent(href)}
       draggable={false}
       className="block rounded-[14px] outline-none focus-visible:ring-2 focus-visible:ring-[#7ECFC3] focus-visible:ring-offset-4 focus-visible:ring-offset-[#041034]"
     >
@@ -679,6 +728,7 @@ function CardLink({ c, hidden = false }: { c: Case; hidden?: boolean }) {
           alt={`${c.name}: ${c.tag}`}
           draggable={false}
           loading="eager"
+          fetchPriority={first ? "high" : "low"}
           className="aspect-[3/2] w-full rounded-[14px] bg-[#7f8aa3]/15 object-cover"
         />
         <span style={display} className="sr-only">
@@ -708,6 +758,7 @@ transition:--cta-pct .8s cubic-bezier(.25,1,.5,1),box-shadow .5s,background-colo
 @media (min-width:640px){.lens-strip{--cw:clamp(230px,20vw,320px);--gap:22px}}
 @keyframes cta-spin{to{--cta-angle:360deg}}
 @keyframes cta-shimmer{to{rotate:360deg}}
+[data-offscreen] .cta-shine,[data-offscreen] .cta-shine::after{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.cta-shine,.cta-shine::after{animation:none}}
 `;
 
@@ -724,8 +775,11 @@ export function HeroLensStrip({
 }: { tone?: "black" | "light" }) {
   const { t } = useTranslation("landing");
   const light = tone === "light";
+  const section = useRef<HTMLElement>(null);
+  usePauseOffscreen(section);
   return (
     <section
+      ref={section}
       data-nav-theme={light ? "light" : "dark"}
       className="relative isolate flex min-h-[100svh] w-full flex-col overflow-hidden"
       style={{ background: BG[tone] }}

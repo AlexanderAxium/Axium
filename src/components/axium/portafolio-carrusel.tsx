@@ -4,32 +4,20 @@ import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
-import { titularDe } from "~/data/portafolio-titulares";
+import type { CasoCarrusel } from "~/components/axium/portafolio-carrusel-datos";
 import { useDriftCarousel } from "~/hooks/useDriftCarousel";
+import { usePrefetchOnIntent } from "~/hooks/usePrefetchOnIntent";
 import { useTranslation } from "~/hooks/useTranslation";
-import { getCaseContent } from "~/lib/case-translations";
 
 /**
  * Portfolio as a drifting carousel of large square cards, after orizon.co ("Recent work"), 2026-12-12.
  * Each card: the case cover full bleed, the client name on top and, at the bottom, the one-line headline
  * over a progressive frosted blur that fades into dark ("glass degradado").
  *
- * The blur is baked into two blurred copies of the cover masked with gradients, not backdrop-filter:
- * the track moves every frame, and sixteen cards with stacked backdrop filters would recompute the
- * blur on every frame. The copies move with their card and cost nothing extra once rasterized.
+ * The blur is two tiny copies of the cover (128 and 48 px wide), stretched over the card and masked with
+ * gradients: upscaling already softens them, so they need only a small filter. Not backdrop-filter: the
+ * track moves every frame, and a large blur radius on sixteen moving cards costs GPU time on each one.
  */
-
-// the first cases of the portfolio order (CASE_ORDER in src/lib/case-translations.ts)
-const CASOS = [
-  "rematch",
-  "lumiolearn",
-  "bookit",
-  "vendiq",
-  "aurore",
-  "alyer",
-  "anjsports",
-  "maintech",
-] as const;
 
 const SPEED = 30; // px per second
 const SIZES = "(min-width: 640px) 42vw, 84vw";
@@ -37,8 +25,8 @@ const CSS = `
 .pf-track{--pf-w:84vw;--pf-gap:12px}
 @media (min-width:640px){.pf-track{--pf-w:clamp(320px,41vw,600px);--pf-gap:24px}}
 .pf-card{width:var(--pf-w);aspect-ratio:1/1}
-.pf-blur-1{filter:blur(8px);-webkit-mask-image:linear-gradient(to bottom,transparent 68%,#000 84%);mask-image:linear-gradient(to bottom,transparent 68%,#000 84%)}
-.pf-blur-2{filter:blur(26px);-webkit-mask-image:linear-gradient(to bottom,transparent 80%,#000 95%);mask-image:linear-gradient(to bottom,transparent 80%,#000 95%)}
+.pf-blur-1{filter:blur(3px);-webkit-mask-image:linear-gradient(to bottom,transparent 68%,#000 84%);mask-image:linear-gradient(to bottom,transparent 68%,#000 84%)}
+.pf-blur-2{filter:blur(5px);-webkit-mask-image:linear-gradient(to bottom,transparent 80%,#000 95%);mask-image:linear-gradient(to bottom,transparent 80%,#000 95%)}
 @media (prefers-reduced-motion:reduce){
   .pf-viewport{overflow-x:auto;scroll-snap-type:x mandatory}
   .pf-card{scroll-snap-align:start}
@@ -47,8 +35,11 @@ const CSS = `
 `;
 
 export function PortafolioCarrusel({
+  casos: datos,
   tone = "light",
 }: {
+  /** from casosCarrusel(), computed on the server */
+  casos: CasoCarrusel[];
   tone?: "black" | "light";
 }) {
   const { t, locale } = useTranslation("landing");
@@ -59,30 +50,21 @@ export function PortafolioCarrusel({
   useDriftCarousel({
     viewport,
     track,
-    count: CASOS.length,
+    count: datos.length,
     cardSelector: ".pf-card",
     speed: SPEED,
   });
 
-  const casos = CASOS.flatMap((slug) => {
-    const c = getCaseContent(slug, locale);
-    return c
-      ? [
-          {
-            slug,
-            nombre: c.title,
-            imagen: c.image,
-            titular: titularDe(slug, locale, c.title),
-            sector: c.industry,
-          },
-        ]
-      : [];
-  });
+  const idioma =
+    (["es", "en", "pt"] as const).find((l) => l === locale) ?? "es";
+  const casos = datos.map((c) => ({ ...c, ...c.textos[idioma] }));
 
+  const intent = usePrefetchOnIntent();
   const card = (c: (typeof casos)[number], clone: boolean) => (
     <Link
       key={`${c.slug}${clone ? "-c" : ""}`}
       href={`/casos-de-exito/${c.slug}`}
+      {...intent(`/casos-de-exito/${c.slug}`)}
       draggable={false}
       tabIndex={clone ? -1 : undefined}
       aria-hidden={clone || undefined}
@@ -105,8 +87,8 @@ export function PortafolioCarrusel({
           alt=""
           aria-hidden
           fill
-          sizes={SIZES}
-          quality={80}
+          sizes="64px"
+          quality={60}
           draggable={false}
           className="pf-blur-1 select-none object-cover"
         />
@@ -115,8 +97,8 @@ export function PortafolioCarrusel({
           alt=""
           aria-hidden
           fill
-          sizes={SIZES}
-          quality={80}
+          sizes="24px"
+          quality={60}
           draggable={false}
           className="pf-blur-2 select-none object-cover"
         />

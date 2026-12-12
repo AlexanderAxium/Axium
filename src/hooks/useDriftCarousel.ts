@@ -3,11 +3,14 @@
 import { type RefObject, useEffect } from "react";
 
 /**
- * A ticker that drifts on its own, used by the services and portfolio carousels of the prototype home.
+ * A ticker that drifts on its own (the portfolio carousel of the prototype home).
  *
- * The track holds the set of cards twice (the second set is the clone). It eases to a stop on hover or
- * focus, can be dragged with inertia, and a drag never fires the link underneath. It pauses offscreen
- * and does nothing with reduced motion (the CSS turns the viewport into a plain scroller).
+ * The track holds the set of cards twice (the second set is the clone). The drift is a Web Animation on
+ * the compositor, so a drifting carousel costs the main thread nothing: moving it from requestAnimationFrame
+ * cost ~23 % of an idle phone's main thread (measured 2026-12-12). JavaScript runs only while something
+ * changes: easing to a stop on hover or focus and back, a drag, and the coast after it. A drag never fires
+ * the link underneath. Paused offscreen; nothing at all with reduced motion (the CSS turns the viewport
+ * into a plain scroller).
  */
 export function useDriftCarousel({
   viewport,
@@ -36,54 +39,112 @@ export function useDriftCarousel({
       const b = tr.children[count] as HTMLElement | undefined;
       return a && b ? b.offsetLeft - a.offsetLeft : 0;
     };
-    let setW = measure();
-    let offset = 0;
-    let speed = 1; // eased multiplier of pxPerSecond
+
+    let setW = 0;
+    let anim: Animation | null = null;
+    let rate = 1; // playback rate the drift eases toward and holds
     let target = 1;
-    let vel = 0; // px/s while coasting after a drag
     let visible = true;
     let raf = 0;
-    let last = performance.now();
     let down = false;
     let dragging = false;
     let startX = 0;
     let lastX = 0;
     let lastT = 0;
+    let vel = 0; // px/s while coasting after a drag
     let blockClick = false;
 
-    const ro = new ResizeObserver(() => {
+    const duration = () => (setW / pxPerSecond) * 1000;
+    const offsetNow = () => {
+      if (!anim || setW <= 0) return 0;
+      const t = Number(anim.currentTime ?? 0);
+      return ((((t / duration()) * setW) % setW) + setW) % setW;
+    };
+    const setOffset = (px: number) => {
+      if (!anim || setW <= 0) return;
+      const o = ((px % setW) + setW) % setW;
+      anim.currentTime = (o / setW) * duration();
+    };
+
+    const build = () => {
+      const keep = offsetNow();
       setW = measure();
-    });
+      anim?.cancel();
+      anim = null;
+      if (setW <= 0) return;
+      anim = tr.animate(
+        [
+          { transform: "translate3d(0,0,0)" },
+          { transform: `translate3d(${-setW}px,0,0)` },
+        ],
+        { duration: duration(), iterations: Number.POSITIVE_INFINITY }
+      );
+      setOffset(keep);
+      anim.playbackRate = rate;
+      if (!visible || dragging) anim.pause();
+    };
+
+    // JS frames only while easing the speed or coasting after a drag
+    const step = (() => {
+      let last = 0;
+      const frame = (now: number) => {
+        const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016;
+        last = now;
+        let busy = false;
+        if (vel !== 0 && anim) {
+          setOffset(offsetNow() + vel * dt);
+          vel *= Math.exp(-dt * 3.2);
+          if (Math.abs(vel) < 4) vel = 0;
+          busy = true;
+        }
+        if (Math.abs(target - rate) > 0.01) {
+          rate += (target - rate) * Math.min(1, dt * 4);
+          busy = true;
+        } else rate = target;
+        if (anim && !dragging) {
+          if (target === 0 && rate < 0.01) anim.pause();
+          else {
+            anim.updatePlaybackRate(Math.max(rate, 0.01));
+            if (vel === 0 && visible && anim.playState !== "running")
+              anim.play();
+          }
+        }
+        if (busy) raf = requestAnimationFrame(frame);
+        else {
+          raf = 0;
+          last = 0;
+        }
+      };
+      return () => {
+        if (!raf) raf = requestAnimationFrame(frame);
+      };
+    })();
+
+    build();
+    const ro = new ResizeObserver(() => build());
     ro.observe(tr);
     const io = new IntersectionObserver(([e]) => {
       visible = !!e?.isIntersecting;
+      if (!anim) return;
+      if (visible && !dragging && vel === 0) anim.play();
+      else if (!visible) anim.pause();
     });
     io.observe(vp);
 
-    const wrap = () => {
-      if (setW > 0) offset = ((offset % setW) + setW) % setW;
-      tr.style.transform = `translate3d(${-offset}px,0,0)`;
-    };
-
-    const tick = (now: number) => {
-      const dt = Math.min(0.05, (now - last) / 1000);
-      last = now;
-      if (visible && !dragging) {
-        speed += (target - speed) * Math.min(1, dt * 4);
-        vel *= Math.exp(-dt * 3.2);
-        if (Math.abs(vel) < 4) vel = 0;
-        offset += (pxPerSecond * speed + vel) * dt;
-        wrap();
-      }
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-
     const onEnter = () => {
       target = 0;
+      step();
+    };
+    // only keyboard focus holds the carousel: a mouse press also focuses the link under it
+    const keyboardFocusInside = () => {
+      const el = document.activeElement;
+      return !!el && vp.contains(el) && el.matches(":focus-visible");
     };
     const onLeave = () => {
-      if (!vp.contains(document.activeElement)) target = 1;
+      if (!keyboardFocusInside()) {
+        target = 1;
+        step();
+      }
     };
     const onDown = (e: PointerEvent) => {
       if (e.pointerType === "mouse" && e.button !== 0) return;
@@ -97,16 +158,16 @@ export function useDriftCarousel({
       if (!down) return;
       if (!dragging && Math.abs(e.clientX - startX) > 6) {
         dragging = true;
+        anim?.pause();
         vp.setPointerCapture(e.pointerId);
       }
       if (!dragging) return;
       const now = performance.now();
       const dx = e.clientX - lastX;
-      offset -= dx;
+      setOffset(offsetNow() - dx);
       vel = (-dx / Math.max(1, now - lastT)) * 1000;
       lastX = e.clientX;
       lastT = now;
-      wrap();
     };
     const onUp = (e: PointerEvent) => {
       if (!down) return;
@@ -119,6 +180,7 @@ export function useDriftCarousel({
       }
       dragging = false;
       if (e.pointerType !== "mouse") target = 1;
+      step();
     };
     const onClick = (e: MouseEvent) => {
       if (blockClick) {
@@ -129,20 +191,25 @@ export function useDriftCarousel({
     };
     // keyboard: stop and bring the focused card fully into view
     const onFocus = (e: FocusEvent) => {
+      if (!(e.target as HTMLElement).matches(":focus-visible")) return;
       target = 0;
-      speed = 0;
+      rate = 0;
       vel = 0;
+      anim?.pause();
       const card = (e.target as HTMLElement).closest<HTMLElement>(cardSelector);
       if (!card) return;
+      const offset = offsetNow();
       const left = card.offsetLeft - offset;
       const pad = 24;
-      if (left < pad) offset += left - pad;
+      if (left < pad) setOffset(offset + left - pad);
       else if (left + card.offsetWidth > vp.clientWidth - pad)
-        offset += left + card.offsetWidth - (vp.clientWidth - pad);
-      wrap();
+        setOffset(offset + left + card.offsetWidth - (vp.clientWidth - pad));
     };
     const onBlur = (e: FocusEvent) => {
-      if (!vp.contains(e.relatedTarget as Node | null)) target = 1;
+      if (!vp.contains(e.relatedTarget as Node | null)) {
+        target = 1;
+        step();
+      }
     };
 
     vp.addEventListener("pointerenter", onEnter);
@@ -156,6 +223,7 @@ export function useDriftCarousel({
     vp.addEventListener("focusout", onBlur);
     return () => {
       cancelAnimationFrame(raf);
+      anim?.cancel();
       ro.disconnect();
       io.disconnect();
       vp.removeEventListener("pointerenter", onEnter);
