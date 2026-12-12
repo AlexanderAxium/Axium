@@ -1,0 +1,12 @@
+# Fotos de la sección de servicios
+
+Fotos de Unsplash (licencia Unsplash). Las pantallas y el afiche se rellenaron con piezas REALES de
+proyectos de Axium; ninguna imagen es generada. Las personas son de stock: nunca se presentan como
+clientes ni como equipo.
+
+- web.webp: Covene, https://unsplash.com/photos/macbook-pro-on-white-table-9pemXvf5vxs. Pantalla: captura real de Moviflex
+- apps.webp: Anastasiya Badun, https://unsplash.com/photos/a-hand-holding-a-cell-phone-against-a-blue-background-eVme4vKgkos. Pantalla: Bookit (móvil)
+- software.webp: Rodrigo Rodrigues | WOLF Λ R T, https://unsplash.com/photos/a-woman-smiles-while-working-on-her-laptop-GwLG4qG3y0U. Pantalla: panel de Fintrace
+- ia.webp: Jakub Żerdzicki, https://unsplash.com/photos/a-person-holding-a-cell-phone-with-a-green-screen-bYYLY192Sw4. Pantalla: bandeja de Dialo (móvil)
+- cloud.webp: Valentin Lacoste, https://unsplash.com/photos/a-technician-works-on-a-server-rack-with-electronic-equipment-Au6-AcBY-rg
+- marca.webp: Kazuo ota, https://unsplash.com/photos/a-couple-of-people-walking-past-a-parking-meter-1MrXgERg67s. Afiche: pieza de Rematch «Resultados en vivo»

@@ -6,7 +6,7 @@ import { CaseContactCTA } from "~/components/axium/case-contact-cta";
 import { FaqInicio } from "~/components/axium/faq-inicio";
 import { HeroLensStrip } from "~/components/axium/hero-lens-strip";
 import { ProcessSection } from "~/components/axium/process-section";
-import { ServiciosSeis } from "~/components/axium/servicios-seis";
+import { ServiciosCarrusel } from "~/components/axium/servicios-carrusel";
 import { TrabajoDestacado } from "~/components/axium/trabajo-destacado";
 
 // Prototype of a Parallel-style home hero (2026-12-11). Development only, never indexed.
@@ -21,7 +21,7 @@ export default function HeroLensPrototype() {
     <div className="min-h-screen bg-white">
       <HeroLensStrip />
       <AboutSection />
-      <ServiciosSeis />
+      <ServiciosCarrusel />
       <ProcessSection />
       <TrabajoDestacado />
       <BlogSection />
