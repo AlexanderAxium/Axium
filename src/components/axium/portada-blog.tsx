@@ -133,16 +133,13 @@ function Asistente({ alt }: { alt: string }) {
 }
 
 /**
- * Las guías de 2026-12-07 (SEO-110, SEO-119, SEO-122): sin foto nueva (no se generan imágenes), el
- * titular corto de la guía sobre el navy.
+ * The 2026-12 guides (SEO-110, SEO-119, SEO-122): photo only, same style block as the October
+ * covers (taller-blog/2026-12). The file is named after the slug.
  */
-function Guia({ slug }: { slug: BlogSlug }) {
-  const { t } = useTranslation("blog");
+function Guia({ alt, slug }: { alt: string; slug: BlogSlug }) {
   return (
-    <Caja fondo={NOCHE}>
-      <Titular className="bottom-[6cqw] left-[5cqw] max-w-[62cqw] text-cover">
-        {t(`posts.${slug}.portada`)}
-      </Titular>
+    <Caja fondo={NOCHE} foto={`/blog/portada-${slug}.jpg`} alt={alt}>
+      {null}
     </Caja>
   );
 }
@@ -173,20 +170,52 @@ const ALT_PORTADAS: Record<BlogSlug, AltPorIdioma> = {
     es: "El dueño de una tienda de ropa le escribe al asistente de IA en su laptop",
     en: "A clothing store owner types to the AI assistant on his laptop",
     pt: "O dono de uma loja de roupas escreve para o assistente de IA no seu notebook",
-  }, // las guías: portada de texto, sin foto (no hay nada que describir)
-  "cuanto-cuesta-un-software-a-medida-en-peru": { es: "", en: "", pt: "" },
-  "software-a-medida-o-software-enlatado": { es: "", en: "", pt: "" },
-  "como-elegir-una-empresa-de-desarrollo-de-software": {
-    es: "",
-    en: "",
-    pt: "",
   },
-  "cuanto-cuesta-desarrollar-una-app-en-peru": { es: "", en: "", pt: "" },
-  "cuanto-cuesta-un-erp-a-medida-en-peru": { es: "", en: "", pt: "" },
-  "cuanto-cuesta-un-chatbot-de-whatsapp-con-ia": { es: "", en: "", pt: "" },
-  "automatizacion-de-procesos-con-ia": { es: "", en: "", pt: "" },
-  "chatbot-de-whatsapp-api-plataforma-o-a-medida": { es: "", en: "", pt: "" },
-  "ejemplos-de-software-a-medida": { es: "", en: "", pt: "" },
+  "cuanto-cuesta-un-software-a-medida-en-peru": {
+    es: "Unas manos ordenan tarjetas en fila sobre una mesa oscura; la última es azul",
+    en: "Hands line up cards on a dark table; the last one is blue",
+    pt: "Mãos organizam cartões em fila sobre uma mesa escura; o último é azul",
+  },
+  "software-a-medida-o-software-enlatado": {
+    es: "Un sastre marca la tela con tiza frente a un perchero de sacos idénticos",
+    en: "A tailor marks fabric with chalk in front of a rack of identical jackets",
+    pt: "Um alfaiate marca o tecido com giz diante de uma arara de paletós idênticos",
+  },
+  "como-elegir-una-empresa-de-desarrollo-de-software": {
+    es: "Una primera reunión de noche, con un documento y una pluma sin firmar sobre la mesa",
+    en: "A first meeting at night, with a document and an unsigned pen on the table",
+    pt: "Uma primeira reunião à noite, com um documento e uma caneta ainda sem assinar na mesa",
+  },
+  "cuanto-cuesta-desarrollar-una-app-en-peru": {
+    es: "Cinco teléfonos de prueba sobre un escritorio, uno con la pantalla encendida en azul",
+    en: "Five test phones on a desk, one with its screen lit in blue",
+    pt: "Cinco celulares de teste sobre uma mesa, um com a tela acesa em azul",
+  },
+  "cuanto-cuesta-un-erp-a-medida-en-peru": {
+    es: "Un almacén entero visto desde la oficina de vidrio del entrepiso: estantes, montacargas y el muelle",
+    en: "A whole warehouse seen from the mezzanine glass office: racks, forklift and the loading dock",
+    pt: "Um armazém inteiro visto do escritório de vidro do mezanino: prateleiras, empilhadeira e a doca",
+  },
+  "cuanto-cuesta-un-chatbot-de-whatsapp-con-ia": {
+    es: "Una tienda cerrada y a oscuras donde solo un teléfono sigue encendido sobre el mostrador",
+    en: "A closed, dark shop where only a phone on the counter is still lit",
+    pt: "Uma loja fechada e escura onde só um celular continua aceso no balcão",
+  },
+  "automatizacion-de-procesos-con-ia": {
+    es: "Una cinta transportadora lleva cajas por una sala de despacho vacía de noche",
+    en: "A conveyor belt carries boxes through an empty dispatch room at night",
+    pt: "Uma esteira leva caixas por uma sala de expedição vazia à noite",
+  },
+  "chatbot-de-whatsapp-api-plataforma-o-a-medida": {
+    es: "Una persona escribe en su teléfono en el bus de noche, de espaldas",
+    en: "Someone types on their phone on a night bus, seen from behind",
+    pt: "Uma pessoa digita no celular no ônibus à noite, de costas",
+  },
+  "ejemplos-de-software-a-medida": {
+    es: "Una calle de negocios distintos al anochecer: un café, una peluquería, un aula y una tienda",
+    en: "A street of different businesses at dusk: a café, a hair salon, a classroom and a shop",
+    pt: "Uma rua de negócios diferentes ao anoitecer: um café, um salão, uma sala de aula e uma loja",
+  },
 };
 
 const PORTADAS: Record<
