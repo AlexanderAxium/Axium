@@ -147,7 +147,7 @@ void main(){
   e*=amt;
   e=e*e*(3.-2.*e); // a second ease: the bend starts softly instead of at a visible line
   float e2=e*e;
-  float S=1.+.34*e2;
+  float S=1.+.5*e2;
   float shift=sg*e2*zone*.3;
   float wave=sin(p.y*.028-t*1.1)*e2*5.;
   float blur=e2*30.;
@@ -311,7 +311,7 @@ function LensStrip() {
       canvas.height = Math.round(h * dpr);
       canvas.style.cssText = `position:absolute;left:0;top:${-PAD}px;width:${W}px;height:${h}px;pointer-events:none;transition:opacity .6s ease;opacity:${shown ? 1 : 0}`;
       // on a phone the two lenses must not meet: narrow and softer, the middle card stays clean
-      zone = W < 640 ? W * 0.17 : Math.min(460, W * 0.3);
+      zone = W < 640 ? W * 0.14 : Math.min(360, W * 0.23);
       if (fboTex) ctx.deleteTexture(fboTex);
       if (fbo) ctx.deleteFramebuffer(fbo);
       fboTex = ctx.createTexture();
