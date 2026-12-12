@@ -267,6 +267,8 @@ function LensStrip() {
     let dragV = 0;
     let moved = 0;
     let visible = true;
+    let loaded = 0;
+    let shown = false;
 
     const measure = () => {
       W = box.clientWidth;
@@ -307,7 +309,7 @@ function LensStrip() {
       const h = cardH + PAD * 2;
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(h * dpr);
-      canvas.style.cssText = `position:absolute;left:0;top:${-PAD}px;width:${W}px;height:${h}px;pointer-events:none`;
+      canvas.style.cssText = `position:absolute;left:0;top:${-PAD}px;width:${W}px;height:${h}px;pointer-events:none;transition:opacity .6s ease;opacity:${shown ? 1 : 0}`;
       // on a phone the two lenses must not meet: narrow and softer, the middle card stays clean
       zone = W < 640 ? W * 0.17 : Math.min(460, W * 0.3);
       if (fboTex) ctx.deleteTexture(fboTex);
@@ -358,7 +360,6 @@ function LensStrip() {
         g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
         holder.appendChild(canvas);
         sizeCanvas();
-        setGl(true);
         document.fonts.ready.then(() => {
           items.forEach((li, i) => {
             const img = li.querySelector("img");
@@ -392,6 +393,7 @@ function LensStrip() {
                 ctx.CLAMP_TO_EDGE
               );
               textures[i] = tex;
+              loaded++;
             };
             if (img.complete && img.naturalWidth) upload();
             else img.addEventListener("load", upload, { once: true });
@@ -478,6 +480,12 @@ function LensStrip() {
         if (li) li.style.transform = `translate3d(${xOf(i)}px,0,0)`;
       }
       draw(now);
+      // the WebGL strip takes over only once every card is painted: until then the DOM cards stay
+      if (!shown && ctx && canvas && loaded === CASES.length) {
+        shown = true;
+        canvas.style.opacity = "1";
+        setGl(true);
+      }
     };
     raf = requestAnimationFrame(tick);
 
@@ -575,23 +583,30 @@ function LensStrip() {
   return (
     <div
       ref={wrap}
-      className="relative w-full cursor-grab touch-pan-y select-none active:cursor-grabbing"
-      style={{
-        // without WebGL the DOM cards are what you see: a soft fade on both edges
-        maskImage: gl
-          ? undefined
-          : "linear-gradient(90deg,transparent,#000 12%,#000 90%,transparent)",
-        WebkitMaskImage: gl
-          ? undefined
-          : "linear-gradient(90deg,transparent,#000 12%,#000 90%,transparent)",
-      }}
+      // the height and the first positions come from CSS, so the strip takes its place before any
+      // JavaScript runs (it used to measure 0 px until then and the headline slid down on load)
+      className="lens-strip relative w-full cursor-grab touch-pan-y select-none active:cursor-grabbing"
     >
       <div ref={canvasHolder} aria-hidden="true" />
-      <ul ref={track} className="absolute inset-0">
-        {CASES.map((c) => (
+      <ul
+        ref={track}
+        className="absolute inset-0"
+        style={{
+          // the DOM cards (before WebGL, or without it): a soft fade on both edges
+          maskImage:
+            "linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)",
+          WebkitMaskImage:
+            "linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)",
+        }}
+      >
+        {CASES.map((c, i) => (
           <li
             key={c.slug}
             className="absolute top-0 left-0 will-change-transform"
+            style={{
+              width: "var(--cw)",
+              transform: `translate3d(calc((var(--cw) + var(--gap)) * ${i - 1}),0,0)`,
+            }}
           >
             <CardLink c={c} hidden={gl} />
           </li>
@@ -656,13 +671,15 @@ function CardLink({ c, hidden = false }: { c: Case; hidden?: boolean }) {
       draggable={false}
       className="block rounded-[14px] outline-none focus-visible:ring-2 focus-visible:ring-[#7ECFC3] focus-visible:ring-offset-4 focus-visible:ring-offset-[#041034]"
     >
-      <span className={`block ${hidden ? "opacity-0" : ""}`}>
+      <span
+        className={`block transition-opacity duration-500 ${hidden ? "opacity-0" : ""}`}
+      >
         <img
           src={optimized(c.src)}
           alt={`${c.name}: ${c.tag}`}
           draggable={false}
           loading="eager"
-          className="aspect-[3/2] w-full rounded-[14px] object-cover"
+          className="aspect-[3/2] w-full rounded-[14px] bg-[#7f8aa3]/15 object-cover"
         />
         <span style={display} className="sr-only">
           {c.name}
@@ -687,6 +704,8 @@ transition:--cta-pct .8s cubic-bezier(.25,1,.5,1),box-shadow .5s,background-colo
 .cta-shine:focus-visible{outline:2px solid #7ecfc3;outline-offset:4px}
 .cta-dark{--fill:#0a1020;color:#fff;box-shadow:0 10px 30px -14px rgba(10,16,32,.55)}
 .cta-dark:hover,.cta-dark:focus-visible{box-shadow:0 12px 36px -12px rgba(0,114,207,.55)}
+.lens-strip{--cw:70vw;--gap:14px;height:calc(var(--cw) * 2 / 3)}
+@media (min-width:640px){.lens-strip{--cw:clamp(230px,20vw,320px);--gap:22px}}
 @keyframes cta-spin{to{--cta-angle:360deg}}
 @keyframes cta-shimmer{to{rotate:360deg}}
 @media (prefers-reduced-motion:reduce){.cta-shine,.cta-shine::after{animation:none}}
