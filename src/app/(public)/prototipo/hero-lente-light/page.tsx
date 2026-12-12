@@ -6,9 +6,9 @@ import { CaseContactCTA } from "~/components/axium/case-contact-cta";
 import { CtaProceso } from "~/components/axium/cta-proceso";
 import { FaqInicio } from "~/components/axium/faq-inicio";
 import { HeroLensStrip } from "~/components/axium/hero-lens-strip";
+import { PortafolioCarrusel } from "~/components/axium/portafolio-carrusel";
 import { ProcesoFases } from "~/components/axium/proceso-fases";
 import { ServiciosCarrusel } from "~/components/axium/servicios-carrusel";
-import { TrabajoDestacado } from "~/components/axium/trabajo-destacado";
 
 // Prototype of a Parallel-style home hero (2026-12-11). Development only, never indexed.
 export const metadata: Metadata = {
@@ -24,7 +24,7 @@ export default function HeroLensLightPrototype() {
       <AboutSection />
       <ServiciosCarrusel tone="light" />
       <ProcesoFases />
-      <TrabajoDestacado />
+      <PortafolioCarrusel tone="light" />
       <CtaProceso />
       <BlogSection />
       <FaqInicio />
