@@ -3,9 +3,10 @@ import { notFound } from "next/navigation";
 import { AboutSection } from "~/components/axium/about-section";
 import { BlogSection } from "~/components/axium/blog-section";
 import { CaseContactCTA } from "~/components/axium/case-contact-cta";
+import { CtaProceso } from "~/components/axium/cta-proceso";
 import { FaqInicio } from "~/components/axium/faq-inicio";
 import { HeroLensStrip } from "~/components/axium/hero-lens-strip";
-import { ProcessSection } from "~/components/axium/process-section";
+import { ProcesoFases } from "~/components/axium/proceso-fases";
 import { ServiciosCarrusel } from "~/components/axium/servicios-carrusel";
 import { TrabajoDestacado } from "~/components/axium/trabajo-destacado";
 
@@ -22,8 +23,9 @@ export default function HeroLensLightPrototype() {
       <HeroLensStrip tone="light" />
       <AboutSection />
       <ServiciosCarrusel tone="light" />
-      <ProcessSection />
+      <ProcesoFases />
       <TrabajoDestacado />
+      <CtaProceso />
       <BlogSection />
       <FaqInicio />
       <CaseContactCTA />
