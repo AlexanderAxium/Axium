@@ -59,7 +59,7 @@ export default function BlogIndexContent() {
                   >
                     <Link
                       href={`/blog/${slug}`}
-                      className="group flex flex-col sm:flex-row gap-4 sm:gap-6 rounded-2xl border border-gray-200 overflow-hidden hover:border-gray-300 hover:shadow-md transition-all duration-300"
+                      className="group flex flex-col sm:flex-row gap-4 sm:gap-6 rounded-2xl border border-gray-200 overflow-hidden hover:border-gray-300 hover:shadow-md transition-[border-color,box-shadow] duration-300"
                     >
                       <div className="w-full shrink-0 overflow-hidden sm:w-56">
                         <PortadaBlog slug={slug} />
@@ -74,7 +74,7 @@ export default function BlogIndexContent() {
                         <p className="text-body-sm text-gray-600 mt-1 line-clamp-2">
                           {t(`posts.${slug}.excerpt`)}
                         </p>
-                        <span className="mt-3 inline-flex items-center gap-1.5 text-body-sm font-medium text-secondary group-hover:gap-2.5 transition-all">
+                        <span className="mt-3 inline-flex items-center gap-1.5 text-body-sm font-medium text-secondary group-hover:gap-2.5 transition-[gap]">
                           {t("meta.readMore")}
                           <ArrowRight className="h-3.5 w-3.5" />
                         </span>

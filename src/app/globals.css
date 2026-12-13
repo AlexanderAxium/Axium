@@ -211,7 +211,7 @@ html.lenis body {
 
   /* H1 - Main section titles */
   .text-heading-1 {
-    @apply text-[26px] sm:text-[26px] md:text-[30px] lg:text-[38px];
+    @apply text-[26px] sm:text-[26px] md:text-[30px] lg:text-[38px] leading-[1.15];
     font-family: var(--font-family-heading);
   }
 

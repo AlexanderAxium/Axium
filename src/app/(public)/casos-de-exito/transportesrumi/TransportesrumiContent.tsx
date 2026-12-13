@@ -51,7 +51,7 @@ export default function TransportesrumiContent() {
           <div className="flex flex-wrap items-center gap-3 mb-12 lg:mb-16">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#e2e8f0] bg-[#f1f5f9] px-3.5 py-1.5">
               <Monitor className="h-3.5 w-3.5 text-[#0072CF]" />
-              <span className="text-pill text-[#64748b]">
+              <span className="text-pill text-[#5b6b82]">
                 {t("caseDetail.platform")}:
               </span>
               <span className="text-pill font-semibold text-[#0f172a]">
@@ -60,7 +60,7 @@ export default function TransportesrumiContent() {
             </span>
             <span className="inline-flex items-center gap-2 rounded-full border border-[#e2e8f0] bg-[#f1f5f9] px-3.5 py-1.5">
               <Clock className="h-3.5 w-3.5 text-[#0072CF]" />
-              <span className="text-pill text-[#64748b]">
+              <span className="text-pill text-[#5b6b82]">
                 {t("caseDetail.duration")}:
               </span>
               <span className="text-pill font-semibold text-[#0f172a]">
@@ -69,7 +69,7 @@ export default function TransportesrumiContent() {
             </span>
             <span className="inline-flex items-center gap-2 rounded-full border border-[#e2e8f0] bg-[#f1f5f9] px-3.5 py-1.5">
               <Globe className="h-3.5 w-3.5 text-[#0072CF]" />
-              <span className="text-pill text-[#64748b]">
+              <span className="text-pill text-[#5b6b82]">
                 {t("caseDetail.client")}:
               </span>
               <span className="text-pill font-semibold text-[#0f172a]">

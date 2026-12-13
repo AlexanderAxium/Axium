@@ -60,7 +60,7 @@ setTimeout(close,Math.max(0,CAP-performance.now()))})();`,
           <style>{"#axium-carga{display:none!important}"}</style>
         </noscript>
       </head>
-      <body>
+      <body className="antialiased">
         {/* The loader (see the script in <head>). Decorative: outside the accessibility tree. */}
         <div id="axium-carga" aria-hidden="true">
           <div className="axium-carga-marca">

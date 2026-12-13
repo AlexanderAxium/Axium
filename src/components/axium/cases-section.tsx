@@ -257,7 +257,7 @@ export function CasesSection({
                             href={`/casos-de-exito/${caseItem.slug ?? slugMap[caseItem.title] ?? caseItem.title.toLowerCase()}`}
                           >
                             <Card
-                              className={`overflow-hidden group h-full cursor-pointer transition-all duration-300 ${
+                              className={`overflow-hidden group h-full cursor-pointer transition-[border-color,box-shadow] duration-300 ${
                                 isDark
                                   ? "border border-gray-700/50 hover:border-gray-600 hover:shadow-2xl bg-gray-900/50 backdrop-blur-sm"
                                   : "border border-gray-200/80 bg-white hover:border-[#0072CF]/30 hover:shadow-xl"
@@ -321,7 +321,7 @@ export function CasesSection({
                                         className={`rounded-full px-2 py-0.5 sm:px-3 sm:py-1 text-[11px] sm:text-xs font-medium ${
                                           isDark
                                             ? "bg-accent/20 border border-accent/40 text-accent"
-                                            : "border border-[#0072CF]/30 bg-[#0072CF]/10 text-[#0072CF]"
+                                            : "border border-[#0072CF]/30 bg-[#0072CF]/10 text-[#0066ba]"
                                         }`}
                                       >
                                         {service}

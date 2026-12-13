@@ -129,7 +129,15 @@ export default function GlobalNavbar() {
     // Home (y rutas sin #page-hero): efecto al pasar 100vh
     if (!useHeroObserver && !isBlogPage) {
       const handleScroll = () => {
-        setIsScrolled(window.scrollY > window.innerHeight);
+        // A [data-hero] section sets the limit by its real bottom (same probe as the
+        // data-nav-theme check): a hero shorter than innerHeight left a band where the
+        // white bar text sat over the white section below it.
+        const hero = document.querySelector<HTMLElement>("[data-hero]");
+        setIsScrolled(
+          hero
+            ? hero.getBoundingClientRect().bottom <= 32
+            : window.scrollY > window.innerHeight
+        );
       };
       handleScroll();
       window.addEventListener("scroll", handleScroll, { passive: true });
@@ -235,7 +243,7 @@ export default function GlobalNavbar() {
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 right-0 z-[100] container-section transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-[100] container-section transition-[background-color,border-color,box-shadow] duration-300 ${
           mega
             ? "bg-white border-b border-gray-200"
             : isDark
@@ -267,7 +275,7 @@ export default function GlobalNavbar() {
                   height={36}
                   // el logo es lo primero que se pinta arriba (era el LCP medido, a 2 s): sin esperar
                   priority
-                  className={`h-8 w-auto md:h-9 transition-all duration-300 ${
+                  className={`h-8 w-auto md:h-9 transition-[filter,opacity] duration-300 ${
                     isPortfolioRoute && !isDark
                       ? "brightness-0 invert opacity-90 hover:opacity-100"
                       : ""

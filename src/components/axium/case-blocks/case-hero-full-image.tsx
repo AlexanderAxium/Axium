@@ -71,7 +71,7 @@ export function CaseHeroFullImage({
             >
               <Link
                 href="/#casos"
-                className="text-body-sm mb-8 inline-flex items-center gap-2 font-medium text-white/60 transition-colors duration-300 hover:text-white"
+                className="text-body-sm -mt-3 mb-5 inline-flex min-h-11 items-center gap-2 font-medium text-white/60 transition-colors duration-300 hover:text-white"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 {t("caseDetail.backLink")}
