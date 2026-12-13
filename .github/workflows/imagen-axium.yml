@@ -111,7 +111,7 @@ jobs:
           GA_ID: ${{ secrets.GOOGLE_ANALYTICS_ID }}
           # Paginas de prueba interna: el codigo las apaga en produccion con notFound() y dan 404, como hoy en
           # axium.com.pe. Cualquier otra pagina prerenderizada tiene que dar 200.
-          RUTAS_APAGADAS: '^/laboratorio(/|$)'
+          RUTAS_APAGADAS: '^/(laboratorio|prototipo)(/|$)'
           PY_BUILD_ID: |
             import re, sys
             h = sys.stdin.read()
