@@ -83,7 +83,7 @@ export default function AntiruidopvcContent() {
             <CaseImages
               images={[
                 {
-                  src: data.image,
+                  src: "/images/proyects/antiruidopvc/antiruidopvc-home.jpg",
                   alt: "Decibeles: vista principal del sitio",
                 },
               ]}

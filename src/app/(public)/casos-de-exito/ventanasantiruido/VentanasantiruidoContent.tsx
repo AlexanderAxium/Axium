@@ -83,7 +83,7 @@ export default function VentanasantiruidoContent() {
             <CaseImages
               images={[
                 {
-                  src: data.image,
+                  src: "/images/proyects/ventanasantiruido/ventanasantiruido-home.jpg",
                   alt: "Ventanas Antiruido: vista principal del sitio",
                 },
               ]}

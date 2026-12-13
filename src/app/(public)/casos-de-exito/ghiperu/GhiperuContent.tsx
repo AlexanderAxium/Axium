@@ -78,7 +78,7 @@ export default function GhiperuContent() {
             <CaseImages
               images={[
                 {
-                  src: data.image,
+                  src: "/images/proyects/ghiperu/ghiperu-hero.jpg",
                   alt: `${data.title}: asesores hoteleros`,
                 },
               ]}

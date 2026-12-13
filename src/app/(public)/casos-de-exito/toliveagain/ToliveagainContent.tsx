@@ -540,7 +540,7 @@ export default function ToliveagainContent() {
           name: "Volver a Vivir",
           tagline: c.nextTagline,
           href: "/casos-de-exito/volveravivir",
-          image: "/images/proyects/volveravivir/volveravivir-portada.jpg",
+          image: "/images/proyects/volveravivir/volveravivir-portada-3d.jpg",
         }}
         labels={STORY_LABELS[lang]}
       />

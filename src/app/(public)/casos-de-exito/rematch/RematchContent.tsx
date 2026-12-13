@@ -850,7 +850,7 @@ export default function RematchContent() {
           name: "LumioLearn",
           tagline: c.nextTagline,
           href: "/casos-de-exito/lumiolearn",
-          image: "/images/proyects/lumiolearn/lumio-portada-silueta.jpg",
+          image: "/images/proyects/lumiolearn/lumiolearn-portada-3d.jpg",
         }}
         labels={STORY_LABELS[lang]}
       />
