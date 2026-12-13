@@ -66,7 +66,7 @@ setTimeout(close,Math.max(0,CAP-performance.now()))})();`,
           <div className="axium-carga-marca">
             {/* plain img: it must paint before React and skip the optimizer */}
             <img
-              src="/logo-carga.webp"
+              src="/logo-carga-blanco.webp"
               alt=""
               width={180}
               height={37}
