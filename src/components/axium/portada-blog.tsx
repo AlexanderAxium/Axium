@@ -133,8 +133,8 @@ function Asistente({ alt }: { alt: string }) {
 }
 
 /**
- * The 2026-12 guides (SEO-110, SEO-119, SEO-122): photo only, same style block as the October
- * covers (taller-blog/2026-12). The file is named after the slug.
+ * The 2026-12 guides (SEO-110, SEO-119, SEO-122): photo only, the October night style with a concrete
+ * scene and an accent that changes per cover (taller-blog/2026-12-v3). The file is named after the slug.
  */
 function Guia({ alt, slug }: { alt: string; slug: BlogSlug }) {
   return (
@@ -172,49 +172,49 @@ const ALT_PORTADAS: Record<BlogSlug, AltPorIdioma> = {
     pt: "O dono de uma loja de roupas escreve para o assistente de IA no seu notebook",
   },
   "cuanto-cuesta-un-software-a-medida-en-peru": {
-    es: "Unas manos ordenan tarjetas en fila sobre una mesa oscura; la última es azul",
-    en: "Hands line up cards on a dark table; the last one is blue",
-    pt: "Mãos organizam cartões em fila sobre uma mesa escura; o último é azul",
+    es: "Una mano pega notas coral en cuatro columnas sobre una pared oscura, con bocetos de pantallas en la mesa",
+    en: "A hand sticks coral notes in four columns on a dark wall, with screen sketches on the table",
+    pt: "Uma mão cola notas coral em quatro colunas numa parede escura, com esboços de telas na mesa",
   },
   "software-a-medida-o-software-enlatado": {
-    es: "Un sastre marca la tela con tiza frente a un perchero de sacos idénticos",
-    en: "A tailor marks fabric with chalk in front of a rack of identical jackets",
-    pt: "Um alfaiate marca o tecido com giz diante de uma arara de paletós idênticos",
+    es: "Un sastre marca con tiza un saco azul a medida, frente a un perchero de camisas iguales",
+    en: "A tailor chalks a made-to-measure blue jacket, in front of a rack of identical shirts",
+    pt: "Um alfaiate marca com giz um paletó azul sob medida, diante de uma arara de camisas iguais",
   },
   "como-elegir-una-empresa-de-desarrollo-de-software": {
-    es: "Una primera reunión de noche, con un documento y una pluma sin firmar sobre la mesa",
-    en: "A first meeting at night, with a document and an unsigned pen on the table",
-    pt: "Uma primeira reunião à noite, com um documento e uma caneta ainda sem assinar na mesa",
+    es: "Bajo una lámpara, alguien revisa una propuesta abierta con bocetos de pantallas, junto a otras dos carpetas cerradas",
+    en: "Under a lamp, someone reviews an open proposal with screen sketches, next to two closed folders",
+    pt: "Sob uma luminária, alguém revisa uma proposta aberta com esboços de telas, ao lado de duas pastas fechadas",
   },
   "cuanto-cuesta-desarrollar-una-app-en-peru": {
-    es: "Cinco teléfonos de prueba sobre un escritorio, uno con la pantalla encendida en azul",
-    en: "Five test phones on a desk, one with its screen lit in blue",
-    pt: "Cinco celulares de teste sobre uma mesa, um com a tela acesa em azul",
+    es: "Vista desde arriba: una mano dibuja en papel seis pantallas de una app unidas por flechas",
+    en: "Seen from above: a hand draws six app screens joined by arrows on paper",
+    pt: "Vista de cima: uma mão desenha no papel seis telas de um app ligadas por setas",
   },
   "cuanto-cuesta-un-erp-a-medida-en-peru": {
-    es: "Un almacén entero visto desde la oficina de vidrio del entrepiso: estantes, montacargas y el muelle",
-    en: "A whole warehouse seen from the mezzanine glass office: racks, forklift and the loading dock",
-    pt: "Um armazém inteiro visto do escritório de vidro do mezanino: prateleiras, empilhadeira e a doca",
+    es: "Una distribuidora al anochecer vista desde el entrepiso: mostrador, estantes y muelle de carga con un montacargas amarillo",
+    en: "A distributor at dusk seen from the mezzanine: counter, racks and loading dock with a yellow forklift",
+    pt: "Uma distribuidora ao anoitecer vista do mezanino: balcão, prateleiras e doca com uma empilhadeira amarela",
   },
   "cuanto-cuesta-un-chatbot-de-whatsapp-con-ia": {
-    es: "Una tienda cerrada y a oscuras donde solo un teléfono sigue encendido sobre el mostrador",
-    en: "A closed, dark shop where only a phone on the counter is still lit",
-    pt: "Uma loja fechada e escura onde só um celular continua aceso no balcão",
+    es: "Una panadería cerrada, con las sillas sobre las mesas, donde el teléfono del mostrador sigue respondiendo un chat",
+    en: "A closed bakery, chairs on the tables, where the phone on the counter keeps answering a chat",
+    pt: "Uma padaria fechada, com as cadeiras sobre as mesas, onde o celular do balcão continua respondendo um chat",
   },
   "automatizacion-de-procesos-con-ia": {
-    es: "Una cinta transportadora lleva cajas por una sala de despacho vacía de noche",
-    en: "A conveyor belt carries boxes through an empty dispatch room at night",
-    pt: "Uma esteira leva caixas por uma sala de expedição vazia à noite",
+    es: "Un cuarto de empaque de noche y sin nadie: las cajas avanzan solas por la cinta y la impresora saca una etiqueta",
+    en: "A packing room at night with no one there: boxes move along the belt and the printer issues a label",
+    pt: "Uma sala de embalagem à noite e sem ninguém: as caixas avançam pela esteira e a impressora emite uma etiqueta",
   },
   "chatbot-de-whatsapp-api-plataforma-o-a-medida": {
-    es: "Una persona escribe en su teléfono en el bus de noche, de espaldas",
-    en: "Someone types on their phone on a night bus, seen from behind",
-    pt: "Uma pessoa digita no celular no ônibus à noite, de costas",
+    es: "En una zapatería, la dueña atiende al fondo mientras el teléfono del mostrador responde un chat",
+    en: "In a shoe store, the owner serves in the back while the phone on the counter answers a chat",
+    pt: "Numa sapataria, a dona atende ao fundo enquanto o celular do balcão responde um chat",
   },
   "ejemplos-de-software-a-medida": {
-    es: "Una calle de negocios distintos al anochecer: un café, una peluquería, un aula y una tienda",
-    en: "A street of different businesses at dusk: a café, a hair salon, a classroom and a shop",
-    pt: "Uma rua de negócios diferentes ao anoitecer: um café, um salão, uma sala de aula e uma loja",
+    es: "Tres negocios de noche con su sistema: un mecánico con tablet, una recepción y una bodega con lector de código",
+    en: "Three businesses at night with their system: a mechanic with a tablet, a front desk and a corner shop with a barcode scanner",
+    pt: "Três negócios à noite com seu sistema: um mecânico com tablet, uma recepção e um mercadinho com leitor de código",
   },
 };
 

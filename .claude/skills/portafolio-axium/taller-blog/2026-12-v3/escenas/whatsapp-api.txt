@@ -1,0 +1,6 @@
+SUBJECT: a small shoe store in the evening, just before closing. In the FOREGROUND, the shop's smartphone stands upright on a small desk stand on the wooden sales counter, receiving customer messages while the owner is busy with a customer.
+COMPOSITION: the phone is in the RIGHT third, sharp and large: it fills about 45% of the frame height, slightly turned toward the camera, nobody touching it. Its screen is a perfectly flat, evenly lit chroma-key green (#00FF00), edge to edge inside the thin black bezel, with no content, no reflections, no icons. BEHIND it, softly out of focus in the dim shop: the owner seen from behind (navy apron, no face) hands a shoebox in a paper bag to a customer whose head is out of frame; dark shelves of shoes along charcoal walls; the shop window shows the blue night street.
+LIGHT: the shop is dim, one soft low lamp over the back shelves; the phone screen is the brightest thing in the frame and casts a soft green glow on the counter around its stand.
+ACCENT: the green light of the phone screen.
+CAMERA: 50mm at f/2.8, focus on the phone, counter height, landscape 4:3.
+EXTRA AVOID: any content on the phone screen (it must be solid flat green), hands touching the phone, text on boxes or bags, faces.

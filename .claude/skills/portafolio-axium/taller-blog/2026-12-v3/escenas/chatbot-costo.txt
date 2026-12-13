@@ -1,0 +1,6 @@
+SUBJECT: a neighborhood bakery late at night after closing, empty, while the shop's phone keeps answering customers on its own.
+COMPOSITION: in the FOREGROUND, sharp, a smartphone stands upright on a small stand on the wooden counter, facing the camera, filling about 45% of the frame height, in the LEFT third, nobody touching it. Its screen is a perfectly flat, evenly lit chroma-key green (#00FF00), edge to edge inside the black bezel, with no content, no reflections, no icons. BEHIND it, softly out of focus and dark: chairs turned upside down on two small tables, empty bread baskets on wooden shelves, a glass door with its metal shutter pulled half down and the dark blue night street outside.
+LIGHT: the bakery lights are off; faint blue night light from the street comes through the door; the phone screen is the main light in the room and casts a soft green glow on the counter in front of it. The room is dark but its shapes are readable.
+ACCENT: the green light of the phone screen.
+CAMERA: 50mm at f/2.8, focus on the phone, counter height, landscape 4:3.
+EXTRA AVOID: any content on the phone screen (it must be solid flat green), people, text on the door, shutter or shelves.
