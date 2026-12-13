@@ -128,10 +128,14 @@ for x in range(0, W, 46):
     dl.line((x, int(S * 0.27), x + 22, int(S * 0.27)), fill=(255, 255, 255, 26), width=3)
 
 # 5. laptop with a soft contact shadow
-lap = Image.open(A.laptop).convert("RGBA").resize((S, S), Image.LANCZOS)
+lap = Image.open(A.laptop).convert("RGBA")
+if abs(lap.width / lap.height - W / S) < 0.01:  # rendered for this frame: fills it
+    lap, at = lap.resize((W, S), Image.LANCZOS), 0
+else:  # square close-up: keeps its place on the right
+    lap, at = lap.resize((S, S), Image.LANCZOS), OFF
 sh = lap.split()[3].filter(ImageFilter.GaussianBlur(60)).point(lambda v: int(v * 0.65))
-base.paste(Image.new("RGBA", (S, S), (0, 0, 0, 255)), (OFF - 40, 50), sh)
-base.alpha_composite(lap, dest=(OFF, 0))
+base.paste(Image.new("RGBA", lap.size, (0, 0, 0, 255)), (at - 40, 50), sh)
+base.alpha_composite(lap, dest=(at, 0))
 
 # 6. vignette and fine grain
 cx = np.mgrid[0:S, 0:W][1].astype(float) / W

@@ -8,6 +8,7 @@ serves every brand.
 """
 
 import math
+import os
 import sys
 
 import bmesh
@@ -17,7 +18,9 @@ from mathutils import Euler, Vector
 argv = sys.argv[sys.argv.index("--") + 1 :]
 SCREEN, OUT, RIM = argv[0], argv[1], argv[2]
 SAMPLES = int(argv[3]) if len(argv) > 3 else 200
-SIZE = int(argv[4]) if len(argv) > 4 else 2400
+SIZE_ARG = argv[4] if len(argv) > 4 else "2400"
+RES_X, RES_Y = (int(v) for v in SIZE_ARG.split("x")) if "x" in SIZE_ARG else (int(SIZE_ARG), int(SIZE_ARG))
+LENS = float(argv[7]) if len(argv) > 7 else 42.0
 
 
 def lin(h):
@@ -157,7 +160,8 @@ def area(name, loc, look, size, energy, color="#ffffff"):
 
 
 area("key", (-5, -4, 4), (0, -0.5, 0.5), 5, 380, "#dfe6ff")
-area("rim", (3.8, 3.6, 4.2), (0.4, 0.2, 1.6), 3.0, 650, RIM)
+RIM_POS = tuple(float(v) for v in os.environ.get("RIM_POS", "3.8,3.6,4.2").split(","))  # wide shots: move it where the palmrest cannot mirror it
+area("rim", RIM_POS, (0.4, 0.2, 1.6), 3.0, 650 * float(os.environ.get("RIM_SCALE", "1")), RIM)  # wide shots see the palmrest: RIM_SCALE < 1
 area("rim2", (-3.5, 2.5, 3.0), (0, 0, 1.0), 2.5, 260, "#8fb0ff")
 
 w = bpy.data.worlds.new("w")
@@ -168,7 +172,7 @@ scene.world = w
 
 # camera: low and close over the left of the keyboard, looking up at the screen, rolled
 cd = bpy.data.cameras.new("cam")
-cd.lens = 42
+cd.lens = LENS
 cd.sensor_width = 36
 cd.dof.use_dof = True
 cd.dof.aperture_fstop = float(argv[6]) if len(argv) > 6 else 1.3  # keyboard in the foreground goes soft, as in the reference
@@ -176,7 +180,7 @@ cam = bpy.data.objects.new("cam", cd)
 col.objects.link(cam)
 CAMX, CAMY, CAMZ, ROLL = [float(v) for v in (argv[5].split(",") if len(argv) > 5 else "-1.6,-4.2,0.9,24".split(","))]
 cam.location = Vector((CAMX, CAMY, CAMZ))
-focus = Vector((-0.1, 0.36, 1.15))
+focus = Vector(tuple(float(v) for v in argv[8].split(","))) if len(argv) > 8 else Vector((-0.1, 0.36, 1.15))
 q = (focus - cam.location).to_track_quat("-Z", "Y")
 e = q.to_euler()
 cam.rotation_euler = e
@@ -202,7 +206,7 @@ except Exception:
     pass
 scene.cycles.samples = SAMPLES
 scene.cycles.use_denoising = True
-r.resolution_x = r.resolution_y = SIZE
+r.resolution_x, r.resolution_y = RES_X, RES_Y
 r.film_transparent = True
 r.image_settings.file_format = "PNG"
 r.image_settings.color_mode = "RGBA"
