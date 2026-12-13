@@ -38,8 +38,43 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <StructuredData />
+        {/* LOADER (2026-12-12, ported from the 3B storefront). The markup comes from the server
+            (first child of <body>, so it covers from the first paint) and this script runs while
+            the HTML is parsed, without waiting for React. It lasts as long as the real load,
+            between 0.7 and 2.4 s from navigation start; only on the first page of the session and
+            never on the private screens; if JavaScript fails it still goes away (the cap and the
+            <noscript>). Exit: the curtain slides up (`carga-abre`) and 900 ms later stops existing
+            (`carga-vista`, so no animation keeps running behind it). */}
+        <script
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: constant literal, no user data
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var d=document.documentElement;try{if(/^\\/(dashboard|signin|signup|confirm-email|forgot-password|reset-password|laboratorio)/.test(location.pathname)||sessionStorage.getItem('axium:carga')){d.classList.add('carga-vista');return}}catch(e){}
+var MIN=700,CAP=2400,done=false;
+function close(){if(done)return;done=true;d.classList.add('carga-abre');try{sessionStorage.setItem('axium:carga','1')}catch(e){}setTimeout(function(){d.classList.add('carga-vista')},900)}
+function withMin(){setTimeout(close,Math.max(0,MIN-performance.now()))}
+if(document.readyState==='complete')withMin();else addEventListener('load',withMin,{once:true});
+setTimeout(close,Math.max(0,CAP-performance.now()))})();`,
+          }}
+        />
+        <noscript>
+          <style>{"#axium-carga{display:none!important}"}</style>
+        </noscript>
       </head>
       <body>
+        {/* The loader (see the script in <head>). Decorative: outside the accessibility tree. */}
+        <div id="axium-carga" aria-hidden="true">
+          <div className="axium-carga-marca">
+            {/* plain img: it must paint before React and skip the optimizer */}
+            <img
+              src="/logo-carga.webp"
+              alt=""
+              width={180}
+              height={37}
+              fetchPriority="high"
+            />
+            <span className="axium-carga-linea" />
+          </div>
+        </div>
         <ThemeProvider
           attribute="class"
           defaultTheme="light"

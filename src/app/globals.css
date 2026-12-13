@@ -649,3 +649,107 @@ body {
     overflow: hidden;
   }
 }
+
+/* ── LOADER ───────────────────────────────────────────────────────────────────
+   Markup in layout.tsx (server, first child of body) and logic in its <head> script; ported from
+   the 3B storefront. Same deep canvas as the hero it uncovers, so there is no color jump when the
+   curtain slides up. Under the logo a thin line sweeps in the brand blue instead of a spinner.
+   Only transform and opacity: it keeps running while the main thread is busy hydrating. */
+#axium-carga {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: var(--color-canvas-deep);
+  /* the blue edge that closes the curtain as it slides up */
+  box-shadow: inset 0 -2px 0 var(--color-mark);
+}
+html.carga-vista #axium-carga {
+  display: none;
+}
+.axium-carga-marca {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+}
+.axium-carga-marca img {
+  width: 180px;
+  height: auto;
+  animation: axium-carga-logo 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.axium-carga-linea {
+  position: relative;
+  width: 120px;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.1);
+}
+.axium-carga-linea::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  border-radius: inherit;
+  background: var(--color-mark);
+  animation: axium-carga-barre 1.1s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+/* Exit: the curtain slides up with the logo inside, fading on the way (fading it first left an
+   instant of empty canvas, as measured in 3B). */
+html.carga-abre #axium-carga {
+  transform: translateY(-100%);
+  transition: transform 720ms cubic-bezier(0.65, 0, 0.35, 1);
+  pointer-events: none;
+}
+html.carga-abre .axium-carga-marca {
+  opacity: 0;
+  transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* The hero settles while the curtain uncovers it; only until carga-vista, so navigating back
+   home does not repeat it. */
+html.carga-abre:not(.carga-vista) [data-hero] {
+  animation: axium-carga-asienta 820ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes axium-carga-logo {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes axium-carga-barre {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+@keyframes axium-carga-asienta {
+  from {
+    transform: translateY(24px);
+  }
+  to {
+    transform: none;
+  }
+}
+/* Reduced motion: still logo, no sweep, and the screen fades instead of sliding. */
+@media (prefers-reduced-motion: reduce) {
+  .axium-carga-marca img,
+  .axium-carga-linea::after {
+    animation: none;
+  }
+  html.carga-abre #axium-carga {
+    transform: none;
+    opacity: 0;
+    transition: opacity 400ms ease;
+  }
+  html.carga-abre:not(.carga-vista) [data-hero] {
+    animation: none;
+  }
+}

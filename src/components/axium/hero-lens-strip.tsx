@@ -748,6 +748,7 @@ export function HeroLensStrip({
   const light = tone === "light";
   return (
     <section
+      data-hero
       data-nav-theme={light ? "light" : "dark"}
       className="relative isolate flex min-h-[100svh] w-full flex-col overflow-hidden"
       style={{ background: BG[tone] }}
