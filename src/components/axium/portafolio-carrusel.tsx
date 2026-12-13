@@ -16,7 +16,9 @@ import { useTranslation } from "~/hooks/useTranslation";
  * over a progressive frosted blur that fades into dark ("glass degradado").
  *
  * The blur is two tiny copies of the cover (128 and 48 px wide), stretched over the card and masked with
- * gradients: upscaling already softens them, so they need only a small filter. Not backdrop-filter: the
+ * gradients: upscaling already softens them, so they need only a small filter. No backdrop-filter anywhere
+ * on the track, not even on the arrow badge (measured 2026-12-12: the badges alone cost ~45 % of the GPU
+ * time while drifting). Not backdrop-filter for the glass either: the
  * track moves every frame, and a large blur radius on sixteen moving cards costs GPU time on each one.
  */
 
@@ -131,7 +133,7 @@ export function PortafolioCarrusel({
         </span>
         <span
           aria-hidden
-          className="grid size-10 shrink-0 place-items-center rounded-full bg-white/15 text-white backdrop-blur-sm transition-colors duration-300 group-hover:bg-white group-hover:text-ink"
+          className="grid size-10 shrink-0 place-items-center rounded-full bg-black/30 text-white ring-1 ring-white/25 ring-inset transition-colors duration-300 group-hover:bg-white group-hover:text-ink"
         >
           <ArrowUpRight className="size-4" />
         </span>
