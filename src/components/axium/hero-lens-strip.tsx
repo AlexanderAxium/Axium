@@ -33,7 +33,7 @@ const CASES: Case[] = [
     slug: "rematch",
     name: "Rematch",
     tag: "SaaS · Deportes",
-    src: "/images/proyects/rematch/rematch-portada-3d.jpg",
+    src: "/images/proyects/rematch/rematch-portada-noche-v2.jpg",
   },
   {
     slug: "capptura",
@@ -51,13 +51,13 @@ const CASES: Case[] = [
     slug: "cesaracosta",
     name: "Academia César Acosta",
     tag: "Web · Academia de tenis",
-    src: "/images/proyects/cesaracosta/cesaracosta-portada-3d.jpg",
+    src: "/images/proyects/cesaracosta/cesaracosta-portada-3d-ancha.jpg",
   },
   {
     slug: "toliveagain",
     name: "To Live Again",
     tag: "Web · ONG",
-    src: "/images/proyects/toliveagain/toliveagain-portada-3d.jpg",
+    src: "/images/proyects/toliveagain/tla-portada.jpg",
   },
   {
     slug: "sportt",
@@ -69,7 +69,7 @@ const CASES: Case[] = [
     slug: "lumiolearn",
     name: "Lumio",
     tag: "SaaS · Educación",
-    src: "/images/proyects/lumiolearn/lumiolearn-portada-3d.jpg",
+    src: "/images/proyects/lumiolearn/lumio-portada-silueta.jpg",
   },
   {
     slug: "jcpingenieros",
@@ -117,7 +117,7 @@ const CASES: Case[] = [
     slug: "qintitec",
     name: "Qintitec",
     tag: "Web · Fintech",
-    src: "/images/proyects/qintitec/qintitec-portada-3d.jpg",
+    src: "/images/proyects/qintitec/qintitec-portada.jpg",
   },
 ];
 
