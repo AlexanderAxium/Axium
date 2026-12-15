@@ -57,7 +57,7 @@ const CASES: Case[] = [
     slug: "toliveagain",
     name: "To Live Again",
     tag: "Web · ONG",
-    src: "/images/proyects/toliveagain/tla-portada.jpg",
+    src: "/images/proyects/toliveagain/toliveagain-portada-vino-ancha.jpg",
   },
   {
     slug: "sportt",
