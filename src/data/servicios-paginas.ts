@@ -285,7 +285,7 @@ export const PAGINAS_SERVICIO: Record<IdServicio, PaginaServicioDatos> = {
     detalle: {
       caso: "rematch",
       cliente: "Rematch",
-      foto: { src: "/images/proyects/rematch/rematch-portada-3d.jpg" },
+      foto: { src: "/images/proyects/rematch/rematch-portada-noche-v2.jpg" },
       tipo: "mosaico",
       imagenes: [
         {
@@ -387,7 +387,7 @@ export const PAGINAS_SERVICIO: Record<IdServicio, PaginaServicioDatos> = {
       {
         slug: "rematch",
         cliente: "Rematch",
-        portada: "/images/proyects/rematch/rematch-portada-3d.jpg",
+        portada: "/images/proyects/rematch/rematch-portada-noche-v2.jpg",
         video: "/images/proyects/rematch/rm-pasos.mp4",
       },
       // SEO-79 (2026-12-07): dos casos más de software, en el orden del portafolio

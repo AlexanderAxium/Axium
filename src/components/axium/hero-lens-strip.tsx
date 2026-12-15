@@ -51,7 +51,7 @@ const CASES: Case[] = [
     slug: "cesaracosta",
     name: "Academia César Acosta",
     tag: "Web · Academia de tenis",
-    src: "/images/proyects/cesaracosta/cesaracosta-portada-pantalla.jpg",
+    src: "/images/proyects/cesaracosta/cesaracosta-portada-pantalla-navy.jpg",
   },
   {
     slug: "toliveagain",

@@ -681,7 +681,7 @@ export default function VendiqContent() {
           name: "Rematch",
           tagline: c.nextTagline,
           href: "/casos-de-exito/rematch",
-          image: "/images/proyects/rematch/rematch-portada-3d.jpg",
+          image: "/images/proyects/rematch/rematch-portada-noche-v2.jpg",
         }}
         // El caso anónimo «E-commerce & Inventory SaaS» describe el mismo producto
         hide={["store-saas"]}
