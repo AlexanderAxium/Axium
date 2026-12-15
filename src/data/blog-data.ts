@@ -80,7 +80,7 @@ export const IMAGENES_CUERPO: Record<string, [number, number]> = {
   "/images/proyects/capptura/capptura-portada-horizontal.jpg": [2400, 1600],
   "/images/proyects/blendet/blendet-portada-celular.jpg": [2400, 1600],
   "/images/proyects/lumiolearn/lumiolearn-portada-3d.jpg": [2400, 1600],
-  "/images/proyects/cesaracosta/cesaracosta-portada-3d.jpg": [1500, 1000],
+  "/images/proyects/cesaracosta/cesaracosta-portada-pantalla.jpg": [2400, 1600],
   "/images/proyects/ambientalpe/ambientalpe-portada-celular.jpg": [2400, 1600],
   "/images/proyects/feniz/fz-portada-panel.jpg": [3072, 2048],
   "/images/proyects/fintrace/ft-conciliacion.jpg": [3200, 1600],
