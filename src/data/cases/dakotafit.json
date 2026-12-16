@@ -1,0 +1,34 @@
+{
+  "title": "Dakota Fit",
+  "industry": "Alimentos saludables / E-commerce",
+  "image": "/images/proyects/dakotafit/dakotafit-portada.jpg",
+  "location": "Lima, Perú",
+  "platform": "Web, con los pedidos en Vendiq",
+  "duration": "En producción",
+  "client": "Dakota Fit",
+  "technologyStack": [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Tailwind CSS",
+    "API de Vendiq",
+    "Cloudflare"
+  ],
+  "liveUrl": "https://dakota.fit",
+  "secondaryIndustry": "Snickers saludables y veganos",
+  "forWhom": "Marca de snacks saludables que vendía por Instagram y WhatsApp y necesitaba una tienda propia que diera antojo y probara lo que promete",
+  "services": [
+    "Tienda online",
+    "Diseño UX/UI",
+    "Fotografía de producto",
+    "Desarrollo web",
+    "Dominio y SSL"
+  ],
+  "description": "La tienda online de Dakota Fit, snickers veganos hechos en Lima: seis sabores con su corte a la vista, packs de 4 y de 8 que armas tú y un pedido con entrega en motorizado que llega numerado al panel de la marca.",
+  "problem": "Dakota Fit vendía con una carta en PDF de once páginas y un chat de WhatsApp. Cada pedido empezaba con las mismas preguntas: qué lleva cada sabor, cuánto sale el pack, si llega a mi distrito. Y un snack saludable carga con una sospecha que la carta no resolvía: que sabe a cartón.",
+  "solution": "Construimos dakota.fit: una ficha por sabor con su corte, capa por capa y con el nombre de cada ingrediente; packs de 4 y de 8 con su caja para elegir sabores; carrito lateral con el precio de pack aplicado; y un checkout con entrega en motorizado a Lima y Callao que registra el pedido en el panel de Vendiq de la marca y abre WhatsApp con su número. Las escenas de producto se compusieron a partir de las fotos reales de cada barra, en la paleta vino y crema de su caja.",
+  "results": [],
+  "projectDescription": "Dakota Fit son los snickers saludables de Bárbara, en Lima: base de harina de almendra y avena, bañados en chocolate 55 % cacao, veganos, sin gluten y sin azúcar refinada. Empezó llevándolos al gym para sus amigos; hoy son seis sabores, trufitas y una tienda con dominio propio.",
+  "publishedDate": "2026",
+  "slug": "dakotafit"
+}

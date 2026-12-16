@@ -19,8 +19,11 @@ export const CASE_ORDER: string[] = [
   "villacer",
   "fenalsa",
   "3bprofactory",
+  // Dakota Fit y Dialo, nuevos (2026-12-16): Dakota junto a las tiendas, Dialo junto a Fintrace
+  "dakotafit",
   "toliveagain",
   "fintrace",
+  "dialo",
   // Sportt y AmbientalPE intercambiados (Alexander, 2026-10-07: «sportt intercambia con
   // ambientalpe»)
   "sportt",

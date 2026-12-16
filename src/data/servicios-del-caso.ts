@@ -24,6 +24,8 @@ export const SERVICIOS_DEL_CASO = {
   clefast: ["tiendas"],
   comunicarte: ["web"],
   daesurmotors: ["web"],
+  dakotafit: ["tiendas", "web"],
+  dialo: ["software", "ia"],
   "3bprofactory": ["tiendas"],
   enrafmedica: ["web"],
   favorygracia: ["web"],

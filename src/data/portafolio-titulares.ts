@@ -91,6 +91,16 @@ export const TITULARES_PORTAFOLIO: Record<string, Titular> = {
     en: "Brand and website for construction equipment rental",
     pt: "Marca e site para aluguel de equipamentos de obra",
   },
+  dakotafit: {
+    es: "Snickers veganos que se ven por dentro antes de pedirlos",
+    en: "Vegan snack bars you see from the inside before ordering",
+    pt: "Barras veganas vistas por dentro antes de pedir",
+  },
+  dialo: {
+    es: "La bandeja de WhatsApp para equipos que vende",
+    en: "The WhatsApp inbox for teams that sell",
+    pt: "A caixa de entrada do WhatsApp para equipes que vendem",
+  },
   "3bprofactory": {
     es: "EPP para minería que se cotiza por WhatsApp",
     en: "Mining PPE quoted over WhatsApp",

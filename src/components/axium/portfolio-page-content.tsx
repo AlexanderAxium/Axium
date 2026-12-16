@@ -44,6 +44,8 @@ const slugMap: Record<string, string> = {
   Villacer: "villacer",
   "Daesur Motors": "daesurmotors",
   "3B Profactory": "3bprofactory",
+  "Dakota Fit": "dakotafit",
+  Dialo: "dialo",
   "First Automation": "firstautomation",
   "To Live Again": "toliveagain",
   "Podologie MTK": "podologiemtk",
@@ -84,6 +86,7 @@ const SERVICE_FILTERS: { label: string; slugs: string[] }[] = [
     slugs: [
       "vendiq",
       "3bprofactory",
+      "dakotafit",
       "aurore",
       "clefast",
       "sportt",
@@ -113,6 +116,7 @@ const SERVICE_FILTERS: { label: string; slugs: string[] }[] = [
       "lumiolearn",
       "bookit",
       "vendiq",
+      "dialo",
       "feniz",
       "siclo",
       "fintrace",
@@ -182,12 +186,13 @@ const SERVICE_FILTERS: { label: string; slugs: string[] }[] = [
 const INDUSTRY_FILTERS: { label: string; slugs: string[] }[] = [
   {
     label: "Productos propios",
-    slugs: ["rematch", "lumiolearn", "bookit", "vendiq"],
+    slugs: ["rematch", "lumiolearn", "bookit", "vendiq", "dialo"],
   },
   {
     label: "Retail y consumo",
     slugs: [
       "vendiq",
+      "dakotafit",
       "aurore",
       "clefast",
       "sportt",

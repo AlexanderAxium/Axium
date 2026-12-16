@@ -47,6 +47,8 @@ const slugMap: Record<string, string> = {
   Villacer: "villacer",
   "Daesur Motors": "daesurmotors",
   "3B Profactory": "3bprofactory",
+  "Dakota Fit": "dakotafit",
+  Dialo: "dialo",
   "First Automation": "firstautomation",
   "To Live Again": "toliveagain",
   "Podologie MTK": "podologiemtk",

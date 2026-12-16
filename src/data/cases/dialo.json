@@ -1,0 +1,33 @@
+{
+  "title": "Dialo",
+  "industry": "Software propio / Atención por WhatsApp",
+  "image": "/images/proyects/dialo/dialo-portada.jpg",
+  "location": "Lima, Perú",
+  "platform": "Web y app instalable (PWA)",
+  "duration": "En producción",
+  "client": "Axium (producto propio)",
+  "technologyStack": [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Tailwind CSS",
+    "PostgreSQL",
+    "API de WhatsApp Business"
+  ],
+  "liveUrl": "https://dialo.pe",
+  "secondaryIndustry": "Bandeja de WhatsApp para equipos",
+  "forWhom": "Negocios que venden y atienden por WhatsApp con más de una persona y necesitan ordenar las conversaciones",
+  "services": [
+    "Bandeja compartida de WhatsApp",
+    "Asistente automático",
+    "Campañas",
+    "Embudo de ventas"
+  ],
+  "description": "Dialo es nuestra bandeja de WhatsApp para equipos: todas las conversaciones del negocio en un solo lugar, un asistente que responde lo frecuente, campañas y un embudo para seguir cada venta.",
+  "problem": "Cuando un negocio atiende por WhatsApp con varias personas, las conversaciones se reparten entre teléfonos, nadie sabe quién respondió qué y las ventas se pierden en el chat.",
+  "solution": "Dialo junta el número del negocio en una bandeja compartida, reparte las conversaciones entre el equipo, responde lo frecuente con un asistente y sigue cada venta en un embudo.",
+  "results": [],
+  "projectDescription": "Dialo es un producto propio de Axium, hecho en Lima, para la atención y la venta por WhatsApp.",
+  "publishedDate": "2026",
+  "slug": "dialo"
+}

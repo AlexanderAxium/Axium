@@ -7,6 +7,8 @@ import antiruidopvcData from "./cases/antiruidopvc.json";
 import clefastData from "./cases/clefast.json";
 import comunicarteData from "./cases/comunicarte.json";
 import daesurmotorsData from "./cases/daesurmotors.json";
+import dakotafitData from "./cases/dakotafit.json";
+import dialoData from "./cases/dialo.json";
 import enrafmedicaData from "./cases/enrafmedica.json";
 import favorygraciaData from "./cases/favorygracia.json";
 import feedbackManagementData from "./cases/feedback-management.json";
@@ -131,6 +133,8 @@ const cases: CaseItem[] = [
   convertCaseFromJSON(villacerData as CaseItemJSON),
   convertCaseFromJSON(daesurmotorsData as CaseItemJSON),
   convertCaseFromJSON(tresbprofactoryData as CaseItemJSON),
+  convertCaseFromJSON(dakotafitData as CaseItemJSON),
+  convertCaseFromJSON(dialoData as CaseItemJSON),
   convertCaseFromJSON(firstautomationData as CaseItemJSON),
   convertCaseFromJSON(toliveagainData as CaseItemJSON),
   convertCaseFromJSON(podologiemtkData as CaseItemJSON),

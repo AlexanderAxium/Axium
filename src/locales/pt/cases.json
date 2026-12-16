@@ -818,5 +818,40 @@
     ],
     "results": [],
     "client": "Academia César Acosta"
+  },
+  "dakotafit": {
+    "title": "Dakota Fit",
+    "industry": "Alimentação saudável / E-commerce",
+    "description": "A loja online da Dakota Fit, barras veganas feitas em Lima: seis sabores com o seu corte à vista, packs de 4 e de 8 que você monta e um pedido com entrega de moto que chega numerado ao painel da marca.",
+    "problem": "A Dakota Fit vendia com um cardápio em PDF de onze páginas e um chat de WhatsApp. Cada pedido começava com as mesmas perguntas: o que leva cada sabor, quanto custa o pack, se chega ao meu distrito. E um snack saudável carrega uma suspeita que o cardápio não resolvia: que tem gosto de papelão.",
+    "solution": "Construímos dakota.fit: uma página por sabor com o seu corte, camada por camada e com o nome de cada ingrediente; packs de 4 e de 8 com a sua caixa para escolher sabores; carrinho lateral com o preço de pack aplicado; e um pedido com entrega de moto para Lima e Callao que registra o pedido no painel do Vendiq da marca e abre o WhatsApp com o seu número. As cenas de produto foram compostas a partir das fotos reais de cada barra, na paleta vinho e creme da caixa.",
+    "projectDescription": "A Dakota Fit faz barras saudáveis em Lima: base de farinha de amêndoa e aveia, banhadas em chocolate 55 % cacau, veganas, sem glúten e sem açúcar refinado. Começou levando-as à academia para os amigos; hoje são seis sabores, trufas e uma loja com domínio próprio.",
+    "secondaryIndustry": "Barras saudáveis e veganas",
+    "forWhom": "Marca de snacks saudáveis que vendia pelo Instagram e WhatsApp e precisava de uma loja própria que desse vontade e provasse o que promete",
+    "services": [
+      "Loja online",
+      "Design UX/UI",
+      "Fotografia de produto",
+      "Desenvolvimento web",
+      "Domínio e SSL"
+    ],
+    "results": []
+  },
+  "dialo": {
+    "title": "Dialo",
+    "industry": "Software próprio / Atendimento por WhatsApp",
+    "description": "O Dialo é a nossa caixa de entrada do WhatsApp para equipes: todas as conversas do negócio num só lugar, um assistente que responde o frequente, campanhas e um funil para acompanhar cada venda.",
+    "problem": "Quando um negócio atende pelo WhatsApp com várias pessoas, as conversas se espalham entre celulares, ninguém sabe quem respondeu o quê e as vendas se perdem no chat.",
+    "solution": "O Dialo junta o número do negócio numa caixa compartilhada, divide as conversas entre a equipe, responde o frequente com um assistente e acompanha cada venda num funil.",
+    "projectDescription": "O Dialo é um produto próprio da Axium, feito em Lima, para o atendimento e a venda pelo WhatsApp.",
+    "secondaryIndustry": "Caixa de entrada do WhatsApp para equipes",
+    "forWhom": "Negócios que vendem e atendem pelo WhatsApp com mais de uma pessoa e precisam organizar as conversas",
+    "services": [
+      "Caixa compartilhada do WhatsApp",
+      "Assistente automático",
+      "Campanhas",
+      "Funil de vendas"
+    ],
+    "results": []
   }
 }

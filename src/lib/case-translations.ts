@@ -18,6 +18,8 @@ import cesaracostaData from "~/data/cases/cesaracosta.json";
 import clefastData from "~/data/cases/clefast.json";
 import comunicarteData from "~/data/cases/comunicarte.json";
 import daesurmotorsData from "~/data/cases/daesurmotors.json";
+import dakotafitData from "~/data/cases/dakotafit.json";
+import dialoData from "~/data/cases/dialo.json";
 import enrafmedicaData from "~/data/cases/enrafmedica.json";
 import favorygraciaData from "~/data/cases/favorygracia.json";
 import feedbackManagementData from "~/data/cases/feedback-management.json";
@@ -86,6 +88,8 @@ const baseCasesBySlug: Record<string, Record<string, unknown>> = {
   villacer: villacerData as Record<string, unknown>,
   daesurmotors: daesurmotorsData as Record<string, unknown>,
   "3bprofactory": tresbprofactoryData as Record<string, unknown>,
+  dakotafit: dakotafitData as Record<string, unknown>,
+  dialo: dialoData as Record<string, unknown>,
   blendet: blendetData as Record<string, unknown>,
   capptura: cappturaData as Record<string, unknown>,
   moviflex: moviflexData as Record<string, unknown>,

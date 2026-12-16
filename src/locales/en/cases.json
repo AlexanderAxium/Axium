@@ -818,5 +818,40 @@
     ],
     "results": [],
     "client": "Academia César Acosta"
+  },
+  "dakotafit": {
+    "title": "Dakota Fit",
+    "industry": "Healthy food / E-commerce",
+    "description": "The online store of Dakota Fit, vegan snack bars made in Lima: six flavours with their cut in view, packs of 4 and 8 you build yourself and an order with motorbike delivery that lands numbered in the brand's panel.",
+    "problem": "Dakota Fit sold with an eleven-page PDF menu and a WhatsApp chat. Every order began with the same questions: what is in each flavour, how much is the pack, does it reach my district. And a healthy snack carries a suspicion the menu did not answer: that it tastes like cardboard.",
+    "solution": "We built dakota.fit: a page per flavour with its cut, layer by layer, naming each ingredient; packs of 4 and 8 with their box to pick flavours; a side cart with the pack price applied; and an order step with motorbike delivery to Lima and Callao that records the order in the brand's Vendiq panel and opens WhatsApp with its number. The product scenes were composed from the real photos of each bar, in the wine and cream palette of the box.",
+    "projectDescription": "Dakota Fit makes healthy snack bars in Lima: an almond flour and oat base, coated in 55 % cacao chocolate, vegan, gluten free and without refined sugar. It started by taking them to the gym for friends; today there are six flavours, truffles and a store with its own domain.",
+    "secondaryIndustry": "Healthy vegan snack bars",
+    "forWhom": "A healthy snack brand that sold over Instagram and WhatsApp and needed its own store that makes people crave the bars and proves what it promises",
+    "services": [
+      "Online store",
+      "UX/UI design",
+      "Product photography",
+      "Web development",
+      "Domain and SSL"
+    ],
+    "results": []
+  },
+  "dialo": {
+    "title": "Dialo",
+    "industry": "Own software / WhatsApp customer service",
+    "description": "Dialo is our WhatsApp inbox for teams: every conversation of the business in one place, an assistant that answers the frequent questions, campaigns and a funnel to follow each sale.",
+    "problem": "When a business answers WhatsApp with several people, conversations are spread across phones, nobody knows who replied to what and sales get lost in the chat.",
+    "solution": "Dialo brings the business number into a shared inbox, splits conversations across the team, answers the frequent questions with an assistant and follows each sale in a funnel.",
+    "projectDescription": "Dialo is an Axium product, made in Lima, for customer service and sales over WhatsApp.",
+    "secondaryIndustry": "WhatsApp inbox for teams",
+    "forWhom": "Businesses that sell and answer over WhatsApp with more than one person and need to put conversations in order",
+    "services": [
+      "Shared WhatsApp inbox",
+      "Automatic assistant",
+      "Campaigns",
+      "Sales funnel"
+    ],
+    "results": []
   }
 }

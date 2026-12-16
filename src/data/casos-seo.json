@@ -51,6 +51,14 @@
     "titulo": "Caso Daesur Motors: web de taller con cotización",
     "descripcion": "Web de un taller mecánico de Villa María del Triunfo: diez servicios, de frenos a diagnóstico electrónico, testimonios y formulario de cotización."
   },
+  "dakotafit": {
+    "titulo": "Caso Dakota Fit: tienda online de snickers veganos",
+    "descripcion": "Tienda de snickers veganos hechos en Lima: una ficha por sabor con su corte capa por capa, packs de 4 y de 8 que armas tú y pedido con entrega en motorizado."
+  },
+  "dialo": {
+    "titulo": "Caso Dialo: bandeja de WhatsApp para equipos",
+    "descripcion": "Dialo, producto propio de Axium: todas las conversaciones de WhatsApp del negocio en una bandeja compartida, con asistente automático, campañas y embudo de ventas."
+  },
   "enrafmedica": {
     "titulo": "Caso EnrafMedica: web y catálogo de equipos médicos",
     "descripcion": "Web de un importador de equipos médicos desde 1998 para clínicas y hospitales: catálogo en nueve categorías, de urología a rescate, y WhatsApp."
