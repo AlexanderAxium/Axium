@@ -364,7 +364,7 @@ export default function QcontrolContent() {
           name: "Qintitec",
           tagline: c.nextTagline,
           href: "/casos-de-exito/qintitec",
-          image: "/images/proyects/qintitec/qintitec-portada-3d.jpg",
+          image: "/images/proyects/qintitec/qintitec-cover-plumage.jpg",
         }}
         labels={STORY_LABELS[lang]}
       />

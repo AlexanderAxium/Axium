@@ -83,6 +83,7 @@ export function PortafolioCarrusel({
         <Image
           src={c.imagen}
           alt=""
+          style={{ objectPosition: c.position }}
           fill
           sizes={SIZES}
           quality={80}
@@ -92,6 +93,7 @@ export function PortafolioCarrusel({
         <Image
           src={c.imagen}
           alt=""
+          style={{ objectPosition: c.position }}
           aria-hidden
           fill
           sizes="64px"
@@ -102,6 +104,7 @@ export function PortafolioCarrusel({
         <Image
           src={c.imagen}
           alt=""
+          style={{ objectPosition: c.position }}
           aria-hidden
           fill
           sizes="24px"

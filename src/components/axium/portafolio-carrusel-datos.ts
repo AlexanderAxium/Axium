@@ -34,6 +34,15 @@ const CASOS: [string, Base][] = [
   ["maintech", maintech],
 ];
 
+/**
+ * The covers are 3:2 and the carousel cards are square. Only the covers whose wording would be cut by the
+ * centred crop are listed: `image` is a square version of the cover, `position` moves the crop sideways.
+ */
+const SQUARE_CROP: Record<string, { image?: string; position?: string }> = {
+  lumiolearn: { image: "/images/proyects/lumiolearn/lumio-cover-square.jpg" },
+  maintech: { position: "62% 50%" },
+};
+
 const TRADUCCIONES = {
   es: casesEs as Record<string, Traduccion>,
   en: casesEn as Record<string, Traduccion>,
@@ -45,6 +54,8 @@ export type CasoCarrusel = {
   slug: string;
   nombre: string;
   imagen: string;
+  /** CSS object-position of the square crop; centred when missing */
+  position?: string;
   textos: Record<Idioma, { titular: string; sector: string }>;
 };
 
@@ -63,7 +74,14 @@ export function casosCarrusel(): CasoCarrusel[] {
       })
     ) as CasoCarrusel["textos"];
     const nombre = TRADUCCIONES.es[slug]?.title ?? base.title;
-    return { slug, nombre, imagen: base.image, textos };
+    const square = SQUARE_CROP[slug];
+    return {
+      slug,
+      nombre,
+      imagen: square?.image ?? base.image,
+      position: square?.position,
+      textos,
+    };
   });
 }
 
