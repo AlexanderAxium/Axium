@@ -17,10 +17,12 @@ import cappturaData from "~/data/cases/capptura.json";
 import cesaracostaData from "~/data/cases/cesaracosta.json";
 import clefastData from "~/data/cases/clefast.json";
 import comunicarteData from "~/data/cases/comunicarte.json";
+import cuadreData from "~/data/cases/cuadre.json";
 import daesurmotorsData from "~/data/cases/daesurmotors.json";
 import dakotafitData from "~/data/cases/dakotafit.json";
 import dialoData from "~/data/cases/dialo.json";
 import enrafmedicaData from "~/data/cases/enrafmedica.json";
+import estrategiagsData from "~/data/cases/estrategiags.json";
 import favorygraciaData from "~/data/cases/favorygracia.json";
 import feedbackManagementData from "~/data/cases/feedback-management.json";
 import fenalsaData from "~/data/cases/fenalsa.json";
@@ -39,6 +41,7 @@ import lumiolearnData from "~/data/cases/lumiolearn.json";
 import maintechData from "~/data/cases/maintech.json";
 import moviflexData from "~/data/cases/moviflex.json";
 import podologiemtkData from "~/data/cases/podologiemtk.json";
+import qcontrolData from "~/data/cases/qcontrol.json";
 import qintitecData from "~/data/cases/qintitec.json";
 import redesvipData from "~/data/cases/redesvip.json";
 import rematchData from "~/data/cases/rematch.json";
@@ -90,6 +93,9 @@ const baseCasesBySlug: Record<string, Record<string, unknown>> = {
   "3bprofactory": tresbprofactoryData as Record<string, unknown>,
   dakotafit: dakotafitData as Record<string, unknown>,
   dialo: dialoData as Record<string, unknown>,
+  qcontrol: qcontrolData as Record<string, unknown>,
+  cuadre: cuadreData as Record<string, unknown>,
+  estrategiags: estrategiagsData as Record<string, unknown>,
   blendet: blendetData as Record<string, unknown>,
   capptura: cappturaData as Record<string, unknown>,
   moviflex: moviflexData as Record<string, unknown>,

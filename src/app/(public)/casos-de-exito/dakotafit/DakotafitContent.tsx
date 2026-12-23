@@ -164,7 +164,7 @@ const COPY: Record<StoryLang, Copy> = {
     },
     alt: {
       portada:
-        "La portada de dakota.fit con un snicker cortado bañado en chocolate junto a su caja vino",
+        "La portada de dakota.fit con los cuatro snickers premium apilados bajo un hilo de chocolate, junto a su caja vino",
       ficha:
         "La ficha del snicker de Frutos Rojos de Dakota Fit abierta en un celular",
       corte:
@@ -276,7 +276,7 @@ const COPY: Record<StoryLang, Copy> = {
     },
     alt: {
       portada:
-        "The dakota.fit home page with a cut snack bar coated in chocolate next to its wine box",
+        "The dakota.fit home page with the four premium bars stacked under a stream of chocolate, next to their wine box",
       ficha: "The Dakota Fit Frutos Rojos bar page open on a phone",
       corte:
         "The cut of the Frutos Rojos bar with its three numbered layers and their ingredients",
@@ -383,7 +383,7 @@ const COPY: Record<StoryLang, Copy> = {
     },
     alt: {
       portada:
-        "A capa de dakota.fit com uma barra cortada banhada em chocolate ao lado da sua caixa vinho",
+        "A capa de dakota.fit com as quatro barras premium empilhadas sob um fio de chocolate, ao lado da sua caixa vinho",
       ficha: "A página da barra Frutos Rojos da Dakota Fit aberta num celular",
       corte:
         "O corte da barra Frutos Rojos com as suas três camadas numeradas e os seus ingredientes",
@@ -482,9 +482,9 @@ function bloques(c: Copy): StoryBlock[] {
 
 /** Alt of the hero photo: what is in it (SEO-75). */
 const HERO_ALT: Record<StoryLang, string> = {
-  es: "Un snicker de Dakota Fit cortado en capas, bañado en chocolate, junto a su caja vino",
-  en: "A Dakota Fit bar cut into layers, coated in chocolate, next to its wine box",
-  pt: "Uma barra da Dakota Fit cortada em camadas, banhada em chocolate, ao lado da sua caixa vinho",
+  es: "Los cuatro snickers premium de Dakota Fit apilados bajo un hilo de chocolate, junto a su caja vino",
+  en: "The four premium Dakota Fit bars stacked under a stream of chocolate, next to their wine box",
+  pt: "As quatro barras premium da Dakota Fit empilhadas sob um fio de chocolate, ao lado da sua caixa vinho",
 };
 
 export default function DakotafitContent() {

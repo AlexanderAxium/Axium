@@ -40,6 +40,8 @@ export const CASE_ORDER: string[] = [
   "jcpingenieros",
   "huarmis",
   "cesaracosta",
+  // Q-Control al medio y Estrategia GS entre los últimos (Alexander, 2026-12-22)
+  "qcontrol",
   // Capptura y Feniz intercambiados y VitalChain en el lugar de Villacer (Alexander, 2026-11-19)
   "capptura",
   "transportesrumi",
@@ -47,6 +49,8 @@ export const CASE_ORDER: string[] = [
   "ventanasantiruido",
   "vitalchain",
   "feniz",
+  // Cuadre, new (Alexander, 2026-12-22): no client name and no link to the system
+  "cuadre",
   "blendet",
   "firstautomation",
   "volveravivir",
@@ -60,6 +64,7 @@ export const CASE_ORDER: string[] = [
   "lifetoursfl",
   "comunicarte",
   "ghiperu",
+  "estrategiags",
   "siclo",
   "web-scraping-ai",
   "feedback-management",

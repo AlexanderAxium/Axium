@@ -1,0 +1,40 @@
+{
+  "title": "Estrategia GS",
+  "industry": "Metalmecánica · Maestranza, estructuras y alquiler de equipos",
+  "image": "/images/proyects/estrategiags/estrategiags-portada.jpg",
+  "location": "Comas, Lima",
+  "platform": "Web corporativa (WordPress)",
+  "duration": "En producción",
+  "client": "Estrategia GS",
+  "technologyStack": ["WordPress", "Elementor", "WhatsApp"],
+  "secondaryIndustry": "Mantenimiento industrial y estructuras metálicas",
+  "forWhom": "Plantas, contratistas e industrias que necesitan piezas a medida, estructuras, mantenimiento o equipos de elevación en alquiler",
+  "services": [
+    "Web corporativa con seis líneas de negocio",
+    "Una página por línea: maestranza, estructuras, mantenimiento y proyectos",
+    "Catálogo de productos con fotos propias",
+    "Flota de alquiler con una ficha por equipo",
+    "Contacto por WhatsApp, teléfono y formulario",
+    "Versión móvil"
+  ],
+  "description": "Web corporativa para una empresa metalmecánica de Comas que hace mucho a la vez: maestranza CNC, estructuras, mantenimiento, proyectos y alquiler de elevadores. El sitio ordena esas líneas para que cada cliente llegue a la suya.",
+  "problem": "Estrategia GS ofrece servicios que un mismo cliente casi nunca compra juntos: un engranaje fabricado a medida, el montaje de una nave o un elevador de tijera por días. Contados en un solo bloque, el visitante no encontraría lo suyo ni sabría por dónde pedirlo.",
+  "solution": "Ordenamos la oferta en seis giros de negocio, cada uno con su página, su foto y su botón para escribir. Maestranza detalla los servicios CNC, Productos muestra las piezas que fabrican con fotos propias y Rental presenta la flota con la capacidad, el motor y la altura de trabajo de cada equipo.",
+  "results": [],
+  "projectDescription": "Sitio de Estrategia GS, empresa industrial de Comas, Lima. Inicio con su propuesta y los seis giros de negocio (maestranza, estructuras, mantenimiento, proyectos, servicio integral y rental), una página por giro, el catálogo de productos (ejes, engranajes, cuchillas, rodillos y repuestos en aceros especiales, bronces y polímeros), la flota de alquiler y contacto por WhatsApp, teléfono y formulario.",
+  "skillsAndDeliverables": [
+    "Diseño web",
+    "WordPress y Elementor",
+    "Arquitectura de contenidos",
+    "Versión móvil",
+    "Integración con WhatsApp"
+  ],
+  "publishedDate": "2025",
+  "liveUrl": "https://estrategiags.com",
+  "slug": "estrategiags",
+  "accent": {
+    "base": "#3A0D92",
+    "dark": "#69D59D",
+    "deep": "#1F0752"
+  }
+}

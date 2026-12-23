@@ -1,33 +1,51 @@
 {
   "title": "Dialo",
-  "industry": "Software propio / Atención por WhatsApp",
-  "image": "/images/proyects/dialo/dialo-portada-logo.jpg",
+  "industry": "Software propio · Atención y venta por WhatsApp",
+  "image": "/images/proyects/dialo/dialo-portada.jpg",
   "location": "Lima, Perú",
   "platform": "Web y app instalable (PWA)",
-  "duration": "En producción",
+  "duration": "Desde nov. '26",
   "client": "Axium (producto propio)",
   "technologyStack": [
     "Next.js",
     "React",
     "TypeScript",
     "Tailwind CSS",
+    "tRPC",
+    "Prisma",
     "PostgreSQL",
-    "API de WhatsApp Business"
+    "pgvector",
+    "Better Auth",
+    "API de WhatsApp Business",
+    "OpenAI"
   ],
-  "liveUrl": "https://dialo.pe",
-  "secondaryIndustry": "Bandeja de WhatsApp para equipos",
-  "forWhom": "Negocios que venden y atienden por WhatsApp con más de una persona y necesitan ordenar las conversaciones",
+  "secondaryIndustry": "CRM de WhatsApp para equipos",
+  "forWhom": "Negocios que atienden y venden por WhatsApp con más de una persona: tiendas, talleres, academias y servicios que necesitan ordenar sus conversaciones y seguir cada venta",
   "services": [
     "Bandeja compartida de WhatsApp",
-    "Asistente automático",
-    "Campañas",
-    "Embudo de ventas"
+    "Bot con IA y base de conocimiento",
+    "Paso a una persona con resumen",
+    "Campañas con plantillas aprobadas",
+    "Ventas por etapa y tareas",
+    "Reportes de atención y ventas"
   ],
-  "description": "Dialo es nuestra bandeja de WhatsApp para equipos: todas las conversaciones del negocio en un solo lugar, un asistente que responde lo frecuente, campañas y un embudo para seguir cada venta.",
-  "problem": "Cuando un negocio atiende por WhatsApp con varias personas, las conversaciones se reparten entre teléfonos, nadie sabe quién respondió qué y las ventas se pierden en el chat.",
-  "solution": "Dialo junta el número del negocio en una bandeja compartida, reparte las conversaciones entre el equipo, responde lo frecuente con un asistente y sigue cada venta en un embudo.",
+  "description": "Dialo es nuestro CRM de WhatsApp para equipos: el número del negocio en una bandeja compartida, un bot con IA que contesta con lo que el negocio le enseña y pasa el chat a una persona con un resumen, campañas con plantillas aprobadas, ventas por etapa y reportes.",
+  "problem": "Cuando un negocio atiende WhatsApp entre varias personas, los chats quedan repartidos en teléfonos, nadie sabe quién respondió ni qué se prometió, las preguntas de siempre se contestan a mano una y otra vez y las ventas se pierden en la conversación.",
+  "solution": "Dialo pone el número del negocio en una bandeja compartida: cada chat tiene responsable, estado, etiquetas y notas internas. El bot contesta solo con la base de conocimiento del negocio y, cuando no sabe o el cliente quiere comprar, pasa el chat a una persona y le deja un resumen. Las campañas salen con plantillas aprobadas por Meta y solo a quien dio permiso, cada venta avanza por etapas en un tablero y los reportes muestran cuánto se tarda en responder, por persona y por bot.",
   "results": [],
-  "projectDescription": "Dialo es un producto propio de Axium, hecho en Lima, para la atención y la venta por WhatsApp.",
+  "projectDescription": "Dialo es un producto propio de Axium, hecho en Lima, para atender y vender por WhatsApp en equipo. Incluye la bandeja compartida, el bot con IA y su base de conocimiento (texto, página web o PDF), respuestas rápidas y automáticas, reparto de chats, campañas, contactos, ventas por etapa, tareas, reportes y una app instalable en el celular con avisos.",
+  "skillsAndDeliverables": [
+    "Producto SaaS",
+    "Diseño UX/UI",
+    "Integración con la API de WhatsApp Business",
+    "IA aplicada (RAG)",
+    "App instalable (PWA)"
+  ],
   "publishedDate": "2026",
-  "slug": "dialo"
+  "slug": "dialo",
+  "accent": {
+    "base": "#0F6466",
+    "dark": "#FFB48A",
+    "deep": "#0A4648"
+  }
 }

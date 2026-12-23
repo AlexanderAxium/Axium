@@ -839,18 +839,77 @@
   },
   "dialo": {
     "title": "Dialo",
-    "industry": "Software propio / Atención por WhatsApp",
-    "description": "Dialo es nuestra bandeja de WhatsApp para equipos: todas las conversaciones del negocio en un solo lugar, un asistente que responde lo frecuente, campañas y un embudo para seguir cada venta.",
-    "problem": "Cuando un negocio atiende por WhatsApp con varias personas, las conversaciones se reparten entre teléfonos, nadie sabe quién respondió qué y las ventas se pierden en el chat.",
-    "solution": "Dialo junta el número del negocio en una bandeja compartida, reparte las conversaciones entre el equipo, responde lo frecuente con un asistente y sigue cada venta en un embudo.",
-    "projectDescription": "Dialo es un producto propio de Axium, hecho en Lima, para la atención y la venta por WhatsApp.",
-    "secondaryIndustry": "Bandeja de WhatsApp para equipos",
-    "forWhom": "Negocios que venden y atienden por WhatsApp con más de una persona y necesitan ordenar las conversaciones",
+    "industry": "Software propio · Atención y venta por WhatsApp",
+    "description": "Dialo es nuestro CRM de WhatsApp para equipos: el número del negocio en una bandeja compartida, un bot con IA que contesta con lo que el negocio le enseña y pasa el chat a una persona con un resumen, campañas con plantillas aprobadas, ventas por etapa y reportes.",
+    "problem": "Cuando un negocio atiende WhatsApp entre varias personas, los chats quedan repartidos en teléfonos, nadie sabe quién respondió ni qué se prometió, las preguntas de siempre se contestan a mano una y otra vez y las ventas se pierden en la conversación.",
+    "solution": "Dialo pone el número del negocio en una bandeja compartida: cada chat tiene responsable, estado, etiquetas y notas internas. El bot contesta solo con la base de conocimiento del negocio y, cuando no sabe o el cliente quiere comprar, pasa el chat a una persona y le deja un resumen. Las campañas salen con plantillas aprobadas por Meta y solo a quien dio permiso, cada venta avanza por etapas en un tablero y los reportes muestran cuánto se tarda en responder, por persona y por bot.",
+    "projectDescription": "Dialo es un producto propio de Axium, hecho en Lima, para atender y vender por WhatsApp en equipo. Incluye la bandeja compartida, el bot con IA y su base de conocimiento (texto, página web o PDF), respuestas rápidas y automáticas, reparto de chats, campañas, contactos, ventas por etapa, tareas, reportes y una app instalable en el celular con avisos.",
+    "secondaryIndustry": "CRM de WhatsApp para equipos",
+    "forWhom": "Negocios que atienden y venden por WhatsApp con más de una persona: tiendas, talleres, academias y servicios que necesitan ordenar sus conversaciones y seguir cada venta",
     "services": [
       "Bandeja compartida de WhatsApp",
-      "Asistente automático",
-      "Campañas",
-      "Embudo de ventas"
+      "Bot con IA y base de conocimiento",
+      "Paso a una persona con resumen",
+      "Campañas con plantillas aprobadas",
+      "Ventas por etapa y tareas",
+      "Reportes de atención y ventas"
+    ],
+    "results": []
+  },
+  "estrategiags": {
+    "title": "Estrategia GS",
+    "industry": "Metalmecánica · Maestranza, estructuras y alquiler de equipos",
+    "description": "Web corporativa para una empresa metalmecánica de Comas que hace mucho a la vez: maestranza CNC, estructuras, mantenimiento, proyectos y alquiler de elevadores. El sitio ordena esas líneas para que cada cliente llegue a la suya.",
+    "problem": "Estrategia GS ofrece servicios que un mismo cliente casi nunca compra juntos: un engranaje fabricado a medida, el montaje de una nave o un elevador de tijera por días. Contados en un solo bloque, el visitante no encontraría lo suyo ni sabría por dónde pedirlo.",
+    "solution": "Ordenamos la oferta en seis giros de negocio, cada uno con su página, su foto y su botón para escribir. Maestranza detalla los servicios CNC, Productos muestra las piezas que fabrican con fotos propias y Rental presenta la flota con la capacidad, el motor y la altura de trabajo de cada equipo.",
+    "projectDescription": "Sitio de Estrategia GS, empresa industrial de Comas, Lima. Inicio con su propuesta y los seis giros de negocio (maestranza, estructuras, mantenimiento, proyectos, servicio integral y rental), una página por giro, el catálogo de productos (ejes, engranajes, cuchillas, rodillos y repuestos en aceros especiales, bronces y polímeros), la flota de alquiler y contacto por WhatsApp, teléfono y formulario.",
+    "secondaryIndustry": "Mantenimiento industrial y estructuras metálicas",
+    "forWhom": "Plantas, contratistas e industrias que necesitan piezas a medida, estructuras, mantenimiento o equipos de elevación en alquiler",
+    "services": [
+      "Web corporativa con seis líneas de negocio",
+      "Una página por línea: maestranza, estructuras, mantenimiento y proyectos",
+      "Catálogo de productos con fotos propias",
+      "Flota de alquiler con una ficha por equipo",
+      "Contacto por WhatsApp, teléfono y formulario",
+      "Versión móvil"
+    ],
+    "results": []
+  },
+  "qcontrol": {
+    "title": "Q-Control",
+    "industry": "Finanzas personales · App web",
+    "description": "App de finanzas personales de Qinti Tec. En tres pasos, y sin crear cuenta, una persona anota lo que gana, lo que paga cada mes y lo que gasta en el día, y ve cuánto le queda y cuándo llega a su meta.",
+    "problem": "Llevar un presupuesto suele empezar con un formulario largo, una cuenta y la conexión con el banco. Quien nunca hizo uno abandona antes de ver algo útil.",
+    "solution": "Un flujo de tres pasos que pide solo lo que la persona sabe de memoria: ingreso, saldo y cuentas; gastos fijos con un toque; y el gasto del día por categoría. Al final, un resumen con lo disponible, el ahorro posible y los meses para la meta, y la cuenta solo si quiere guardar el plan.",
+    "projectDescription": "Q-Control, app web de finanzas personales de Qinti Tec. Landing con la promesa del producto y cómo funciona; registro en tres pasos (de dónde viene el dinero, gastos fijos y gasto del día); resumen con disponible del mes, ahorro posible, meses para la meta y desglose por categoría; cuenta opcional para guardar el plan. Se usa en el celular y en la computadora.",
+    "secondaryIndustry": "Tecnología financiera",
+    "forWhom": "Personas que quieren saber en qué se va su dinero y cuánto pueden ahorrar, sin abrir una cuenta para empezar",
+    "services": [
+      "Landing con la promesa: sin cuenta, sin tarjeta, cinco minutos",
+      "Registro en tres pasos: ingresos, gastos fijos y gasto del día",
+      "Resumen con disponible del mes, ahorro posible y meses para la meta",
+      "Desglose del gasto por categoría",
+      "Aviso cuando el ritmo de la semana pasa el límite",
+      "Cuenta opcional al final para guardar el plan"
+    ],
+    "results": []
+  },
+  "cuadre": {
+    "title": "Cuadre",
+    "industry": "Educación superior · Presupuesto y control de gasto",
+    "description": "Cuadre es el sistema de presupuesto y control de gasto que hicimos para una universidad privada de Lima: cada facultad y oficina formula su presupuesto, Planificación lo revisa y lo aprueba, y cada mes el gasto real se compara con lo planificado.",
+    "problem": "El presupuesto de una universidad junta lo que pide cada facultad y oficina, pasa por varias revisiones antes de aprobarse y después hay que compararlo cada mes con el gasto real que registra el sistema contable, por unidad, por sede y por dirección.",
+    "solution": "Hicimos Cuadre a la medida de cómo la universidad piensa su presupuesto. Cada unidad lo formula en pestañas (alumnos, ingresos, personal, gastos, proyectos, inversiones) con la tendencia del año al lado, lo presenta y queda observado o aprobado con su historial. Cada mes se carga el gasto del sistema contable, el cierre pasa cinco controles, las alertas marcan lo que se aparta de lo esperado y los reportes salen por dirección, sede y facultad, listos para Excel.",
+    "projectDescription": "Sistema web para una universidad privada de Lima, cuyo nombre no se publica por confidencialidad: formulación del presupuesto anual por facultad y oficina, proyección de alumnos e ingresos, hoja de beneficios sociales, flujo de aprobación, carga mensual del gasto real, cierre mensual, compromisos, alertas, reportes por dirección, sede y facultad, usuarios por rol y auditoría.",
+    "secondaryIndustry": "Presupuesto institucional",
+    "forWhom": "Áreas de planificación y finanzas de universidades e instituciones con varias sedes, facultades y oficinas que necesitan formular su presupuesto y comparar cada mes lo gastado con lo planificado",
+    "services": [
+      "Formulación del presupuesto por unidad",
+      "Presentación, observación y aprobación",
+      "Carga mensual del gasto real desde el sistema contable",
+      "Cierre mensual con controles",
+      "Alertas cuando el gasto se aparta de lo esperado",
+      "Reportes por dirección, sede y facultad, con Excel"
     ],
     "results": []
   }

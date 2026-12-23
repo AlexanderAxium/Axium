@@ -97,9 +97,9 @@ export const TITULARES_PORTAFOLIO: Record<string, Titular> = {
     pt: "Barras veganas vistas por dentro antes de pedir",
   },
   dialo: {
-    es: "La bandeja de WhatsApp para equipos que vende",
-    en: "The WhatsApp inbox for teams that sell",
-    pt: "A caixa de entrada do WhatsApp para equipes que vendem",
+    es: "WhatsApp en equipo, con un bot que sabe cuándo pasar el chat",
+    en: "Team WhatsApp, with a bot that knows when to hand off",
+    pt: "WhatsApp em equipe, com um bot que sabe a hora de passar",
   },
   "3bprofactory": {
     es: "EPP para minería que se cotiza por WhatsApp",
@@ -240,6 +240,21 @@ export const TITULARES_PORTAFOLIO: Record<string, Titular> = {
     es: "Una academia de tenis conectada a Rematch",
     en: "A tennis academy connected to Rematch",
     pt: "Uma academia de tênis conectada ao Rematch",
+  },
+  cuadre: {
+    es: "El presupuesto de una universidad, en un solo sistema",
+    en: "A university budget, in one system",
+    pt: "O orçamento de uma universidade, em um só sistema",
+  },
+  qcontrol: {
+    es: "Tus finanzas en tres pasos, sin crear cuenta",
+    en: "Your finances in three steps, no account needed",
+    pt: "Suas finanças em três passos, sem criar conta",
+  },
+  estrategiags: {
+    es: "Seis negocios industriales, cada uno con su página",
+    en: "Six industrial businesses, each with its own page",
+    pt: "Seis negócios industriais, cada um com sua página",
   },
 };
 

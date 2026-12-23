@@ -839,18 +839,77 @@
   },
   "dialo": {
     "title": "Dialo",
-    "industry": "Own software / WhatsApp customer service",
-    "description": "Dialo is our WhatsApp inbox for teams: every conversation of the business in one place, an assistant that answers the frequent questions, campaigns and a funnel to follow each sale.",
-    "problem": "When a business answers WhatsApp with several people, conversations are spread across phones, nobody knows who replied to what and sales get lost in the chat.",
-    "solution": "Dialo brings the business number into a shared inbox, splits conversations across the team, answers the frequent questions with an assistant and follows each sale in a funnel.",
-    "projectDescription": "Dialo is an Axium product, made in Lima, for customer service and sales over WhatsApp.",
-    "secondaryIndustry": "WhatsApp inbox for teams",
-    "forWhom": "Businesses that sell and answer over WhatsApp with more than one person and need to put conversations in order",
+    "industry": "Own product · WhatsApp support and sales",
+    "description": "Dialo is our WhatsApp CRM for teams: the business number in a shared inbox, an AI bot that answers with what the business teaches it and hands the chat to a person with a summary, campaigns with approved templates, sales by stage and reports.",
+    "problem": "When a business answers WhatsApp with several people, chats end up spread across phones, nobody knows who replied or what was promised, the same questions get typed by hand over and over and sales get lost in the conversation.",
+    "solution": "Dialo puts the business number in a shared inbox: every chat has an owner, a status, labels and internal notes. The bot answers only from the business knowledge base and, when it does not know or the customer wants to buy, hands the chat to a person and leaves a summary. Campaigns go out with Meta approved templates and only to people who opted in, every deal moves through stages on a board and reports show how long it takes to reply, per person and per bot.",
+    "projectDescription": "Dialo is an Axium product, made in Lima, for teams that support and sell on WhatsApp. It includes the shared inbox, the AI bot and its knowledge base (text, a web page or a PDF), quick and automatic replies, chat assignment, campaigns, contacts, sales by stage, tasks, reports and an app you can install on your phone, with notifications.",
+    "secondaryIndustry": "WhatsApp CRM for teams",
+    "forWhom": "Businesses that support and sell on WhatsApp with more than one person: shops, workshops, academies and services that need to organize their conversations and follow every sale",
     "services": [
       "Shared WhatsApp inbox",
-      "Automatic assistant",
-      "Campaigns",
-      "Sales funnel"
+      "AI bot with a knowledge base",
+      "Handoff to a person with a summary",
+      "Campaigns with approved templates",
+      "Sales by stage and tasks",
+      "Support and sales reports"
+    ],
+    "results": []
+  },
+  "estrategiags": {
+    "title": "Estrategia GS",
+    "industry": "Metalworking · Machining, structures and equipment rental",
+    "description": "Corporate website for a metalworking company in Comas, Lima, that does a lot at once: CNC machining, steel structures, maintenance, projects and lift rental. The site sorts those lines so each client reaches theirs.",
+    "problem": "Estrategia GS sells services one client rarely buys together: a custom-made gear, the assembly of an industrial building or a scissor lift for a few days. Told in a single block, visitors would not find what they need or where to ask for it.",
+    "solution": "We sorted the offer into six business lines, each with its own page, photo and contact button. Machining details the CNC services, Products shows the parts they make with their own photos, and Rental presents the fleet with the capacity, power source and working height of each machine.",
+    "projectDescription": "Website of Estrategia GS, an industrial company in Comas, Lima. Home with its proposal and six business lines (machining, structures, maintenance, projects, integrated service and rental), one page per line, the product catalog (shafts, gears, blades, rollers and spare parts in special steels, bronzes and polymers), the rental fleet and contact by WhatsApp, phone and form.",
+    "secondaryIndustry": "Industrial maintenance and steel structures",
+    "forWhom": "Plants, contractors and industries that need custom parts, structures, maintenance or lifting equipment for rent",
+    "services": [
+      "Corporate website with six business lines",
+      "One page per line: machining, structures, maintenance and projects",
+      "Product catalog with their own photos",
+      "Rental fleet with one sheet per machine",
+      "Contact by WhatsApp, phone and form",
+      "Mobile version"
+    ],
+    "results": []
+  },
+  "qcontrol": {
+    "title": "Q-Control",
+    "industry": "Personal finance · Web app",
+    "description": "Personal finance app by Qinti Tec. In three steps, and without creating an account, a person enters what they earn, what they pay every month and what they spend in the day, and sees what is left and when they reach their goal.",
+    "problem": "Keeping a budget usually starts with a long form, an account and a bank connection. Someone who never kept one gives up before seeing anything useful.",
+    "solution": "A three-step flow that only asks for what the person knows by heart: income, balance and accounts; fixed expenses in one tap; and the day's spending by category. At the end, a summary with what is available, possible savings and months to the goal, and an account only if they want to save the plan.",
+    "projectDescription": "Q-Control, a personal finance web app by Qinti Tec. Landing page with the product promise and how it works; three-step sign-up flow (where the money comes from, fixed expenses and daily spending); summary with monthly available money, possible savings, months to the goal and a breakdown by category; optional account to save the plan. Works on phone and computer.",
+    "secondaryIndustry": "Financial technology",
+    "forWhom": "People who want to know where their money goes and how much they can save, without opening an account to start",
+    "services": [
+      "Landing page with the promise: no account, no card, five minutes",
+      "Three-step flow: income, fixed expenses and daily spending",
+      "Summary with monthly available money, possible savings and months to the goal",
+      "Spending breakdown by category",
+      "A warning when the week's pace goes over the limit",
+      "Optional account at the end to save the plan"
+    ],
+    "results": []
+  },
+  "cuadre": {
+    "title": "Cuadre",
+    "industry": "Higher education · Budgeting and spending control",
+    "description": "Cuadre is the budgeting and spending control system we built for a private university in Lima: every faculty and office drafts its budget, Planning reviews and approves it, and every month actual spending is compared with the plan.",
+    "problem": "A university budget gathers what every faculty and office asks for, goes through several reviews before approval, and then has to be compared every month with the actual spending recorded in the accounting system, by unit, by campus and by division.",
+    "solution": "We built Cuadre around the way the university thinks about its budget. Each unit drafts it in tabs (students, income, staff, expenses, projects, investments) with the year's trend alongside, submits it, and it is sent back with comments or approved, with its history. Every month the accounting file is loaded, the close runs five checks, alerts flag whatever drifts from what was expected and reports come out by division, campus and faculty, ready for Excel.",
+    "projectDescription": "Web system for a private university in Lima, whose name is kept confidential: annual budget drafting by faculty and office, student and income projection, staff benefits sheet, approval flow, monthly load of actual spending, monthly close, commitments, alerts, reports by division, campus and faculty, role based users and an audit log.",
+    "secondaryIndustry": "Institutional budgeting",
+    "forWhom": "Planning and finance teams at universities and institutions with several campuses, faculties and offices that need to draft their budget and compare spending with the plan every month",
+    "services": [
+      "Budget drafting by unit",
+      "Submission, review and approval",
+      "Monthly load of actual spending from the accounting system",
+      "Monthly close with checks",
+      "Alerts when spending drifts from what was expected",
+      "Reports by division, campus and faculty, with Excel"
     ],
     "results": []
   }

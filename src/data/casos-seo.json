@@ -47,6 +47,10 @@
     "titulo": "Caso Comunicarte Editores: web y tienda de editorial",
     "descripcion": "Web y tienda para una editorial de autores independientes: modelos de publicación, catálogo de libros con carrito y formulario de presupuesto a medida."
   },
+  "cuadre": {
+    "titulo": "Caso Cuadre: presupuesto de una universidad",
+    "descripcion": "Sistema web de presupuesto y control de gasto para una universidad de Lima: cada unidad formula, Planificación aprueba y cada mes se compara el gasto real."
+  },
   "daesurmotors": {
     "titulo": "Caso Daesur Motors: web de taller con cotización",
     "descripcion": "Web de un taller mecánico de Villa María del Triunfo: diez servicios, de frenos a diagnóstico electrónico, testimonios y formulario de cotización."
@@ -62,6 +66,10 @@
   "enrafmedica": {
     "titulo": "Caso EnrafMedica: web y catálogo de equipos médicos",
     "descripcion": "Web de un importador de equipos médicos desde 1998 para clínicas y hospitales: catálogo en nueve categorías, de urología a rescate, y WhatsApp."
+  },
+  "estrategiags": {
+    "titulo": "Caso Estrategia GS: web para metalmecánica en Lima",
+    "descripcion": "Web corporativa de una metalmecánica de Comas: seis líneas de negocio con página propia, de maestranza CNC a estructuras, catálogo y flota de alquiler."
   },
   "favorygracia": {
     "titulo": "Caso Favor & Gracia: web de comunidad cristiana",
@@ -134,6 +142,10 @@
   "podologiemtk": {
     "titulo": "Caso Podologie MTK: web de consultorio de podología",
     "descripcion": "Web de un consultorio de podología en Alemania: pie diabético, uñas encarnadas, técnicas de espigas y órtesis, con horarios, preguntas frecuentes y citas."
+  },
+  "qcontrol": {
+    "titulo": "Caso Q-Control: app web de finanzas personales",
+    "descripcion": "App web de finanzas personales de Qinti Tec: ingresos, gastos fijos y gasto del día en tres pasos, sin crear cuenta, con resumen y meses para la meta."
   },
   "qintitec": {
     "titulo": "Caso Qintitec: web de fintech para dos públicos",

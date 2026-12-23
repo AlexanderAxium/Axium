@@ -1,0 +1,40 @@
+{
+  "title": "Q-Control",
+  "industry": "Finanzas personales · App web",
+  "image": "/images/proyects/qcontrol/qcontrol-portada.jpg",
+  "location": "Perú",
+  "platform": "App web instalable",
+  "duration": "En producción",
+  "client": "Qinti Tec",
+  "technologyStack": ["Next.js", "React", "TypeScript", "tRPC", "PWA"],
+  "secondaryIndustry": "Tecnología financiera",
+  "forWhom": "Personas que quieren saber en qué se va su dinero y cuánto pueden ahorrar, sin abrir una cuenta para empezar",
+  "services": [
+    "Landing con la promesa: sin cuenta, sin tarjeta, cinco minutos",
+    "Registro en tres pasos: ingresos, gastos fijos y gasto del día",
+    "Resumen con disponible del mes, ahorro posible y meses para la meta",
+    "Desglose del gasto por categoría",
+    "Aviso cuando el ritmo de la semana pasa el límite",
+    "Cuenta opcional al final para guardar el plan"
+  ],
+  "description": "App de finanzas personales de Qinti Tec. En tres pasos, y sin crear cuenta, una persona anota lo que gana, lo que paga cada mes y lo que gasta en el día, y ve cuánto le queda y cuándo llega a su meta.",
+  "problem": "Llevar un presupuesto suele empezar con un formulario largo, una cuenta y la conexión con el banco. Quien nunca hizo uno abandona antes de ver algo útil.",
+  "solution": "Un flujo de tres pasos que pide solo lo que la persona sabe de memoria: ingreso, saldo y cuentas; gastos fijos con un toque; y el gasto del día por categoría. Al final, un resumen con lo disponible, el ahorro posible y los meses para la meta, y la cuenta solo si quiere guardar el plan.",
+  "results": [],
+  "projectDescription": "Q-Control, app web de finanzas personales de Qinti Tec. Landing con la promesa del producto y cómo funciona; registro en tres pasos (de dónde viene el dinero, gastos fijos y gasto del día); resumen con disponible del mes, ahorro posible, meses para la meta y desglose por categoría; cuenta opcional para guardar el plan. Se usa en el celular y en la computadora.",
+  "skillsAndDeliverables": [
+    "Diseño UX/UI",
+    "Desarrollo de producto",
+    "Next.js",
+    "Flujo de registro",
+    "App instalable"
+  ],
+  "publishedDate": "2026",
+  "liveUrl": "https://q-control.lumiolearn.com",
+  "slug": "qcontrol",
+  "accent": {
+    "base": "#6D45F9",
+    "dark": "#A796FF",
+    "deep": "#2A1675"
+  }
+}

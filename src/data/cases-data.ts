@@ -6,10 +6,12 @@ import anjsportsData from "./cases/anjsports.json";
 import antiruidopvcData from "./cases/antiruidopvc.json";
 import clefastData from "./cases/clefast.json";
 import comunicarteData from "./cases/comunicarte.json";
+import cuadreData from "./cases/cuadre.json";
 import daesurmotorsData from "./cases/daesurmotors.json";
 import dakotafitData from "./cases/dakotafit.json";
 import dialoData from "./cases/dialo.json";
 import enrafmedicaData from "./cases/enrafmedica.json";
+import estrategiagsData from "./cases/estrategiags.json";
 import favorygraciaData from "./cases/favorygracia.json";
 import feedbackManagementData from "./cases/feedback-management.json";
 import fenalsaData from "./cases/fenalsa.json";
@@ -25,6 +27,7 @@ import jcpingenierosData from "./cases/jcpingenieros.json";
 import lifetoursflData from "./cases/lifetoursfl.json";
 import maintechData from "./cases/maintech.json";
 import podologiemtkData from "./cases/podologiemtk.json";
+import qcontrolData from "./cases/qcontrol.json";
 import redesvipData from "./cases/redesvip.json";
 import sicloData from "./cases/siclo.json";
 import sporttData from "./cases/sportt.json";
@@ -135,6 +138,9 @@ const cases: CaseItem[] = [
   convertCaseFromJSON(tresbprofactoryData as CaseItemJSON),
   convertCaseFromJSON(dakotafitData as CaseItemJSON),
   convertCaseFromJSON(dialoData as CaseItemJSON),
+  convertCaseFromJSON(qcontrolData as CaseItemJSON),
+  convertCaseFromJSON(cuadreData as CaseItemJSON),
+  convertCaseFromJSON(estrategiagsData as CaseItemJSON),
   convertCaseFromJSON(firstautomationData as CaseItemJSON),
   convertCaseFromJSON(toliveagainData as CaseItemJSON),
   convertCaseFromJSON(podologiemtkData as CaseItemJSON),

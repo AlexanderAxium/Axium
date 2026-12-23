@@ -226,6 +226,8 @@ export type CaseStoryProps = {
   heroAlt?: string;
   /** object-position de la foto del hero; en móvil la tarjeta es vertical y recorta mucho. */
   heroPosition?: string;
+  /** Phones only: the crop is narrow, so a device on the right would sit behind the title. Defaults to heroPosition. */
+  heroPositionMobile?: string;
   logo: { src: string; width: number; height: number };
   /**
    * Sin `liveUrl` no se pinta ningún enlace al sitio: es el caso de un proyecto
@@ -782,6 +784,7 @@ export function CaseStory({
   heroImage,
   heroAlt,
   heroPosition,
+  heroPositionMobile,
   logo,
   liveUrl,
   meta,
@@ -826,8 +829,13 @@ export function CaseStory({
             priority
             quality={92}
             sizes="100vw"
-            className="object-cover"
-            style={{ objectPosition: heroPosition ?? "center" }}
+            className="object-cover object-[var(--hero-mobile)] sm:object-[var(--hero)]"
+            style={
+              {
+                "--hero": heroPosition ?? "center",
+                "--hero-mobile": heroPositionMobile ?? heroPosition ?? "center",
+              } as CSSProperties
+            }
           />
           <div
             aria-hidden
