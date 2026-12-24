@@ -6,7 +6,7 @@
   "platform": "Web",
   "duration": "2025",
   "client": "Ventanas Antiruido de PVC",
-  "technologyStack": ["WordPress"],
+  "technologyStack": ["WordPress", "Elementor", "WhatsApp"],
   "secondaryIndustry": "Ventanas y Puertas de PVC",
   "forWhom": "Hogares y proyectos en Lima que buscan ventanas antiruido, aislamiento acústico y eficiencia energética",
   "services": [
@@ -20,12 +20,18 @@
   "problem": "Necesidad de una web que presente ventanas y puertas antiruido de PVC, explique beneficios (aislamiento acústico, térmico, durabilidad) y facilite el contacto con clientes interesados en Lima.",
   "solution": "Desarrollamos ventanasantiruido.com.pe con WordPress: hero con propuesta de valor, secciones de ventanas, puertas y mamparas antiruido, beneficios del PVC, testimonios, FAQ e integración de contacto por WhatsApp.",
   "results": [],
-  "projectDescription": "Web informativa para Ventanas Antiruido de PVC, líderes en fabricación e instalación de ventanas antiruido en Lima. Incluye propuesta de valor (aísla, protege, ahorra con PVC), ventajas frente a ventanas tradicionales (durabilidad, aislamiento acústico, resistencia, seguridad), testimonios y contacto por WhatsApp.",
+  "projectDescription": "Web de Ventanas Antiruido de PVC, fabricante e instalador en Lima. Explica los beneficios del PVC con íconos claros, dedica una página a ventanas, puertas y mamparas, muestra instalaciones reales y lleva al contacto por WhatsApp y teléfono.",
   "skillsAndDeliverables": [
     "WordPress",
     "Diseño responsive",
     "Integración WhatsApp"
   ],
   "publishedDate": "2025",
-  "liveUrl": "https://ventanasantiruido.com.pe"
+  "liveUrl": "https://ventanasantiruido.com.pe",
+  "slug": "ventanasantiruido",
+  "accent": {
+    "base": "#5A3FA6",
+    "dark": "#A98BFA",
+    "deep": "#1C0C3C"
+  }
 }

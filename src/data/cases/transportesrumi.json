@@ -6,7 +6,7 @@
   "platform": "Web y Brochure",
   "duration": "2025",
   "client": "Transportes Rumi S.A.C.",
-  "technologyStack": ["WordPress"],
+  "technologyStack": ["WordPress", "Elementor", "WhatsApp"],
   "secondaryIndustry": "Transporte de carga",
   "forWhom": "Empresas mineras, industriales, de construcción y comercio que buscan transporte de concentrados, cargas sobredimensionadas y mercancías a nivel nacional",
   "services": [
@@ -19,7 +19,7 @@
   "problem": "Transportes Rumi necesitaba material de presentación corporativo (brochure) y presencia web para posicionarse ante empresas mineras e industriales, mostrando experiencia, equipo, servicios y protocolos de seguridad.",
   "solution": "Desarrollamos brochure digital y web transportesrumi.com.pe con misión, equipo, servicios por sector (minero, industrial, construcción, comercio general), testimonios, seguridad y contacto por WhatsApp.",
   "results": [],
-  "projectDescription": "Brochure digital y web para Transportes Rumi S.A.C., empresa 100% peruana con más de 4 años de experiencia en transporte de concentrado de minerales, mercancías y cargas sobredimensionadas. Ambas piezas presentan equipo, servicios por sector, monitoreo GPS y contacto.",
+  "projectDescription": "Brochure digital y web para Transportes Rumi S.A.C., empresa peruana de transporte de concentrado de minerales, mercancías y cargas sobredimensionadas. Las dos piezas presentan el equipo, los servicios por sector, las rutas, el monitoreo GPS y el contacto.",
   "skillsAndDeliverables": [
     "Brochure digital",
     "WordPress",
@@ -27,5 +27,11 @@
     "Integración WhatsApp"
   ],
   "publishedDate": "2025",
-  "liveUrl": "https://transportesrumi.com.pe"
+  "liveUrl": "https://transportesrumi.com.pe",
+  "slug": "transportesrumi",
+  "accent": {
+    "base": "#133366",
+    "dark": "#00A2E4",
+    "deep": "#012756"
+  }
 }
