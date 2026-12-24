@@ -1,9 +1,9 @@
 import { notFound } from "next/navigation";
 import { JsonLd } from "~/components/StructuredData";
 import {
-  BLOG_PORTADAS,
   BLOG_SLUGS,
   type BlogSlug,
+  blogCover,
   fechaIso,
 } from "~/data/blog-data";
 import { SITIO, metaPagina, resumen } from "~/lib/seo";
@@ -93,7 +93,7 @@ export async function generateMetadata({
     titulo: post?.tituloSeo ?? post?.title ?? "Blog",
     descripcion: resumen(post?.excerpt ?? ""),
     ruta: `/blog/${slug}`,
-    imagen: BLOG_PORTADAS[slug as BlogSlug],
+    imagen: blogCover(slug as BlogSlug),
     tipo: "article",
     publicado: post ? fechaIso(post.date) : undefined,
   });
@@ -114,7 +114,7 @@ export default async function BlogPostPage({
     "@type": "BlogPosting",
     headline: post.title,
     description: post.excerpt,
-    image: `${SITIO}${BLOG_PORTADAS[slug as BlogSlug]}`,
+    image: `${SITIO}${blogCover(slug as BlogSlug)}`,
     datePublished: fechaIso(post.date),
     inLanguage: "es-PE",
     mainEntityOfPage: `${SITIO}/blog/${slug}`,

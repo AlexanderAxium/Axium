@@ -62,7 +62,10 @@ export default function BlogIndexContent() {
                       className="group flex flex-col sm:flex-row gap-4 sm:gap-6 rounded-2xl border border-gray-200 overflow-hidden hover:border-gray-300 hover:shadow-md transition-[border-color,box-shadow] duration-300"
                     >
                       <div className="w-full shrink-0 overflow-hidden sm:w-56">
-                        <PortadaBlog slug={slug} />
+                        <PortadaBlog
+                          slug={slug}
+                          sizes="(min-width: 640px) 224px, 92vw"
+                        />
                       </div>
                       <div className="p-4 sm:p-0 sm:py-4 sm:pr-4 flex flex-col justify-center min-w-0">
                         <time className="text-body-sm text-gray-500 mb-1">

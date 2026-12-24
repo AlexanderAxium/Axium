@@ -46,25 +46,8 @@ export function getBlogImage(slug: string): string {
   return BLOG_IMAGES[slug as BlogSlug] ?? "/blog/placeholder.jpg";
 }
 
-/** La foto de la portada de cada entrada (la de PortadaBlog, sin lo que se le monta encima): es la
- *  imagen que se ve al compartir el artículo y la de su BlogPosting (2026-10-23). */
-export const BLOG_PORTADAS: Record<BlogSlug, string> = {
-  "automatizacion-de-procesos-con-ia": "/og/og-servicio-ia.jpg",
-  "chatbot-de-whatsapp-api-plataforma-o-a-medida": "/og/og-servicio-ia.jpg",
-  "ejemplos-de-software-a-medida": "/og/og-servicio-software.jpg",
-  "agentes-de-ia-en-produccion": "/blog/portada-operaciones.jpg",
-  "facturacion-electronica-tienda-online": "/blog/portada-venta.jpg",
-  "antes-de-publicar-tu-web": "/blog/portada-revision.jpg",
-  "transformacion-digital": "/blog/portada-inventario.jpg",
-  "ia-en-el-negocio": "/blog/portada-asistente.jpg",
-  // las guías de 2026-12-07 tienen portada de texto (PortadaBlog); al compartir, la pieza del servicio
-  "cuanto-cuesta-un-software-a-medida-en-peru": "/og/og-servicio-software.jpg",
-  "software-a-medida-o-software-enlatado": "/og/og-servicio-software.jpg",
-  "como-elegir-una-empresa-de-desarrollo-de-software": "/og/og-inicio.jpg",
-  "cuanto-cuesta-desarrollar-una-app-en-peru": "/og/og-servicio-software.jpg",
-  "cuanto-cuesta-un-erp-a-medida-en-peru": "/og/og-servicio-software.jpg",
-  "cuanto-cuesta-un-chatbot-de-whatsapp-con-ia": "/og/og-servicio-ia.jpg",
-};
+/** The cover of each article (PortadaBlog): the picture of its BlogPosting. */
+export const blogCover = (slug: BlogSlug) => `/blog/cover-${slug}.jpg`;
 
 /**
  * El ancho y el alto de las capturas que van dentro del texto de una guía («![alt](/ruta)»), para que
@@ -80,7 +63,9 @@ export const IMAGENES_CUERPO: Record<string, [number, number]> = {
   "/images/proyects/capptura/capptura-portada-horizontal.jpg": [2400, 1600],
   "/images/proyects/blendet/blendet-portada-celular.jpg": [2400, 1600],
   "/images/proyects/lumiolearn/lumio-portada-silueta.jpg": [2400, 1600],
-  "/images/proyects/cesaracosta/cesaracosta-portada-pantalla-navy.jpg": [2400, 1600],
+  "/images/proyects/cesaracosta/cesaracosta-portada-pantalla-navy.jpg": [
+    2400, 1600,
+  ],
   "/images/proyects/ambientalpe/ambientalpe-portada-celular.jpg": [2400, 1600],
   "/images/proyects/feniz/fz-portada-panel.jpg": [3072, 2048],
   "/images/proyects/fintrace/ft-conciliacion.jpg": [3200, 1600],

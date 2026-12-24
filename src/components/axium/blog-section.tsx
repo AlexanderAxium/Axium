@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useMemo } from "react";
 import { ButtonLink, iconButtonClass } from "~/components/axium/button";
 import { MagneticCursorArrow } from "~/components/axium/magnetic-cursor-arrow";
-import { PortadaBlog, TONO_PORTADA } from "~/components/axium/portada-blog";
+import { PortadaBlog, isDarkCover } from "~/components/axium/portada-blog";
 import {
   Carousel,
   CarouselContent,
@@ -119,7 +119,7 @@ export function BlogSection() {
             >
               <CarouselContent className="-ml-3.5 cursor-grab touch-pan-y touch-pinch-zoom select-none active:cursor-grabbing">
                 {BLOG_SLUGS.map((slug) => {
-                  const oscuro = TONO_PORTADA[slug] === "oscuro";
+                  const oscuro = isDarkCover(slug);
                   return (
                     <CarouselItem
                       key={slug}

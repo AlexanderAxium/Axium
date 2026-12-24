@@ -175,7 +175,7 @@ export function MegaServicios({ alElegir }: { alElegir: () => void }) {
                   className="group flex gap-4 rounded-lg bg-white p-2.5 shadow-[0_1px_2px_rgba(6,12,32,.04)] ring-1 ring-[#060C20]/[0.05] transition-shadow hover:shadow-[0_6px_18px_rgba(6,12,32,.08)]"
                 >
                   <span className="block w-[96px] shrink-0 overflow-hidden rounded-[5px]">
-                    <PortadaBlog slug={slug} />
+                    <PortadaBlog slug={slug} sizes="96px" />
                   </span>
                   <span className="min-w-0 py-0.5">
                     <span className="block text-[12.5px] text-gray-500">

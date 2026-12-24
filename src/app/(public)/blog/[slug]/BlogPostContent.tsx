@@ -262,7 +262,11 @@ export default function BlogPostContent() {
               style={{ "--entra-retraso": "0.15s" } as CSSProperties}
             >
               <div className="mb-8 overflow-hidden rounded-2xl">
-                <PortadaBlog slug={slug} />
+                <PortadaBlog
+                  slug={slug}
+                  sizes="(min-width: 1280px) 960px, (min-width: 1024px) 67vw, 92vw"
+                  priority
+                />
               </div>
               {paragraphs.map((paragraph, i) => (
                 <Bloque key={i} texto={paragraph} />
@@ -320,7 +324,7 @@ export default function BlogPostContent() {
                           aria-hidden="true"
                           className="w-14 shrink-0 overflow-hidden rounded-md"
                         >
-                          <PortadaBlog slug={s} />
+                          <PortadaBlog slug={s} sizes="56px" />
                         </div>
                         <span className="text-body-sm font-normal line-clamp-2 flex-1 min-w-0">
                           {postTitle}

@@ -1,251 +1,130 @@
 "use client";
 
 import Image from "next/image";
-import type { ReactNode } from "react";
+import covers from "~/data/blog-covers.json";
 import type { BlogSlug } from "~/data/blog-data";
 import { useTranslation } from "~/hooks/useTranslation";
 import { type AltPorIdioma, altEn } from "~/lib/alt";
 
 /**
- * Las portadas del blog (2026-10-21). Alexander pasó la grilla de noticias de Code and Theory y,
- * después de varias vueltas, dejó la regla: «no debe tener mucho texto, y del tema que trate el
- * artículo debe ser la imagen». Cada portada es una foto del tema mismo (OpenAI, taller-blog/
- * 2026-10, con un mismo bloque de estilo: sobrio, frío, con grano), y cuando sale una pantalla, la
- * interfaz es real y está montada encima (componer_pantalla.py). La única con algo encima es la de
- * facturación: su titular. Todo se mide en cqw.
+ * The blog covers (2026-12-23). Alexander passed the «What's cookin'» grid of Humbleteam: one hero
+ * per picture, one colour world of its own, and a mix of real scenes, objects in mid-air, abstract
+ * pieces and one silhouette. They replace the night photos of October and December. Each one is the
+ * topic of its article, with no text on top. How they were made: portafolio-axium/taller-blog/
+ * 2026-12-v4. The file is named after the slug.
  */
-
-const NOCHE = "var(--color-ink)";
-
-/** Qué color de cursor le va a cada portada (el círculo «leer artículo»). */
-export const TONO_PORTADA: Record<BlogSlug, "claro" | "oscuro"> = {
-  "automatizacion-de-procesos-con-ia": "oscuro",
-  "chatbot-de-whatsapp-api-plataforma-o-a-medida": "oscuro",
-  "ejemplos-de-software-a-medida": "oscuro",
-  "agentes-de-ia-en-produccion": "oscuro",
-  "facturacion-electronica-tienda-online": "oscuro",
-  "antes-de-publicar-tu-web": "oscuro",
-  "transformacion-digital": "oscuro",
-  "ia-en-el-negocio": "oscuro",
-  "cuanto-cuesta-un-software-a-medida-en-peru": "oscuro",
-  "software-a-medida-o-software-enlatado": "oscuro",
-  "como-elegir-una-empresa-de-desarrollo-de-software": "oscuro",
-  "cuanto-cuesta-desarrollar-una-app-en-peru": "oscuro",
-  "cuanto-cuesta-un-erp-a-medida-en-peru": "oscuro",
-  "cuanto-cuesta-un-chatbot-de-whatsapp-con-ia": "oscuro",
-};
-
-// ── Las piezas del sistema ───────────────────────────────────────────────────────────────────
-function Caja({
-  fondo,
-  foto,
-  alt = "",
-  filtro,
-  children,
-}: {
-  fondo: string;
-  foto?: string;
-  /** lo que muestra la foto; sin foto (la caja vacía) no hay nada que describir */
-  alt?: string;
-  filtro?: string;
-  children: ReactNode;
-}) {
-  return (
-    <div
-      className="relative aspect-[4/3] w-full overflow-hidden [container-type:inline-size]"
-      style={{ backgroundColor: fondo }}
-    >
-      {foto && (
-        <Image
-          src={foto}
-          alt={alt}
-          fill
-          sizes="(min-width: 1024px) 33vw, 84vw"
-          className={`object-cover ${filtro ?? ""}`}
-        />
-      )}
-      {children}
-    </div>
-  );
-}
-
-function Titular({
-  children,
-  className,
-}: { children: ReactNode; className: string }) {
-  return <p className={`absolute text-white ${className}`}>{children}</p>;
-}
-
-// ── Las tres primeras: solo la foto, sin texto (Alexander: «no necesitas que la imagen tenga
-//    texto explicativo, se debe entender por sí sola») ────────────────────────────────────────
-/** Agentes en producción: la sala de operaciones de noche, alguien que pasa; el sistema trabaja. */
-function Operaciones({ alt }: { alt: string }) {
-  return (
-    <Caja fondo="#060A16" foto="/blog/portada-operaciones.jpg" alt={alt}>
-      {null}
-    </Caja>
-  );
-}
 
 /**
- * Facturación: la venta en movimiento y el titular. (2026-12-12: sin las piezas del isotipo, que
- * Alexander leía como «el logo roto».)
+ * Measured on each photo: `tone` picks the colour of the «read article» cursor, `background` is the
+ * colour shown while the photo loads.
  */
-function Venta({ alt }: { alt: string }) {
-  const { t } = useTranslation("blog");
-  return (
-    <Caja fondo="#071022" foto="/blog/portada-venta.jpg" alt={alt}>
-      <Titular className="top-[5.5cqw] left-[5cqw] max-w-[50cqw] text-cover-sm">
-        {t("posts.facturacion-electronica-tienda-online.portada")}
-      </Titular>
-    </Caja>
-  );
-}
+const MEASURED = covers as Record<
+  BlogSlug,
+  { tone: string; background: string }
+>;
 
-// ── Antes de publicar, transformación digital y metodologías: la foto del tema, sin texto
-//    (Alexander: «no debe tener mucho texto, y del tema que trate el artículo debe ser la imagen»)
-/** Antes de publicar: alguien revisa la web (la de Vendiq, real, montada en el monitor) y marca
- *  la última casilla de la lista. */
-function Revision({ alt }: { alt: string }) {
-  return (
-    <Caja fondo="#0A1020" foto="/blog/portada-revision.jpg" alt={alt}>
-      {null}
-    </Caja>
-  );
-}
-
-/** Transformación digital: la dueña lleva el inventario de su almacén en una tablet. */
-function Inventario({ alt }: { alt: string }) {
-  return (
-    <Caja fondo="#1A2232" foto="/blog/portada-inventario.jpg" alt={alt}>
-      {null}
-    </Caja>
-  );
-}
-
-// ── IA en el negocio: la dueña le pide su tienda al asistente (el de Vendiq, real, en la laptop)
-function Asistente({ alt }: { alt: string }) {
-  return (
-    <Caja fondo="#0B1222" foto="/blog/portada-asistente.jpg" alt={alt}>
-      {null}
-    </Caja>
-  );
-}
-
-/**
- * The 2026-12 guides (SEO-110, SEO-119, SEO-122): photo only, the October night style with a concrete
- * scene and an accent that changes per cover (taller-blog/2026-12-v3). The file is named after the slug.
- */
-function Guia({ alt, slug }: { alt: string; slug: BlogSlug }) {
-  return (
-    <Caja fondo={NOCHE} foto={`/blog/portada-${slug}.jpg`} alt={alt}>
-      {null}
-    </Caja>
-  );
-}
-
-/** Lo que muestra la foto de cada portada (SEO-75: con alt="" Google la tomaba por adorno) */
-const ALT_PORTADAS: Record<BlogSlug, AltPorIdioma> = {
-  "agentes-de-ia-en-produccion": {
-    es: "Una sala de operaciones a oscuras, con los monitores encendidos y alguien que pasa",
-    en: "A dark operations room with the monitors on and someone walking past",
-    pt: "Uma sala de operações às escuras, com os monitores ligados e alguém passando",
-  },
-  "facturacion-electronica-tienda-online": {
-    es: "Una vendedora entrega una bolsa de compra a una clienta en el mostrador",
-    en: "A shop assistant hands a shopping bag to a customer at the counter",
-    pt: "Uma vendedora entrega uma sacola de compras a uma cliente no balcão",
-  },
-  "antes-de-publicar-tu-web": {
-    es: "Alguien revisa una web en el monitor y marca la última casilla de una lista en papel",
-    en: "Someone reviews a website on a monitor and ticks the last box on a paper checklist",
-    pt: "Alguém revisa um site no monitor e marca a última caixa de uma lista em papel",
-  },
-  "transformacion-digital": {
-    es: "Una mujer lleva el inventario de su almacén en una tablet, entre estantes con cajas",
-    en: "A woman keeps her warehouse inventory on a tablet, among shelves of boxes",
-    pt: "Uma mulher controla o estoque do seu armazém em um tablet, entre prateleiras com caixas",
-  },
-  "ia-en-el-negocio": {
-    es: "El dueño de una tienda de ropa le escribe al asistente de IA en su laptop",
-    en: "A clothing store owner types to the AI assistant on his laptop",
-    pt: "O dono de uma loja de roupas escreve para o assistente de IA no seu notebook",
-  },
-  "cuanto-cuesta-un-software-a-medida-en-peru": {
-    es: "Una mano pega notas coral en cuatro columnas sobre una pared oscura, con bocetos de pantallas en la mesa",
-    en: "A hand sticks coral notes in four columns on a dark wall, with screen sketches on the table",
-    pt: "Uma mão cola notas coral em quatro colunas numa parede escura, com esboços de telas na mesa",
-  },
-  "software-a-medida-o-software-enlatado": {
-    es: "Un sastre marca con tiza un saco azul a medida, frente a un perchero de camisas iguales",
-    en: "A tailor chalks a made-to-measure blue jacket, in front of a rack of identical shirts",
-    pt: "Um alfaiate marca com giz um paletó azul sob medida, diante de uma arara de camisas iguais",
-  },
-  "como-elegir-una-empresa-de-desarrollo-de-software": {
-    es: "Bajo una lámpara, alguien revisa una propuesta abierta con bocetos de pantallas, junto a otras dos carpetas cerradas",
-    en: "Under a lamp, someone reviews an open proposal with screen sketches, next to two closed folders",
-    pt: "Sob uma luminária, alguém revisa uma proposta aberta com esboços de telas, ao lado de duas pastas fechadas",
-  },
-  "cuanto-cuesta-desarrollar-una-app-en-peru": {
-    es: "Vista desde arriba: una mano dibuja en papel seis pantallas de una app unidas por flechas",
-    en: "Seen from above: a hand draws six app screens joined by arrows on paper",
-    pt: "Vista de cima: uma mão desenha no papel seis telas de um app ligadas por setas",
-  },
-  "cuanto-cuesta-un-erp-a-medida-en-peru": {
-    es: "Una distribuidora al anochecer vista desde el entrepiso: mostrador, estantes y muelle de carga con un montacargas amarillo",
-    en: "A distributor at dusk seen from the mezzanine: counter, racks and loading dock with a yellow forklift",
-    pt: "Uma distribuidora ao anoitecer vista do mezanino: balcão, prateleiras e doca com uma empilhadeira amarela",
-  },
-  "cuanto-cuesta-un-chatbot-de-whatsapp-con-ia": {
-    es: "Una panadería cerrada, con las sillas sobre las mesas, donde el teléfono del mostrador sigue respondiendo un chat",
-    en: "A closed bakery, chairs on the tables, where the phone on the counter keeps answering a chat",
-    pt: "Uma padaria fechada, com as cadeiras sobre as mesas, onde o celular do balcão continua respondendo um chat",
-  },
+/** What each photo shows (SEO-75: with alt="" Google took it for decoration) */
+const ALT: Record<BlogSlug, AltPorIdioma> = {
   "automatizacion-de-procesos-con-ia": {
-    es: "Un cuarto de empaque de noche y sin nadie: las cajas avanzan solas por la cinta y la impresora saca una etiqueta",
-    en: "A packing room at night with no one there: boxes move along the belt and the printer issues a label",
-    pt: "Uma sala de embalagem à noite e sem ninguém: as caixas avançam pela esteira e a impressora emite uma etiqueta",
+    es: "Esferas de metal pulido que ruedan solas, en fila, por una pista naranja curva",
+    en: "Polished metal spheres rolling on their own, one behind the other, along a curved orange track",
+    pt: "Esferas de metal polido que rolam sozinhas, em fila, por uma pista laranja curva",
   },
   "chatbot-de-whatsapp-api-plataforma-o-a-medida": {
-    es: "En una zapatería, la dueña atiende al fondo mientras el teléfono del mostrador responde un chat",
-    en: "In a shoe store, the owner serves in the back while the phone on the counter answers a chat",
-    pt: "Numa sapataria, a dona atende ao fundo enquanto o celular do balcão responde um chat",
+    es: "Tres globos de chat suspendidos en el aire: uno de vidrio, uno de plástico verde y uno tallado en madera",
+    en: "Three chat bubbles hanging in the air: one in glass, one in green plastic and one carved in wood",
+    pt: "Três balões de chat suspensos no ar: um de vidro, um de plástico verde e um talhado em madeira",
   },
   "ejemplos-de-software-a-medida": {
-    es: "Tres negocios de noche con su sistema: un mecánico con tablet, una recepción y una bodega con lector de código",
-    en: "Three businesses at night with their system: a mechanic with a tablet, a front desk and a corner shop with a barcode scanner",
-    pt: "Três negócios à noite com seu sistema: um mecânico com tablet, uma recepção e um mercadinho com leitor de código",
+    es: "Llaves antiguas y modernas, todas distintas, sobre un fieltro violeta, con sombras largas",
+    en: "Old and modern keys, every one different, on purple felt with long shadows",
+    pt: "Chaves antigas e modernas, todas diferentes, sobre um feltro violeta, com sombras longas",
+  },
+  "cuanto-cuesta-un-software-a-medida-en-peru": {
+    es: "Las piezas de un reloj mecánico desarmado, flotando en orden sobre un fondo amarillo",
+    en: "The parts of a mechanical watch taken apart, floating in order against a yellow background",
+    pt: "As peças de um relógio mecânico desmontado, flutuando em ordem sobre um fundo amarelo",
+  },
+  "software-a-medida-o-software-enlatado": {
+    es: "Una botella de vidrio azul hecha a mano entre dos filas de latas de conserva iguales, sobre fondo rojo",
+    en: "A handmade blue glass bottle between two rows of identical food cans, on a red background",
+    pt: "Uma garrafa de vidro azul feita à mão entre duas fileiras de latas de conserva iguais, sobre fundo vermelho",
+  },
+  "como-elegir-una-empresa-de-desarrollo-de-software": {
+    es: "La fachada azul de un edificio al anochecer, con decenas de ventanas apagadas y una sola encendida",
+    en: "The blue façade of a building at nightfall, with dozens of dark windows and a single one lit",
+    pt: "A fachada azul de um prédio ao anoitecer, com dezenas de janelas apagadas e uma só acesa",
+  },
+  "cuanto-cuesta-desarrollar-una-app-en-peru": {
+    es: "Un repartidor en moto avanza al atardecer con una app de mapas en el celular del manubrio",
+    en: "A courier rides a motorbike at sunset with a map app on the phone on the handlebar",
+    pt: "Um entregador avança de moto ao entardecer com um app de mapas no celular do guidão",
+  },
+  "cuanto-cuesta-un-erp-a-medida-en-peru": {
+    es: "Un patio de contenedores de colores visto desde arriba, en filas exactas, con un camión que cruza",
+    en: "A yard of coloured containers seen from above, in exact rows, with a truck driving across",
+    pt: "Um pátio de contêineres coloridos visto de cima, em fileiras exatas, com um caminhão que cruza",
+  },
+  "cuanto-cuesta-un-chatbot-de-whatsapp-con-ia": {
+    es: "Un globo de chat de vidrio verde que sirve de alcancía, con monedas doradas adentro y otras que caen",
+    en: "A green glass chat bubble used as a money box, with gold coins inside and more falling in",
+    pt: "Um balão de chat de vidro verde que serve de cofrinho, com moedas douradas dentro e outras caindo",
+  },
+  "agentes-de-ia-en-produccion": {
+    es: "Hormigas en fila sobre una superficie magenta, cada una con su propio trozo de hoja verde",
+    en: "Ants in a line across a magenta surface, each one carrying its own piece of green leaf",
+    pt: "Formigas em fila sobre uma superfície magenta, cada uma com seu próprio pedaço de folha verde",
+  },
+  "facturacion-electronica-tienda-online": {
+    es: "Una bolsa de compras roja en el aire, de la que sale una larga cinta de papel de boleta, sobre fondo rosa",
+    en: "A red shopping bag in mid-air with a long ribbon of receipt paper coming out, on a pink background",
+    pt: "Uma sacola de compras vermelha no ar, da qual sai uma longa fita de papel de recibo, sobre fundo rosa",
+  },
+  "antes-de-publicar-tu-web": {
+    es: "La silueta de una mano a punto de presionar un gran botón rojo, sobre fondo amarillo verdoso",
+    en: "The silhouette of a hand about to press a big red button, on a yellow-green background",
+    pt: "A silhueta de uma mão prestes a apertar um grande botão vermelho, sobre fundo amarelo-esverdeado",
+  },
+  "transformacion-digital": {
+    es: "Un cuaderno de cuentas abierto en el aire, cuyas hojas de papel se vuelven láminas de vidrio de colores",
+    en: "A ledger open in mid-air, its paper pages turning into sheets of coloured glass",
+    pt: "Um livro-caixa aberto no ar, cujas folhas de papel viram lâminas de vidro colorido",
+  },
+  "ia-en-el-negocio": {
+    es: "Una esfera de vidrio tornasolado entre los limones de un puesto de mercado",
+    en: "An iridescent glass sphere among the lemons of a market stall",
+    pt: "Uma esfera de vidro iridescente entre os limões de uma banca de mercado",
   },
 };
 
-const PORTADAS: Record<
-  BlogSlug,
-  (p: { alt: string; slug: BlogSlug }) => ReactNode
-> = {
-  "agentes-de-ia-en-produccion": Operaciones,
-  "facturacion-electronica-tienda-online": Venta,
-  "antes-de-publicar-tu-web": Revision,
-  "transformacion-digital": Inventario,
-  "ia-en-el-negocio": Asistente,
-  "cuanto-cuesta-un-software-a-medida-en-peru": Guia,
-  "software-a-medida-o-software-enlatado": Guia,
-  "como-elegir-una-empresa-de-desarrollo-de-software": Guia,
-  "cuanto-cuesta-desarrollar-una-app-en-peru": Guia,
-  "cuanto-cuesta-un-erp-a-medida-en-peru": Guia,
-  "cuanto-cuesta-un-chatbot-de-whatsapp-con-ia": Guia,
-  "automatizacion-de-procesos-con-ia": Guia,
-  "chatbot-de-whatsapp-api-plataforma-o-a-medida": Guia,
-  "ejemplos-de-software-a-medida": Guia,
-};
+export const isDarkCover = (slug: BlogSlug) => MEASURED[slug].tone === "oscuro";
 
-export function PortadaBlog({ slug }: { slug: string }) {
+export function PortadaBlog({
+  slug,
+  sizes = "(min-width: 1024px) 33vw, 84vw",
+  priority,
+}: {
+  slug: string;
+  /** how wide it is painted: a card by default */
+  sizes?: string;
+  priority?: boolean;
+}) {
   const { locale } = useTranslation("blog");
-  const Portada = PORTADAS[slug as BlogSlug];
-  if (!Portada) return <Caja fondo={NOCHE}>{null}</Caja>;
+  const alt = ALT[slug as BlogSlug];
+  if (!alt) return <div className="aspect-[4/3] w-full bg-ink" />;
   return (
-    <Portada
-      alt={altEn(ALT_PORTADAS[slug as BlogSlug], locale)}
-      slug={slug as BlogSlug}
-    />
+    <div
+      className="relative aspect-[4/3] w-full overflow-hidden"
+      style={{ backgroundColor: MEASURED[slug as BlogSlug].background }}
+    >
+      <Image
+        src={`/blog/cover-${slug}.jpg`}
+        alt={altEn(alt, locale)}
+        fill
+        sizes={sizes}
+        priority={priority}
+        className="object-cover"
+      />
+    </div>
   );
 }

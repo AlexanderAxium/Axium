@@ -1,0 +1,3 @@
+SCENE: a conversation with a price. One single large speech bubble, the rounded chat-message shape with one small tail at the lower left, made as a money box: hollow, blown in very thick emerald-green glass, with a coin slot cut in its top edge. It floats tilted and is one third full of plain gold coins, piled up inside and seen through the glass, distorted by it. Two more gold coins hang in the air above the slot, about to fall in, one of them edge-on. The coins are smooth discs with a simple rim and no relief at all.
+LIGHT: hard sun from behind and above, it crosses the glass and lights it from inside; bright gold reflections and one green caustic.
+COLOUR WORLD FOR THIS IMAGE: deep emerald and bottle green, almost black in the corners, with gold as the only accent.

@@ -152,6 +152,10 @@ sombras ni de brillos: el CTA del héroe perdió su luz en el borde el 2026-12-1
   campos con borde blanco al 35 %, foco `signal`. Solo se mueven `transform` y `opacity`, sin desenfoques.
 - **Tarjeta de caso:** foto a sangre, nombre arriba (`text-case-name`), sector (`text-eyebrow`) y titular
   (`text-card-copy`) abajo sobre un desenfoque degradado.
+- **Portadas del blog** (`portada-blog.tsx`, desde el 2026-12-23): un solo protagonista grande, un mundo de color propio
+  por imagen y ningún texto encima. La serie mezcla foto real, objeto suspendido, abstracción y silueta; dos vecinas
+  nunca comparten color. El color de carga y el tono del cursor salen medidos de la foto (`src/data/blog-covers.json`).
+  Receta y escenas: `.claude/skills/portafolio-axium/taller-blog/2026-12-v4/`.
 - **Tarjeta de cierre del carrusel:** foto de dispositivos, cifra real (`text-metric`) y el botón de contorno oscuro.
 
 ## Sí y no
@@ -179,6 +183,4 @@ carruseles muestran una tarjeta y media en celular; los títulos de sección sub
 
 - Unificar la escala vieja de texto con los roles nuevos (hoy conviven).
 - Decidir si `brand` y `mark` quedan como dos azules.
-- Los fondos de carga de cada portada del blog (`portada-blog.tsx`) son el tono de su foto: son datos de la
-  imagen, no del sistema, y se quedan como están.
 - Los degradados del héroe y del formulario de contacto todavía llevan sus colores escritos dentro.
