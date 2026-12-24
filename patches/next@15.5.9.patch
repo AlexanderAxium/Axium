@@ -1,0 +1,14 @@
+diff --git a/dist/server/image-optimizer.js b/dist/server/image-optimizer.js
+index 88b2137..de25097 100644
+--- a/dist/server/image-optimizer.js
++++ b/dist/server/image-optimizer.js
+@@ -817,6 +817,9 @@ async function fetchInternalImage(href, _req, _res, handleRequest) {
+             method: _req.method || 'GET',
+             socket: _req.socket
+         });
++        // The file is read for every visitor, not for this one: tied to this visitor's socket, the read stops
++        // when they leave, `hasStreamed` never settles and the image hangs for everybody until a restart.
++        mocked.res.socket = null;
+         await handleRequest(mocked.req, mocked.res, _url.default.parse(href, true));
+         await mocked.res.hasStreamed;
+         if (!mocked.res.statusCode) {

@@ -123,5 +123,10 @@
   "packageManager": "pnpm@10.13.1",
   "lint-staged": {
     "*.{js,jsx,ts,tsx,json,css,md,mdx}": "biome check --write"
+  },
+  "pnpm": {
+    "patchedDependencies": {
+      "next@15.5.9": "patches/next@15.5.9.patch"
+    }
   }
 }
