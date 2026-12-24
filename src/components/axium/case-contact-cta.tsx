@@ -227,7 +227,8 @@ export function CaseContactCTA() {
                 <div>
                   <motion.h2
                     variants={itemVariants}
-                    className="titulo-seccion mb-4"
+                    // the gradient is only painted inside the box: without this padding the «g» loses its tail
+                    className="titulo-seccion mb-2 pb-2"
                     style={{
                       background:
                         "linear-gradient(180deg, #FFFFFF 0%, #B8D4E8 100%)",

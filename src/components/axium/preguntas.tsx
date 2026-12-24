@@ -1,6 +1,5 @@
 "use client";
 
-import { Plus } from "lucide-react";
 import Link from "next/link";
 import { type CSSProperties, type ReactNode, useId, useState } from "react";
 
@@ -13,7 +12,6 @@ import { type CSSProperties, type ReactNode, useId, useState } from "react";
  * el contenido del acordeón) y el esquema le dice qué es pregunta y qué es respuesta.
  */
 
-const titular: CSSProperties = { fontFamily: "var(--font-family-heading)" };
 const SUAVE = "cubic-bezier(.22,1,.36,1)";
 
 /** enlace: la guía que amplía la respuesta (SEO-115); no entra al FAQPage, que lleva solo el texto */
@@ -61,68 +59,79 @@ export function Preguntas({
           {/* el título y el botón acompañan la lista al bajar (2026-10-23, Alexander: «la columna
               izquierda hazla sticky»); self-start para que no se estire al alto de la lista */}
           <div className="aparecer lg:sticky lg:top-28 lg:self-start">
-            <h2 className="titulo-seccion text-[#060C20]" style={titular}>
-              {titulo}
-            </h2>
+            <h2 className="titulo-seccion text-ink">{titulo}</h2>
             {intro && (
-              <p className="mt-5 max-w-[40ch] text-[16px] leading-[1.6] text-[#060C20]/65">
-                {intro}
-              </p>
+              <p className="mt-5 max-w-[34ch] text-lead text-ink/65">{intro}</p>
             )}
             {pie && <div className="mt-7">{pie}</div>}
           </div>
-          <ul className="border-t border-[#060C20]/10">
+          {/* 2026-12-23, Alexander: «mejora un poco el diseño a FAQ». Each question is a tile instead of a
+              line between rules, and the open one turns ink, so the answer being read stands out. The
+              colour transition lives on the inner div: `.aparecer` owns the transition of the <li> */}
+          <ul className="flex flex-col gap-2.5">
             {faqs.map((f, i) => {
               const si = abierta === i;
               return (
                 <li
                   key={f.q}
-                  className="aparecer border-b border-[#060C20]/10"
+                  className="aparecer"
                   style={
                     { "--aparecer-retraso": `${i * 0.05}s` } as CSSProperties
                   }
                 >
-                  <h3>
-                    <button
-                      type="button"
-                      aria-expanded={si}
-                      aria-controls={`${uid}-${i}`}
-                      onClick={() => setAbierta(si ? null : i)}
-                      className="group flex min-h-11 w-full items-center justify-between gap-6 py-5 text-left text-[17px] font-medium text-[#060C20] md:text-[18px]"
-                    >
-                      {f.q}
-                      <span
-                        className={`grid size-8 shrink-0 place-items-center rounded-full border border-[#060C20]/15 transition-[transform,background-color] duration-300 group-hover:bg-[#060C20]/[0.04] ${si ? "rotate-45" : ""}`}
-                        aria-hidden="true"
-                      >
-                        <Plus className="size-4" />
-                      </span>
-                    </button>
-                  </h3>
                   <div
-                    id={`${uid}-${i}`}
-                    className={`grid transition-[grid-template-rows] duration-500 motion-reduce:transition-none ${
-                      si ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                    className={`rounded-tile transition-colors duration-300 ${
+                      si
+                        ? "bg-ink text-white"
+                        : "bg-canvas-soft text-ink hover:bg-ink/[0.08]"
                     }`}
-                    style={{ transitionTimingFunction: SUAVE }}
                   >
-                    <div className="overflow-hidden" inert={!si}>
-                      <p
-                        className={`max-w-[68ch] pb-6 text-[16px] leading-[1.65] text-gray-600 transition-opacity duration-500 ${si ? "opacity-100" : "opacity-0"}`}
+                    <h3>
+                      <button
+                        type="button"
+                        aria-expanded={si}
+                        aria-controls={`${uid}-${i}`}
+                        onClick={() => setAbierta(si ? null : i)}
+                        className="flex min-h-11 w-full items-center justify-between gap-5 rounded-tile px-5 py-4 text-left text-post-title outline-none ring-brand focus-visible:ring-2 md:px-7 md:py-5"
                       >
-                        {f.a}
-                        {f.enlace && (
-                          <>
-                            {" "}
-                            <Link
-                              href={f.enlace.href}
-                              className="text-[#0068C2] underline decoration-[#0068C2]/30 underline-offset-4 hover:decoration-[#0068C2]"
-                            >
-                              {f.enlace.texto}
-                            </Link>
-                          </>
-                        )}
-                      </p>
+                        {f.q}
+                        {/* a plus whose upright bar folds away when the question opens */}
+                        <span
+                          className={`relative grid size-9 shrink-0 place-items-center rounded-full transition-colors duration-300 ${si ? "bg-white/15" : "bg-white"}`}
+                          aria-hidden="true"
+                        >
+                          <span className="absolute h-0.5 w-3.5 rounded-full bg-current" />
+                          <span
+                            className={`absolute h-3.5 w-0.5 rounded-full bg-current transition-transform duration-300 motion-reduce:transition-none ${si ? "scale-y-0" : ""}`}
+                          />
+                        </span>
+                      </button>
+                    </h3>
+                    <div
+                      id={`${uid}-${i}`}
+                      className={`grid transition-[grid-template-rows] duration-500 motion-reduce:transition-none ${
+                        si ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                      }`}
+                      style={{ transitionTimingFunction: SUAVE }}
+                    >
+                      <div className="overflow-hidden" inert={!si}>
+                        <p
+                          className={`max-w-[66ch] px-5 pr-8 pb-6 text-copy text-white/75 transition-opacity duration-500 md:px-7 md:pb-7 ${si ? "opacity-100" : "opacity-0"}`}
+                        >
+                          {f.a}
+                          {f.enlace && (
+                            <>
+                              {" "}
+                              <Link
+                                href={f.enlace.href}
+                                className="text-signal underline decoration-signal/40 underline-offset-4 hover:decoration-signal"
+                              >
+                                {f.enlace.texto}
+                              </Link>
+                            </>
+                          )}
+                        </p>
+                      </div>
                     </div>
                   </div>
                 </li>
