@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
+import { ButtonLink } from "~/components/axium/button";
 import { PortadaBlog } from "~/components/axium/portada-blog";
 import { Grafico, SERVICIOS_MENU } from "~/components/axium/servicios-seis";
 import { PROYECTOS } from "~/components/axium/trabajo-destacado";
@@ -98,13 +99,9 @@ export function MegaServicios({ alElegir }: { alElegir: () => void }) {
           titulo={t(`${K}.servicios.titulo`)}
           texto={t(`${K}.servicios.texto`)}
         >
-          <Link
-            href="/#contacto"
-            onClick={alElegir}
-            className="inline-flex h-11 items-center rounded-full bg-[#060C20] px-5 text-[14px] font-medium text-white transition-colors hover:bg-[#0B1838]"
-          >
+          <ButtonLink href="/#contacto" onClick={alElegir}>
             {t(`${K}.servicios.cta`)}
-          </Link>
+          </ButtonLink>
           <Link
             href="/#como-trabajamos"
             onClick={alElegir}
@@ -207,13 +204,9 @@ export function MegaCasos({ alElegir }: { alElegir: () => void }) {
     <Rejilla
       presentacion={
         <Presentacion titulo={t(`${K}.titulo`)} texto={t(`${K}.texto`)}>
-          <Link
-            href="/portafolio"
-            onClick={alElegir}
-            className="inline-flex h-11 items-center rounded-full bg-[#060C20] px-5 text-[14px] font-medium text-white transition-colors hover:bg-[#0B1838]"
-          >
+          <ButtonLink href="/portafolio" onClick={alElegir}>
             {t(`${K}.todos`)}
-          </Link>
+          </ButtonLink>
         </Presentacion>
       }
       centro={

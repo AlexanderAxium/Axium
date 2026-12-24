@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { ButtonLink, iconButtonClass } from "~/components/axium/button";
 
 const MOBILE_MAX_WIDTH = 640;
 
@@ -21,7 +22,6 @@ function useIsMobile() {
 }
 import { MagneticCursorArrow } from "~/components/axium/magnetic-cursor-arrow";
 import { Badge } from "~/components/ui/badge";
-import { Button } from "~/components/ui/button";
 import { Card, CardContent } from "~/components/ui/card";
 import {
   Carousel,
@@ -189,45 +189,36 @@ export function CasesSection({
                 </p>
               </div>
               <div className="hidden sm:flex items-center gap-2 sm:gap-4 flex-shrink-0">
-                <Link
+                <ButtonLink
                   href="/portafolio"
-                  className={`text-body px-6 py-2 rounded-md font-medium whitespace-nowrap transition-colors ${
-                    isDark
-                      ? "border border-white/20 text-white hover:bg-white/10"
-                      : "border border-[#060C20]/20 text-[#060C20] hover:bg-[#060C20]/5"
-                  }`}
+                  variant="outline"
+                  tone={isDark ? "dark" : "light"}
                 >
                   {t("caseDetail.verPortafolio")}
-                </Link>
+                </ButtonLink>
                 <div className="flex items-center gap-1.5">
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    className={`size-8 rounded-full ${
-                      isDark
-                        ? "bg-white/10 border-white/20 text-white hover:bg-white/20"
-                        : "border-[#060C20]/20 bg-white text-[#060C20] hover:bg-[#060C20]/5"
-                    }`}
+                  <button
+                    type="button"
+                    className={iconButtonClass({
+                      tone: isDark ? "dark" : "light",
+                    })}
                     disabled={!canScrollPrev}
                     onClick={() => api?.scrollPrev()}
                   >
                     <ArrowLeft className="w-4 h-4" />
                     <span className="sr-only">{t("caseDetail.anterior")}</span>
-                  </Button>
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    className={`size-8 rounded-full ${
-                      isDark
-                        ? "bg-white/10 border-white/20 text-white hover:bg-white/20"
-                        : "border-[#060C20]/20 bg-white text-[#060C20] hover:bg-[#060C20]/5"
-                    }`}
+                  </button>
+                  <button
+                    type="button"
+                    className={iconButtonClass({
+                      tone: isDark ? "dark" : "light",
+                    })}
                     disabled={!canScrollNext}
                     onClick={() => api?.scrollNext()}
                   >
                     <ArrowRight className="w-4 h-4" />
                     <span className="sr-only">{t("caseDetail.siguiente")}</span>
-                  </Button>
+                  </button>
                 </div>
               </div>
             </div>
@@ -356,16 +347,13 @@ export function CasesSection({
             </div>
             {/* Botón Ver portafolio debajo de los cards solo en móvil */}
             <div className="sm:hidden mt-4 flex justify-center">
-              <Link
+              <ButtonLink
                 href="/portafolio"
-                className={`text-sm px-5 py-2.5 rounded-md font-medium transition-colors ${
-                  isDark
-                    ? "border border-white/20 text-white hover:bg-white/10"
-                    : "border border-[#060C20]/20 text-[#060C20] hover:bg-[#060C20]/5"
-                }`}
+                variant="outline"
+                tone={isDark ? "dark" : "light"}
               >
                 {t("caseDetail.verPortafolio")}
-              </Link>
+              </ButtonLink>
             </div>
           </div>
         </div>

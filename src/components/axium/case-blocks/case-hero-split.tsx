@@ -1,9 +1,10 @@
 "use client";
 
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
+import { ButtonAnchor } from "~/components/axium/button";
 import { useTranslation } from "~/hooks/useTranslation";
 import { getTechLogo } from "~/lib/tech-logos";
 
@@ -98,15 +99,17 @@ export function CaseHeroSplit({
                   transition={{ duration: 0.5, delay: 0.45, ease: smoothEase }}
                   className="mt-6"
                 >
-                  <a
+                  <ButtonAnchor
                     href={liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg border border-white/30 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white backdrop-blur-sm transition-colors duration-300 hover:bg-white/20 hover:border-white/50"
+                    variant="outline"
+                    tone="dark"
+                    size="lg"
+                    className="w-full sm:w-auto"
                   >
-                    <ExternalLink className="h-4 w-4" />
                     {t("caseDetail.viewLive")}
-                  </a>
+                  </ButtonAnchor>
                 </motion.div>
               )}
             </div>

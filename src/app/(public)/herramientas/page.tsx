@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { JsonLd } from "~/components/StructuredData";
+import { ButtonAnchor } from "~/components/axium/button";
 import { CaseContactCTA } from "~/components/axium/case-contact-cta";
 import { metaPagina } from "~/lib/seo";
 import { migas } from "~/lib/structured-data";
@@ -122,14 +123,14 @@ export default function HerramientasPage() {
                 Es gratis y el primer análisis no pide cuenta. Con una cuenta
                 guardas tus sitios y ves cómo cambian con cada análisis.
               </p>
-              <a
+              <ButtonAnchor
                 href={ANALIZADOR}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="mt-8 inline-flex min-h-12 items-center rounded-full bg-[#060C20] px-6 py-3 text-[15px] font-medium text-white transition-colors hover:bg-[#0068C2]"
+                className="mt-8"
               >
                 Analizar mi web gratis
-              </a>
+              </ButtonAnchor>
             </div>
             <div>
               <h3

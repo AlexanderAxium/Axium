@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { JsonLd } from "~/components/StructuredData";
+import { ButtonAnchor } from "~/components/axium/button";
 import { CaseContactCTA } from "~/components/axium/case-contact-cta";
 import { Preguntas } from "~/components/axium/preguntas";
 import { Grafico } from "~/components/axium/servicios-seis";
@@ -305,15 +306,17 @@ export function PaginaTexto({ clave }: { clave: ClavePaginaTexto }) {
                 </p>
               )}
               <div className="mt-9 flex flex-wrap items-center gap-3">
-                <a
+                <ButtonAnchor
                   href={wa("Quiero más información.")}
                   data-lead={`heroe-${clave}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-12 items-center rounded-full bg-white px-6 py-3 text-[15px] font-medium text-[#060C20] transition-colors hover:bg-white/90"
+                  tone="dark"
+                  size="lg"
+                  className="flex-auto sm:flex-none"
                 >
                   {p.boton ?? "Escríbenos por WhatsApp"}
-                </a>
+                </ButtonAnchor>
               </div>
             </div>
             <div className="mx-auto aspect-[185/202] w-full max-w-[180px] sm:max-w-[260px] lg:max-w-[360px]">
@@ -397,15 +400,16 @@ export function PaginaTexto({ clave }: { clave: ClavePaginaTexto }) {
                   {p.cierre.texto}
                 </p>
               )}
-              <a
+              <ButtonAnchor
                 href={wa(p.cierre.texto ?? "")}
                 data-lead={`cierre-${clave}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-8 inline-flex min-h-12 items-center rounded-full bg-white px-6 py-3 text-[15px] font-medium text-[#060C20] transition-colors hover:bg-white/90"
+                tone="dark"
+                className="mt-8"
               >
                 {p.cierre.boton ?? "Escríbenos por WhatsApp"}
-              </a>
+              </ButtonAnchor>
             </div>
           </div>
         </section>

@@ -14,6 +14,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { CORREO_RECLAMOS, EMPRESA } from "@/data/empresa";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
+import { ButtonArrow, buttonClass } from "~/components/axium/button";
 
 /** El plazo legal de respuesta (Ley 31435 modificó el art. 24 del Código). Confirmar con Alexander. */
 const PLAZO_RESPUESTA = "15 días hábiles";
@@ -203,7 +204,10 @@ export default function ComplaintsPage() {
                 <button
                   type="button"
                   onClick={() => setEstado({ tipo: "inicial" })}
-                  className="mt-5 rounded-xl border border-gray-300 bg-white px-5 py-2.5 text-sm font-semibold text-gray-800 transition-colors hover:bg-gray-50"
+                  className={buttonClass({
+                    variant: "outline",
+                    className: "mt-5",
+                  })}
                 >
                   Registrar otro reclamo
                 </button>
@@ -506,9 +510,12 @@ export default function ComplaintsPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full sm:w-auto bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-3 rounded-xl text-sm font-semibold transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                  className={buttonClass({ className: "w-full sm:w-auto" })}
                 >
-                  {isSubmitting ? "Enviando reclamo…" : "Enviar reclamo"}
+                  <span>
+                    {isSubmitting ? "Enviando reclamo…" : "Enviar reclamo"}
+                  </span>
+                  {!isSubmitting && <ButtonArrow />}
                 </button>
 
                 <div aria-live="polite" aria-atomic="true">

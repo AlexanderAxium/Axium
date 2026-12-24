@@ -12,6 +12,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { ButtonLink } from "~/components/axium/button";
 import { CaseContactCTA } from "~/components/axium/case-contact-cta";
 import { Preguntas } from "~/components/axium/preguntas";
 import { Grafico, SERVICIOS_MENU } from "~/components/axium/servicios-seis";
@@ -310,7 +311,7 @@ function QueHacemos({
   );
 
   return (
-    <section ref={raiz} className="bg-white">
+    <section ref={raiz} data-nav-theme="light" className="bg-white">
       <div className="container-section">
         <div className="content-section py-20 md:py-28">
           <h2 className={`${h2Cls} max-w-[20ch]`} style={titular}>
@@ -507,7 +508,7 @@ function Capas({
   );
 
   return (
-    <section className="bg-white">
+    <section data-nav-theme="light" className="bg-white">
       <div className="container-section">
         <div className="content-section py-20 md:py-28">
           <div
@@ -1389,7 +1390,7 @@ export function PaginaServicio({ id }: { id: IdServicio }) {
         });
 
   const chip =
-    "rounded-full border px-3 py-1 text-[13.5px] leading-[1.4] whitespace-nowrap";
+    "rounded-full px-3 py-1 text-[13.5px] leading-[1.4] whitespace-nowrap";
 
   return (
     <div className="selection:bg-[#0092D1]/25 selection:text-[#060C20]">
@@ -1448,18 +1449,23 @@ export function PaginaServicio({ id }: { id: IdServicio }) {
                 {t(`${K}.bajada`)}
               </p>
               <div className="mt-9 flex flex-wrap items-center gap-3">
-                <Link
+                <ButtonLink
                   href="#contacto"
-                  className="inline-flex h-12 items-center rounded-full bg-white px-6 text-[15px] font-medium text-[#060C20] transition-colors hover:bg-white/90"
+                  tone="dark"
+                  size="lg"
+                  className="flex-auto sm:flex-none"
                 >
                   {t(`${C}.cta`)}
-                </Link>
-                <Link
+                </ButtonLink>
+                <ButtonLink
                   href={conProyecto ? "#proyecto" : "/portafolio"}
-                  className="inline-flex h-12 items-center rounded-full border border-white/25 px-6 text-[15px] font-medium text-white transition-colors hover:bg-white/10"
+                  variant="outline"
+                  tone="dark"
+                  size="lg"
+                  className="flex-auto sm:flex-none"
                 >
                   {conProyecto ? t(`${C}.verCasos`) : t(`${C}.verProyectos`)}
-                </Link>
+                </ButtonLink>
               </div>
             </div>
             <div className="mx-auto aspect-[185/202] w-full max-w-[200px] sm:max-w-[300px] lg:max-w-[400px]">
@@ -1592,18 +1598,19 @@ export function PaginaServicio({ id }: { id: IdServicio }) {
                   {textos(`${KD}.incluyo`).map((s) => (
                     <span
                       key={s}
-                      className={`${chip} shrink-0 snap-start border-white/20 text-white/85`}
+                      className={`${chip} shrink-0 snap-start bg-white/10 text-white/85`}
                     >
                       {s}
                     </span>
                   ))}
                 </div>
-                <Link
+                <ButtonLink
                   href={`/casos-de-exito/${detalle.caso}`}
-                  className="inline-flex h-11 w-fit shrink-0 items-center rounded-full bg-white px-5 text-[14px] font-medium text-[#060C20] transition-colors hover:bg-white/90"
+                  tone="dark"
+                  className="w-fit"
                 >
                   {t(`${C}.verCaso`)}
-                </Link>
+                </ButtonLink>
               </div>
             )}
           </div>
@@ -1638,7 +1645,7 @@ export function PaginaServicio({ id }: { id: IdServicio }) {
 
       {/* 6 · Más trabajo: la portada enseña su vídeo al pasar el ratón (la de «Nuestro trabajo») */}
       {casos.length > 0 && (
-        <section className="bg-white">
+        <section data-nav-theme="light" className="bg-white">
           <div className="container-section">
             <div className="content-section py-20 md:py-28">
               <h2 className={h2Cls} style={titular}>
@@ -1678,22 +1685,22 @@ export function PaginaServicio({ id }: { id: IdServicio }) {
                             ))}
                           </ul>
                         )}
-                        <div className="mt-7 hidden flex-wrap gap-2 sm:flex">
+                        <div className="mt-7 hidden flex-wrap gap-2 sm:flex lg:mb-8">
                           {textos(`${kc}.incluyo`).map((s) => (
                             <span
                               key={s}
-                              className={`${chip} border-[#060C20]/12 text-gray-700`}
+                              className={`${chip} bg-ink/5 text-ink/75`}
                             >
                               {s}
                             </span>
                           ))}
                         </div>
-                        <Link
+                        <ButtonLink
                           href={`/casos-de-exito/${caso.slug}`}
-                          className="mt-7 inline-flex h-11 w-fit items-center rounded-full bg-[#060C20] px-5 text-[14px] font-medium text-white transition-colors hover:bg-[#0B1838] sm:mt-9 lg:mt-auto"
+                          className="mt-7 w-fit sm:mt-9 lg:mt-auto"
                         >
                           {t(`${C}.verCaso`)}
-                        </Link>
+                        </ButtonLink>
                       </div>
                       <Portada
                         p={{

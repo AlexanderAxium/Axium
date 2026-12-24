@@ -1,9 +1,10 @@
 "use client";
 
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
+import { ButtonAnchor } from "~/components/axium/button";
 import { useTranslation } from "~/hooks/useTranslation";
 import { getTechLogo } from "~/lib/tech-logos";
 
@@ -103,15 +104,17 @@ export function CaseHeroFullImage({
                 transition={{ duration: 0.6, delay: 0.45, ease: smoothEase }}
                 className="mt-6"
               >
-                <Link
+                <ButtonAnchor
                   href={liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg border border-white/30 bg-white/10 px-5 py-2.5 text-body font-medium text-white transition-colors duration-300 hover:bg-white/20"
+                  variant="outline"
+                  tone="dark"
+                  size="lg"
+                  className="w-full sm:w-auto"
                 >
-                  <ExternalLink className="h-4 w-4" />
                   {t("caseDetail.viewLive")}
-                </Link>
+                </ButtonAnchor>
               </motion.div>
             )}
 

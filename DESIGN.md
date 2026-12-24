@@ -42,11 +42,12 @@ typeRoles:
   text-cover-sm: { family: heading, size: 5.8cqw, lineHeight: 1.02, tracking: -0.035em }
   legacy: "text-display, text-heading-1/2/3, text-overline, text-body(-lg/-sm), text-label, text-pill: the older scale, still used across the site"
 components:
-  button: { component: "src/components/axium/button.tsx (ButtonLink, ButtonAnchor, buttonClass)", variants: "primary | outline", tones: "light | dark", sizes: "md 48px text-button | lg 52/56px text-button-lg (hero only)", rounded: full, arrow: "primary only", focus: "{colors.signal} outline" }
+  button: { component: "src/components/axium/button.tsx (ButtonLink, ButtonAnchor, buttonClass)", variants: "primary | outline | accent (client colour, case heroes only)", tones: "light | dark", sizes: "md 48px text-button | lg 52/56px text-button-lg (hero of a page) | sm 40px text-button (cookie bar only)", rounded: full, arrow: "primary and accent only", focus: "{colors.signal} outline" }
   button-primary-light: { backgroundColor: "{colors.ink}", textColor: "#FFFFFF", hover: "{colors.ink-hover}" }
   button-primary-dark: { backgroundColor: "#FFFFFF", textColor: "{colors.ink}", hover: "white 85%" }
   button-outline-light: { borderColor: "{colors.ink} 20%", textColor: "{colors.ink}", hover: "{colors.ink} 4%" }
   button-outline-dark: { borderColor: "white 30%", textColor: "#FFFFFF", hover: "white 10%" }
+  icon-button: { component: "iconButtonClass", size: 48, rounded: full, look: "button-outline", use: "carousel arrows" }
   case-card: { rounded: "{rounded.card}", placeholder: "{colors.surface-deep}", focusRing: "{colors.signal}" }
   service-card: { rounded: "{rounded.tile}", placeholder: "{colors.surface-deep}", focusRing: "{colors.signal}" }
   hero-thumb: { rounded: "{rounded.thumb}", placeholder: "{colors.placeholder} 15%" }
@@ -128,11 +129,21 @@ sombras ni de brillos: el CTA del héroe perdió su luz en el borde el 2026-12-1
 ## Componentes
 
 - **Botón: uno solo** (`src/components/axium/button.tsx`). Relleno (`primary`, lleva la flecha que gira 45° en
-  hover) o contorno (`outline`); cada uno para fondo claro u oscuro; 48 px en todo el sitio y 52/56 px solo en el
-  héroe. Texto en minúscula normal, nunca en mayúsculas. Un relleno por vista es la acción principal; a su lado,
-  el contorno. Los «ver todos» de una sección: relleno si es la acción de la sección (portafolio), contorno si es
-  secundaria (blog, preguntas). Ningún botón escrito a mano con sus clases: 2026-12-12 había 7 estilos distintos
-  y Alexander lo notó a simple vista.
+  hover) o contorno (`outline`, sin ícono); cada uno para fondo claro u oscuro. Texto en minúscula normal, nunca en
+  mayúsculas. Un relleno por vista es la acción principal; a su lado, el contorno. Los «ver todos» de una sección:
+  relleno si es la acción de la sección (portafolio), contorno si es secundaria (blog, preguntas).
+  - **Tamaños:** 48 px en todo el sitio; 52/56 px en el héroe de una página (inicio, servicios, casos); 40 px solo en
+    el aviso de cookies, que es una barra delgada. No hay otros.
+  - **Fichas de caso:** el relleno del héroe lleva el color de la marca del cliente (`accent`, Alexander,
+    2026-09-29); la forma, el tamaño y la flecha son los de siempre.
+  - **Flechas de carrusel:** `iconButtonClass`, 48 px, para que midan lo mismo que el botón de al lado.
+  - **En celular**, los botones de un héroe ocupan toda la fila, uno debajo del otro.
+  - **Las etiquetas que no se pulsan** (tecnologías, entregables) van con relleno suave y sin borde: con borde se
+    confunden con el botón de contorno.
+  - **No son botones** y siguen su propia forma: pestañas, fichas de selección del formulario (radio del campo),
+    filtros ya elegidos y enlaces de menú. El desplegable de filtro del portafolio sí usa el botón de contorno.
+  - Ningún botón escrito a mano con sus clases: el 2026-12-12 había 7 estilos distintos y el 2026-12-23, 13 medidas en celular;
+    Alexander lo notó a simple vista las dos veces.
 - **Tarjeta de caso:** foto a sangre, nombre arriba (`text-case-name`), sector (`text-eyebrow`) y titular
   (`text-card-copy`) abajo sobre un desenfoque degradado.
 - **Tarjeta de cierre del carrusel:** foto de dispositivos, cifra real (`text-metric`) y el botón de contorno oscuro.

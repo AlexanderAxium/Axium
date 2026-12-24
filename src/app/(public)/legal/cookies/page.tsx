@@ -1,6 +1,7 @@
 import { BotonPreferenciasCookies } from "@/components/axium/consentimiento-cookies";
 import { Correo } from "@/components/axium/correo";
 import { metaPagina } from "@/lib/seo";
+import { buttonClass } from "~/components/axium/button";
 
 export const metadata = metaPagina({
   titulo: "Política de cookies",
@@ -147,7 +148,9 @@ export default function CookiesPage() {
               borramos las cookies de Google Analytics de este sitio y la
               medición se detiene de inmediato.
             </p>
-            <BotonPreferenciasCookies className="mb-6 inline-flex min-h-11 cursor-pointer items-center rounded-lg bg-primary px-5 font-semibold text-primary-foreground text-sm transition-opacity hover:opacity-90" />
+            <BotonPreferenciasCookies
+              className={buttonClass({ variant: "outline", className: "mb-6" })}
+            />
             <p className="text-body text-gray-500 mb-3">
               También puede controlar y eliminar las cookies desde la
               configuración de su navegador. Instrucciones para los navegadores

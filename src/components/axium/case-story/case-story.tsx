@@ -1,13 +1,7 @@
 "use client";
 
 import { WheelGesturesPlugin } from "embla-carousel-wheel-gestures";
-import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  ChevronDown,
-  ChevronRight,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronDown, ChevronRight } from "lucide-react";
 import { motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
@@ -24,6 +18,11 @@ import {
   useRef,
   useState,
 } from "react";
+import {
+  ButtonAnchor,
+  ButtonLink,
+  iconButtonClass,
+} from "~/components/axium/button";
 import { portadaOptimizada, useCerca } from "~/components/axium/video-portada";
 import {
   Carousel,
@@ -557,8 +556,7 @@ function FlechasCarrusel({
 }) {
   const { scrollPrev, scrollNext, canScrollPrev, canScrollNext } =
     useCarousel();
-  const boton =
-    "grid size-11 place-items-center rounded-full border border-white/20 text-white transition-colors hover:bg-white/10 disabled:opacity-35 disabled:hover:bg-transparent";
+  const boton = iconButtonClass({ tone: "dark" });
   return (
     <div className={`items-center gap-2 ${className}`}>
       <button
@@ -662,12 +660,9 @@ function MasProyectos({
                 </div>
               </Reveal>
               <div className="flex items-center gap-3">
-                <Link
-                  href="/portafolio"
-                  className="inline-flex h-11 items-center rounded-full border border-white/20 px-5 text-sm font-medium text-white transition-colors hover:bg-white/10"
-                >
+                <ButtonLink href="/portafolio" variant="outline" tone="dark">
                   {labels.allCases}
-                </Link>
+                </ButtonLink>
                 <FlechasCarrusel labels={labels} className="hidden sm:flex" />
               </div>
             </div>
@@ -901,22 +896,27 @@ export function CaseStory({
                   {tagline}
                 </p>
                 <div className="mt-7 flex flex-wrap gap-3 sm:mt-8">
-                  <a
+                  <ButtonAnchor
                     href={`#${resultId}`}
-                    className="inline-flex h-12 flex-auto items-center justify-center rounded-full px-5 text-sm font-semibold whitespace-nowrap text-white transition-transform hover:scale-[1.02] sm:flex-none sm:px-6"
+                    variant="accent"
+                    size="lg"
+                    className="flex-auto sm:flex-none"
                     style={{ backgroundColor: acento.base }}
                   >
                     {labels.seeResult}
-                  </a>
+                  </ButtonAnchor>
                   {liveUrl ? (
-                    <a
+                    <ButtonAnchor
                       href={liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex h-12 flex-auto items-center justify-center gap-1.5 rounded-full border border-white/30 px-5 text-sm font-semibold whitespace-nowrap text-white hover:bg-white/10 sm:flex-none sm:px-6"
+                      variant="outline"
+                      tone="dark"
+                      size="lg"
+                      className="flex-auto sm:flex-none"
                     >
-                      {labels.live} <ArrowUpRight className="size-4" />
-                    </a>
+                      {labels.live}
+                    </ButtonAnchor>
                   ) : null}
                 </div>
               </Reveal>
@@ -946,14 +946,15 @@ export function CaseStory({
               {context}
             </p>
             {liveUrl ? (
-              <a
+              <ButtonAnchor
                 href={liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-7 inline-flex h-11 items-center gap-1.5 rounded-full border border-[#D9DDE3] px-5 text-sm font-medium hover:bg-[#F3F4F6] sm:mt-8"
+                variant="outline"
+                className="mt-7 sm:mt-8"
               >
-                {labels.discoverLive} <ArrowUpRight className="size-4" />
-              </a>
+                {labels.discoverLive}
+              </ButtonAnchor>
             ) : null}
           </Reveal>
         </section>
@@ -1065,8 +1066,7 @@ export function CaseStory({
                         {block.items.map((t) => (
                           <li
                             key={t}
-                            className="rounded-full border border-[#D9DDE3] px-4 py-2 text-sm font-medium"
-                            style={{ color: acento.base }}
+                            className="rounded-full bg-canvas-soft px-4 py-2 text-sm font-medium text-ink/75"
                           >
                             {t}
                           </li>

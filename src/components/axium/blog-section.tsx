@@ -1,10 +1,10 @@
 "use client";
 
 import { WheelGesturesPlugin } from "embla-carousel-wheel-gestures";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useMemo } from "react";
-import { ButtonLink } from "~/components/axium/button";
+import { ButtonLink, iconButtonClass } from "~/components/axium/button";
 import { MagneticCursorArrow } from "~/components/axium/magnetic-cursor-arrow";
 import { PortadaBlog, TONO_PORTADA } from "~/components/axium/portada-blog";
 import {
@@ -32,12 +32,11 @@ function Mandos({
 }: { className?: string; anterior: string; siguiente: string }) {
   const { scrollPrev, scrollNext, canScrollPrev, canScrollNext } =
     useCarousel();
-  const boton =
-    "grid size-11 place-items-center rounded-full border border-ink/20 text-ink transition-colors hover:bg-ink/[0.06] disabled:pointer-events-none disabled:opacity-30";
+  const boton = iconButtonClass();
   return (
     <div className={`items-center gap-5 ${className}`}>
       <CarouselProgress
-        className="h-0.5 w-full max-w-[160px] overflow-hidden rounded-full bg-ink/12"
+        className="h-0.5 w-full max-w-[160px] overflow-hidden rounded-full bg-ink/12 md:hidden"
         barClassName="rounded-full bg-ink"
       />
       <div className="flex gap-2">
@@ -98,7 +97,7 @@ export function BlogSection() {
                   {t("meta.subtitle")}
                 </p>
               </div>
-              <div className="hidden shrink-0 flex-col items-end gap-5 md:flex">
+              <div className="hidden shrink-0 items-center gap-3 md:flex">
                 {todos}
                 <Mandos
                   className="flex"

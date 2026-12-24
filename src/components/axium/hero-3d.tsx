@@ -12,8 +12,12 @@
  */
 
 import { motion } from "motion/react";
-import Link from "next/link";
 import { type RefObject, useEffect, useRef, useState } from "react";
+import {
+  ButtonArrow,
+  ButtonLink,
+  buttonClass,
+} from "~/components/axium/button";
 import type {
   Encuadre,
   OpcionesReel,
@@ -41,16 +45,14 @@ function Botones() {
             .getElementById("contacto")
             ?.scrollIntoView({ behavior: "smooth" })
         }
-        className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-white px-6 text-[15px] font-medium text-[#0A1020] transition-colors hover:bg-[#7ECFC3]"
+        className={buttonClass({ tone: "dark", size: "lg" })}
       >
-        {t("home.hero.cta")}
+        <span>{t("home.hero.cta")}</span>
+        <ButtonArrow size="lg" />
       </button>
-      <Link
-        href="/portafolio"
-        className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/25 px-6 text-[15px] font-medium text-white transition-colors hover:border-white/60"
-      >
+      <ButtonLink href="/portafolio" variant="outline" tone="dark" size="lg">
         {t("home.hero.ctaSecondary")}
-      </Link>
+      </ButtonLink>
     </div>
   );
 }

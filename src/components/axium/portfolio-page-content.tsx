@@ -2,11 +2,10 @@
 
 import { CaseContactCTA } from "@/components/axium/case-contact-cta";
 import { MagneticCursorArrow } from "@/components/axium/magnetic-cursor-arrow";
-import { Button } from "@/components/ui/button";
 import { titularDe } from "@/data/portafolio-titulares";
 import { useTranslation } from "@/hooks/useTranslation";
 import { useCasesWithLocale } from "@/lib/case-translations";
-import { ChevronDown, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronDown, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -16,6 +15,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { buttonClass } from "~/components/axium/button";
 
 /**
  * Múltiplo de las tres anchuras de rejilla (3 · 2 · 1), para que ninguna página
@@ -312,17 +312,16 @@ function Selector({
   clearLabel: string;
 }) {
   return (
-    <div className="relative">
+    // On phones the menu hangs from the filter row, not from its button: from the button it left the screen
+    <div className="md:relative">
       <button
         type="button"
         aria-expanded={open}
         aria-haspopup="listbox"
         onClick={() => onOpenChange(!open)}
-        className={`inline-flex items-center gap-3 rounded-full border px-6 py-3 text-base tracking-wide transition-colors md:px-8 md:py-4 md:text-lg ${
-          active.size > 0
-            ? "border-[#060C20] bg-[#060C20] text-white"
-            : "border-[#060C20] bg-white text-[#060C20] hover:bg-gray-50"
-        }`}
+        className={buttonClass({
+          variant: active.size > 0 ? "primary" : "outline",
+        })}
       >
         {label}
         {active.size > 0 && (
@@ -344,7 +343,7 @@ function Selector({
             tabIndex={-1}
             aria-hidden
           />
-          <div className="absolute right-0 top-full z-20 mt-2 w-[min(20rem,calc(100vw-2rem))] rounded-2xl border border-gray-200 bg-white p-2 shadow-xl">
+          <div className="absolute left-0 top-full z-20 md:right-0 md:left-auto mt-2 w-[min(20rem,calc(100vw-2rem))] rounded-2xl border border-gray-200 bg-white p-2 shadow-xl">
             <ul className="max-h-[60vh] overflow-y-auto">
               {items.map(({ label: l, slugs }) => {
                 const on = active.has(l);
@@ -556,7 +555,7 @@ export function PortfolioPageContent() {
               ({filtered.length})
             </sup>
           </h1>
-          <div className="flex flex-wrap items-center gap-3 md:gap-4">
+          <div className="relative flex flex-wrap items-center gap-3 md:static md:gap-4">
             <Selector
               label={t("portfolio.sector")}
               items={INDUSTRY_FILTERS}
@@ -652,28 +651,24 @@ export function PortfolioPageContent() {
                       })}
                     </p>
                     <div className="flex items-center gap-2">
-                      <Button
-                        variant="outline"
-                        size="sm"
+                      <button
+                        type="button"
                         onClick={() => irAPagina(Math.max(1, currentPage - 1))}
                         disabled={currentPage <= 1}
-                        className="gap-1"
+                        className={buttonClass({ variant: "outline" })}
                       >
-                        <ChevronLeft className="w-4 h-4" />
                         {t("portfolio.anterior")}
-                      </Button>
-                      <Button
-                        variant="outline"
-                        size="sm"
+                      </button>
+                      <button
+                        type="button"
                         onClick={() =>
                           irAPagina(Math.min(totalPages, currentPage + 1))
                         }
                         disabled={currentPage >= totalPages}
-                        className="gap-1"
+                        className={buttonClass({ variant: "outline" })}
                       >
                         {t("portfolio.siguiente")}
-                        <ChevronRight className="w-4 h-4" />
-                      </Button>
+                      </button>
                     </div>
                   </div>
                 )}

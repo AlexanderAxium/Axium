@@ -4,7 +4,6 @@ import { WheelGesturesPlugin } from "embla-carousel-wheel-gestures";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import Image, { getImageProps } from "next/image";
-import Link from "next/link";
 import {
   type CSSProperties,
   type ReactNode,
@@ -15,6 +14,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { ButtonLink, iconButtonClass } from "~/components/axium/button";
 import { portadaOptimizada, useCerca } from "~/components/axium/video-portada";
 import {
   Carousel,
@@ -493,8 +493,7 @@ function Mandos({ className = "" }: { className?: string }) {
   const { scrollPrev, scrollNext, canScrollPrev, canScrollNext } =
     useCarousel();
   const t = useContext(MandosCtx);
-  const boton =
-    "grid size-11 place-items-center rounded-full border border-white/20 text-white transition-colors hover:bg-white/10 disabled:pointer-events-none disabled:opacity-30";
+  const boton = iconButtonClass({ tone: "dark" });
   return (
     <div className={`items-center gap-5 ${className}`}>
       <div className="flex gap-2">
@@ -820,7 +819,7 @@ export function CaseProducto(p: CaseProductoProps) {
                   {p.meta.tipologia[1].map((t) => (
                     <span
                       key={t}
-                      className="rounded-full border border-white/25 px-3 py-1 text-[14px] leading-tight text-white md:text-[15px]"
+                      className="rounded-full bg-white/10 px-3 py-1 text-[14px] leading-tight text-white md:text-[15px]"
                     >
                       {t}
                     </span>
@@ -933,13 +932,14 @@ export function CaseProducto(p: CaseProductoProps) {
                   <p className="mt-3 max-w-[30rem] text-[16px] leading-[1.6] text-white/75 md:text-[18px]">
                     {p.cta.texto}
                   </p>
-                  <Link
+                  <ButtonLink
                     href={p.cta.href}
-                    className="mt-8 inline-flex h-12 items-center gap-2 rounded-full border border-white/30 px-6 text-[15px] font-medium text-white transition-colors hover:bg-white/10"
+                    variant="outline"
+                    tone="dark"
+                    className="mt-8"
                   >
                     {p.cta.boton}
-                    <ArrowRight className="size-4" />
-                  </Link>
+                  </ButtonLink>
                 </Aparece>
               </div>
             </div>

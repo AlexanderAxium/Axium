@@ -4,6 +4,7 @@ import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { useTranslation } from "@/hooks/useTranslation";
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { buttonClass } from "~/components/axium/button";
 
 /**
  * Aviso de cookies y lo único que depende de él: Google Analytics (2026-11-04).
@@ -164,7 +165,7 @@ export function ConsentimientoCookies({ gaId }: { gaId?: string }) {
               <button
                 type="button"
                 onClick={() => elegir("necesarias")}
-                className="inline-flex h-9 items-center justify-center rounded-lg px-3 font-semibold text-[#060c20] text-[13px] ring-1 ring-[#b9c3d3] transition-colors hover:ring-[#060c20] max-sm:h-8 max-sm:px-2.5 max-sm:text-[12px]"
+                className={buttonClass({ variant: "outline", size: "sm" })}
               >
                 <span className="max-sm:hidden">
                   {t("avisoCookies.rechazar")}
@@ -176,7 +177,7 @@ export function ConsentimientoCookies({ gaId }: { gaId?: string }) {
               <button
                 type="button"
                 onClick={() => elegir("todas")}
-                className="inline-flex h-9 items-center justify-center rounded-lg bg-[#060c20] px-3 font-semibold text-[13px] text-white transition-colors hover:bg-[#1a2540] max-sm:h-8 max-sm:px-2.5 max-sm:text-[12px]"
+                className={buttonClass({ size: "sm" })}
               >
                 {t("avisoCookies.aceptar")}
               </button>
