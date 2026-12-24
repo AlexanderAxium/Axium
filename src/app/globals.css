@@ -847,7 +847,7 @@ html.carga-abre:not(.carga-vista) [data-hero] {
 }
 @media (min-width: 640px) {
   .plate-stage {
-    --plate-r: 620px;
+    --plate-r: 540px;
   }
   .text-dialog-title {
     font-size: 36px;

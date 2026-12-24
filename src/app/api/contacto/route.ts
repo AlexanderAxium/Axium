@@ -97,15 +97,7 @@ const esquema = z.object({
   company: z.string().trim().max(120).optional(),
   phone: z.string().trim().max(40).optional(),
   service: z.string().trim().max(120).optional(),
-  phase: z.enum(["entender", "disenar", "construir", "lanzar"]).optional(),
 });
-
-const FASES: Record<string, string> = {
-  entender: "Entender",
-  disenar: "Diseñar",
-  construir: "Construir",
-  lanzar: "Lanzar y crecer",
-};
 
 const error = (
   codigo: CodigoErrorFormulario,
@@ -170,18 +162,16 @@ export async function POST(request: Request) {
     company: texto("company") || undefined,
     phone: texto("phone") || undefined,
     service: texto("service") || undefined,
-    phase: texto("phase") || undefined,
   });
   if (!datos.success) return error("datos_invalidos", 400);
   const { name, email, message, source, pagina } = datos.data;
   // Solo salen en el correo si la persona los llenó
-  const { company, phone, service, phase } = datos.data;
+  const { company, phone, service } = datos.data;
   const proyecto = (
     [
       ["Empresa", company],
       ["WhatsApp", phone],
       ["Qué necesita", service],
-      ["Fase", phase && FASES[phase]],
     ] as [string, string | undefined][]
   ).flatMap(([k, v]): [string, string][] => (v ? [[k, enUnaLinea(v)]] : []));
 

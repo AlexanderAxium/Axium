@@ -155,6 +155,13 @@ const FLECHA: XZ[] = [
 const BLOQUE: [number, number, number] = [16, 16, 12];
 const BASE = [8, 28];
 
+/** The launch arrow: the drawing of the last phase and of the thank-you of the project form. */
+const LAUNCH_SCENE: Pieza[] = [
+  L(aristas([22, 22, 0], [56, 56, 5]), 0, 0.55),
+  P(rectH(34, 66, 38, 62, 5), 0.25, 0.65),
+  S(prisma(FLECHA, 44, 12)),
+];
+
 const FASES: { id: string; escena: Pieza[] }[] = [
   {
     // Entender: la conversación con tu equipo; el globo de delante es el nuestro
@@ -228,11 +235,7 @@ const FASES: { id: string; escena: Pieza[] }[] = [
   {
     // Lanzar y crecer: la flecha sube desde la base, que es tu sistema en producción
     id: "lanzar",
-    escena: [
-      L(aristas([22, 22, 0], [56, 56, 5]), 0, 0.55),
-      P(rectH(34, 66, 38, 62, 5), 0.25, 0.65),
-      S(prisma(FLECHA, 44, 12)),
-    ],
+    escena: LAUNCH_SCENE,
   },
 ];
 
@@ -256,13 +259,7 @@ export function ProcesoFases() {
         <div className="content-section py-20 md:py-28">
           <div className="aparecer flex flex-col items-start gap-7 md:flex-row md:items-end md:justify-between">
             <h2 className="titulo-seccion max-w-[22ch]">{t(`${K}.titulo`)}</h2>
-            <ProjectDialog
-              phases={FASES.map((f, i) => ({
-                id: f.id,
-                scene: f.escena,
-                label: t(`${K}.pasos.${i}.titulo`),
-              }))}
-            />
+            <ProjectDialog sentScene={LAUNCH_SCENE} />
           </div>
 
           {/* En fila, las tarjetas comparten sus cuatro filas (subgrid): todo arranca a la misma

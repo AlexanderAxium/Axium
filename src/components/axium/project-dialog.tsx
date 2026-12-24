@@ -8,10 +8,8 @@ import {
   useState,
 } from "react";
 import { ButtonArrow, buttonClass } from "~/components/axium/button";
-import type {
-  ProjectDialogPanel,
-  ProjectPhase,
-} from "~/components/axium/project-dialog-panel";
+import type { ProjectDialogPanel } from "~/components/axium/project-dialog-panel";
+import type { Pieza } from "~/components/axium/servicios-seis";
 import { useTranslation } from "~/hooks/useTranslation";
 
 /**
@@ -20,7 +18,7 @@ import { useTranslation } from "~/hooks/useTranslation";
  * state and not behind next/dynamic: React holds a lazy component back up to 300 ms, and the click
  * felt dead.
  */
-export function ProjectDialog({ phases }: { phases: ProjectPhase[] }) {
+export function ProjectDialog({ sentScene }: { sentScene: Pieza[] }) {
   const { t } = useTranslation("landing");
   const button = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
@@ -75,7 +73,7 @@ export function ProjectDialog({ phases }: { phases: ProjectPhase[] }) {
       </button>
       {Panel && (
         <Panel
-          phases={phases}
+          sentScene={sentScene}
           open={open}
           origin={origin}
           onOpenChange={onOpenChange}

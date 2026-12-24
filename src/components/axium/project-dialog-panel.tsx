@@ -26,14 +26,11 @@ import { sendContact } from "~/lib/contact-form";
  * seal that grows until it leaves the screen, with the form inside. Ours keeps the gesture and
  * changes the piece: a hexagonal plate, which is the silhouette of the isometric cube of the phase
  * icons, with the same iridescent on its sides and the same line frame behind. It grows out of the
- * button that opens it. Where the reference asks for a budget, this one asks for the phase, with the
- * icons of the section.
+ * button that opens it, over a dark veil.
  *
  * Only `transform` and `opacity` move (keyframes `plate-*` in globals.css), and nothing is blurred:
  * the home froze in Safari because of blurs over moving layers.
  */
-
-export type ProjectPhase = { id: string; label: string; scene: Pieza[] };
 
 type Status =
   | { kind: "idle" | "sending" | "sent" }
@@ -45,7 +42,6 @@ const EMPTY = {
   email: "",
   phone: "",
   service: "",
-  phase: "",
   message: "",
 };
 type Values = typeof EMPTY;
@@ -91,7 +87,7 @@ function Plate() {
       </defs>
       {/* the frame, behind and to the left, as in the icons */}
       <g
-        className="plate-frame stroke-ink/50"
+        className="plate-frame stroke-white/45"
         fill="none"
         strokeWidth="1.25"
         strokeLinejoin="round"
@@ -111,6 +107,15 @@ function Plate() {
       <polygon points={side(0)} fill={`url(#${uid}a)`} />
       <polygon points={side(1)} fill={`url(#${uid}b)`} />
       <polygon points={poly(HEX)} className="fill-ink" />
+      {/* the edge without sides: over a dark section the plate and the veil are the same colour */}
+      <polyline
+        points={poly([at(2), at(3), at(4), at(5), at(0)])}
+        className="stroke-white/30"
+        fill="none"
+        strokeWidth="1.25"
+        strokeLinejoin="round"
+        vectorEffect="non-scaling-stroke"
+      />
     </svg>
   );
 }
@@ -120,13 +125,14 @@ const field =
 const labelText = "mb-1.5 block text-small text-white/80";
 
 export function ProjectDialogPanel({
-  phases,
+  sentScene,
   open,
   origin,
   onOpenChange,
   onClosed,
 }: {
-  phases: ProjectPhase[];
+  /** the drawing of the thank-you */
+  sentScene: Pieza[];
   open: boolean;
   /** --from-x and --from-y: where the button is, measured from the centre of the screen */
   origin: CSSProperties;
@@ -138,8 +144,6 @@ export function ProjectDialogPanel({
   const K = "home.procesoFases.proyecto";
   const [values, setValues] = useState<Values>(EMPTY);
   const [status, setStatus] = useState<Status>({ kind: "idle" });
-  /** Which phase icon draws itself again, and how many times it has been picked. */
-  const [picks, setPicks] = useState<Record<string, number>>({});
   const panel = useRef<HTMLDivElement>(null);
   const honeypot = useRef<HTMLInputElement>(null);
   const sending = status.kind === "sending";
@@ -182,7 +186,7 @@ export function ProjectDialogPanel({
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="plate-veil fixed inset-0 z-[110] bg-white/80" />
+        <Dialog.Overlay className="plate-veil fixed inset-0 z-[110] bg-ink/85" />
         <Dialog.Content
           data-lenis-prevent
           aria-describedby={undefined}
@@ -214,12 +218,7 @@ export function ProjectDialogPanel({
                 {status.kind === "sent" ? (
                   <div className="mx-auto flex max-w-[420px] flex-col items-center text-center">
                     <div className="size-[150px]">
-                      <Grafico
-                        id="sent"
-                        escena={phases.at(-1)?.scene}
-                        icono
-                        toque={1}
-                      />
+                      <Grafico id="sent" escena={sentScene} icono toque={1} />
                     </div>
                     <Dialog.Title className="mt-8 text-dialog-title">
                       {t(`${K}.enviadoTitulo`)}
@@ -266,46 +265,7 @@ export function ProjectDialogPanel({
                       </label>
                     </div>
 
-                    <fieldset className="mt-6">
-                      <legend className={labelText}>{t(`${K}.fase`)}</legend>
-                      <div className="grid grid-cols-4 gap-2 sm:gap-3">
-                        {phases.map((p) => (
-                          <label
-                            key={p.id}
-                            className="group/phase relative flex cursor-pointer flex-col items-center gap-2 rounded-lg border border-white/20 px-1 pt-3 pb-2.5 text-center text-caption text-white/75 transition-colors duration-200 hover:border-white/50 hover:text-white has-checked:border-signal has-checked:bg-white/10 has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-signal"
-                          >
-                            <input
-                              type="radio"
-                              name="phase"
-                              value={p.id}
-                              checked={values.phase === p.id}
-                              onChange={(e) => {
-                                set("phase")(e);
-                                setPicks((prev) => ({
-                                  ...prev,
-                                  [p.id]: (prev[p.id] ?? 0) + 1,
-                                }));
-                              }}
-                              className="absolute inset-0 cursor-pointer appearance-none opacity-0"
-                            />
-                            <span className="size-11 opacity-60 transition-opacity duration-200 group-hover/phase:opacity-100 group-has-checked/phase:opacity-100 sm:size-12">
-                              <Grafico
-                                id={p.id}
-                                escena={p.scene}
-                                icono
-                                quieto
-                                grosor={3.4}
-                                velocidad={1.6}
-                                toque={picks[p.id] ?? 0}
-                              />
-                            </span>
-                            <span className="leading-tight">{p.label}</span>
-                          </label>
-                        ))}
-                      </div>
-                    </fieldset>
-
-                    <div className="mt-5 grid gap-x-4 gap-y-3.5 sm:grid-cols-2">
+                    <div className="mt-6 grid gap-x-4 gap-y-3.5 sm:grid-cols-2">
                       <label>
                         <span className={labelText}>{t(`${K}.nombre`)}</span>
                         <input
