@@ -573,6 +573,12 @@ body {
     line-height: 1.1;
     letter-spacing: -0.02em;
   }
+  .text-dialog-title {
+    font-family: var(--font-family-heading);
+    font-size: 28px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
   .text-post-title {
     font-family: var(--font-family-heading);
     font-size: 19px;
@@ -751,5 +757,110 @@ html.carga-abre:not(.carga-vista) [data-hero] {
   }
   html.carga-abre:not(.carga-vista) [data-hero] {
     animation: none;
+  }
+}
+
+/* The project dialog (project-dialog.tsx): a hexagonal plate that grows out of its button and goes
+   back to it. The way out has its own keyframe names: with the same name the browser does not restart
+   the animation and the plate vanished at once. Radix keeps the content mounted while an animation runs on it, hence `plate-hold`.
+   --plate-r is the radius: on phones the plate covers the screen and only its corners are cut. */
+.plate-stage {
+  --plate-r: calc(50vh + 29vw - 22px);
+}
+.plate {
+  width: calc(var(--plate-r) * 2);
+  height: calc(var(--plate-r) * 2);
+  margin: calc(var(--plate-r) * -1) 0 0 calc(var(--plate-r) * -1);
+  will-change: transform;
+}
+.plate-stage[data-state="open"] .plate {
+  animation: plate-grow 860ms cubic-bezier(0.45, 0.05, 0.1, 1) both;
+}
+.plate-stage[data-state="open"] .plate-frame {
+  animation: plate-frame 700ms cubic-bezier(0.22, 1, 0.36, 1) 520ms both;
+}
+.plate-stage[data-state="open"] .plate-content {
+  animation: plate-content 480ms cubic-bezier(0.22, 1, 0.36, 1) 480ms both;
+}
+.plate-stage[data-state="closed"] {
+  animation: plate-hold 420ms linear;
+}
+.plate-stage[data-state="closed"] .plate {
+  animation: plate-shrink 420ms cubic-bezier(0.5, 0, 0.75, 0) both;
+}
+.plate-stage[data-state="closed"] .plate-content {
+  animation: plate-fade-out 140ms linear both;
+}
+.plate-veil[data-state="open"] {
+  animation: plate-fade 400ms ease-out both;
+}
+.plate-veil[data-state="closed"] {
+  animation: plate-fade-out 420ms ease-in both;
+}
+.plate-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 12px center;
+  background-repeat: no-repeat;
+  background-size: 20px;
+}
+.plate-select option {
+  background: var(--color-ink);
+}
+@keyframes plate-grow {
+  from {
+    transform: translate(var(--from-x, 0), var(--from-y, 0)) rotate(-60deg)
+      scale(0.03);
+  }
+}
+@keyframes plate-shrink {
+  to {
+    transform: translate(var(--from-x, 0), var(--from-y, 0)) rotate(-60deg)
+      scale(0.03);
+  }
+}
+@keyframes plate-frame {
+  from {
+    opacity: 0;
+    transform: translate(13px, -7.5px);
+  }
+}
+@keyframes plate-content {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes plate-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes plate-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes plate-hold {
+  to {
+    opacity: 1;
+  }
+}
+@media (min-width: 640px) {
+  .plate-stage {
+    --plate-r: 620px;
+  }
+  .text-dialog-title {
+    font-size: 36px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plate-stage[data-state="open"] .plate,
+  .plate-stage[data-state="open"] .plate-frame,
+  .plate-stage[data-state="open"] .plate-content {
+    animation: plate-fade 200ms linear both;
+  }
+  .plate-stage[data-state="closed"] .plate,
+  .plate-stage[data-state="closed"] .plate-content {
+    animation: plate-fade-out 200ms linear both;
   }
 }

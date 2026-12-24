@@ -35,6 +35,7 @@ typeRoles:
   text-button-lg: { size: 16, weight: 500 }
   text-card-title: { family: heading, size: "22 / sm 25", lineHeight: 1.12, tracking: -0.02em }
   text-step-title: { family: heading, size: "26 / lg 28", lineHeight: 1.1, tracking: -0.02em }
+  text-dialog-title: { family: heading, size: "28 / sm 36", lineHeight: 1.1, tracking: -0.02em }
   text-post-title: { family: heading, size: "19 / md 20", lineHeight: 1.3 }
   text-case-name: { family: heading, size: "26 / sm 34", lineHeight: 1, tracking: -0.03em }
   text-metric: { family: heading, size: "56 / sm 80", lineHeight: 0.9, tracking: -0.04em }
@@ -144,6 +145,10 @@ sombras ni de brillos: el CTA del héroe perdió su luz en el borde el 2026-12-1
     filtros ya elegidos y enlaces de menú. El desplegable de filtro del portafolio sí usa el botón de contorno.
   - Ningún botón escrito a mano con sus clases: el 2026-12-12 había 7 estilos distintos y el 2026-12-23, 13 medidas en celular;
     Alexander lo notó a simple vista las dos veces.
+- **Ventana de proyecto** (`project-dialog.tsx`): una placa hexagonal en `ink`, la silueta del cubo isométrico de los
+  íconos, con los lados iridiscentes y el armazón de líneas detrás. Crece girando desde el botón que la abre y vuelve a
+  él. Se abre solo con un clic, nunca sola. Título en `text-dialog-title`; campos con borde blanco al 35 %, foco
+  `signal`. Solo se mueven `transform` y `opacity`, sin desenfoques.
 - **Tarjeta de caso:** foto a sangre, nombre arriba (`text-case-name`), sector (`text-eyebrow`) y titular
   (`text-card-copy`) abajo sobre un desenfoque degradado.
 - **Tarjeta de cierre del carrusel:** foto de dispositivos, cifra real (`text-metric`) y el botón de contorno oscuro.

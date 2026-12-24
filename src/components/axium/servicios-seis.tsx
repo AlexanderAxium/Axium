@@ -520,6 +520,19 @@ function animar(svg: SVGSVGElement, piezas: Pieza[], f: number, v = 1) {
   }
 }
 
+/** The Axium iridescent, one definition for the icons and for the plate of the project dialog. */
+export function IridescentStops() {
+  return (
+    <>
+      <stop offset="0.02" stopColor="#060C20" />
+      <stop offset="0.3" stopColor="#005BEA" />
+      <stop offset="0.52" stopColor="#7ECFC3" />
+      <stop offset="0.74" stopColor="#CDD6F4" />
+      <stop offset="0.94" stopColor="#EEF1F7" />
+    </>
+  );
+}
+
 /** El gráfico de un servicio. `quieto`: completo y sin animar (los íconos del mega menú). */
 export function Grafico({
   id,
@@ -607,11 +620,7 @@ export function Grafico({
             id={`${uid}g${i}`}
             {...d}
           >
-            <stop offset="0.02" stopColor="#060C20" />
-            <stop offset="0.3" stopColor="#005BEA" />
-            <stop offset="0.52" stopColor="#7ECFC3" />
-            <stop offset="0.74" stopColor="#CDD6F4" />
-            <stop offset="0.94" stopColor="#EEF1F7" />
+            <IridescentStops />
           </linearGradient>
         ))}
       </defs>

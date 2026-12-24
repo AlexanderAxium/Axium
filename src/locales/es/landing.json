@@ -168,6 +168,25 @@
         "texto": "Cuéntanos qué quieres resolver y te decimos por dónde empezar.",
         "reunion": "Agenda una reunión",
         "whatsapp": "Escríbenos por WhatsApp"
+      },
+      "proyecto": {
+        "abrir": "Cuéntanos tu proyecto",
+        "titulo": "Cuéntanos tu proyecto",
+        "fase": "¿En qué fase te ayudamos?",
+        "nombre": "Tu nombre",
+        "empresa": "Empresa",
+        "opcional": "(opcional)",
+        "correo": "Correo",
+        "servicio": "¿Qué necesitas?",
+        "servicioVacio": "Elige un servicio, o cuéntalo abajo",
+        "mensaje": "Tu proyecto",
+        "mensajeEjemplo": "Qué quieres resolver y para cuándo",
+        "enviar": "Enviar",
+        "privacidad": "Usamos estos datos solo para responderte. Lee la",
+        "privacidadEnlace": "política de privacidad",
+        "cerrar": "Cerrar",
+        "enviadoTitulo": "Ya tenemos tu proyecto",
+        "enviadoTexto": "Lo leemos y te respondemos a tu correo muy pronto."
       }
     },
     "faq": {

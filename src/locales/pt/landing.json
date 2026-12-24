@@ -168,6 +168,25 @@
         "texto": "Conte o que você quer resolver e dizemos por onde começar.",
         "reunion": "Agende uma reunião",
         "whatsapp": "Fale com a gente no WhatsApp"
+      },
+      "proyecto": {
+        "abrir": "Conte o seu projeto",
+        "titulo": "Conte o seu projeto",
+        "fase": "Em qual fase podemos ajudar?",
+        "nombre": "Seu nome",
+        "empresa": "Empresa",
+        "opcional": "(opcional)",
+        "correo": "E-mail",
+        "servicio": "Do que você precisa?",
+        "servicioVacio": "Escolha um serviço ou conte abaixo",
+        "mensaje": "Seu projeto",
+        "mensajeEjemplo": "O que você quer resolver e para quando",
+        "enviar": "Enviar",
+        "privacidad": "Usamos estes dados só para responder a você. Leia a",
+        "privacidadEnlace": "política de privacidade",
+        "cerrar": "Fechar",
+        "enviadoTitulo": "Já temos o seu projeto",
+        "enviadoTexto": "Vamos ler e responder ao seu e-mail muito em breve."
       }
     },
     "faq": {

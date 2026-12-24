@@ -93,7 +93,19 @@ const esquema = z.object({
     .enum(["google", "linkedin", "referral", "social", "other"])
     .optional(),
   pagina: z.string().trim().max(300).optional(),
+  // Los del formulario de proyecto (project-dialog.tsx), todos opcionales
+  company: z.string().trim().max(120).optional(),
+  phone: z.string().trim().max(40).optional(),
+  service: z.string().trim().max(120).optional(),
+  phase: z.enum(["entender", "disenar", "construir", "lanzar"]).optional(),
 });
+
+const FASES: Record<string, string> = {
+  entender: "Entender",
+  disenar: "Diseñar",
+  construir: "Construir",
+  lanzar: "Lanzar y crecer",
+};
 
 const error = (
   codigo: CodigoErrorFormulario,
@@ -155,9 +167,23 @@ export async function POST(request: Request) {
     message: texto("message"),
     source: texto("source") || undefined,
     pagina: texto("pagina") || undefined,
+    company: texto("company") || undefined,
+    phone: texto("phone") || undefined,
+    service: texto("service") || undefined,
+    phase: texto("phase") || undefined,
   });
   if (!datos.success) return error("datos_invalidos", 400);
   const { name, email, message, source, pagina } = datos.data;
+  // Solo salen en el correo si la persona los llenó
+  const { company, phone, service, phase } = datos.data;
+  const proyecto = (
+    [
+      ["Empresa", company],
+      ["WhatsApp", phone],
+      ["Qué necesita", service],
+      ["Fase", phase && FASES[phase]],
+    ] as [string, string | undefined][]
+  ).flatMap(([k, v]): [string, string][] => (v ? [[k, enUnaLinea(v)]] : []));
 
   // El adjunto es opcional
   let adjunto: {
@@ -190,6 +216,7 @@ export async function POST(request: Request) {
       "Correo",
       `<a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a>`,
     ],
+    ...proyecto.map(([k, v]): [string, string] => [k, escapeHtml(v)]),
     ["Cómo nos conoció", escapeHtml(origen ?? "No lo indicó")],
     ["Página", escapeHtml(pagina ?? "No disponible")],
     ["Fecha", escapeHtml(fecha)],
@@ -218,6 +245,7 @@ export async function POST(request: Request) {
     "",
     `Nombre: ${nombre}`,
     `Correo: ${email}`,
+    ...proyecto.map(([k, v]) => `${k}: ${v}`),
     `Cómo nos conoció: ${origen ?? "No lo indicó"}`,
     `Página: ${pagina ?? "No disponible"}`,
     `Fecha: ${fecha}`,

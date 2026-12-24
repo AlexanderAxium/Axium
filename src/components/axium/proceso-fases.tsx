@@ -1,5 +1,6 @@
 "use client";
 
+import { ProjectDialog } from "~/components/axium/project-dialog";
 import {
   type Cara,
   Grafico,
@@ -253,9 +254,16 @@ export function ProcesoFases() {
     >
       <div className="container-section">
         <div className="content-section py-20 md:py-28">
-          <h2 className="aparecer titulo-seccion max-w-[22ch]">
-            {t(`${K}.titulo`)}
-          </h2>
+          <div className="aparecer flex flex-col items-start gap-7 md:flex-row md:items-end md:justify-between">
+            <h2 className="titulo-seccion max-w-[22ch]">{t(`${K}.titulo`)}</h2>
+            <ProjectDialog
+              phases={FASES.map((f, i) => ({
+                id: f.id,
+                scene: f.escena,
+                label: t(`${K}.pasos.${i}.titulo`),
+              }))}
+            />
+          </div>
 
           {/* En fila, las tarjetas comparten sus cuatro filas (subgrid): todo arranca a la misma
               altura aunque una línea ocupe un renglón y otra dos */}

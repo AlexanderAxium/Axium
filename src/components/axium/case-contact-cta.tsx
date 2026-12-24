@@ -9,6 +9,7 @@ import { Correo } from "~/components/axium/correo";
 import contactData from "~/data/contact-cta-data.json";
 import { useTranslation } from "~/hooks/useTranslation";
 import { lead } from "~/lib/analytics";
+import { contactErrorKey, sendContact } from "~/lib/contact-form";
 
 /** El correo del CEO en dos partes, para que el HTML no lo traiga entero (SEO-82) */
 const CORREO_CEO = contactData.ceo.email.split("@") as [string, string];
@@ -68,14 +69,6 @@ type Estado =
   | { tipo: "enviado" }
   | { tipo: "error"; mensaje: string };
 
-/** El código de error de /api/contacto → la clave del mensaje. */
-const MENSAJE_DE_ERROR: Record<string, string> = {
-  datos_invalidos: "home.contactCta.form.errorInvalid",
-  archivo_grande: "home.contactCta.form.errorFileSize",
-  archivo_tipo: "home.contactCta.form.errorFileType",
-  demasiados_envios: "home.contactCta.form.errorRateLimit",
-};
-
 // El fondo abstracto del escritorio: «aurora», elegida entre tres propuestas el 2026-10-23
 // (Alexander: «me gustó el de aurora»); antes era abs1.jpg. En el celular va el degradado.
 const FONDO = "/images/contacto/fondo-aurora.jpg";
@@ -108,10 +101,8 @@ export function CaseContactCTA() {
     return () => window.removeEventListener("axium:interes", alElegir);
   }, []);
 
-  const mensajeDeError = (codigo?: string) =>
-    t(MENSAJE_DE_ERROR[codigo ?? ""] ?? "home.contactCta.form.errorGeneric", {
-      email: contactData.ceo.email,
-    });
+  const mensajeDeError = (clave: string) =>
+    t(clave, { email: contactData.ceo.email });
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -124,30 +115,18 @@ export function CaseContactCTA() {
     cuerpo.set("message", formData.message);
     if (formData.source) cuerpo.set("source", formData.source);
     if (formData.file) cuerpo.set("file", formData.file);
-    cuerpo.set("pagina", window.location.pathname);
     cuerpo.set("website", honeypotRef.current?.value ?? "");
 
-    try {
-      const res = await fetch("/api/contacto", {
-        method: "POST",
-        body: cuerpo,
-      });
-      const json = (await res.json().catch(() => null)) as {
-        ok?: boolean;
-        error?: string;
-      } | null;
-      if (res.ok && json?.ok) {
-        setEstado({ tipo: "enviado" });
-        // SEO-99: el contacto, solo con éxito (y solo si Google cargó tras «Aceptar»)
-        lead("formulario", "formulario-de-contacto");
-        setFormData(FORMULARIO_VACIO);
-        if (fileInputRef.current) fileInputRef.current.value = "";
-        return;
-      }
-      setEstado({ tipo: "error", mensaje: mensajeDeError(json?.error) });
-    } catch {
-      setEstado({ tipo: "error", mensaje: mensajeDeError() });
+    const error = await sendContact(cuerpo);
+    if (error) {
+      setEstado({ tipo: "error", mensaje: mensajeDeError(error) });
+      return;
     }
+    setEstado({ tipo: "enviado" });
+    // SEO-99: el contacto, solo con éxito (y solo si Google cargó tras «Aceptar»)
+    lead("formulario", "formulario-de-contacto");
+    setFormData(FORMULARIO_VACIO);
+    if (fileInputRef.current) fileInputRef.current.value = "";
   };
 
   const quitarArchivo = () => {
@@ -167,7 +146,10 @@ export function CaseContactCTA() {
       if (problema) {
         e.target.value = "";
         setFormData((prev) => ({ ...prev, file: null }));
-        setEstado({ tipo: "error", mensaje: mensajeDeError(problema) });
+        setEstado({
+          tipo: "error",
+          mensaje: mensajeDeError(contactErrorKey(problema)),
+        });
         return;
       }
     }

@@ -168,6 +168,25 @@
         "texto": "Tell us what you want to solve and we'll tell you where to start.",
         "reunion": "Book a meeting",
         "whatsapp": "Message us on WhatsApp"
+      },
+      "proyecto": {
+        "abrir": "Tell us about your project",
+        "titulo": "Tell us about your project",
+        "fase": "Which phase can we help with?",
+        "nombre": "Your name",
+        "empresa": "Company",
+        "opcional": "(optional)",
+        "correo": "Email",
+        "servicio": "What do you need?",
+        "servicioVacio": "Pick a service, or tell us below",
+        "mensaje": "Your project",
+        "mensajeEjemplo": "What you want to solve, and by when",
+        "enviar": "Send",
+        "privacidad": "We only use this to reply to you. Read our",
+        "privacidadEnlace": "privacy policy",
+        "cerrar": "Close",
+        "enviadoTitulo": "We have your project",
+        "enviadoTexto": "We'll read it and reply to your email very soon."
       }
     },
     "faq": {
