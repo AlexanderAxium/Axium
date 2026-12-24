@@ -15,11 +15,10 @@ import { useTranslation } from "~/hooks/useTranslation";
  * Each card: the case cover full bleed, the client name on top and, at the bottom, the one-line headline
  * over a progressive frosted blur that fades into dark ("glass degradado").
  *
- * The blur is two tiny copies of the cover (128 and 48 px wide), stretched over the card and masked with
- * gradients: upscaling already softens them, so they need only a small filter. No backdrop-filter anywhere
- * on the track, not even on the arrow badge (measured 2026-12-12: the badges alone cost ~45 % of the GPU
- * time while drifting). Not backdrop-filter for the glass either: the
- * track moves every frame, and a large blur radius on sixteen moving cards costs GPU time on each one.
+ * The blur is a small transparent image per cover, drawn once by scripts/bake-carousel-glass.mjs. It used to
+ * be two live copies of the cover with filter: blur() and a gradient mask: Safari froze up to 246 ms when the
+ * carousel came into view (measured 2026-12-23), Chrome hid it. No filter, mask or backdrop-filter anywhere on
+ * the track: it moves every frame, and each of them is paid again on sixteen cards.
  */
 
 const SPEED = 30; // px per second
@@ -29,8 +28,6 @@ const CSS = `
 .pf-track{--pf-w:84vw;--pf-gap:12px}
 @media (min-width:640px){.pf-track{--pf-w:clamp(320px,41vw,600px);--pf-gap:24px}}
 .pf-card{width:var(--pf-w);aspect-ratio:1/1}
-.pf-blur-1{filter:blur(3px);-webkit-mask-image:linear-gradient(to bottom,transparent 68%,#000 84%);mask-image:linear-gradient(to bottom,transparent 68%,#000 84%)}
-.pf-blur-2{filter:blur(5px);-webkit-mask-image:linear-gradient(to bottom,transparent 80%,#000 95%);mask-image:linear-gradient(to bottom,transparent 80%,#000 95%)}
 @media (prefers-reduced-motion:reduce){
   .pf-viewport{overflow-x:auto;scroll-snap-type:x mandatory}
   .pf-card{scroll-snap-align:start}
@@ -78,7 +75,7 @@ export function PortafolioCarrusel({
       aria-label={clone ? undefined : `${c.nombre}: ${c.titular}`}
       className={`pf-card group relative block shrink-0 overflow-hidden rounded-card bg-surface-deep outline-none ring-signal focus-visible:ring-2 ${clone ? "pf-clone" : ""}`}
     >
-      {/* the cover and its two blurred copies scale together, so the blur stays aligned */}
+      {/* the cover and its frosted strip scale together, so the blur stays aligned */}
       <div className="absolute inset-0 transition-transform duration-[1100ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04]">
         <Image
           src={c.imagen}
@@ -90,27 +87,16 @@ export function PortafolioCarrusel({
           draggable={false}
           className="select-none object-cover"
         />
-        <Image
-          src={c.imagen}
+        <img
+          src={c.vidrio}
           alt=""
-          style={{ objectPosition: c.position }}
           aria-hidden
-          fill
-          sizes="64px"
-          quality={60}
+          width={480}
+          height={163}
+          loading="lazy"
+          decoding="async"
           draggable={false}
-          className="pf-blur-1 select-none object-cover"
-        />
-        <Image
-          src={c.imagen}
-          alt=""
-          style={{ objectPosition: c.position }}
-          aria-hidden
-          fill
-          sizes="24px"
-          quality={60}
-          draggable={false}
-          className="pf-blur-2 select-none object-cover"
+          className="absolute inset-x-0 bottom-0 h-[34%] w-full select-none"
         />
       </div>
 
@@ -120,7 +106,7 @@ export function PortafolioCarrusel({
       />
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[36%] bg-gradient-to-t from-black/75 via-black/35 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[54%] bg-gradient-to-t from-black/75 via-black/45 to-transparent sm:h-[36%] sm:via-black/35"
       />
 
       <span className="on-photo absolute top-0 left-0 p-6 text-case-name text-white sm:p-8">
@@ -129,7 +115,7 @@ export function PortafolioCarrusel({
 
       <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-5 p-6 sm:p-8">
         <span className="flex flex-col gap-2">
-          <span className="text-eyebrow text-white/60">{c.sector}</span>
+          <span className="text-eyebrow text-white/75">{c.sector}</span>
           <span className="max-w-[34ch] text-card-copy text-white">
             {c.titular}
           </span>

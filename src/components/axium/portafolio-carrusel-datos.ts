@@ -9,6 +9,7 @@ import lumiolearn from "~/data/cases/lumiolearn.json";
 import maintech from "~/data/cases/maintech.json";
 import rematch from "~/data/cases/rematch.json";
 import vendiq from "~/data/cases/vendiq.json";
+import cards from "~/data/home-carousel.json";
 import { CASE_ORDER } from "~/data/orden-casos";
 import { titularDe } from "~/data/portafolio-titulares";
 
@@ -22,26 +23,27 @@ import { titularDe } from "~/data/portafolio-titulares";
 type Base = { title: string; industry: string; image: string };
 type Traduccion = { title?: string; industry?: string };
 
-// the first cases of the portfolio order (CASE_ORDER in src/lib/case-translations.ts)
-const CASOS: [string, Base][] = [
-  ["rematch", rematch],
-  ["lumiolearn", lumiolearn],
-  ["bookit", bookit],
-  ["vendiq", vendiq],
-  ["aurore", aurore],
-  ["alyer", alyer],
-  ["anjsports", anjsports],
-  ["maintech", maintech],
-];
+const BASES: Record<string, Base> = {
+  rematch,
+  lumiolearn,
+  bookit,
+  vendiq,
+  aurore,
+  alyer,
+  anjsports,
+  maintech,
+};
 
 /**
- * The covers are 3:2 and the carousel cards are square. Only the covers whose wording would be cut by the
- * centred crop are listed: `image` is a square version of the cover, `position` moves the crop sideways.
+ * Which cases the carousel shows, and in which order, lives in src/data/home-carousel.json, shared with
+ * scripts/bake-carousel-glass.mjs. The covers are 3:2 and the cards are square: only the covers whose
+ * wording would be cut by the centred crop say something else there. `image` is a square version of the
+ * cover, `position` moves the crop sideways. After changing any of them, run that script again.
  */
-const SQUARE_CROP: Record<string, { image?: string; position?: string }> = {
-  lumiolearn: { image: "/images/proyects/lumiolearn/lumio-cover-square.jpg" },
-  maintech: { position: "62% 50%" },
-};
+type Card = { slug: string; image?: string; position?: string };
+const GLASS = "/images/inicio/carrusel-vidrio";
+const glassOf = (cover: string) =>
+  `${GLASS}/${cover.replace(/^.*\//, "").replace(/\.\w+$/, "")}.webp`;
 
 const TRADUCCIONES = {
   es: casesEs as Record<string, Traduccion>,
@@ -54,13 +56,17 @@ export type CasoCarrusel = {
   slug: string;
   nombre: string;
   imagen: string;
+  /** the frosted strip of the cover, baked from it */
+  vidrio: string;
   /** CSS object-position of the square crop; centred when missing */
   position?: string;
   textos: Record<Idioma, { titular: string; sector: string }>;
 };
 
 export function casosCarrusel(): CasoCarrusel[] {
-  return CASOS.map(([slug, base]) => {
+  return (cards as Card[]).flatMap(({ slug, image, position }) => {
+    const base = BASES[slug];
+    if (!base) return [];
     const textos = Object.fromEntries(
       (Object.keys(TRADUCCIONES) as Idioma[]).map((l) => {
         const tr = TRADUCCIONES[l][slug] ?? {};
@@ -74,14 +80,8 @@ export function casosCarrusel(): CasoCarrusel[] {
       })
     ) as CasoCarrusel["textos"];
     const nombre = TRADUCCIONES.es[slug]?.title ?? base.title;
-    const square = SQUARE_CROP[slug];
-    return {
-      slug,
-      nombre,
-      imagen: square?.image ?? base.image,
-      position: square?.position,
-      textos,
-    };
+    const imagen = image ?? base.image;
+    return { slug, nombre, imagen, vidrio: glassOf(imagen), position, textos };
   });
 }
 

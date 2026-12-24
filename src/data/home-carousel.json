@@ -1,0 +1,13 @@
+[
+  { "slug": "rematch" },
+  {
+    "slug": "lumiolearn",
+    "image": "/images/proyects/lumiolearn/lumio-cover-square.jpg"
+  },
+  { "slug": "bookit" },
+  { "slug": "vendiq" },
+  { "slug": "aurore" },
+  { "slug": "alyer" },
+  { "slug": "anjsports" },
+  { "slug": "maintech", "position": "62% 50%" }
+]
