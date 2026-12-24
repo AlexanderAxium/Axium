@@ -1724,7 +1724,7 @@ export function PaginaServicio({ id }: { id: IdServicio }) {
               {GUIA_EJEMPLOS[id] && (
                 <p className="mt-10 text-[17px] leading-[1.6] text-[#060C20]">
                   <Link
-                    href="/blog/ejemplos-de-software-a-medida"
+                    href="/blog/cuanto-cuesta-un-software-a-medida-en-peru#ejemplos"
                     className="underline decoration-[#0092D1]/40 underline-offset-4 transition-colors hover:text-[#0068C2]"
                   >
                     {textoEn(GUIA_EJEMPLOS[id], locale)}

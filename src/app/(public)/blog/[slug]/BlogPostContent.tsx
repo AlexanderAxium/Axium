@@ -1,343 +1,275 @@
 "use client";
 
-import { ArrowLeft } from "lucide-react";
-import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
-import type { CSSProperties } from "react";
-import { Fragment, type ReactNode } from "react";
+import { type CSSProperties, useMemo } from "react";
+import { ArticleBlock } from "~/components/axium/article/article-block";
+import { ArticleIndex } from "~/components/axium/article/article-index";
+import { RichText, TitleText } from "~/components/axium/article/rich-text";
+import { ButtonAnchor, ButtonLink } from "~/components/axium/button";
 import { PortadaBlog } from "~/components/axium/portada-blog";
-import { BLOG_SLUGS, IMAGENES_CUERPO } from "~/data/blog-data";
-import {
-  INDUSTRIAS_MENU,
-  SERVICIOS_TEXTO_MENU,
-  SOLUCIONES_MENU,
-} from "~/data/paginas-texto-menu";
-import { ANCLA_SERVICIO } from "~/data/servicios-del-caso";
-import {
-  type IdServicio,
-  PAGINAS_SERVICIO,
-  rutaServicio,
-} from "~/data/servicios-paginas";
+import { FaqTiles } from "~/components/axium/preguntas";
 import { useTranslation } from "~/hooks/useTranslation";
-import { textoEn } from "~/lib/alt";
-import blogEs from "~/locales/es/blog.json";
+import { type TextoPorIdioma, textoEn } from "~/lib/alt";
+import { readArticle } from "~/lib/blog-body";
 
-function getPostBodyParagraphs(body: string): string[] {
-  return body.split("\n\n").filter(Boolean);
-}
-
-/** `**negrita**` dentro de un párrafo (las guías de 2026-12-07) */
-function soloNegritas(texto: string, base: number): ReactNode[] {
-  return texto.split(/\*\*(.+?)\*\*/g).map((parte, i) =>
-    i % 2 === 1 ? (
-      <strong key={`${base}-${i}`} className="font-semibold text-[#060C20]">
-        {parte}
-      </strong>
-    ) : (
-      <Fragment key={`${base}-${i}`}>{parte}</Fragment>
-    )
-  );
-}
+const WHATSAPP = "51922342735";
 
 /**
- * `**negrita**` y `[texto](/ruta)` dentro de un párrafo o de un punto de lista. Los enlaces a páginas del
- * sitio llevan su texto (nunca «ver más»); SEO-137, 2026-12-08.
+ * The page of an article (2026-12-24; Alexander: «es un layout antiguo, genera uno más moderno y acorde a
+ * Axium»). It opens on ink like the services and the cases, with the cover running to the edge of the screen;
+ * the text sits beside an index that follows the reading, and tables, cards and examples go wider than it.
+ * `readArticle` decides what each part of the Markdown is; `page.tsx` resolves on the server what comes from
+ * other data (covers of the cases, names of the services, articles to read next).
  */
-function conNegritas(texto: string): ReactNode {
-  const partes = texto.split(/(\[[^\]]+\]\((?:\/|https:\/\/)[^)\s]*\))/g);
-  return partes.map((p, i) => {
-    // external sources (SEO-141: each Meta rule links to its official page) open in a new tab
-    const ext = p.match(/^\[([^\]]+)\]\((https:\/\/[^)\s]+)\)$/);
-    if (ext?.[1] && ext[2])
-      return (
-        <a
-          key={i}
-          href={ext[2]}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-[#060C20] underline decoration-[#0092D1]/40 underline-offset-4 transition-colors hover:text-[#0068C2]"
-        >
-          {soloNegritas(ext[1], i)}
-        </a>
-      );
-    const m = p.match(/^\[([^\]]+)\]\((\/[^)\s]*)\)$/);
-    if (m?.[1] && m[2])
-      return (
-        <Link
-          key={i}
-          href={m[2]}
-          className="text-[#060C20] underline decoration-[#0092D1]/40 underline-offset-4 transition-colors hover:text-[#0068C2]"
-        >
-          {soloNegritas(m[1], i)}
-        </Link>
-      );
-    return <Fragment key={i}>{soloNegritas(p, i)}</Fragment>;
-  });
-}
-
-/**
- * GuarujaTitle dibuja «» al revés (» y «): en los subtítulos, las comillas van con la letra del texto
- * (Gilroy), que las dibuja bien. Medido en la captura de la guía del 2026-12-07.
- */
-function comillasTitulo(texto: string): ReactNode {
-  return texto.split(/([«»])/).map((parte, i) =>
-    parte === "«" || parte === "»" ? (
-      <span key={i} style={{ fontFamily: "var(--font-family-sans)" }}>
-        {parte}
-      </span>
-    ) : (
-      <Fragment key={i}>{parte}</Fragment>
-    )
-  );
-}
-
-const ES_LISTA = /^(- |\d+\. )/;
-
-/**
- * Un párrafo del cuerpo: «## » es un subtítulo (H2), las líneas que empiezan con «- » o «1. » son una
- * lista, y lo demás un párrafo. Antes todo era <p> (2026-12-07, SEO-110).
- */
-const ES_IMAGEN = /^!\[([^\]]*)\]\((\/[^)\s]+)\)$/;
-
-function Bloque({ texto }: { texto: string }) {
-  // una captura sola en su párrafo: «![lo que se ve](/images/…)» (SEO-137)
-  const imagen = texto.match(ES_IMAGEN);
-  if (imagen?.[2]) {
-    const [ancho, alto] = IMAGENES_CUERPO[imagen[2]] ?? [1600, 1000];
-    return (
-      <figure className="mb-6 overflow-hidden rounded-2xl bg-[#F3F7FB]">
-        <Image
-          src={imagen[2]}
-          alt={imagen[1] ?? ""}
-          width={ancho}
-          height={alto}
-          sizes="(min-width: 1024px) 760px, 100vw"
-          className="h-auto w-full"
-        />
-      </figure>
-    );
-  }
-  if (texto.startsWith("## ")) {
-    return (
-      <h2
-        className="mt-12 mb-5 text-[26px] leading-[1.2] tracking-[-0.02em] text-[#060C20] md:text-[30px]"
-        style={{ fontFamily: "var(--font-family-heading)" }}
-      >
-        {comillasTitulo(texto.slice(3))}
-      </h2>
-    );
-  }
-  const lineas = texto.split("\n");
-  if (lineas.length > 1 && lineas.every((l) => ES_LISTA.test(l))) {
-    const numerada = /^\d/.test(lineas[0] ?? "");
-    const Lista = numerada ? "ol" : "ul";
-    return (
-      <Lista
-        className={`mb-6 space-y-2 pl-6 text-body-lg text-gray-700 leading-relaxed ${numerada ? "list-decimal" : "list-disc"}`}
-      >
-        {lineas.map((l) => (
-          <li key={l}>{conNegritas(l.replace(ES_LISTA, ""))}</li>
-        ))}
-      </Lista>
-    );
-  }
-  return (
-    <p className="text-body-lg text-gray-700 leading-relaxed mb-6 last:mb-0">
-      {conNegritas(texto)}
-    </p>
-  );
-}
-
-/** El servicio de una ruta («/servicios/…»), para nombrar el enlace con el nombre de su página */
-const SERVICIO_DE_RUTA = Object.fromEntries(
-  (Object.keys(PAGINAS_SERVICIO) as IdServicio[]).map((id) => [
-    rutaServicio(id),
-    id,
-  ])
-) as Record<string, IdServicio>;
-
-/** Las páginas de texto (soluciones, industrias, servicios nuevos): su enlace lleva su nombre */
-const NOMBRE_TEXTO: Record<string, string> = Object.fromEntries(
-  [...SOLUCIONES_MENU, ...SERVICIOS_TEXTO_MENU, ...INDUSTRIAS_MENU].map((e) => [
-    e.ruta,
-    e.nombre,
-  ])
-);
-
-/** Las rutas que enlaza cada guía (SEO-109: cada guía enlaza a la página de su servicio) */
-const ENLACES = blogEs.posts as Record<string, { enlaces?: string[] }>;
-
-export default function BlogPostContent() {
-  const params = useParams();
-  const slug = typeof params.slug === "string" ? params.slug : "";
+export default function BlogPostContent({
+  slug,
+  dateIso,
+  covers,
+  services,
+  next,
+}: {
+  slug: string;
+  dateIso?: string;
+  covers: Record<string, string>;
+  services: { href: string; name: TextoPorIdioma }[];
+  next: string[];
+}) {
   const { t, locale } = useTranslation("blog");
-
-  const isValidSlug = BLOG_SLUGS.includes(slug as (typeof BLOG_SLUGS)[number]);
-  const title = isValidSlug ? t(`posts.${slug}.title`) : "";
-  const excerpt = isValidSlug ? t(`posts.${slug}.excerpt`) : "";
-  const date = isValidSlug ? t(`posts.${slug}.date`) : "";
-  const body = isValidSlug ? t(`posts.${slug}.body`) : "";
-
-  if (!slug || !isValidSlug) {
-    return (
-      <div className="min-h-[60vh] flex items-center justify-center px-4">
-        <div className="entra-css text-center">
-          <p className="text-body-lg text-gray-600 mb-4">
-            {t("meta.backToBlog")}
-          </p>
-          <Link
-            href="/blog"
-            className="inline-flex min-h-11 items-center gap-2 font-medium text-secondary hover:underline"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            {t("meta.backToBlog")}
-          </Link>
-        </div>
-      </div>
-    );
-  }
-
-  const paragraphs = getPostBodyParagraphs(body);
-  const enlaces = (ENLACES[slug]?.enlaces ?? []).map((href) => {
-    const servicio = SERVICIO_DE_RUTA[href];
-    const post = href.startsWith("/blog/") ? href.slice(6) : null;
-    return {
-      href,
-      texto: servicio
-        ? textoEn(ANCLA_SERVICIO[servicio], locale)
-        : post
-          ? t(`posts.${post}.title`)
-          : (NOMBRE_TEXTO[href] ?? t("meta.inicioEnlace")),
-    };
-  });
+  const title = t(`posts.${slug}.title`);
+  const body = t(`posts.${slug}.body`);
+  const article = useMemo(() => readArticle(body), [body]);
+  const entries = useMemo(
+    () => article.sections.map(({ id, title }) => ({ id, title })),
+    [article]
+  );
+  const opensWithChapters = article.intro.some(({ type }) => type === "jumps");
+  const service = services.find(({ href }) => href !== "/");
+  const whatsapp = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t("meta.closingMessage", { title }))}`;
 
   return (
-    <main className="min-h-screen bg-white">
-      {/* Banner: mismo ancho que el resto (container-section + content-section), fondo abs3.jpg */}
-      <header className="entra-css pt-24 sm:pt-20 md:pt-24 pb-8 md:pb-12">
+    <main className="bg-white selection:bg-mark/25 selection:text-ink">
+      <header
+        id="page-hero"
+        data-nav-theme="dark"
+        className="relative overflow-hidden bg-ink text-white"
+      >
         <div className="container-section">
-          <div className="content-section">
-            <div className="relative overflow-hidden rounded-2xl">
-              <Image
-                src="/abs3.jpg"
-                alt=""
-                fill
-                className="object-cover object-top"
-                priority
-                sizes="(max-width: 1536px) 100vw, 1536px"
-              />
-              <div className="relative flex min-h-[280px] flex-col justify-end p-6 sm:min-h-[320px] md:min-h-[360px] md:p-8 lg:p-10">
-                <Link
-                  href="/blog"
-                  className="mb-2 inline-flex min-h-11 items-center gap-2 self-start text-body-sm text-[#060C20]/80 transition-colors hover:text-[#060C20]"
-                >
-                  <ArrowLeft className="h-3.5 w-3.5" />
-                  {t("meta.backToBlog")}
+          <div className="content-section lg:grid lg:min-h-[44rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,0.92fr)] lg:gap-16">
+            <div className="entra-css flex flex-col pt-28 pb-10 md:pt-36 lg:pt-40 lg:pb-14">
+              <nav
+                aria-label="Breadcrumb"
+                className="flex flex-wrap gap-x-2 text-caption text-white/60"
+              >
+                <Link href="/" className="-my-3 py-3 hover:text-white">
+                  {t("meta.home")}
                 </Link>
-                <h1 className="text-heading-1 text-[#0f172a] leading-tight max-w-3xl">
-                  {title}
-                </h1>
-                <p className="text-body text-gray-700 mt-3 sm:line-clamp-2 max-w-2xl">
-                  {excerpt}
+                <span aria-hidden="true">/</span>
+                <Link href="/blog" className="-my-3 py-3 hover:text-white">
+                  {t("meta.title")}
+                </Link>
+              </nav>
+              <h1 className="mt-7 text-balance text-article-title">
+                <TitleText text={title} />
+              </h1>
+              <p className="mt-6 max-w-[52ch] text-lead text-white/70">
+                {t(`posts.${slug}.excerpt`)}
+              </p>
+              <div className="mt-10 lg:mt-auto lg:pt-10">
+                <p className="flex flex-wrap gap-x-8 gap-y-2 border-white/15 border-t pt-5 text-small text-white/70">
+                  <span>{t(`posts.${slug}.categoria`)}</span>
+                  <time dateTime={dateIso}>{t(`posts.${slug}.date`)}</time>
+                  <span>
+                    {t("meta.readingTime", { n: String(article.minutes) })}
+                  </span>
                 </p>
-                <time
-                  dateTime={date}
-                  className="text-body-sm text-gray-600 mt-3 block"
-                >
-                  {t("meta.publishedOn")} {date}
-                </time>
               </div>
             </div>
           </div>
         </div>
+        {/* below the text on a phone; on desktop it fills its side, under the bar and up to the edge of the screen */}
+        <div
+          className="entra-css lg:absolute lg:top-16 lg:right-0 lg:bottom-0 lg:w-[46%]"
+          style={{ "--entra-retraso": "0.12s" } as CSSProperties}
+        >
+          <PortadaBlog
+            slug={slug}
+            sizes="(min-width: 1024px) 60vw, 100vw"
+            shape="aspect-[4/3] md:aspect-video lg:aspect-auto lg:h-full"
+            headline={false}
+            priority
+          />
+        </div>
       </header>
 
-      <div className="container-section py-10 md:py-14">
-        <div className="content-section">
-          <div className="flex flex-col lg:flex-row gap-10 lg:gap-14">
-            {/* Contenido principal */}
-            <article
-              className="entra-css flex-1 min-w-0"
-              style={{ "--entra-retraso": "0.15s" } as CSSProperties}
-            >
-              <div className="mb-8 overflow-hidden rounded-2xl">
-                <PortadaBlog
-                  slug={slug}
-                  sizes="(min-width: 1280px) 960px, (min-width: 1024px) 67vw, 92vw"
-                  priority
-                />
-              </div>
-              {paragraphs.map((paragraph, i) => (
-                <Bloque key={i} texto={paragraph} />
-              ))}
-              {enlaces.length > 0 && (
-                <nav
-                  aria-label={t("meta.relacionados")}
-                  className="mt-12 border-t border-[#e2e8f0] pt-8"
-                >
-                  <h2 className="text-overline mb-4 text-[#0072CF]">
-                    {t("meta.relacionados")}
-                  </h2>
-                  <ul className="flex flex-col gap-1">
-                    {enlaces.map((e) => (
-                      <li key={e.href}>
-                        {/* min-h-11: 44 px touch target (the bare text link measured 15 to 17 px) */}
-                        <Link
-                          href={e.href}
-                          className="inline-flex min-h-11 items-center text-body-lg text-[#060C20] underline decoration-[#0092D1]/40 underline-offset-4 transition-colors hover:text-[#0068C2]"
-                        >
-                          {e.texto}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
-              )}
-            </article>
-
-            {/* Sidebar: lista de posts con miniaturas, sticky; oculto en mobile */}
-            <aside className="hidden lg:block lg:w-[280px] xl:w-[300px] shrink-0">
-              <div
-                className="entra-css lg:sticky lg:top-24"
-                style={{ "--entra-retraso": "0.25s" } as CSSProperties}
-              >
-                <h2 className="text-base font-normal text-[#060C20] mb-4">
-                  {t("meta.allPosts")}
-                </h2>
-                <nav className="flex flex-col gap-2">
-                  {BLOG_SLUGS.map((s) => {
-                    const isActive = s === slug;
-                    const postTitle = t(`posts.${s}.title`);
-                    return (
-                      <Link
-                        key={s}
-                        href={`/blog/${s}`}
-                        className={`flex items-center gap-3 rounded-lg px-2 py-2.5 transition-colors ${
-                          isActive
-                            ? "bg-[#060C20] text-white"
-                            : "text-gray-600 hover:bg-gray-100 hover:text-[#060C20]"
-                        }`}
-                      >
-                        {/* decorative thumbnail: the link already carries the title (its 3 px cover text was read as low contrast) */}
-                        <div
-                          aria-hidden="true"
-                          className="w-14 shrink-0 overflow-hidden rounded-md"
-                        >
-                          <PortadaBlog slug={s} sizes="56px" />
-                        </div>
-                        <span className="text-body-sm font-normal line-clamp-2 flex-1 min-w-0">
-                          {postTitle}
-                        </span>
-                      </Link>
-                    );
-                  })}
-                </nav>
-              </div>
-            </aside>
+      <div data-nav-theme="light" className="container-section">
+        <div
+          className={`content-section grid py-14 md:py-20 lg:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] lg:gap-16 lg:py-24 xl:gap-24 ${opensWithChapters ? "" : "gap-12"}`}
+        >
+          {/* a short article has no chapters: its text keeps the same column */}
+          <div
+            className={
+              entries.length > 0
+                ? "lg:sticky lg:top-28 lg:max-h-[calc(100dvh-8rem)] lg:self-start lg:overflow-y-auto"
+                : "max-lg:hidden"
+            }
+          >
+            {entries.length > 0 && (
+              <ArticleIndex
+                label={t("meta.inThisGuide")}
+                entries={entries}
+                onPhone={!opensWithChapters}
+              />
+            )}
           </div>
+          <article id="article-body" className="min-w-0">
+            {article.intro.map((block, i) => (
+              <ArticleBlock
+                key={i}
+                block={block}
+                covers={covers}
+                lead={i === 0}
+              />
+            ))}
+            {article.sections.map((section) => (
+              <section
+                key={section.id}
+                id={section.id}
+                className="mt-14 scroll-mt-16 border-ink/12 border-t pt-10 md:mt-20 md:pt-14"
+              >
+                <h2 className="mb-7 max-w-[24ch] text-balance text-article-heading text-ink md:mb-9">
+                  <TitleText text={section.title} />
+                </h2>
+                {section.blocks.map((block, i) => (
+                  <ArticleBlock key={i} block={block} covers={covers} />
+                ))}
+                {section.faqs && (
+                  <FaqTiles
+                    faqs={section.faqs.map(({ q, a }) => ({
+                      q,
+                      a: <RichText text={a} dark />,
+                    }))}
+                  />
+                )}
+              </section>
+            ))}
+            {services.length > 0 && (
+              <nav
+                aria-labelledby="related-services"
+                className="mt-14 border-ink/12 border-t pt-10 md:mt-20 md:pt-14"
+              >
+                <h2 id="related-services" className="text-card-title text-ink">
+                  {t("meta.relatedServices")}
+                </h2>
+                <ul className="mt-6 max-w-[56rem] border-ink/12 border-b">
+                  {services.map(({ href, name }) => (
+                    <li key={href} className="border-ink/12 border-t">
+                      <Link
+                        href={href}
+                        className="group flex min-h-16 items-center justify-between gap-6 py-4 text-post-title text-ink transition-colors hover:text-brand"
+                      >
+                        {textoEn(name, locale)}
+                        <ArrowUpRight
+                          aria-hidden="true"
+                          className="size-5 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+          </article>
         </div>
       </div>
+
+      <section data-nav-theme="dark" className="bg-ink text-white">
+        <div className="container-section">
+          <div className="content-section grid gap-8 py-20 md:py-28 lg:grid-cols-2 lg:gap-16">
+            <h2 className="aparecer titulo-seccion max-w-[14ch] text-balance">
+              <TitleText
+                text={article.closing?.title ?? t("meta.closingTitle")}
+              />
+            </h2>
+            <div
+              className="aparecer"
+              style={{ "--aparecer-retraso": "0.08s" } as CSSProperties}
+            >
+              <p className="max-w-[52ch] text-prose text-white/75">
+                <RichText
+                  text={article.closing?.text ?? t("meta.closingText")}
+                  dark
+                />
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <ButtonAnchor
+                  href={whatsapp}
+                  data-lead={`blog-${slug}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  tone="dark"
+                  className="max-sm:w-full"
+                >
+                  {t("meta.closingButton")}
+                </ButtonAnchor>
+                {service && (
+                  <ButtonLink
+                    href={service.href}
+                    variant="outline"
+                    tone="dark"
+                    className="max-sm:w-full"
+                  >
+                    {textoEn(service.name, locale)}
+                  </ButtonLink>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section data-nav-theme="light" className="bg-canvas-soft">
+        <div className="container-section">
+          <div className="content-section py-20 md:py-28">
+            <div className="aparecer flex flex-wrap items-end justify-between gap-6">
+              <h2 className="titulo-seccion text-ink">
+                {t("meta.keepReading")}
+              </h2>
+              <ButtonLink href="/blog" variant="outline">
+                {t("meta.allPosts")}
+              </ButtonLink>
+            </div>
+            <ul className="mt-10 grid gap-x-5 gap-y-10 sm:grid-cols-2 md:mt-12 lg:grid-cols-3">
+              {next.map((post, i) => (
+                <li
+                  key={post}
+                  className="aparecer sm:max-lg:last:hidden"
+                  style={
+                    { "--aparecer-retraso": `${i * 0.08}s` } as CSSProperties
+                  }
+                >
+                  <Link href={`/blog/${post}`} className="group block">
+                    <div className="overflow-hidden">
+                      <div className="transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] motion-safe:group-hover:scale-[1.025]">
+                        <PortadaBlog
+                          slug={post}
+                          sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw"
+                        />
+                      </div>
+                    </div>
+                    <p className="mt-4 text-caption text-ink/60">
+                      {t(`posts.${post}.categoria`)}
+                    </p>
+                    <h3 className="mt-1.5 pr-4 text-post-title text-ink group-hover:underline">
+                      <TitleText text={t(`posts.${post}.title`)} />
+                    </h3>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }

@@ -2,13 +2,11 @@
 // 2026-12-07: tres guías nuevas (SEO-110, SEO-119, SEO-122) adelante; «metodologias-agiles» salió del blog y
 // redirige (308) a desarrollo de software a medida (next.config.js)
 export const BLOG_SLUGS = [
+  // 2026-12-24: the three custom-software guides (cost, examples, off-the-shelf) merged into this one
+  "cuanto-cuesta-un-software-a-medida-en-peru",
   // 2026-12-11: automation examples and WhatsApp chatbot paths (SEO-140, SEO-141)
   "automatizacion-de-procesos-con-ia",
   "chatbot-de-whatsapp-api-plataforma-o-a-medida",
-  // 2026-12-08: ejemplos reales con capturas (SEO-137)
-  "ejemplos-de-software-a-medida",
-  "cuanto-cuesta-un-software-a-medida-en-peru",
-  "software-a-medida-o-software-enlatado",
   "como-elegir-una-empresa-de-desarrollo-de-software",
   // 2026-12-07, segunda tanda (SEO-115, SEO-126, SEO-129)
   "cuanto-cuesta-desarrollar-una-app-en-peru",
@@ -40,14 +38,12 @@ export const HOME_BLOG_SLUGS: BlogSlug[] = [
 export const BLOG_IMAGES: Record<BlogSlug, string> = {
   "automatizacion-de-procesos-con-ia": "/og/og-servicio-ia.jpg",
   "chatbot-de-whatsapp-api-plataforma-o-a-medida": "/og/og-servicio-ia.jpg",
-  "ejemplos-de-software-a-medida": "/og/og-servicio-software.jpg",
   "agentes-de-ia-en-produccion": "/blog/ai-business.jpg",
   "facturacion-electronica-tienda-online": "/blog/digital-transformation.jpg",
   "antes-de-publicar-tu-web": "/blog/digital-transformation.jpg",
   "transformacion-digital": "/blog/digital-transformation.jpg",
   "ia-en-el-negocio": "/blog/ai-business.jpg",
   "cuanto-cuesta-un-software-a-medida-en-peru": "/og/og-servicio-software.jpg",
-  "software-a-medida-o-software-enlatado": "/og/og-servicio-software.jpg",
   "como-elegir-una-empresa-de-desarrollo-de-software": "/og/og-inicio.jpg",
   "cuanto-cuesta-desarrollar-una-app-en-peru": "/og/og-servicio-software.jpg",
   "cuanto-cuesta-un-erp-a-medida-en-peru": "/og/og-servicio-software.jpg",

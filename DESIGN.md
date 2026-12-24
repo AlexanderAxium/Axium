@@ -38,6 +38,10 @@ typeRoles:
   text-dialog-title: { family: heading, size: "28 / sm 36", lineHeight: 1.1, tracking: -0.02em }
   text-post-title: { family: heading, size: "19 / md 20", lineHeight: 1.3 }
   text-case-name: { family: heading, size: "26 / sm 34", lineHeight: 1, tracking: -0.03em }
+  text-article-title: { family: heading, size: "clamp(34px,9vw,44px) / md 52 / xl 60", lineHeight: 1.04, tracking: -0.03em }
+  text-article-heading: { family: heading, size: "28 / md 36 / xl 42", lineHeight: 1.08, tracking: -0.03em }
+  text-prose: { size: "17 / md 18", lineHeight: 1.65 }
+  text-prose-lead: { size: "20 / md 24", lineHeight: 1.45, tracking: -0.01em }
   text-metric: { family: heading, size: "56 / sm 80", lineHeight: 0.9, tracking: -0.04em }
   text-cover: { family: heading, size: 6.4cqw, lineHeight: 1.02, tracking: -0.035em }
   text-cover-sm: { family: heading, size: 5.8cqw, lineHeight: 1.02, tracking: -0.035em }

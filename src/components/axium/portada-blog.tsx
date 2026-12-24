@@ -35,20 +35,10 @@ const ALT: Record<BlogSlug, AltPorIdioma> = {
     en: "Three chat bubbles hanging in the air: one in glass, one in blue plastic and one carved in wood",
     pt: "Três balões de chat suspensos no ar: um de vidro, um de plástico azul e um talhado em madeira",
   },
-  "ejemplos-de-software-a-medida": {
-    es: "Llaves antiguas y modernas, todas distintas, sobre un fieltro azul, con sombras largas",
-    en: "Old and modern keys, every one different, on blue felt with long shadows",
-    pt: "Chaves antigas e modernas, todas diferentes, sobre um feltro azul, com sombras longas",
-  },
   "cuanto-cuesta-un-software-a-medida-en-peru": {
-    es: "Las piezas de un reloj mecánico desarmado, flotando en orden sobre un fondo amarillo",
-    en: "The parts of a mechanical watch taken apart, floating in order against a yellow background",
-    pt: "As peças de um relógio mecânico desmontado, flutuando em ordem sobre um fundo amarelo",
-  },
-  "software-a-medida-o-software-enlatado": {
-    es: "Una botella de vidrio azul hecha a mano entre dos filas de latas de conserva iguales, sobre fondo rojo",
-    en: "A handmade blue glass bottle between two rows of identical food cans, on a red background",
-    pt: "Uma garrafa de vidro azul feita à mão entre duas fileiras de latas de conserva iguais, sobre fundo vermelho",
+    es: "Una computadora antigua con un saco azul de sastre a medio coser: hilvanes blancos, alfileres, tiza y una cinta métrica, sobre fondo amarillo",
+    en: "A vintage computer wearing a half-sewn blue tailored jacket: white basting stitches, pins, chalk and a tape measure, on a yellow background",
+    pt: "Um computador antigo com um paletó azul de alfaiate meio costurado: alinhavos brancos, alfinetes, giz e uma fita métrica, sobre fundo amarelo",
   },
   "como-elegir-una-empresa-de-desarrollo-de-software": {
     es: "La fachada azul de un edificio de oficinas de noche, con casi todas las ventanas encendidas y unas pocas a oscuras",
@@ -106,18 +96,24 @@ export function PortadaBlog({
   slug,
   sizes = "(min-width: 1024px) 33vw, 84vw",
   priority,
+  headline = true,
+  shape = "aspect-[4/3]",
 }: {
   slug: string;
   /** how wide it is painted: a card by default */
   sizes?: string;
   priority?: boolean;
+  /** off in the header of the article, where the title is right beside the cover */
+  headline?: boolean;
+  /** the classes of its box: 4:3 everywhere except the header of the article, which fills its side */
+  shape?: string;
 }) {
   const { locale, t } = useTranslation("blog");
   const alt = ALT[slug as BlogSlug];
-  if (!alt) return <div className="aspect-[4/3] w-full bg-ink" />;
+  if (!alt) return <div className={`w-full bg-ink ${shape}`} />;
   return (
     <div
-      className="relative aspect-[4/3] w-full overflow-hidden [container-type:inline-size]"
+      className={`relative w-full overflow-hidden [container-type:inline-size] ${shape}`}
       style={{ backgroundColor: MEASURED[slug as BlogSlug].background }}
     >
       <Image
@@ -128,7 +124,7 @@ export function PortadaBlog({
         priority={priority}
         className="object-cover"
       />
-      {WITH_HEADLINE.includes(slug as BlogSlug) && (
+      {headline && WITH_HEADLINE.includes(slug as BlogSlug) && (
         <p className="absolute top-[5.5cqw] left-[5cqw] hidden max-w-[50cqw] text-cover-sm text-white @[10rem]:block">
           {t(`posts.${slug}.portada`)}
         </p>

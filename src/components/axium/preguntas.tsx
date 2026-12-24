@@ -21,6 +21,75 @@ export type Pregunta = {
   enlace?: { href: string; texto: string };
 };
 
+/**
+ * The questions as tiles (2026-12-23, Alexander: «mejora un poco el diseño a FAQ»): the open one turns ink, so
+ * the answer being read stands out. The colour transition lives on the inner div: `.aparecer` owns the
+ * transition of the <li>. The blog articles use it too, inside their own column and with their own FAQPage.
+ */
+export function FaqTiles({ faqs }: { faqs: { q: string; a: ReactNode }[] }) {
+  const [abierta, setAbierta] = useState<number | null>(0);
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
+  return (
+    <ul className="flex flex-col gap-2.5">
+      {faqs.map((f, i) => {
+        const si = abierta === i;
+        return (
+          <li
+            key={f.q}
+            className="aparecer"
+            style={{ "--aparecer-retraso": `${i * 0.05}s` } as CSSProperties}
+          >
+            <div
+              className={`rounded-tile transition-colors duration-300 ${
+                si
+                  ? "bg-ink text-white"
+                  : "bg-canvas-soft text-ink hover:bg-ink/[0.08]"
+              }`}
+            >
+              <h3>
+                <button
+                  type="button"
+                  aria-expanded={si}
+                  aria-controls={`${uid}-${i}`}
+                  onClick={() => setAbierta(si ? null : i)}
+                  className="flex min-h-11 w-full items-center justify-between gap-5 rounded-tile px-5 py-4 text-left text-post-title outline-none ring-brand focus-visible:ring-2 md:px-7 md:py-5"
+                >
+                  {f.q}
+                  {/* a plus whose upright bar folds away when the question opens */}
+                  <span
+                    className={`relative grid size-9 shrink-0 place-items-center rounded-full transition-colors duration-300 ${si ? "bg-white/15" : "bg-white"}`}
+                    aria-hidden="true"
+                  >
+                    <span className="absolute h-0.5 w-3.5 rounded-full bg-current" />
+                    <span
+                      className={`absolute h-3.5 w-0.5 rounded-full bg-current transition-transform duration-300 motion-reduce:transition-none ${si ? "scale-y-0" : ""}`}
+                    />
+                  </span>
+                </button>
+              </h3>
+              <div
+                id={`${uid}-${i}`}
+                className={`grid transition-[grid-template-rows] duration-500 motion-reduce:transition-none ${
+                  si ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                }`}
+                style={{ transitionTimingFunction: SUAVE }}
+              >
+                <div className="overflow-hidden" inert={!si}>
+                  <p
+                    className={`max-w-[66ch] px-5 pr-8 pb-6 text-copy text-white/75 transition-opacity duration-500 md:px-7 md:pb-7 ${si ? "opacity-100" : "opacity-0"}`}
+                  >
+                    {f.a}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 export function Preguntas({
   titulo,
   intro,
@@ -36,8 +105,6 @@ export function Preguntas({
   pie?: ReactNode;
   id?: string;
 }) {
-  const [abierta, setAbierta] = useState<number | null>(0);
-  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const esquema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -65,79 +132,24 @@ export function Preguntas({
             )}
             {pie && <div className="mt-7">{pie}</div>}
           </div>
-          {/* 2026-12-23, Alexander: «mejora un poco el diseño a FAQ». Each question is a tile instead of a
-              line between rules, and the open one turns ink, so the answer being read stands out. The
-              colour transition lives on the inner div: `.aparecer` owns the transition of the <li> */}
-          <ul className="flex flex-col gap-2.5">
-            {faqs.map((f, i) => {
-              const si = abierta === i;
-              return (
-                <li
-                  key={f.q}
-                  className="aparecer"
-                  style={
-                    { "--aparecer-retraso": `${i * 0.05}s` } as CSSProperties
-                  }
-                >
-                  <div
-                    className={`rounded-tile transition-colors duration-300 ${
-                      si
-                        ? "bg-ink text-white"
-                        : "bg-canvas-soft text-ink hover:bg-ink/[0.08]"
-                    }`}
+          <FaqTiles
+            faqs={faqs.map((f) => ({
+              q: f.q,
+              a: f.enlace ? (
+                <>
+                  {f.a}{" "}
+                  <Link
+                    href={f.enlace.href}
+                    className="text-signal underline decoration-signal/40 underline-offset-4 hover:decoration-signal"
                   >
-                    <h3>
-                      <button
-                        type="button"
-                        aria-expanded={si}
-                        aria-controls={`${uid}-${i}`}
-                        onClick={() => setAbierta(si ? null : i)}
-                        className="flex min-h-11 w-full items-center justify-between gap-5 rounded-tile px-5 py-4 text-left text-post-title outline-none ring-brand focus-visible:ring-2 md:px-7 md:py-5"
-                      >
-                        {f.q}
-                        {/* a plus whose upright bar folds away when the question opens */}
-                        <span
-                          className={`relative grid size-9 shrink-0 place-items-center rounded-full transition-colors duration-300 ${si ? "bg-white/15" : "bg-white"}`}
-                          aria-hidden="true"
-                        >
-                          <span className="absolute h-0.5 w-3.5 rounded-full bg-current" />
-                          <span
-                            className={`absolute h-3.5 w-0.5 rounded-full bg-current transition-transform duration-300 motion-reduce:transition-none ${si ? "scale-y-0" : ""}`}
-                          />
-                        </span>
-                      </button>
-                    </h3>
-                    <div
-                      id={`${uid}-${i}`}
-                      className={`grid transition-[grid-template-rows] duration-500 motion-reduce:transition-none ${
-                        si ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-                      }`}
-                      style={{ transitionTimingFunction: SUAVE }}
-                    >
-                      <div className="overflow-hidden" inert={!si}>
-                        <p
-                          className={`max-w-[66ch] px-5 pr-8 pb-6 text-copy text-white/75 transition-opacity duration-500 md:px-7 md:pb-7 ${si ? "opacity-100" : "opacity-0"}`}
-                        >
-                          {f.a}
-                          {f.enlace && (
-                            <>
-                              {" "}
-                              <Link
-                                href={f.enlace.href}
-                                className="text-signal underline decoration-signal/40 underline-offset-4 hover:decoration-signal"
-                              >
-                                {f.enlace.texto}
-                              </Link>
-                            </>
-                          )}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
+                    {f.enlace.texto}
+                  </Link>
+                </>
+              ) : (
+                f.a
+              ),
+            }))}
+          />
         </div>
       </div>
     </section>

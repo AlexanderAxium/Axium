@@ -31,6 +31,17 @@ const config = {
   // Luján salió el 2026-11-13 (Alexander: «lujan dale de baja»).
   async redirects() {
     return [
+      // 2026-12-24: three guides on custom software (cost, examples, off-the-shelf) merged into one
+      {
+        source: "/blog/ejemplos-de-software-a-medida",
+        destination: "/blog/cuanto-cuesta-un-software-a-medida-en-peru",
+        permanent: true,
+      },
+      {
+        source: "/blog/software-a-medida-o-software-enlatado",
+        destination: "/blog/cuanto-cuesta-un-software-a-medida-en-peru",
+        permanent: true,
+      },
       {
         source: "/casos-de-exito/lujan",
         destination: "/portafolio",

@@ -701,7 +701,8 @@ export const SERVICIOS_MENU = (
 
 export const SERVICIOS =
   // 2026-11-17: la opción A de Alexander; «diseno» e «iot» siguen como escenas (la página de IoT sigue publicada)
-  (["web", "apps", "software", "ia", "cloud", "marca"] as const).map((id) => ({
+  // 2026-12-24: «marca» goes between «ia» and «cloud», so two blue photos never sit side by side
+  (["web", "apps", "software", "ia", "marca", "cloud"] as const).map((id) => ({
     id,
     href: rutaServicio(id),
   }));

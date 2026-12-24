@@ -590,6 +590,28 @@ body {
     line-height: 1;
     letter-spacing: -0.03em;
   }
+  /* the article page of the blog (2026-12-24) */
+  .text-article-title {
+    font-family: var(--font-family-heading);
+    font-size: clamp(34px, 9vw, 44px);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+  }
+  .text-article-heading {
+    font-family: var(--font-family-heading);
+    font-size: 28px;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+  .text-prose {
+    font-size: 17px;
+    line-height: 1.65;
+  }
+  .text-prose-lead {
+    font-size: 20px;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+  }
   .text-metric {
     font-family: var(--font-family-heading);
     font-size: 56px;
@@ -630,6 +652,18 @@ body {
     .text-post-title {
       font-size: 20px;
     }
+    .text-article-title {
+      font-size: 52px;
+    }
+    .text-article-heading {
+      font-size: 36px;
+    }
+    .text-prose {
+      font-size: 18px;
+    }
+    .text-prose-lead {
+      font-size: 24px;
+    }
   }
   @media (min-width: 1024px) {
     .text-step-title {
@@ -639,6 +673,12 @@ body {
   @media (min-width: 1280px) {
     .text-hero {
       font-size: 78px;
+    }
+    .text-article-title {
+      font-size: 60px;
+    }
+    .text-article-heading {
+      font-size: 42px;
     }
   }
   /* text set straight on a photo: a soft shadow keeps it legible */

@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { Grafico, SERVICIOS_MENU } from "~/components/axium/servicios-seis";
+import { SERVICIOS_MENU } from "~/components/axium/servicios-seis";
+import { SERVICE_PHOTOS } from "~/data/service-photos";
 import { ANCLA_SERVICIO } from "~/data/servicios-del-caso";
 import { type IdServicio, rutaServicio } from "~/data/servicios-paginas";
 import { useTranslation } from "~/hooks/useTranslation";
-import { type TextoPorIdioma, textoEn } from "~/lib/alt";
+import { type TextoPorIdioma, altEn, textoEn } from "~/lib/alt";
 
 /**
  * El índice de servicios (SEO-109, 2026-12-07): cada servicio con su nombre de página como texto del
@@ -76,28 +77,39 @@ export function IndiceServicios({ grupos = [] }: { grupos?: GrupoTexto[] }) {
       </section>
       <section data-nav-theme="light" className="bg-white text-[#060C20]">
         <div className="container-section">
-          <ul className="content-section grid gap-4 py-16 md:grid-cols-2 md:py-24 lg:grid-cols-3">
-            {ORDEN.map((id) => (
-              <li key={id}>
-                <Link
-                  href={rutaServicio(id)}
-                  className="group flex h-full flex-col gap-4 rounded-2xl bg-[#F3F7FB] p-6 transition-colors hover:bg-[#E9F1F9]"
-                >
-                  <span className="grid h-[72px] w-[66px] place-items-center rounded-md bg-white p-2">
-                    <Grafico id={id} icono quieto claro />
-                  </span>
-                  <h2
-                    className="text-[22px] leading-[1.25] tracking-[-0.015em] group-hover:text-[#0068C2]"
-                    style={titular}
+          {/* phone and tablet: photo beside the text; from 1280 px, two rows of five tall cards */}
+          <ul className="content-section grid gap-x-5 gap-y-6 py-16 md:grid-cols-2 md:gap-y-8 md:py-24 xl:grid-cols-5 xl:gap-y-12">
+            {ORDEN.map((id) => {
+              const photo = SERVICE_PHOTOS[id];
+              return (
+                <li key={id}>
+                  <Link
+                    href={rutaServicio(id)}
+                    className="group flex h-full items-start gap-4 sm:gap-5 xl:flex-col"
                   >
-                    {textoEn(ANCLA_SERVICIO[id], locale)}
-                  </h2>
-                  <p className="text-[15.5px] leading-[1.6] text-[#060C20]/70">
-                    {t(`paginas.${id}.bajada`)}
-                  </p>
-                </Link>
-              </li>
-            ))}
+                    <span className="block aspect-[3/4] w-28 shrink-0 overflow-hidden rounded-tile bg-canvas-soft sm:w-40 xl:w-full">
+                      <img
+                        src={photo.src}
+                        alt={altEn(photo.alt, locale)}
+                        width={900}
+                        height={1200}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04]"
+                      />
+                    </span>
+                    <span className="block min-w-0">
+                      <h2 className="text-heading-3 text-ink group-hover:text-brand">
+                        {textoEn(ANCLA_SERVICIO[id], locale)}
+                      </h2>
+                      <p className="mt-2 text-ink/70 text-small">
+                        {t(`paginas.${id}.bajada`)}
+                      </p>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </section>

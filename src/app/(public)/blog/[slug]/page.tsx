@@ -1,11 +1,20 @@
 import { notFound } from "next/navigation";
 import { JsonLd } from "~/components/StructuredData";
+import { nombreDeRuta } from "~/components/axium/pagina-texto";
 import {
   BLOG_SLUGS,
   type BlogSlug,
   blogCover,
   fechaIso,
 } from "~/data/blog-data";
+import { ANCLA_SERVICIO } from "~/data/servicios-del-caso";
+import {
+  type IdServicio,
+  PAGINAS_SERVICIO,
+  rutaServicio,
+} from "~/data/servicios-paginas";
+import type { TextoPorIdioma } from "~/lib/alt";
+import { casosPublicados } from "~/lib/casos-servidor";
 import { SITIO, metaPagina, resumen } from "~/lib/seo";
 import { migas } from "~/lib/structured-data";
 import blog from "~/locales/es/blog.json";
@@ -21,8 +30,47 @@ const POSTS = blog.posts as Record<
     date: string;
     categoria?: string;
     body: string;
+    /** the pages this article leads to (SEO-109): services first, then other articles */
+    enlaces?: string[];
   }
 >;
+
+/** The cover of each case the article shows as a card, by slug. The cases are heavy: only the path travels. */
+function coversOf(body: string): Record<string, string> {
+  return Object.fromEntries(
+    casosPublicados().flatMap(({ slug, imagen }) =>
+      imagen && body.includes(`(/casos-de-exito/${slug})`)
+        ? [[slug, imagen]]
+        : []
+    )
+  );
+}
+
+/** The service pages of the article, with the name of each page as the text of its link */
+function servicesOf(links: string[]): { href: string; name: TextoPorIdioma }[] {
+  return links
+    .filter((href) => !href.startsWith("/blog/"))
+    .map((href) => {
+      const id = (Object.keys(PAGINAS_SERVICIO) as IdServicio[]).find(
+        (s) => rutaServicio(s) === href
+      );
+      const name = nombreDeRuta(href);
+      return {
+        href,
+        name: id ? ANCLA_SERVICIO[id] : { es: name, en: name, pt: name },
+      };
+    });
+}
+
+/** Three articles to read next: the ones this one links to, then the rest in the order of the blog */
+function nextOf(slug: string, links: string[]): string[] {
+  const linked = links.flatMap((href) =>
+    href.startsWith("/blog/") ? [href.slice(6)] : []
+  );
+  return [...new Set([...linked, ...BLOG_SLUGS])]
+    .filter((s) => s !== slug)
+    .slice(0, 3);
+}
 
 /**
  * Las preguntas frecuentes de una guía, para su FAQPage (2026-12-07, SEO-110): los párrafos que empiezan con
@@ -51,7 +99,7 @@ function preguntasDe(body: string) {
  * Los ejemplos de una guía que enseña casos (SEO-137, 2026-12-08): cada «**Nombre, rubro.**» seguido, más
  * abajo, de su enlace «[…](/casos-de-exito/slug)». Sale como ItemList, en el orden del texto.
  */
-function ejemplosDe(body: string) {
+function ejemplosDe(body: string, covers: Record<string, string>) {
   const bloques = body.split("\n\n");
   const out: { nombre: string; url: string; imagen?: string }[] = [];
   let nombre: string | null = null;
@@ -61,6 +109,16 @@ function ejemplosDe(body: string) {
     if (n?.[1]) {
       nombre = n[1];
       imagen = undefined;
+      // a short example closes its own paragraph with the link to the case
+      const own = b.match(/\]\((\/casos-de-exito\/[\w-]+)\)$/);
+      if (own?.[1]) {
+        out.push({
+          nombre,
+          url: own[1],
+          imagen: covers[own[1].replace("/casos-de-exito/", "")],
+        });
+        nombre = null;
+      }
       continue;
     }
     const img = b.match(/^!\[[^\]]*\]\((\/[^)\s]+)\)$/);
@@ -135,7 +193,9 @@ export default async function BlogPostPage({
       acceptedAnswer: { "@type": "Answer", text: f.a },
     })),
   };
-  const ejemplos = post ? ejemplosDe(post.body) : [];
+  const covers = coversOf(post?.body ?? "");
+  const links = post?.enlaces ?? [];
+  const ejemplos = post ? ejemplosDe(post.body, covers) : [];
   const itemList = post &&
     ejemplos.length > 0 && {
       "@context": "https://schema.org",
@@ -166,7 +226,13 @@ export default async function BlogPostPage({
           ]}
         />
       )}
-      <BlogPostContent />
+      <BlogPostContent
+        slug={slug}
+        dateIso={post && fechaIso(post.date)}
+        covers={covers}
+        services={servicesOf(links)}
+        next={nextOf(slug, links)}
+      />
     </>
   );
 }

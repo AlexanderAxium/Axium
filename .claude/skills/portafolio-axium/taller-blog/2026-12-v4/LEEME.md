@@ -60,3 +60,9 @@ el mismo grano. Las tres escenas de octubre son las `portada-*.jpg` sin tocar.
 
 Verificado: 0 caras; 0 textos reales (4 lecturas falsas con confianza mínima en engranajes, una llave y las rayitas de la
 boleta, miradas al 100 %); 0 bandas en las 14; manos al 100 %. 18 llamadas, 36 imágenes, unos 3 USD.
+
+## 2026-12-24: la guía única de software a medida
+
+Las guías de costo, ejemplos y enlatado se unieron en `cuanto-cuesta-un-software-a-medida-en-peru` (las otras dos redirigen).
+Portada nueva: una computadora antigua con un saco azul de sastre a medio coser, sobre amarillo (gpt-image-2.5-flare, toma
+`traje-2`, mismo acabado de la serie). Prompt, tomas y texto: `~/Documents/SAAS/_trabajo/guia-software-2026-12-24/`.
