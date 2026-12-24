@@ -25,8 +25,8 @@ import { sendContact } from "~/lib/contact-form";
  * The project form of the process section (2026-12-23). Alexander passed a reference: a serrated
  * seal that grows until it leaves the screen, with the form inside. Ours keeps the gesture and
  * changes the piece: a hexagonal plate, which is the silhouette of the isometric cube of the phase
- * icons, with the same iridescent on its sides and the same line frame behind. It grows out of the
- * button that opens it, over a dark veil.
+ * icons, with the same iridescent on its sides. It grows out of the button that opens it, over a
+ * dark veil.
  *
  * Only `transform` and `opacity` move (keyframes `plate-*` in globals.css), and nothing is blurred:
  * the home froze in Safari because of blurs over moving layers.
@@ -56,9 +56,8 @@ const HEX: [number, number][] = [
   [-86.6, 50],
   [-86.6, -50],
 ];
-/** How thick the plate is, and how far behind it the line frame sits. */
+/** How thick the plate is. */
 const DEPTH = 9;
-const FRAME = 15;
 const shift = ([x, y]: [number, number], d: number): [number, number] => [
   x + d * COS30,
   y - d / 2,
@@ -85,25 +84,6 @@ function Plate() {
           <IridescentStops />
         </linearGradient>
       </defs>
-      {/* the frame, behind and to the left, as in the icons */}
-      <g
-        className="plate-frame stroke-white/45"
-        fill="none"
-        strokeWidth="1.25"
-        strokeLinejoin="round"
-      >
-        <polygon
-          points={poly(HEX.map((p) => shift(p, -FRAME)))}
-          vectorEffect="non-scaling-stroke"
-        />
-        {[3, 4, 5].map((i) => (
-          <polyline
-            key={i}
-            points={poly([at(i), shift(at(i), -FRAME)])}
-            vectorEffect="non-scaling-stroke"
-          />
-        ))}
-      </g>
       <polygon points={side(0)} fill={`url(#${uid}a)`} />
       <polygon points={side(1)} fill={`url(#${uid}b)`} />
       <polygon points={poly(HEX)} className="fill-ink" />
