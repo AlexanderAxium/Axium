@@ -148,39 +148,19 @@
       "pasos": [
         {
           "titulo": "Entender",
-          "texto": "Encontramos lo que vale la pena construir.",
-          "puntos": [
-            "Taller con tu equipo",
-            "El flujo de hoy, mapeado",
-            "Prioridades y alcance acordados"
-          ]
+          "texto": "Encontramos lo que vale la pena construir. Hacemos un taller con tu equipo, mapeamos el flujo de hoy y acordamos prioridades y alcance."
         },
         {
           "titulo": "Diseñar",
-          "texto": "Lo ves y lo pruebas antes de programarlo.",
-          "puntos": [
-            "Flujos y pantallas",
-            "Prototipo navegable",
-            "Tu marca, aplicada"
-          ]
+          "texto": "Lo ves y lo pruebas antes de programarlo. Definimos flujos y pantallas, y los recorres en un prototipo navegable con tu marca."
         },
         {
           "titulo": "Construir",
-          "texto": "Sobre tus datos, conectado a tus sistemas.",
-          "puntos": [
-            "Entregas por etapas",
-            "Pruebas automáticas",
-            "Integraciones con lo que ya usas"
-          ]
+          "texto": "Sobre tus datos, conectado a tus sistemas. Entregamos por etapas, con pruebas automáticas e integraciones con lo que ya usas."
         },
         {
           "titulo": "Lanzar y crecer",
-          "texto": "En tu dominio, y seguimos contigo.",
-          "puntos": [
-            "Puesta en producción",
-            "Monitoreo y respaldos",
-            "Lo siguiente, priorizado"
-          ]
+          "texto": "En tu dominio, y seguimos contigo. Lo ponemos en producción, con monitoreo y respaldos, y priorizamos juntos lo siguiente."
         }
       ],
       "cta": {

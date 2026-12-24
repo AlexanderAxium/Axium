@@ -148,39 +148,19 @@
       "pasos": [
         {
           "titulo": "Understand",
-          "texto": "We find what's worth building.",
-          "puntos": [
-            "Workshop with your team",
-            "Today's workflow, mapped",
-            "Priorities and scope agreed"
-          ]
+          "texto": "We find what's worth building. We run a workshop with your team, map today's workflow, and agree on priorities and scope."
         },
         {
           "titulo": "Design",
-          "texto": "You see it and try it before we code it.",
-          "puntos": [
-            "Flows and screens",
-            "Clickable prototype",
-            "Your brand, applied"
-          ]
+          "texto": "You see it and try it before we code it. We define flows and screens, and you walk through them in a clickable prototype with your brand."
         },
         {
           "titulo": "Build",
-          "texto": "On your data, wired into your systems.",
-          "puntos": [
-            "Staged releases",
-            "Automated tests",
-            "Integrations with what you already use"
-          ]
+          "texto": "On your data, wired into your systems. We release in stages, with automated tests and integrations with what you already use."
         },
         {
           "titulo": "Launch and grow",
-          "texto": "On your domain, and we stay with you.",
-          "puntos": [
-            "Production rollout",
-            "Monitoring and backups",
-            "What's next, prioritized"
-          ]
+          "texto": "On your domain, and we stay with you. We take it to production, with monitoring and backups, and prioritize what's next together."
         }
       ],
       "cta": {

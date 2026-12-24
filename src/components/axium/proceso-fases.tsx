@@ -42,6 +42,9 @@ import { useTranslation } from "~/hooks/useTranslation";
  * fondo blanco»); y los íconos pasaron de abstractos a objetos: dos globos de conversación,
  * láminas con su maqueta, bloques que se apilan y una flecha que sube.
  *
+ * 2026-12-23: sin viñetas («quita los bullet y que todo sea texto»): cada fase es un solo párrafo,
+ * que junta la línea con lo que antes eran los tres puntos.
+ *
  * Tercera vuelta: el CTA del taller (CtaProceso) va ENTRE Servicios y esta sección, a ancho
  * completo; el orden lo dio Alexander: Servicios en claro, el CTA y después el proceso.
  */
@@ -254,7 +257,7 @@ export function ProcesoFases() {
             {t(`${K}.titulo`)}
           </h2>
 
-          {/* En fila, las tarjetas comparten sus cinco filas (subgrid): todo arranca a la misma
+          {/* En fila, las tarjetas comparten sus cuatro filas (subgrid): todo arranca a la misma
               altura aunque una línea ocupe un renglón y otra dos */}
           {/* En el celular y la tableta, un carrusel que se arrastra con el dedo (y con el ratón),
               el mismo del blog (Alexander: «lo de las 4 fases hazlo un carrusel», y después «antes
@@ -278,9 +281,9 @@ export function ProcesoFases() {
                     ref={(el) => {
                       tarjetas.current[i] = el;
                     }}
-                    className="basis-[84%] cursor-grab touch-pan-y select-none pl-3 active:cursor-grabbing sm:basis-[58%] md:basis-[44%] lg:row-span-5 lg:grid lg:cursor-auto lg:select-auto lg:grid-rows-subgrid lg:pl-0"
+                    className="basis-[84%] cursor-grab touch-pan-y select-none pl-3 active:cursor-grabbing sm:basis-[58%] md:basis-[44%] lg:row-span-4 lg:grid lg:cursor-auto lg:select-auto lg:grid-rows-subgrid lg:pl-0"
                   >
-                    <div className="flex h-full flex-col bg-canvas-soft p-6 sm:p-8 lg:row-span-5 lg:grid lg:grid-rows-subgrid lg:gap-y-0">
+                    <div className="flex h-full flex-col bg-canvas-soft p-6 sm:p-8 lg:row-span-4 lg:grid lg:grid-rows-subgrid lg:gap-y-0">
                       {/* un poco más grandes desde el 2026-10-24 («has ligeramente más grande los íconos») */}
                       <div className="aspect-square w-[112px] sm:w-[128px]">
                         <Grafico
@@ -305,16 +308,6 @@ export function ProcesoFases() {
                       <p className="mt-3 text-copy text-ink/70">
                         {t(`${K}.pasos.${i}.texto`)}
                       </p>
-                      <ul className="mt-6 space-y-3 border-t border-ink/10 pt-6 text-copy-sm text-ink/70">
-                        {[0, 1, 2].map((j) => (
-                          <li key={j} className="flex gap-4">
-                            <span aria-hidden="true" className="text-ink/30">
-                              —
-                            </span>
-                            {t(`${K}.pasos.${i}.puntos.${j}`)}
-                          </li>
-                        ))}
-                      </ul>
                     </div>
                   </CarouselItem>
                 ))}
