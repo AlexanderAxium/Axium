@@ -19,7 +19,7 @@ export const metadata: Metadata = homePageMetadata;
 
 // Home since 2026-12-13: the Parallel-style strip prototype (/prototipo/hero-lente), promoted as is.
 // Order set by Alexander on 2026-12-23: AboutSection hidden (the component stays in the repo), services on
-// light and the workshop CTA between services and the process.
+// light, then the process, and the workshop CTA between the process and the portfolio.
 // The previous home lives in the branch respaldo/inicio-anterior-2026-12-13.
 export default function HomePage() {
   return (
@@ -28,8 +28,8 @@ export default function HomePage() {
       <div className="min-h-screen bg-white">
         <HeroLensStrip />
         <ServiciosCarrusel tone="light" />
-        <CtaProceso />
         <ProcesoFases />
+        <CtaProceso />
         <PortafolioCarrusel casos={casosCarrusel()} total={totalProyectos()} />
         <BlogSection />
         <FaqInicio />
