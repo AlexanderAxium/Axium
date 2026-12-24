@@ -90,7 +90,7 @@ export function CtaProceso() {
             <p className="mt-5 max-w-[38ch] text-lead text-white/75">
               {t(`${K}.texto`)}
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <ButtonLink href="#contacto" tone="dark">
                 {t(`${K}.reunion`)}
               </ButtonLink>

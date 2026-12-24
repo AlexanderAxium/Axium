@@ -8,6 +8,7 @@ import type { ComponentProps, ReactNode } from "react";
  * - accent: a primary filled with the client's brand colour, passed in `style`. Case heroes only.
  * - tone: the background it sits on (light section or dark section / photo).
  * - size: "lg" in the hero of a page, "sm" only in the cookie bar; everything else is "md".
+ * Heights are minimums: a label that does not fit a phone breaks into two lines instead of leaving the screen.
  * Use <ButtonLink> for links, buttonClass() on a <button> or a <span> inside a card link, and
  * iconButtonClass() for the round arrows of a carousel.
  */
@@ -24,12 +25,12 @@ type Options = {
 };
 
 const BASE =
-  "group inline-flex shrink-0 items-center justify-center gap-3 rounded-full transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal disabled:pointer-events-none disabled:opacity-60";
+  "group inline-flex max-w-full shrink-0 items-center justify-center gap-3 rounded-full transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal disabled:pointer-events-none disabled:opacity-60";
 
 const SIZE: Record<ButtonSize, string> = {
-  sm: "h-10 px-4 text-button",
-  md: "h-12 px-6 text-button",
-  lg: "h-13 px-7 text-button-lg sm:h-14",
+  sm: "min-h-10 px-4 text-button",
+  md: "min-h-12 px-6 py-1.5 text-button",
+  lg: "min-h-13 px-5 py-2 text-button-lg max-sm:gap-2.5 sm:min-h-14 sm:px-7",
 };
 
 const LOOK: Record<ButtonVariant, Record<ButtonTone, string>> = {
@@ -97,7 +98,7 @@ export function ButtonLink({
 }: ButtonLinkProps) {
   return (
     <Link {...link} className={buttonClass({ variant, tone, size, className })}>
-      <span>{children}</span>
+      <span className="min-w-0 text-center text-balance">{children}</span>
       {variant !== "outline" && <ButtonArrow size={size} />}
     </Link>
   );
@@ -114,7 +115,7 @@ export function ButtonAnchor({
 }: Options & Omit<ComponentProps<"a">, "className"> & { children: ReactNode }) {
   return (
     <a {...a} className={buttonClass({ variant, tone, size, className })}>
-      <span>{children}</span>
+      <span className="min-w-0 text-center text-balance">{children}</span>
       {variant !== "outline" && <ButtonArrow size={size} />}
     </a>
   );

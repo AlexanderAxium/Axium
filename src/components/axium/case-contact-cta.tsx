@@ -224,7 +224,7 @@ export function CaseContactCTA() {
 
                   <motion.p
                     variants={itemVariants}
-                    className="sm:hidden text-body-sm text-gray-300 max-w-[400px] leading-relaxed"
+                    className="sm:hidden text-small text-gray-300 max-w-[400px]"
                   >
                     {t("home.contactCta.step1")} {t("home.contactCta.step2")}
                   </motion.p>
@@ -360,7 +360,7 @@ export function CaseContactCTA() {
                     }
                     required
                     rows={4}
-                    className="text-body max-md:text-base w-full min-h-[110px] rounded-field-inner bg-field-deep px-4 py-3 text-white placeholder:text-gray-400 outline-none resize-none"
+                    className="text-body max-md:text-base block w-full min-h-[110px] rounded-field-inner bg-field-deep px-4 py-3 text-white placeholder:text-gray-400 outline-none resize-none"
                     name="message"
                   />
                 </motion.div>
@@ -440,7 +440,10 @@ export function CaseContactCTA() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className={buttonClass({ tone: "dark" })}
+                    className={buttonClass({
+                      tone: "dark",
+                      className: "max-sm:w-full",
+                    })}
                   >
                     {isSubmitting ? (
                       t("home.contactCta.form.submitting")
@@ -506,10 +509,10 @@ export function CaseContactCTA() {
                       dominio={CORREO_CEO[1]}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/5 border border-white/10 text-white transition-colors duration-300 hover:bg-white/10"
+                      className="flex size-11 items-center justify-center rounded-lg bg-white/5 border border-white/10 text-white transition-colors duration-300 hover:bg-white/10"
                       aria-label="Email"
                     >
-                      <Mail className="h-3.5 w-3.5" />
+                      <Mail className="size-4" />
                     </Correo>
                   </div>
                 </div>

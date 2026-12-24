@@ -14,20 +14,20 @@ export default function BlogIndexContent() {
   return (
     <div className="min-h-screen bg-white">
       {/* Banner bajo con imagen de fondo (primera entrada o genérico) */}
-      <header className="entra-css relative h-[180px] sm:h-[200px] md:h-[220px] overflow-hidden">
+      <header className="entra-css relative overflow-hidden bg-ink pt-24 sm:h-[200px] sm:pt-0 md:h-[220px]">
         <Image
           src={BLOG_IMAGES["transformacion-digital"]}
           alt=""
           fill
-          className="object-cover"
+          className="object-cover max-sm:hidden"
           priority
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-black/45" />
-        <div className="absolute inset-0 flex items-end">
+        <div className="absolute inset-0 bg-black/45 max-sm:hidden" />
+        <div className="sm:absolute sm:inset-0 sm:flex sm:items-end">
           <div className="container-section w-full pb-6 md:pb-8">
             <div className="content-section">
-              <h1 className="text-display-sm md:text-display text-white drop-shadow-sm">
+              <h1 className="text-display text-white drop-shadow-sm">
                 {t("meta.title")}
               </h1>
               <p className="text-body text-white/85 mt-2 max-w-xl">

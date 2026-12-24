@@ -238,7 +238,7 @@ export default function BlogPostContent() {
                 <h1 className="text-heading-1 text-[#0f172a] leading-tight max-w-3xl">
                   {title}
                 </h1>
-                <p className="text-body text-gray-700 mt-3 line-clamp-2 max-w-2xl">
+                <p className="text-body text-gray-700 mt-3 sm:line-clamp-2 max-w-2xl">
                   {excerpt}
                 </p>
                 <time

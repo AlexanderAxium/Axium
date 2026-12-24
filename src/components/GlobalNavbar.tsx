@@ -452,7 +452,7 @@ export default function GlobalNavbar() {
                 <SheetTrigger asChild>
                   <button
                     type="button"
-                    className={`inline-flex items-center justify-center p-2 rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-inset ${
+                    className={`-mr-3 inline-flex size-11 items-center justify-center rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-inset ${
                       isDark
                         ? "text-gray-600 hover:text-gray-900 hover:bg-gray-100 focus:ring-gray-400"
                         : "text-white/90 hover:text-white hover:bg-white/10 focus:ring-white/50"
@@ -467,7 +467,7 @@ export default function GlobalNavbar() {
                 </SheetTrigger>
                 <SheetContent
                   side="right"
-                  className="w-full max-w-sm bg-white p-0 flex flex-col border-l border-gray-100"
+                  className="w-full max-w-sm bg-white p-0 flex flex-col border-l border-gray-100 [&>button]:top-2.5 [&>button]:right-3 [&>button]:grid [&>button]:size-11 [&>button]:place-items-center [&>button_svg]:size-5"
                 >
                   <SheetHeader className="sr-only">
                     <SheetTitle>{t("mainMenu")}</SheetTitle>

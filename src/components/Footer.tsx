@@ -52,9 +52,9 @@ export function Footer() {
     >
       <div className="container-section py-12">
         <div className="content-section">
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-5">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-5 md:gap-8">
             {/* Company Info */}
-            <div className="md:col-span-2 space-y-4">
+            <div className="col-span-2 space-y-4">
               <div className="flex items-center gap-3 mb-4">
                 <Image
                   src="/logo3.png"
@@ -179,11 +179,11 @@ export function Footer() {
             </div>
 
             {/* Legal Links */}
-            <div className="space-y-4">
+            <div className="col-span-2 space-y-4 md:col-span-1">
               <h2 className="text-base font-semibold text-white">
                 {t("legal")}
               </h2>
-              <ul className="space-y-2">
+              <ul className="grid grid-cols-2 gap-x-6 gap-y-2 md:block md:space-y-2">
                 {footerLinks.legal.map((link) => (
                   <li key={link.name}>
                     <Link
@@ -208,22 +208,23 @@ export function Footer() {
                 <span className="text-white font-medium">Axium</span>.{" "}
                 {t("allRightsReserved")}
               </p>
+              {/* on a phone these three are already in the Legal list right above */}
               <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-gray-400">
                 <Link
                   href="/legal/terms"
-                  className="inline-flex min-h-6 items-center hover:text-blue-400 transition-colors"
+                  className="hidden min-h-6 items-center md:inline-flex hover:text-blue-400 transition-colors"
                 >
                   {t("terms")}
                 </Link>
                 <Link
                   href="/legal/privacy"
-                  className="inline-flex min-h-6 items-center hover:text-blue-400 transition-colors"
+                  className="hidden min-h-6 items-center md:inline-flex hover:text-blue-400 transition-colors"
                 >
                   {t("privacy")}
                 </Link>
                 <Link
                   href="/legal/cookies"
-                  className="inline-flex min-h-6 items-center hover:text-blue-400 transition-colors"
+                  className="hidden min-h-6 items-center md:inline-flex hover:text-blue-400 transition-colors"
                 >
                   {t("cookies")}
                 </Link>

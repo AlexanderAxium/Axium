@@ -497,7 +497,7 @@ export default function ComplaintsPage() {
                 </div>
 
                 {/* Notice */}
-                <div className="text-body-sm text-gray-400 border-l-2 border-gray-200 pl-3 space-y-2">
+                <div className="text-body-sm text-gray-600 border-l-2 border-gray-200 pl-3 space-y-2">
                   <p>
                     Los campos marcados con{" "}
                     <span className="text-red-400">*</span> son obligatorios. Su

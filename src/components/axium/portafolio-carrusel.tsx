@@ -28,6 +28,8 @@ const CSS = `
 .pf-track{--pf-w:84vw;--pf-gap:12px}
 @media (min-width:640px){.pf-track{--pf-w:clamp(320px,41vw,600px);--pf-gap:24px}}
 .pf-card{width:var(--pf-w);aspect-ratio:1/1}
+/* phone: the cover on top (4:3, as it was made) and the text on its own panel below it, never over the cover */
+@media (max-width:639.98px){.pf-card{aspect-ratio:auto;height:calc(var(--pf-w)*.75 + 172px)}.pf-cover{bottom:172px}}
 @media (prefers-reduced-motion:reduce){
   .pf-viewport{overflow-x:auto;scroll-snap-type:x mandatory}
   .pf-card{scroll-snap-align:start}
@@ -76,7 +78,7 @@ export function PortafolioCarrusel({
       className={`pf-card group relative block shrink-0 overflow-hidden rounded-card bg-surface-deep outline-none ring-signal focus-visible:ring-2 ${clone ? "pf-clone" : ""}`}
     >
       {/* the cover and its frosted strip scale together, so the blur stays aligned */}
-      <div className="absolute inset-0 transition-transform duration-[1100ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04]">
+      <div className="pf-cover absolute inset-0 transition-transform duration-[1100ms] ease-[cubic-bezier(.22,1,.36,1)] sm:group-hover:scale-[1.04]">
         <Image
           src={c.imagen}
           alt=""
@@ -96,26 +98,29 @@ export function PortafolioCarrusel({
           loading="lazy"
           decoding="async"
           draggable={false}
-          className="absolute inset-x-0 bottom-0 h-[34%] w-full select-none"
+          className="absolute inset-x-0 bottom-0 h-[34%] w-full select-none max-sm:hidden"
         />
       </div>
 
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-[34%] bg-gradient-to-b from-black/55 via-black/20 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[34%] bg-gradient-to-b from-black/55 via-black/20 to-transparent max-sm:hidden"
       />
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[54%] bg-gradient-to-t from-black/75 via-black/45 to-transparent sm:h-[36%] sm:via-black/35"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[36%] bg-gradient-to-t from-black/75 via-black/35 to-transparent max-sm:hidden"
       />
 
-      <span className="on-photo absolute top-0 left-0 p-6 text-case-name text-white sm:p-8">
+      <span className="on-photo absolute top-0 left-0 p-8 text-case-name text-white max-sm:hidden">
         {c.nombre}
       </span>
 
-      <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-5 p-6 sm:p-8">
-        <span className="flex flex-col gap-2">
+      <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 max-sm:h-[172px] sm:gap-5 sm:p-8">
+        <span className="flex min-w-0 flex-col gap-2 max-sm:self-start">
           <span className="text-eyebrow text-white/75">{c.sector}</span>
+          <span className="text-case-name text-white sm:hidden">
+            {c.nombre}
+          </span>
           <span className="max-w-[34ch] text-card-copy text-white">
             {c.titular}
           </span>

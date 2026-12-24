@@ -280,8 +280,8 @@ function Titulo({
   const acento = useAcento();
   return (
     <h2
-      className="text-[34px] leading-[1.05] tracking-tight sm:text-[56px] sm:leading-[1.02] lg:text-[68px]"
-      style={{ color: dark ? "#FFFFFF" : INK, wordSpacing: "-0.12em" }}
+      className="text-[34px] leading-[1.05] tracking-tight sm:text-[56px] sm:leading-[1.02] sm:[word-spacing:-0.12em] lg:text-[68px]"
+      style={{ color: dark ? "#FFFFFF" : INK }}
     >
       {/*
         Dos familias, no dos pesos. La regla global de `h2` pone GuarujaTitle en todo
@@ -290,7 +290,8 @@ function Titulo({
         se cae porque GuarujaTitle solo trae el 400 y Chrome sintetizaba una falsa
         negrita — la mitad oscura salía emborronada al lado de la mitad acentuada.
         `word-spacing` negativo compensa el `tracking-tight`: a 68 px los espacios
-        entre palabras salían a ~26 px con las letras tocándose.
+        entre palabras salían a ~26 px con las letras tocándose. Solo desde `sm`: a 34 px
+        juntaba las palabras («Loque hicimos»).
       */}
       {lead ? (
         <span
@@ -378,7 +379,7 @@ function Plegable({
         {sobra && !abierto && !lista ? (
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-white to-transparent"
+            className="pointer-events-none absolute inset-x-0 bottom-0 fade-to-white h-10"
           />
         ) : null}
       </div>
@@ -694,7 +695,7 @@ function MasProyectos({
                       <div className="flex flex-1 flex-col p-6 md:p-8">
                         {/* La etiqueta "Siguiente" va en el texto, nunca encima de la portada */}
                         <div className="flex min-h-7 items-center justify-between gap-3">
-                          <p className="text-overline truncate text-white/50">
+                          <p className="text-overline text-white/50 sm:truncate">
                             {t.kicker}
                           </p>
                           {t.next ? (

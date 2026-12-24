@@ -244,7 +244,7 @@ html.lenis body {
 
   /* Body small - Captions, meta info */
   .text-body-sm {
-    @apply text-[12px] sm:text-[13px] leading-[1.6];
+    @apply text-[13px] leading-[1.6];
   }
 
   /* Label - Form labels, tags */
@@ -642,6 +642,11 @@ body {
     }
   }
   /* text set straight on a photo: a soft shadow keeps it legible */
+  /* folded text melting into a white page. Both stops are white on purpose: Safari draws the Tailwind
+     from-white/to-transparent gradient as a grey band (measured 2026-12-24). */
+  .fade-to-white {
+    background: linear-gradient(to top, rgb(255 255 255), rgb(255 255 255 / 0));
+  }
   .on-photo {
     text-shadow: 0 1px 16px rgb(0 0 0 / 0.35);
   }
