@@ -894,12 +894,12 @@
     ],
     "results": []
   },
-  "cuadre": {
-    "title": "Cuadre",
+  "sistema-de-presupuesto-universitario": {
+    "title": "University budgeting system",
     "industry": "Higher education · Budgeting and spending control",
-    "description": "Cuadre is the budgeting and spending control system we built for a private university in Lima: every faculty and office drafts its budget, Planning reviews and approves it, and every month actual spending is compared with the plan.",
+    "description": "It is the budgeting and spending control system we built for a private university in Lima: every faculty and office drafts its budget, Planning reviews and approves it, and every month actual spending is compared with the plan.",
     "problem": "A university budget gathers what every faculty and office asks for, goes through several reviews before approval, and then has to be compared every month with the actual spending recorded in the accounting system, by unit, by campus and by division.",
-    "solution": "We built Cuadre around the way the university thinks about its budget. Each unit drafts it in tabs (students, income, staff, expenses, projects, investments) with the year's trend alongside, submits it, and it is sent back with comments or approved, with its history. Every month the accounting file is loaded, the close runs five checks, alerts flag whatever drifts from what was expected and reports come out by division, campus and faculty, ready for Excel.",
+    "solution": "We built it around the way the university thinks about its budget. Each unit drafts it in tabs (students, income, staff, expenses, projects, investments) with the year's trend alongside, submits it, and it is sent back with comments or approved, with its history. Every month the accounting file is loaded, the close runs five checks, alerts flag whatever drifts from what was expected and reports come out by division, campus and faculty, ready for Excel.",
     "projectDescription": "Web system for a private university in Lima, whose name is kept confidential: annual budget drafting by faculty and office, student and income projection, staff benefits sheet, approval flow, monthly load of actual spending, monthly close, commitments, alerts, reports by division, campus and faculty, role based users and an audit log.",
     "secondaryIndustry": "Institutional budgeting",
     "forWhom": "Planning and finance teams at universities and institutions with several campuses, faculties and offices that need to draft their budget and compare spending with the plan every month",

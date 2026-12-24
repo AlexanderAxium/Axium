@@ -2,15 +2,10 @@
   "meta": {
     "title": "Blog",
     "subtitle": "Ideas, tendencias y buenas prácticas en software, producto y transformación digital.",
-    "readMore": "Leer más",
     "allPosts": "Todos los artículos",
-    "backToBlog": "Volver al blog",
-    "publishedOn": "Publicado el",
     "leerCursor": "LEER ARTÍCULO • LEER ARTÍCULO • ",
     "anterior": "Anterior",
     "siguiente": "Siguiente",
-    "relacionados": "Relacionado",
-    "inicioEnlace": "Axium, empresa de desarrollo de software en Perú",
     "home": "Inicio",
     "inThisGuide": "En esta guía",
     "readingTime": "{n} min de lectura",
@@ -19,7 +14,8 @@
     "closingTitle": "¿Lo vemos en tu empresa?",
     "closingText": "Cuéntanos qué proceso quieres resolver y te decimos por dónde empezar, con un alcance y una cifra para tu caso.",
     "closingButton": "Escríbenos por WhatsApp",
-    "closingMessage": "Hola, vengo del artículo «{title}» de axium.com.pe y quiero conversar sobre mi caso."
+    "closingMessage": "Hola, vengo del artículo «{title}» de axium.com.pe y quiero conversar sobre mi caso.",
+    "latest": "Lo último"
   },
   "posts": {
     "automatizacion-de-procesos-con-ia": {

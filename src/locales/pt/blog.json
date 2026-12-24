@@ -2,15 +2,10 @@
   "meta": {
     "title": "Blog",
     "subtitle": "Ideias, tendências e boas práticas em software, produto e transformação digital.",
-    "readMore": "Ler mais",
     "allPosts": "Todos os artigos",
-    "backToBlog": "Voltar ao blog",
-    "publishedOn": "Publicado em",
     "leerCursor": "LER ARTIGO • LER ARTIGO • ",
     "anterior": "Anterior",
     "siguiente": "Próximo",
-    "relacionados": "Relacionado",
-    "inicioEnlace": "Axium, empresa de desenvolvimento de software no Peru",
     "home": "Início",
     "inThisGuide": "Neste guia",
     "readingTime": "{n} min de leitura",
@@ -19,7 +14,8 @@
     "closingTitle": "Vamos ver isso na sua empresa?",
     "closingText": "Conte qual processo você quer resolver e dizemos por onde começar, com um escopo e um valor para o seu caso.",
     "closingButton": "Fale conosco no WhatsApp",
-    "closingMessage": "Olá, vim do artigo “{title}” em axium.com.pe e quero conversar sobre o meu caso."
+    "closingMessage": "Olá, vim do artigo “{title}” em axium.com.pe e quero conversar sobre o meu caso.",
+    "latest": "Mais recente"
   },
   "posts": {
     "agentes-de-ia-en-produccion": {

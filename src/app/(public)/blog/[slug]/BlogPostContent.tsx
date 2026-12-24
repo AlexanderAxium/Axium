@@ -5,6 +5,7 @@ import Link from "next/link";
 import { type CSSProperties, useMemo } from "react";
 import { ArticleBlock } from "~/components/axium/article/article-block";
 import { ArticleIndex } from "~/components/axium/article/article-index";
+import { PostCard } from "~/components/axium/article/post-card";
 import { RichText, TitleText } from "~/components/axium/article/rich-text";
 import { ButtonAnchor, ButtonLink } from "~/components/axium/button";
 import { PortadaBlog } from "~/components/axium/portada-blog";
@@ -248,22 +249,10 @@ export default function BlogPostContent({
                     { "--aparecer-retraso": `${i * 0.08}s` } as CSSProperties
                   }
                 >
-                  <Link href={`/blog/${post}`} className="group block">
-                    <div className="overflow-hidden">
-                      <div className="transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] motion-safe:group-hover:scale-[1.025]">
-                        <PortadaBlog
-                          slug={post}
-                          sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw"
-                        />
-                      </div>
-                    </div>
-                    <p className="mt-4 text-caption text-ink/60">
-                      {t(`posts.${post}.categoria`)}
-                    </p>
-                    <h3 className="mt-1.5 pr-4 text-post-title text-ink group-hover:underline">
-                      <TitleText text={t(`posts.${post}.title`)} />
-                    </h3>
-                  </Link>
+                  <PostCard
+                    slug={post}
+                    sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw"
+                  />
                 </li>
               ))}
             </ul>

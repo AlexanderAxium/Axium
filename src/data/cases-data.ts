@@ -6,7 +6,6 @@ import anjsportsData from "./cases/anjsports.json";
 import antiruidopvcData from "./cases/antiruidopvc.json";
 import clefastData from "./cases/clefast.json";
 import comunicarteData from "./cases/comunicarte.json";
-import cuadreData from "./cases/cuadre.json";
 import daesurmotorsData from "./cases/daesurmotors.json";
 import dakotafitData from "./cases/dakotafit.json";
 import dialoData from "./cases/dialo.json";
@@ -30,6 +29,7 @@ import podologiemtkData from "./cases/podologiemtk.json";
 import qcontrolData from "./cases/qcontrol.json";
 import redesvipData from "./cases/redesvip.json";
 import sicloData from "./cases/siclo.json";
+import universityBudgetData from "./cases/sistema-de-presupuesto-universitario.json";
 import sporttData from "./cases/sportt.json";
 import toliveagainData from "./cases/toliveagain.json";
 import transportesrumiData from "./cases/transportesrumi.json";
@@ -139,7 +139,7 @@ const cases: CaseItem[] = [
   convertCaseFromJSON(dakotafitData as CaseItemJSON),
   convertCaseFromJSON(dialoData as CaseItemJSON),
   convertCaseFromJSON(qcontrolData as CaseItemJSON),
-  convertCaseFromJSON(cuadreData as CaseItemJSON),
+  convertCaseFromJSON(universityBudgetData as CaseItemJSON),
   convertCaseFromJSON(estrategiagsData as CaseItemJSON),
   convertCaseFromJSON(firstautomationData as CaseItemJSON),
   convertCaseFromJSON(toliveagainData as CaseItemJSON),

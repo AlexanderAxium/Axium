@@ -47,8 +47,8 @@
     "titulo": "Caso Comunicarte Editores: web y tienda de editorial",
     "descripcion": "Web y tienda para una editorial de autores independientes: modelos de publicación, catálogo de libros con carrito y formulario de presupuesto a medida."
   },
-  "cuadre": {
-    "titulo": "Caso Cuadre: presupuesto de una universidad",
+  "sistema-de-presupuesto-universitario": {
+    "titulo": "Caso: sistema de presupuesto universitario",
     "descripcion": "Sistema web de presupuesto y control de gasto para una universidad de Lima: cada unidad formula, Planificación aprueba y cada mes se compara el gasto real."
   },
   "daesurmotors": {

@@ -894,12 +894,12 @@
     ],
     "results": []
   },
-  "cuadre": {
-    "title": "Cuadre",
+  "sistema-de-presupuesto-universitario": {
+    "title": "Sistema de orçamento universitário",
     "industry": "Ensino superior · Orçamento e controle de gastos",
-    "description": "Cuadre é o sistema de orçamento e controle de gastos que fizemos para uma universidade privada de Lima: cada faculdade e escritório elabora seu orçamento, o Planejamento revisa e aprova, e a cada mês o gasto real é comparado com o planejado.",
+    "description": "É o sistema de orçamento e controle de gastos que fizemos para uma universidade privada de Lima: cada faculdade e escritório elabora seu orçamento, o Planejamento revisa e aprova, e a cada mês o gasto real é comparado com o planejado.",
     "problem": "O orçamento de uma universidade reúne o que cada faculdade e escritório pede, passa por várias revisões antes de ser aprovado e depois precisa ser comparado todo mês com o gasto real registrado no sistema contábil, por unidade, por sede e por diretoria.",
-    "solution": "Fizemos o Cuadre sob medida para o jeito como a universidade pensa o orçamento. Cada unidade o elabora em abas (alunos, receitas, pessoal, gastos, projetos, investimentos) com a tendência do ano ao lado, envia e ele volta com observações ou é aprovado, com seu histórico. A cada mês o arquivo contábil é carregado, o fechamento passa por cinco controles, os alertas marcam o que se afasta do esperado e os relatórios saem por diretoria, sede e faculdade, prontos para o Excel.",
+    "solution": "Fizemos o sistema sob medida para o jeito como a universidade pensa o orçamento. Cada unidade o elabora em abas (alunos, receitas, pessoal, gastos, projetos, investimentos) com a tendência do ano ao lado, envia e ele volta com observações ou é aprovado, com seu histórico. A cada mês o arquivo contábil é carregado, o fechamento passa por cinco controles, os alertas marcam o que se afasta do esperado e os relatórios saem por diretoria, sede e faculdade, prontos para o Excel.",
     "projectDescription": "Sistema web para uma universidade privada de Lima, cujo nome não é divulgado por confidencialidade: elaboração do orçamento anual por faculdade e escritório, projeção de alunos e receitas, planilha de benefícios sociais, fluxo de aprovação, carga mensal do gasto real, fechamento mensal, compromissos, alertas, relatórios por diretoria, sede e faculdade, usuários por perfil e auditoria.",
     "secondaryIndustry": "Orçamento institucional",
     "forWhom": "Áreas de planejamento e finanças de universidades e instituições com várias sedes, faculdades e escritórios que precisam elaborar o orçamento e comparar todo mês o gasto com o planejado",

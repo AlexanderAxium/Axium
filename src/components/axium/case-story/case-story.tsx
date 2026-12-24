@@ -227,7 +227,8 @@ export type CaseStoryProps = {
   heroPosition?: string;
   /** Phones only: the crop is narrow, so a device on the right would sit behind the title. Defaults to heroPosition. */
   heroPositionMobile?: string;
-  logo: { src: string; width: number; height: number };
+  /** Watermark behind the opening; a project without a public name has none */
+  logo?: { src: string; width: number; height: number };
   /**
    * Sin `liveUrl` no se pinta ningún enlace al sitio: es el caso de un proyecto
    * terminado pero todavía sin publicar (Academia César Acosta). La ficha se
@@ -855,14 +856,16 @@ export function CaseStory({
             aria-hidden
             className="absolute inset-x-0 bottom-0 hidden h-72 bg-gradient-to-t from-[#060C20]/85 to-transparent sm:block"
           />
-          <Image
-            src={logo.src}
-            alt=""
-            aria-hidden
-            width={logo.width}
-            height={logo.height}
-            className="pointer-events-none absolute top-1/2 left-1/2 hidden w-[56%] max-w-[900px] -translate-x-1/2 -translate-y-1/2 opacity-[0.1] brightness-0 invert sm:block"
-          />
+          {logo && (
+            <Image
+              src={logo.src}
+              alt=""
+              aria-hidden
+              width={logo.width}
+              height={logo.height}
+              className="pointer-events-none absolute top-1/2 left-1/2 hidden w-[56%] max-w-[900px] -translate-x-1/2 -translate-y-1/2 opacity-[0.1] brightness-0 invert sm:block"
+            />
+          )}
 
           <div className="container-section relative">
             <div className="content-section flex flex-col pt-28 pb-6 sm:min-h-[760px] sm:justify-between sm:pt-36 sm:pb-12 md:min-h-[860px] lg:pb-16">
@@ -888,7 +891,12 @@ export function CaseStory({
                   <span className="text-white/55">{name}</span>
                 </nav>
                 <h1
-                  className="mt-5 text-[length:clamp(2.75rem,15vw,4rem)] leading-[0.95] sm:mt-6 sm:text-[96px] lg:text-[120px]"
+                  // a name that describes the system is a sentence: smaller, so it stays clear of the device
+                  className={
+                    name.length > 24
+                      ? "mt-5 mb-5 max-w-[12ch] text-hero sm:mt-6"
+                      : "mt-5 text-[length:clamp(2.75rem,15vw,4rem)] leading-[0.95] sm:mt-6 sm:text-[96px] lg:text-[120px]"
+                  }
                   style={HEADING}
                 >
                   {name}

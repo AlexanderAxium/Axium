@@ -2,15 +2,10 @@
   "meta": {
     "title": "Blog",
     "subtitle": "Ideas, trends and best practices in software, product and digital transformation.",
-    "readMore": "Read more",
     "allPosts": "All articles",
-    "backToBlog": "Back to blog",
-    "publishedOn": "Published on",
     "leerCursor": "READ ARTICLE • READ ARTICLE • ",
     "anterior": "Previous",
     "siguiente": "Next",
-    "relacionados": "Related",
-    "inicioEnlace": "Axium, software development company in Peru",
     "home": "Home",
     "inThisGuide": "In this guide",
     "readingTime": "{n} min read",
@@ -19,7 +14,8 @@
     "closingTitle": "Shall we look at it for your company?",
     "closingText": "Tell us which process you want to solve and we will tell you where to start, with a scope and a price for your case.",
     "closingButton": "Message us on WhatsApp",
-    "closingMessage": "Hi, I am coming from the article “{title}” on axium.com.pe and would like to talk about my case."
+    "closingMessage": "Hi, I am coming from the article “{title}” on axium.com.pe and would like to talk about my case.",
+    "latest": "Latest"
   },
   "posts": {
     "agentes-de-ia-en-produccion": {

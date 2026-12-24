@@ -26,9 +26,9 @@ const photo = (
 
 export const SERVICE_PHOTOS: Record<IdServicio, ServicePhoto> = {
   web: photo("web", "white", {
-    es: "Laptop sobre un cubo azul, con la web de la fundación Volver a Vivir en la pantalla",
-    en: "Laptop on a blue cube showing the website of the Volver a Vivir foundation",
-    pt: "Notebook sobre um cubo azul, com o site da fundação Volver a Vivir na tela",
+    es: "Laptop sobre un cubo azul, con la tienda de perfumes Aurore en la pantalla",
+    en: "Laptop on a blue cube showing the Aurore perfume store",
+    pt: "Notebook sobre um cubo azul, com a loja de perfumes Aurore na tela",
   }),
   tiendas: photo("tiendas", "white", {
     es: "Dos manos entregan un paquete; encima, un celular con la tienda de perfumes Aurore",
@@ -66,9 +66,9 @@ export const SERVICE_PHOTOS: Record<IdServicio, ServicePhoto> = {
     pt: "Uma mão segura uma nuvem amarrada a um barbante, como se fosse um balão",
   }),
   marca: photo("marca", "ink", {
-    es: "Afiche de la marca Dakota Fit en una pared naranja, con una mujer que pasa caminando",
-    en: "Poster of the Dakota Fit brand on an orange wall while a woman walks by",
-    pt: "Cartaz da marca Dakota Fit em uma parede laranja, com uma mulher que passa andando",
+    es: "Vitrina con un afiche de la marca Dakota Fit en una pared clara con una enredadera",
+    en: "Window with a Dakota Fit brand poster on a pale wall with a climbing plant",
+    pt: "Vitrine com um cartaz da marca Dakota Fit em uma parede clara com uma trepadeira",
   }),
   iot: photo("iot", "white", {
     es: "Un sensor inalámbrico blanco sujeto a una tubería industrial amarilla",

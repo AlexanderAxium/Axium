@@ -894,12 +894,12 @@
     ],
     "results": []
   },
-  "cuadre": {
-    "title": "Cuadre",
+  "sistema-de-presupuesto-universitario": {
+    "title": "Sistema de presupuesto universitario",
     "industry": "Educación superior · Presupuesto y control de gasto",
-    "description": "Cuadre es el sistema de presupuesto y control de gasto que hicimos para una universidad privada de Lima: cada facultad y oficina formula su presupuesto, Planificación lo revisa y lo aprueba, y cada mes el gasto real se compara con lo planificado.",
+    "description": "Es el sistema de presupuesto y control de gasto que hicimos para una universidad privada de Lima: cada facultad y oficina formula su presupuesto, Planificación lo revisa y lo aprueba, y cada mes el gasto real se compara con lo planificado.",
     "problem": "El presupuesto de una universidad junta lo que pide cada facultad y oficina, pasa por varias revisiones antes de aprobarse y después hay que compararlo cada mes con el gasto real que registra el sistema contable, por unidad, por sede y por dirección.",
-    "solution": "Hicimos Cuadre a la medida de cómo la universidad piensa su presupuesto. Cada unidad lo formula en pestañas (alumnos, ingresos, personal, gastos, proyectos, inversiones) con la tendencia del año al lado, lo presenta y queda observado o aprobado con su historial. Cada mes se carga el gasto del sistema contable, el cierre pasa cinco controles, las alertas marcan lo que se aparta de lo esperado y los reportes salen por dirección, sede y facultad, listos para Excel.",
+    "solution": "Lo hicimos a la medida de cómo la universidad piensa su presupuesto. Cada unidad lo formula en pestañas (alumnos, ingresos, personal, gastos, proyectos, inversiones) con la tendencia del año al lado, lo presenta y queda observado o aprobado con su historial. Cada mes se carga el gasto del sistema contable, el cierre pasa cinco controles, las alertas marcan lo que se aparta de lo esperado y los reportes salen por dirección, sede y facultad, listos para Excel.",
     "projectDescription": "Sistema web para una universidad privada de Lima, cuyo nombre no se publica por confidencialidad: formulación del presupuesto anual por facultad y oficina, proyección de alumnos e ingresos, hoja de beneficios sociales, flujo de aprobación, carga mensual del gasto real, cierre mensual, compromisos, alertas, reportes por dirección, sede y facultad, usuarios por rol y auditoría.",
     "secondaryIndustry": "Presupuesto institucional",
     "forWhom": "Áreas de planificación y finanzas de universidades e instituciones con varias sedes, facultades y oficinas que necesitan formular su presupuesto y comparar cada mes lo gastado con lo planificado",

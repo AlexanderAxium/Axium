@@ -33,27 +33,6 @@ export const HOME_BLOG_SLUGS: BlogSlug[] = [
   ...BLOG_SLUGS.filter((slug) => !HOME_FIRST.includes(slug)),
 ];
 
-/** La foto de stock de cada entrada vieja. Desde el 2026-10-21 las portadas son PortadaBlog (en
- *  código); solo «ia-en-el-negocio» usa la suya, desenfocada. */
-export const BLOG_IMAGES: Record<BlogSlug, string> = {
-  "automatizacion-de-procesos-con-ia": "/og/og-servicio-ia.jpg",
-  "chatbot-de-whatsapp-api-plataforma-o-a-medida": "/og/og-servicio-ia.jpg",
-  "agentes-de-ia-en-produccion": "/blog/ai-business.jpg",
-  "facturacion-electronica-tienda-online": "/blog/digital-transformation.jpg",
-  "antes-de-publicar-tu-web": "/blog/digital-transformation.jpg",
-  "transformacion-digital": "/blog/digital-transformation.jpg",
-  "ia-en-el-negocio": "/blog/ai-business.jpg",
-  "cuanto-cuesta-un-software-a-medida-en-peru": "/og/og-servicio-software.jpg",
-  "como-elegir-una-empresa-de-desarrollo-de-software": "/og/og-inicio.jpg",
-  "cuanto-cuesta-desarrollar-una-app-en-peru": "/og/og-servicio-software.jpg",
-  "cuanto-cuesta-un-erp-a-medida-en-peru": "/og/og-servicio-software.jpg",
-  "cuanto-cuesta-un-chatbot-de-whatsapp-con-ia": "/og/og-servicio-ia.jpg",
-};
-
-export function getBlogImage(slug: string): string {
-  return BLOG_IMAGES[slug as BlogSlug] ?? "/blog/placeholder.jpg";
-}
-
 /** The cover of each article (PortadaBlog): the picture of its BlogPosting. */
 export const blogCover = (slug: BlogSlug) => `/blog/cover-${slug}.jpg`;
 

@@ -1,118 +1,126 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
+import { PostCard } from "~/components/axium/article/post-card";
+import { TitleText } from "~/components/axium/article/rich-text";
+import { CaseContactCTA } from "~/components/axium/case-contact-cta";
 import { PortadaBlog } from "~/components/axium/portada-blog";
-import { BLOG_IMAGES, BLOG_SLUGS } from "~/data/blog-data";
 import { useTranslation } from "~/hooks/useTranslation";
 
-export default function BlogIndexContent() {
+/**
+ * The list of articles (2026-12-24), with the same opening as the article page: ink, and the cover of the
+ * newest one running to the edge of the screen. Below, the rest by date: two large, then rows of three.
+ */
+export default function BlogIndexContent({
+  posts,
+}: {
+  /** newest first; the ISO date is read on the server from the Spanish text */
+  posts: { slug: string; dateIso?: string }[];
+}) {
   const { t } = useTranslation("blog");
+  const [latest, ...rest] = posts;
+  // large cards that open the grid on desktop, so its rows of three always close, whatever the count
+  const largeCount = [0, 4, 2][rest.length % 3] ?? 0;
+  if (!latest) return null;
 
   return (
-    <div className="min-h-screen bg-white">
-      {/* Banner bajo con imagen de fondo (primera entrada o genérico) */}
-      <header className="entra-css relative overflow-hidden bg-ink pt-24 sm:h-[200px] sm:pt-0 md:h-[220px]">
-        <Image
-          src={BLOG_IMAGES["transformacion-digital"]}
-          alt=""
-          fill
-          className="object-cover max-sm:hidden"
-          priority
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-black/45 max-sm:hidden" />
-        <div className="sm:absolute sm:inset-0 sm:flex sm:items-end">
-          <div className="container-section w-full pb-6 md:pb-8">
-            <div className="content-section">
-              <h1 className="text-display text-white drop-shadow-sm">
-                {t("meta.title")}
-              </h1>
-              <p className="text-body text-white/85 mt-2 max-w-xl">
+    <main className="bg-white selection:bg-mark/25 selection:text-ink">
+      <header
+        id="page-hero"
+        data-nav-theme="dark"
+        className="relative overflow-hidden bg-ink text-white"
+      >
+        <div className="container-section">
+          <div className="content-section lg:grid lg:min-h-[44rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,0.92fr)] lg:gap-16">
+            <div className="entra-css flex flex-col pt-28 pb-10 md:pt-36 lg:pt-40 lg:pb-14">
+              <nav
+                aria-label="Breadcrumb"
+                className="text-caption text-white/60"
+              >
+                <Link href="/" className="-my-3 py-3 hover:text-white">
+                  {t("meta.home")}
+                </Link>
+              </nav>
+              <h1 className="mt-7 text-hero">{t("meta.title")}</h1>
+              <p className="mt-6 max-w-[40ch] text-lead text-white/70">
                 {t("meta.subtitle")}
               </p>
+              <div className="mt-12 lg:mt-auto lg:pt-16">
+                <p className="flex flex-wrap gap-x-8 gap-y-2 border-white/15 border-t pt-5 text-small text-white/70">
+                  <span>{t("meta.latest")}</span>
+                  <time dateTime={latest.dateIso}>
+                    {t(`posts.${latest.slug}.date`)}
+                  </time>
+                </p>
+                <h2 className="mt-4 max-w-[24ch] text-balance text-article-heading">
+                  <Link
+                    href={`/blog/${latest.slug}`}
+                    className="hover:underline"
+                  >
+                    <TitleText text={t(`posts.${latest.slug}.title`)} />
+                  </Link>
+                </h2>
+              </div>
             </div>
           </div>
         </div>
+        {/* same link as the title: the picture is for the pointer, so the keyboard and the reader skip it */}
+        <Link
+          href={`/blog/${latest.slug}`}
+          aria-hidden="true"
+          tabIndex={-1}
+          className="entra-css group block overflow-hidden lg:absolute lg:top-16 lg:right-0 lg:bottom-0 lg:w-[46%]"
+          style={{ "--entra-retraso": "0.12s" } as CSSProperties}
+        >
+          <div className="transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] motion-safe:group-hover:scale-[1.025] lg:h-full">
+            <PortadaBlog
+              slug={latest.slug}
+              sizes="(min-width: 1024px) 60vw, 100vw"
+              shape="aspect-[4/3] md:aspect-video lg:aspect-auto lg:h-full"
+              headline={false}
+              priority
+            />
+          </div>
+        </Link>
       </header>
 
-      <div className="container-section py-10 md:py-14">
-        <div className="content-section">
-          <div className="flex flex-col lg:flex-row gap-10 lg:gap-14">
-            {/* Lista de artículos */}
-            <div
-              className="entra-css flex-1 min-w-0"
-              style={{ "--entra-retraso": "0.1s" } as CSSProperties}
-            >
-              <ul className="flex flex-col gap-8">
-                {BLOG_SLUGS.map((slug, idx) => (
-                  <li
-                    key={slug}
-                    className="entra-css"
-                    style={
-                      {
-                        "--entra-retraso": `${0.15 + idx * 0.08}s`,
-                      } as CSSProperties
-                    }
-                  >
-                    <Link
-                      href={`/blog/${slug}`}
-                      className="group flex flex-col sm:flex-row gap-4 sm:gap-6 rounded-2xl border border-gray-200 overflow-hidden hover:border-gray-300 hover:shadow-md transition-[border-color,box-shadow] duration-300"
-                    >
-                      <div className="w-full shrink-0 overflow-hidden sm:w-56">
-                        <PortadaBlog
-                          slug={slug}
-                          sizes="(min-width: 640px) 224px, 92vw"
-                        />
-                      </div>
-                      <div className="p-4 sm:p-0 sm:py-4 sm:pr-4 flex flex-col justify-center min-w-0">
-                        <time className="text-body-sm text-gray-500 mb-1">
-                          {t(`posts.${slug}.date`)}
-                        </time>
-                        <h2 className="text-body font-bold text-[#060C20] group-hover:text-secondary transition-colors line-clamp-2">
-                          {t(`posts.${slug}.title`)}
-                        </h2>
-                        <p className="text-body-sm text-gray-600 mt-1 line-clamp-2">
-                          {t(`posts.${slug}.excerpt`)}
-                        </p>
-                        <span className="mt-3 inline-flex items-center gap-1.5 text-body-sm font-medium text-secondary group-hover:gap-2.5 transition-[gap]">
-                          {t("meta.readMore")}
-                          <ArrowRight className="h-3.5 w-3.5" />
-                        </span>
-                      </div>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Sidebar sticky: todos los artículos */}
-            <aside className="lg:w-[280px] xl:w-[300px] shrink-0">
-              <div
-                className="entra-css lg:sticky lg:top-24 rounded-xl border border-gray-200 bg-gray-50/80 p-5"
-                style={{ "--entra-retraso": "0.3s" } as CSSProperties}
+      <section
+        aria-label={t("meta.allPosts")}
+        data-nav-theme="light"
+        className="container-section"
+      >
+        <ul className="content-section grid gap-x-5 gap-y-12 py-14 sm:grid-cols-2 md:gap-y-16 md:py-20 lg:grid-cols-6 lg:py-24">
+          {rest.map(({ slug, dateIso }, i) => {
+            const large = i < largeCount;
+            const opens = i === 0 && rest.length % 2 === 1;
+            return (
+              <li
+                key={slug}
+                className={`aparecer ${large ? "lg:col-span-3" : "lg:col-span-2"} ${opens ? "sm:max-lg:col-span-2" : ""}`}
+                style={
+                  {
+                    "--aparecer-retraso": `${(large ? i % 2 : (i - largeCount) % 3) * 0.08}s`,
+                  } as CSSProperties
+                }
               >
-                <h2 className="text-body font-bold text-[#060C20] mb-4">
-                  {t("meta.allPosts")}
-                </h2>
-                <nav className="flex flex-col gap-1">
-                  {BLOG_SLUGS.map((slug) => (
-                    <Link
-                      key={slug}
-                      href={`/blog/${slug}`}
-                      className="rounded-lg px-3 py-2.5 text-body-sm text-gray-600 hover:bg-white hover:text-[#060C20] border border-transparent hover:border-gray-200 transition-colors"
-                    >
-                      {t(`posts.${slug}.title`)}
-                    </Link>
-                  ))}
-                </nav>
-              </div>
-            </aside>
-          </div>
-        </div>
-      </div>
-    </div>
+                <PostCard
+                  slug={slug}
+                  dateIso={dateIso}
+                  shape={
+                    opens
+                      ? "aspect-[4/3] sm:max-lg:aspect-video"
+                      : "aspect-[4/3]"
+                  }
+                  sizes={`(min-width: 1024px) ${large ? 46 : 30}vw, (min-width: 640px) ${opens ? 92 : 46}vw, 92vw`}
+                />
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      <CaseContactCTA />
+    </main>
   );
 }

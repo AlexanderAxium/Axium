@@ -8,11 +8,12 @@ import {
   type StoryLang,
 } from "~/components/axium/case-story/case-story";
 import { ServiciosDelCaso } from "~/components/axium/servicios-del-caso";
-import data from "~/data/cases/cuadre.json";
+import data from "~/data/cases/sistema-de-presupuesto-universitario.json";
 import { useTranslation } from "~/hooks/useTranslation";
 
 /**
- * Cuadre: budgeting and spending control system for a private university in Lima (confidential client).
+ * Budgeting and spending control system for a private university in Lima (confidential client). It is named by
+ * what it does: the product has no public name (Alexander, 2026-12-24).
  * No live URL, no client name, logo, initials, campuses or people; the screens come from a demo database with
  * made up figures and generic names. Hero: tablet with the Month by month screen on petrol blue microcement
  * blocks, sibling of the cover; on phones the crop falls on the wall (heroPositionMobile).
@@ -21,11 +22,13 @@ import { useTranslation } from "~/hooks/useTranslation";
  * of the components.
  */
 
-const IMG = "/images/proyects/cuadre";
+const IMG = "/images/proyects/presupuesto-universitario";
 
 type Piece = { alt: string; caption: string; lead?: string };
 
 type Copy = {
+  /** What the system does: it has no public name */
+  name: string;
   tagline: string;
   meta: [string, string][];
   statement: string;
@@ -45,8 +48,9 @@ type Copy = {
 
 const COPY: Record<StoryLang, Copy> = {
   es: {
+    name: "Sistema de presupuesto universitario",
     tagline:
-      "Presupuesto y control de gasto para una universidad privada de Lima",
+      "Software especializado para formular, aprobar y controlar el presupuesto de una universidad privada de Lima",
     meta: [
       ["Estado", "En producción"],
       ["Entregables", "Formulación, aprobación, ejecución mensual y reportes"],
@@ -56,7 +60,7 @@ const COPY: Record<StoryLang, Copy> = {
     statement:
       "Cada unidad formula su presupuesto, Planificación lo revisa y lo aprueba, y cada mes el gasto real se compara con lo planificado: todo en un solo sistema.",
     context:
-      "Cuadre es el sistema de presupuesto y control de gasto que diseñamos y construimos para una universidad privada de Lima. Sigue la forma en que una universidad piensa su presupuesto: por unidad, por sede y por dirección, con el gasto real del sistema contable.",
+      "Es el sistema de presupuesto y control de gasto que diseñamos y construimos para una universidad privada de Lima. Sigue la forma en que una universidad piensa su presupuesto: por unidad, por sede y por dirección, con el gasto real del sistema contable.",
     highlightsTitle: ["Lo que", "hicimos"],
     highlights: [
       {
@@ -89,7 +93,7 @@ const COPY: Record<StoryLang, Copy> = {
       "El presupuesto de una universidad no se parece al de una empresa: se reparte entre sedes, facultades y oficinas, depende de cuántos alumnos entran y pasa por varias manos antes de aprobarse. El sistema tenía que seguir esa lógica, no simplificarla.",
     outcomesTitle: "Lo entregado",
     outcomes:
-      "Cuadre está en producción. No publicamos el nombre ni las cifras del cliente: las imágenes salen de una base de demostración con datos inventados y nombres genéricos.",
+      "El sistema está en producción. No publicamos el nombre ni las cifras del cliente: las imágenes salen de una base de demostración con datos inventados y nombres genéricos.",
     stackTitle: "Disciplinas y tecnología",
     stack: [
       "Sistema a medida",
@@ -106,37 +110,37 @@ const COPY: Record<StoryLang, Copy> = {
       "Better Auth",
     ],
     heroAlt:
-      "Una tablet con la pantalla Mes a mes de Cuadre apoyada sobre dos bloques de microcemento azul petróleo, con luz rasante desde la derecha",
+      "Una tablet con la pantalla Mes a mes del sistema apoyada sobre dos bloques de microcemento azul petróleo, con luz rasante desde la derecha",
     pieces: [
       {
-        alt: "La aprobación del presupuesto en Cuadre: los presentados, observados y aprobados, y la tabla con un presupuesto devuelto con el motivo de la observación y otro en borrador",
+        alt: "La aprobación del presupuesto en el sistema: los presentados, observados y aprobados, y la tabla con un presupuesto devuelto con el motivo de la observación y otro en borrador",
         caption:
           "Aprobación del presupuesto: cuántos hay en cada estado y un presupuesto devuelto con su motivo.",
         lead: "Cada unidad presenta su presupuesto y Planificación lo aprueba o lo devuelve, con el motivo a la vista.",
       },
       {
-        alt: "El presupuesto de una facultad en Cuadre: ingresos, gastos, las pestañas del formulario y la tendencia de cierre al lado de cada gasto",
+        alt: "El presupuesto de una facultad en el sistema: ingresos, gastos, las pestañas del formulario y la tendencia de cierre al lado de cada gasto",
         caption:
           "El presupuesto de una facultad, con la tendencia de cierre al lado de cada gasto.",
       },
       {
-        alt: "El cierre mensual de Cuadre: los meses de 2025 con su estado, el total y los movimientos de noviembre, y cinco de cinco controles cumplidos con el botón para cerrar el mes",
+        alt: "El cierre mensual del sistema: los meses de 2025 con su estado, el total y los movimientos de noviembre, y cinco de cinco controles cumplidos con el botón para cerrar el mes",
         caption:
           "El cierre del mes: el año de un vistazo y los controles cumplidos antes de cerrarlo.",
       },
       {
-        alt: "La tabla de ejecución por sede y facultad de Cuadre: alumnos, ingresos, becas, gastos y resultado neto por sede, con lo ejecutado a setiembre, la proyección a diciembre y el presupuesto del año",
+        alt: "La tabla de ejecución por sede y facultad del sistema: alumnos, ingresos, becas, gastos y resultado neto por sede, con lo ejecutado a setiembre, la proyección a diciembre y el presupuesto del año",
         caption:
           "Ejecución por sede y facultad: alumnos, ingresos, becas, gastos y resultado neto en una sola tabla.",
         lead: "Lo ejecutado por sede, al lado de la proyección a diciembre y del presupuesto del año.",
       },
       {
-        alt: "Filas de alertas de Cuadre: una alerta por gasto encima de lo esperado, una cerca del límite y una en rango",
+        alt: "Filas de alertas del sistema: una alerta por gasto encima de lo esperado, una cerca del límite y una en rango",
         caption:
           "Alertas: una fila por estado, de la alerta a lo que va en rango.",
       },
       {
-        alt: "El reporte de gastos por dirección de Cuadre con facultades y oficinas, su presupuesto, lo gastado, el saldo y el porcentaje de ejecución",
+        alt: "El reporte de gastos por dirección, con facultades y oficinas, su presupuesto, lo gastado, el saldo y el porcentaje de ejecución",
         caption:
           "Gastos por dirección: cada dirección con sus oficinas y su porcentaje de ejecución.",
       },
@@ -145,7 +149,9 @@ const COPY: Record<StoryLang, Copy> = {
       "El SaaS contable que empieza donde termina el facturador electrónico",
   },
   en: {
-    tagline: "Budgeting and spending control for a private university in Lima",
+    name: "University budgeting system",
+    tagline:
+      "Specialized software to draft, approve and track the budget of a private university in Lima",
     meta: [
       ["Status", "In production"],
       ["Deliverables", "Drafting, approval, monthly tracking and reports"],
@@ -155,7 +161,7 @@ const COPY: Record<StoryLang, Copy> = {
     statement:
       "Each unit drafts its budget, Planning reviews and approves it, and every month actual spending is compared with the plan: all in one system.",
     context:
-      "Cuadre is the budgeting and spending control system we designed and built for a private university in Lima. It follows the way a university thinks about its budget: by unit, by campus and by division, with actual spending from the accounting system.",
+      "It is the budgeting and spending control system we designed and built for a private university in Lima. It follows the way a university thinks about its budget: by unit, by campus and by division, with actual spending from the accounting system.",
     highlightsTitle: ["What we", "built"],
     highlights: [
       {
@@ -188,7 +194,7 @@ const COPY: Record<StoryLang, Copy> = {
       "A university budget is not like a company budget: it is split across campuses, faculties and offices, depends on how many students enroll and goes through several hands before approval. The system had to follow that logic, not simplify it.",
     outcomesTitle: "What we delivered",
     outcomes:
-      "Cuadre is in production. We do not publish the client's name or figures: the images come from a demo database with made up data and generic names.",
+      "The system is in production. We do not publish the client's name or figures: the images come from a demo database with made up data and generic names.",
     stackTitle: "Disciplines and technology",
     stack: [
       "Custom system",
@@ -205,36 +211,36 @@ const COPY: Record<StoryLang, Copy> = {
       "Better Auth",
     ],
     heroAlt:
-      "A tablet showing Cuadre's Month by month screen resting on two petrol blue microcement blocks, under raking light from the right",
+      "A tablet showing the system's Month by month screen resting on two petrol blue microcement blocks, under raking light from the right",
     pieces: [
       {
-        alt: "Budget approval in Cuadre: the submitted, returned and approved counts, and the table with one budget sent back with the reason and another still a draft",
+        alt: "Budget approval in the system: the submitted, returned and approved counts, and the table with one budget sent back with the reason and another still a draft",
         caption:
           "Budget approval: how many are in each status and a budget sent back with its reason.",
         lead: "Each unit submits its budget and Planning approves it or sends it back, with the reason in plain sight.",
       },
       {
-        alt: "A faculty budget in Cuadre: income, expenses, the form tabs and the closing trend next to each expense",
+        alt: "A faculty budget in the system: income, expenses, the form tabs and the closing trend next to each expense",
         caption:
           "A faculty budget, with the closing trend next to every expense.",
       },
       {
-        alt: "Cuadre's monthly close: the months of 2025 with their status, November's total and entries, and five of five checks passed with the button to close the month",
+        alt: "The monthly close: the months of 2025 with their status, November's total and entries, and five of five checks passed with the button to close the month",
         caption:
           "The monthly close: the year at a glance and the checks passed before closing it.",
       },
       {
-        alt: "Cuadre's execution table by campus and faculty: students, income, scholarships, expenses and net result per campus, with spending to September, the December projection and the year's budget",
+        alt: "The execution table by campus and faculty: students, income, scholarships, expenses and net result per campus, with spending to September, the December projection and the year's budget",
         caption:
           "Execution by campus and faculty: students, income, scholarships, expenses and net result in one table.",
         lead: "What was spent by campus, next to the December projection and the year's budget.",
       },
       {
-        alt: "Cuadre alert rows: an expense above what was expected, one near the limit and one on track",
+        alt: "Alert rows: an expense above what was expected, one near the limit and one on track",
         caption: "Alerts: one row per status, from an alert to on track.",
       },
       {
-        alt: "Cuadre's spending by division report with faculties and offices, their budget, spending, balance and execution rate",
+        alt: "The spending by division report with faculties and offices, their budget, spending, balance and execution rate",
         caption:
           "Spending by division: each division with its offices and execution rate.",
       },
@@ -243,8 +249,9 @@ const COPY: Record<StoryLang, Copy> = {
       "The accounting SaaS that starts where the e-invoicing system ends",
   },
   pt: {
+    name: "Sistema de orçamento universitário",
     tagline:
-      "Orçamento e controle de gastos para uma universidade privada de Lima",
+      "Software especializado para elaborar, aprovar e controlar o orçamento de uma universidade privada de Lima",
     meta: [
       ["Status", "Em produção"],
       ["Entregas", "Elaboração, aprovação, execução mensal e relatórios"],
@@ -254,7 +261,7 @@ const COPY: Record<StoryLang, Copy> = {
     statement:
       "Cada unidade elabora seu orçamento, o Planejamento revisa e aprova, e todo mês o gasto real é comparado com o planejado: tudo em um só sistema.",
     context:
-      "O Cuadre é o sistema de orçamento e controle de gastos que desenhamos e construímos para uma universidade privada de Lima. Segue o jeito como uma universidade pensa o orçamento: por unidade, por sede e por diretoria, com o gasto real do sistema contábil.",
+      "É o sistema de orçamento e controle de gastos que desenhamos e construímos para uma universidade privada de Lima. Segue o jeito como uma universidade pensa o orçamento: por unidade, por sede e por diretoria, com o gasto real do sistema contábil.",
     highlightsTitle: ["O que", "fizemos"],
     highlights: [
       {
@@ -287,7 +294,7 @@ const COPY: Record<StoryLang, Copy> = {
       "O orçamento de uma universidade não se parece com o de uma empresa: divide-se entre sedes, faculdades e escritórios, depende de quantos alunos entram e passa por várias mãos antes de ser aprovado. O sistema tinha que seguir essa lógica, não simplificá-la.",
     outcomesTitle: "O que entregamos",
     outcomes:
-      "O Cuadre está em produção. Não publicamos o nome nem os números do cliente: as imagens saem de uma base de demonstração com dados inventados e nomes genéricos.",
+      "O sistema está em produção. Não publicamos o nome nem os números do cliente: as imagens saem de uma base de demonstração com dados inventados e nomes genéricos.",
     stackTitle: "Disciplinas e tecnologia",
     stack: [
       "Sistema sob medida",
@@ -304,37 +311,37 @@ const COPY: Record<StoryLang, Copy> = {
       "Better Auth",
     ],
     heroAlt:
-      "Um tablet com a tela Mês a mês do Cuadre apoiado sobre dois blocos de microcimento azul petróleo, com luz rasante vinda da direita",
+      "Um tablet com a tela Mês a mês do sistema apoiado sobre dois blocos de microcimento azul petróleo, com luz rasante vinda da direita",
     pieces: [
       {
-        alt: "A aprovação do orçamento no Cuadre: os enviados, observados e aprovados, e a tabela com um orçamento devolvido com o motivo da observação e outro em rascunho",
+        alt: "A aprovação do orçamento no sistema: os enviados, observados e aprovados, e a tabela com um orçamento devolvido com o motivo da observação e outro em rascunho",
         caption:
           "Aprovação do orçamento: quantos há em cada status e um orçamento devolvido com o motivo.",
         lead: "Cada unidade envia seu orçamento e o Planejamento aprova ou devolve, com o motivo à vista.",
       },
       {
-        alt: "O orçamento de uma faculdade no Cuadre: receitas, gastos, as abas do formulário e a tendência de fechamento ao lado de cada gasto",
+        alt: "O orçamento de uma faculdade no sistema: receitas, gastos, as abas do formulário e a tendência de fechamento ao lado de cada gasto",
         caption:
           "O orçamento de uma faculdade, com a tendência de fechamento ao lado de cada gasto.",
       },
       {
-        alt: "O fechamento mensal do Cuadre: os meses de 2025 com seu status, o total e os lançamentos de novembro, e cinco de cinco controles cumpridos com o botão para fechar o mês",
+        alt: "O fechamento mensal do sistema: os meses de 2025 com seu status, o total e os lançamentos de novembro, e cinco de cinco controles cumpridos com o botão para fechar o mês",
         caption:
           "O fechamento do mês: o ano de relance e os controles cumpridos antes de fechá-lo.",
       },
       {
-        alt: "A tabela de execução por sede e faculdade do Cuadre: alunos, receitas, bolsas, gastos e resultado líquido por sede, com o executado até setembro, a projeção para dezembro e o orçamento do ano",
+        alt: "A tabela de execução por sede e faculdade do sistema: alunos, receitas, bolsas, gastos e resultado líquido por sede, com o executado até setembro, a projeção para dezembro e o orçamento do ano",
         caption:
           "Execução por sede e faculdade: alunos, receitas, bolsas, gastos e resultado líquido em uma só tabela.",
         lead: "O executado por sede, ao lado da projeção para dezembro e do orçamento do ano.",
       },
       {
-        alt: "Linhas de alertas do Cuadre: um gasto acima do esperado, um perto do limite e um dentro do esperado",
+        alt: "Linhas de alertas do sistema: um gasto acima do esperado, um perto do limite e um dentro do esperado",
         caption:
           "Alertas: uma linha por status, do alerta ao que está dentro do esperado.",
       },
       {
-        alt: "O relatório de gastos por diretoria do Cuadre com faculdades e escritórios, orçamento, gasto, saldo e percentual de execução",
+        alt: "O relatório de gastos por diretoria, com faculdades e escritórios, orçamento, gasto, saldo e percentual de execução",
         caption:
           "Gastos por diretoria: cada diretoria com seus escritórios e o percentual de execução.",
       },
@@ -402,7 +409,7 @@ function bloques(c: Copy): StoryBlock[] {
   ];
 }
 
-export default function CuadreContent() {
+export default function UniversityBudgetContent() {
   const { locale } = useTranslation("landing");
   const lang: StoryLang = locale === "en" || locale === "pt" ? locale : "es";
   const c = COPY[lang];
@@ -411,13 +418,12 @@ export default function CuadreContent() {
     <>
       <CaseStory
         accent={data.accent}
-        name={data.title}
+        name={c.name}
         tagline={c.tagline}
         heroImage={`${IMG}/cu-hero.jpg`}
         heroAlt={c.heroAlt}
         heroPosition="80% 50%"
         heroPositionMobile="34% 50%"
-        logo={{ src: `${IMG}/cu-logo.png`, width: 818, height: 199 }}
         meta={c.meta}
         statement={c.statement}
         context={c.context}
@@ -431,7 +437,7 @@ export default function CuadreContent() {
         labels={STORY_LABELS[lang]}
       />
       <div data-nav-theme="light" className="bg-white">
-        <ServiciosDelCaso caso="cuadre" />
+        <ServiciosDelCaso caso="sistema-de-presupuesto-universitario" />
         <CaseContactCTA />
       </div>
     </>

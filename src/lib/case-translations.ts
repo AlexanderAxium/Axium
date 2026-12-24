@@ -17,7 +17,6 @@ import cappturaData from "~/data/cases/capptura.json";
 import cesaracostaData from "~/data/cases/cesaracosta.json";
 import clefastData from "~/data/cases/clefast.json";
 import comunicarteData from "~/data/cases/comunicarte.json";
-import cuadreData from "~/data/cases/cuadre.json";
 import daesurmotorsData from "~/data/cases/daesurmotors.json";
 import dakotafitData from "~/data/cases/dakotafit.json";
 import dialoData from "~/data/cases/dialo.json";
@@ -46,6 +45,7 @@ import qintitecData from "~/data/cases/qintitec.json";
 import redesvipData from "~/data/cases/redesvip.json";
 import rematchData from "~/data/cases/rematch.json";
 import sicloData from "~/data/cases/siclo.json";
+import universityBudgetData from "~/data/cases/sistema-de-presupuesto-universitario.json";
 import sporttData from "~/data/cases/sportt.json";
 import toliveagainData from "~/data/cases/toliveagain.json";
 import transportesrumiData from "~/data/cases/transportesrumi.json";
@@ -94,7 +94,10 @@ const baseCasesBySlug: Record<string, Record<string, unknown>> = {
   dakotafit: dakotafitData as Record<string, unknown>,
   dialo: dialoData as Record<string, unknown>,
   qcontrol: qcontrolData as Record<string, unknown>,
-  cuadre: cuadreData as Record<string, unknown>,
+  "sistema-de-presupuesto-universitario": universityBudgetData as Record<
+    string,
+    unknown
+  >,
   estrategiags: estrategiagsData as Record<string, unknown>,
   blendet: blendetData as Record<string, unknown>,
   capptura: cappturaData as Record<string, unknown>,

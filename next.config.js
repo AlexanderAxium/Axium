@@ -42,6 +42,12 @@ const config = {
         destination: "/blog/cuanto-cuesta-un-software-a-medida-en-peru",
         permanent: true,
       },
+      // 2026-12-24: the case is named by what the system does
+      {
+        source: "/casos-de-exito/cuadre",
+        destination: "/casos-de-exito/sistema-de-presupuesto-universitario",
+        permanent: true,
+      },
       {
         source: "/casos-de-exito/lujan",
         destination: "/portafolio",

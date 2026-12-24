@@ -23,7 +23,7 @@ export const SERVICIOS_DEL_CASO = {
   cesaracosta: ["web"],
   clefast: ["tiendas"],
   comunicarte: ["web"],
-  cuadre: ["empresariales", "sistemasWeb"],
+  "sistema-de-presupuesto-universitario": ["empresariales", "sistemasWeb"],
   daesurmotors: ["web"],
   dakotafit: ["tiendas", "web"],
   dialo: ["software", "ia"],

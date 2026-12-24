@@ -50,7 +50,8 @@ const slugMap: Record<string, string> = {
   "Dakota Fit": "dakotafit",
   Dialo: "dialo",
   "Q-Control": "qcontrol",
-  Cuadre: "cuadre",
+  "Sistema de presupuesto universitario":
+    "sistema-de-presupuesto-universitario",
   "Estrategia GS": "estrategiags",
   "First Automation": "firstautomation",
   "To Live Again": "toliveagain",

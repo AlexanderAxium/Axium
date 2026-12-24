@@ -49,8 +49,8 @@ export const CASE_ORDER: string[] = [
   "ventanasantiruido",
   "vitalchain",
   "feniz",
-  // Cuadre, new (Alexander, 2026-12-22): no client name and no link to the system
-  "cuadre",
+  // University budgeting system, new (Alexander, 2026-12-22): no client name and no link to the system
+  "sistema-de-presupuesto-universitario",
   "blendet",
   "firstautomation",
   "volveravivir",

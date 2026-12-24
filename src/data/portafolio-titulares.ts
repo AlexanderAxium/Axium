@@ -241,7 +241,7 @@ export const TITULARES_PORTAFOLIO: Record<string, Titular> = {
     en: "A tennis academy connected to Rematch",
     pt: "Uma academia de tênis conectada ao Rematch",
   },
-  cuadre: {
+  "sistema-de-presupuesto-universitario": {
     es: "El presupuesto de una universidad, en un solo sistema",
     en: "A university budget, in one system",
     pt: "O orçamento de uma universidade, em um só sistema",
