@@ -152,10 +152,11 @@ sombras ni de brillos: el CTA del héroe perdió su luz en el borde el 2026-12-1
   campos con borde blanco al 35 %, foco `signal`. Solo se mueven `transform` y `opacity`, sin desenfoques.
 - **Tarjeta de caso:** foto a sangre, nombre arriba (`text-case-name`), sector (`text-eyebrow`) y titular
   (`text-card-copy`) abajo sobre un desenfoque degradado.
-- **Portadas del blog** (`portada-blog.tsx`, desde el 2026-12-23): un solo protagonista grande, un mundo de color propio
-  por imagen y ningún texto encima. La serie mezcla foto real, objeto suspendido, abstracción y silueta; dos vecinas
-  nunca comparten color. El color de carga y el tono del cursor salen medidos de la foto (`src/data/blog-covers.json`).
-  Receta y escenas: `.claude/skills/portafolio-axium/taller-blog/2026-12-v4/`.
+- **Portadas del blog** (`portada-blog.tsx`, desde el 2026-12-23): un solo protagonista grande y un mundo de color por
+  imagen. Mandan los azules de la marca, la noche y el turquesa; los cálidos son notas (3 o 4 de 14). La serie mezcla foto
+  de banco retocada, objeto generado y escena de noche. Sin texto encima, salvo la de facturación. El color de carga y el
+  tono del cursor salen medidos de la foto (`src/data/blog-covers.json`). Receta, origen y créditos de cada una:
+  `.claude/skills/portafolio-axium/taller-blog/2026-12-v4/`.
 - **Tarjeta de cierre del carrusel:** foto de dispositivos, cifra real (`text-metric`) y el botón de contorno oscuro.
 
 ## Sí y no

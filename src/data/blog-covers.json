@@ -1,15 +1,15 @@
 {
   "automatizacion-de-procesos-con-ia": {
     "tone": "oscuro",
-    "background": "#d34f0a"
+    "background": "#066ace"
   },
   "chatbot-de-whatsapp-api-plataforma-o-a-medida": {
     "tone": "claro",
-    "background": "#cde4c1"
+    "background": "#bfdfd0"
   },
   "ejemplos-de-software-a-medida": {
     "tone": "claro",
-    "background": "#ac86c4"
+    "background": "#7e91ca"
   },
   "cuanto-cuesta-un-software-a-medida-en-peru": {
     "tone": "claro",
@@ -21,15 +21,15 @@
   },
   "como-elegir-una-empresa-de-desarrollo-de-software": {
     "tone": "oscuro",
-    "background": "#0f4481"
+    "background": "#263b4d"
   },
   "cuanto-cuesta-desarrollar-una-app-en-peru": {
     "tone": "oscuro",
-    "background": "#562c38"
+    "background": "#3d4f53"
   },
   "cuanto-cuesta-un-erp-a-medida-en-peru": {
     "tone": "oscuro",
-    "background": "#796448"
+    "background": "#024574"
   },
   "cuanto-cuesta-un-chatbot-de-whatsapp-con-ia": {
     "tone": "oscuro",
@@ -37,22 +37,22 @@
   },
   "agentes-de-ia-en-produccion": {
     "tone": "oscuro",
-    "background": "#cd265e"
+    "background": "#04101d"
   },
   "facturacion-electronica-tienda-online": {
-    "tone": "claro",
-    "background": "#f77fa5"
+    "tone": "oscuro",
+    "background": "#0b1c2e"
   },
   "antes-de-publicar-tu-web": {
-    "tone": "claro",
-    "background": "#d8d922"
+    "tone": "oscuro",
+    "background": "#28394c"
   },
   "transformacion-digital": {
     "tone": "claro",
     "background": "#899ec9"
   },
   "ia-en-el-negocio": {
-    "tone": "claro",
-    "background": "#817634"
+    "tone": "oscuro",
+    "background": "#936113"
   }
 }

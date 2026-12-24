@@ -7,10 +7,10 @@ import { useTranslation } from "~/hooks/useTranslation";
 import { type AltPorIdioma, altEn } from "~/lib/alt";
 
 /**
- * The blog covers (2026-12-23). Alexander passed the «What's cookin'» grid of Humbleteam: one hero
- * per picture, one colour world of its own, and a mix of real scenes, objects in mid-air, abstract
- * pieces and one silhouette. They replace the night photos of October and December. Each one is the
- * topic of its article, with no text on top. How they were made: portafolio-axium/taller-blog/
+ * The blog covers (2026-12-23). One hero and one colour world per picture, after the «What's
+ * cookin'» grid of Humbleteam, with the brand colours in charge: blues, night and teal, and a few
+ * warm notes. The series mixes stock photos, objects made with AI and the night scenes of October.
+ * Only the invoicing one carries a headline. Sources and credits: portafolio-axium/taller-blog/
  * 2026-12-v4. The file is named after the slug.
  */
 
@@ -26,19 +26,19 @@ const MEASURED = covers as Record<
 /** What each photo shows (SEO-75: with alt="" Google took it for decoration) */
 const ALT: Record<BlogSlug, AltPorIdioma> = {
   "automatizacion-de-procesos-con-ia": {
-    es: "Esferas de metal pulido que ruedan solas, en fila, por una pista naranja curva",
-    en: "Polished metal spheres rolling on their own, one behind the other, along a curved orange track",
-    pt: "Esferas de metal polido que rolam sozinhas, em fila, por uma pista laranja curva",
+    es: "Esferas de metal pulido que ruedan solas, en fila, por una pista azul curva",
+    en: "Polished metal spheres rolling on their own, one behind the other, along a curved blue track",
+    pt: "Esferas de metal polido que rolam sozinhas, em fila, por uma pista azul curva",
   },
   "chatbot-de-whatsapp-api-plataforma-o-a-medida": {
-    es: "Tres globos de chat suspendidos en el aire: uno de vidrio, uno de plástico verde y uno tallado en madera",
-    en: "Three chat bubbles hanging in the air: one in glass, one in green plastic and one carved in wood",
-    pt: "Três balões de chat suspensos no ar: um de vidro, um de plástico verde e um talhado em madeira",
+    es: "Tres globos de chat suspendidos en el aire: uno de vidrio, uno de plástico azul y uno tallado en madera",
+    en: "Three chat bubbles hanging in the air: one in glass, one in blue plastic and one carved in wood",
+    pt: "Três balões de chat suspensos no ar: um de vidro, um de plástico azul e um talhado em madeira",
   },
   "ejemplos-de-software-a-medida": {
-    es: "Llaves antiguas y modernas, todas distintas, sobre un fieltro violeta, con sombras largas",
-    en: "Old and modern keys, every one different, on purple felt with long shadows",
-    pt: "Chaves antigas e modernas, todas diferentes, sobre um feltro violeta, com sombras longas",
+    es: "Llaves antiguas y modernas, todas distintas, sobre un fieltro azul, con sombras largas",
+    en: "Old and modern keys, every one different, on blue felt with long shadows",
+    pt: "Chaves antigas e modernas, todas diferentes, sobre um feltro azul, com sombras longas",
   },
   "cuanto-cuesta-un-software-a-medida-en-peru": {
     es: "Las piezas de un reloj mecánico desarmado, flotando en orden sobre un fondo amarillo",
@@ -51,19 +51,19 @@ const ALT: Record<BlogSlug, AltPorIdioma> = {
     pt: "Uma garrafa de vidro azul feita à mão entre duas fileiras de latas de conserva iguais, sobre fundo vermelho",
   },
   "como-elegir-una-empresa-de-desarrollo-de-software": {
-    es: "La fachada azul de un edificio al anochecer, con decenas de ventanas apagadas y una sola encendida",
-    en: "The blue façade of a building at nightfall, with dozens of dark windows and a single one lit",
-    pt: "A fachada azul de um prédio ao anoitecer, com dezenas de janelas apagadas e uma só acesa",
+    es: "La fachada azul de un edificio de oficinas de noche, con casi todas las ventanas encendidas y unas pocas a oscuras",
+    en: "The blue façade of an office building at night, with most windows lit and a few in the dark",
+    pt: "A fachada azul de um prédio de escritórios à noite, com quase todas as janelas acesas e algumas às escuras",
   },
   "cuanto-cuesta-desarrollar-una-app-en-peru": {
-    es: "Un repartidor en moto avanza al atardecer con una app de mapas en el celular del manubrio",
-    en: "A courier rides a motorbike at sunset with a map app on the phone on the handlebar",
-    pt: "Um entregador avança de moto ao entardecer com um app de mapas no celular do guidão",
+    es: "Una moto con una carga atada atrás cruza la ciudad de noche, con las luces en movimiento",
+    en: "A motorbike with a load strapped on the back crosses the city at night, the lights streaking past",
+    pt: "Uma moto com uma carga presa atrás cruza a cidade à noite, com as luzes em movimento",
   },
   "cuanto-cuesta-un-erp-a-medida-en-peru": {
-    es: "Un patio de contenedores de colores visto desde arriba, en filas exactas, con un camión que cruza",
-    en: "A yard of coloured containers seen from above, in exact rows, with a truck driving across",
-    pt: "Um pátio de contêineres coloridos visto de cima, em fileiras exatas, com um caminhão que cruza",
+    es: "Un barco cargado de contenedores de colores visto desde arriba, sobre un mar azul",
+    en: "A ship loaded with coloured containers seen from above on a blue sea",
+    pt: "Um navio carregado de contêineres coloridos visto de cima, sobre um mar azul",
   },
   "cuanto-cuesta-un-chatbot-de-whatsapp-con-ia": {
     es: "Un globo de chat de vidrio verde que sirve de alcancía, con monedas doradas adentro y otras que caen",
@@ -71,19 +71,19 @@ const ALT: Record<BlogSlug, AltPorIdioma> = {
     pt: "Um balão de chat de vidro verde que serve de cofrinho, com moedas douradas dentro e outras caindo",
   },
   "agentes-de-ia-en-produccion": {
-    es: "Hormigas en fila sobre una superficie magenta, cada una con su propio trozo de hoja verde",
-    en: "Ants in a line across a magenta surface, each one carrying its own piece of green leaf",
-    pt: "Formigas em fila sobre uma superfície magenta, cada uma com seu próprio pedaço de folha verde",
+    es: "Una sala de operaciones a oscuras, con los monitores encendidos y alguien que pasa",
+    en: "A dark operations room with the monitors on and someone walking past",
+    pt: "Uma sala de operações às escuras, com os monitores ligados e alguém passando",
   },
   "facturacion-electronica-tienda-online": {
-    es: "Una bolsa de compras roja en el aire, de la que sale una larga cinta de papel de boleta, sobre fondo rosa",
-    en: "A red shopping bag in mid-air with a long ribbon of receipt paper coming out, on a pink background",
-    pt: "Uma sacola de compras vermelha no ar, da qual sai uma longa fita de papel de recibo, sobre fundo rosa",
+    es: "Una bolsa de compra pasa de mano en mano sobre el mostrador de una tienda",
+    en: "A shopping bag changes hands over a shop counter",
+    pt: "Uma sacola de compras passa de mão em mão sobre o balcão de uma loja",
   },
   "antes-de-publicar-tu-web": {
-    es: "La silueta de una mano a punto de presionar un gran botón rojo, sobre fondo amarillo verdoso",
-    en: "The silhouette of a hand about to press a big red button, on a yellow-green background",
-    pt: "A silhueta de uma mão prestes a apertar um grande botão vermelho, sobre fundo amarelo-esverdeado",
+    es: "Alguien revisa una web en el monitor y marca la última casilla de una lista en papel",
+    en: "Someone reviews a website on a monitor and ticks the last box on a paper checklist",
+    pt: "Alguém revisa um site no monitor e marca a última caixa de uma lista em papel",
   },
   "transformacion-digital": {
     es: "Un cuaderno de cuentas abierto en el aire, cuyas hojas de papel se vuelven láminas de vidrio de colores",
@@ -91,11 +91,14 @@ const ALT: Record<BlogSlug, AltPorIdioma> = {
     pt: "Um livro-caixa aberto no ar, cujas folhas de papel viram lâminas de vidro colorido",
   },
   "ia-en-el-negocio": {
-    es: "Una esfera de vidrio tornasolado entre los limones de un puesto de mercado",
-    en: "An iridescent glass sphere among the lemons of a market stall",
-    pt: "Uma esfera de vidro iridescente entre os limões de uma banca de mercado",
+    es: "Un puesto de frutas de estructura azul, con manzanas, naranjas y plátanos en filas exactas",
+    en: "A fruit stand with a blue frame, its apples, oranges and bananas in exact rows",
+    pt: "Uma banca de frutas de estrutura azul, com maçãs, laranjas e bananas em fileiras exatas",
   },
 };
+
+/** The covers with the short headline of the article on top, over the empty side of the photo; the thumbnails go without it. */
+const WITH_HEADLINE: BlogSlug[] = ["facturacion-electronica-tienda-online"];
 
 export const isDarkCover = (slug: BlogSlug) => MEASURED[slug].tone === "oscuro";
 
@@ -109,12 +112,12 @@ export function PortadaBlog({
   sizes?: string;
   priority?: boolean;
 }) {
-  const { locale } = useTranslation("blog");
+  const { locale, t } = useTranslation("blog");
   const alt = ALT[slug as BlogSlug];
   if (!alt) return <div className="aspect-[4/3] w-full bg-ink" />;
   return (
     <div
-      className="relative aspect-[4/3] w-full overflow-hidden"
+      className="relative aspect-[4/3] w-full overflow-hidden [container-type:inline-size]"
       style={{ backgroundColor: MEASURED[slug as BlogSlug].background }}
     >
       <Image
@@ -125,6 +128,11 @@ export function PortadaBlog({
         priority={priority}
         className="object-cover"
       />
+      {WITH_HEADLINE.includes(slug as BlogSlug) && (
+        <p className="absolute top-[5.5cqw] left-[5cqw] hidden max-w-[50cqw] text-cover-sm text-white @[10rem]:block">
+          {t(`posts.${slug}.portada`)}
+        </p>
+      )}
     </div>
   );
 }
