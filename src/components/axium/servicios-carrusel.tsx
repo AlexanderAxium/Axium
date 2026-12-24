@@ -26,6 +26,19 @@ const IMG: Record<(typeof SERVICIOS)[number]["id"], string> = {
   marca: "/images/servicios/marca.webp",
 };
 
+/**
+ * Title tone per photo: white over a dark veil by default, white over a navy veil on a blue sky, and ink with
+ * no veil on a bright wall.
+ */
+type PhotoTone = "dark" | "sky" | "bright";
+const PHOTO_TONE: Partial<Record<(typeof SERVICIOS)[number]["id"], PhotoTone>> =
+  { cloud: "sky", marca: "bright" };
+const VEIL: Record<PhotoTone, string | null> = {
+  dark: "from-black/65 via-black/25",
+  sky: "from-ink/50 via-ink/20",
+  bright: null,
+};
+
 const CSS = `
 .svc-track{--svc-w:72vw;--svc-gap:12px}
 @media (min-width:640px){.svc-track{--svc-w:clamp(260px,25vw,370px);--svc-gap:18px}}
@@ -54,60 +67,68 @@ export function ServiciosCarrusel({
   useDragScroll(viewport);
 
   const intent = usePrefetchOnIntent();
-  const card = (s: (typeof SERVICIOS)[number]) => (
-    <Link
-      key={s.id}
-      href={s.href}
-      {...intent(s.href)}
-      draggable={false}
-      className="svc-card group relative block shrink-0 overflow-hidden rounded-tile bg-surface-deep outline-none ring-signal focus-visible:ring-2"
-    >
-      <img
-        src={IMG[s.id]}
-        alt=""
-        width={720}
-        height={960}
-        loading="lazy"
-        decoding="async"
+  const card = (s: (typeof SERVICIOS)[number]) => {
+    const photo = PHOTO_TONE[s.id] ?? "dark";
+    const veil = VEIL[photo];
+    return (
+      <Link
+        key={s.id}
+        href={s.href}
+        {...intent(s.href)}
         draggable={false}
-        className="absolute inset-0 h-full w-full select-none object-cover transition-transform duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.045]"
-      />
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-[46%] bg-gradient-to-b from-black/65 via-black/25 to-transparent"
-      />
-      <span
-        aria-hidden
-        className="svc-desc pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-black/75 via-black/35 to-transparent"
-      />
-      <h3 className="on-photo absolute inset-x-0 top-0 mx-auto max-w-[15ch] px-5 pt-6 text-center text-card-title text-white sm:pt-7">
-        {t(`${K}.items.${s.id}.titulo`)}
-      </h3>
-      <span className="svc-desc absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-left text-small text-white/90 sm:p-6">
-        <span className="line-clamp-3">{t(`${K}.items.${s.id}.texto`)}</span>
+        className="svc-card group relative block shrink-0 overflow-hidden rounded-tile bg-surface-deep outline-none ring-signal focus-visible:ring-2"
+      >
+        <img
+          src={IMG[s.id]}
+          alt=""
+          width={720}
+          height={960}
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+          className="absolute inset-0 h-full w-full select-none object-cover transition-transform duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.045]"
+        />
+        {veil && (
+          <span
+            aria-hidden
+            className={`pointer-events-none absolute inset-x-0 top-0 h-[46%] bg-gradient-to-b to-transparent ${veil}`}
+          />
+        )}
         <span
           aria-hidden
-          className="grid size-9 shrink-0 place-items-center rounded-full bg-white text-ink"
+          className="svc-desc pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-black/75 via-black/35 to-transparent"
+        />
+        <h3
+          className={`absolute inset-x-0 top-0 mx-auto max-w-[18ch] px-5 sm:max-w-[15ch] pt-6 text-center text-card-title sm:pt-7 ${photo === "bright" ? "text-ink" : "on-photo text-white"}`}
         >
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 14 14"
-            fill="none"
-            aria-hidden="true"
+          {t(`${K}.items.${s.id}.titulo`)}
+        </h3>
+        <span className="svc-desc absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-left text-small text-white/90 sm:p-6">
+          <span className="line-clamp-3">{t(`${K}.items.${s.id}.texto`)}</span>
+          <span
+            aria-hidden
+            className="grid size-9 shrink-0 place-items-center rounded-full bg-white text-ink"
           >
-            <path
-              d="M3 11 11 3M5 3h6v6"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 14 14"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M3 11 11 3M5 3h6v6"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </span>
         </span>
-      </span>
-    </Link>
-  );
+      </Link>
+    );
+  };
 
   return (
     <section

@@ -8,5 +8,5 @@ clientes ni como equipo.
 - apps.webp: escena GENERADA con gpt-image-2.5-flare (escritorio de noche visto desde arriba, bocetos a lápiz, sin personas). Pantalla: captura real de la reserva de cancha de Rematch Live con datos de demostración y barra de estado añadida
 - software.webp: iSawRed, https://unsplash.com/photos/ZERrk2fKuJI. Color retocado con gpt-image-2.5-flare: el verde y el turquesa pasaron a azul noche, queda encendido solo el botón ámbar y se borraron los rótulos
 - ia.webp: Jakub Żerdzicki, https://unsplash.com/photos/a-person-holding-a-cell-phone-with-a-green-screen-bYYLY192Sw4. Pantalla: conversación real del bot de Dialo (móvil; se tapó el sufijo de prueba del nombre)
-- cloud.webp: Valentin Lacoste, https://unsplash.com/photos/a-technician-works-on-a-server-rack-with-electronic-equipment-Au6-AcBY-rg
-- marca.webp: Kazuo ota, https://unsplash.com/photos/a-couple-of-people-walking-past-a-parking-meter-1MrXgERg67s. Afiche: pieza armada con el material real de la marca Alyer (símbolo y logotipo de su manual, línea roja de su sistema, alyer.com.pe); distinta de la portada del portafolio, que es el afiche con el camión
+- cloud.webp: heesu kim, https://unsplash.com/photos/d7Dpep8WDBM. Solo se ajustó el azul
+- marca.webp: Jannet Serhan, https://unsplash.com/photos/2_q1vNswH8I. Pared despejada con gpt-image-2.5-flare. Letrero: portada real de la web de Dakota Fit y su logo, montados a mano
