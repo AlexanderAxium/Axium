@@ -23,6 +23,17 @@ export const BLOG_SLUGS = [
 
 export type BlogSlug = (typeof BLOG_SLUGS)[number];
 
+/** The three articles that open the home carousel (Alexander's pick); /blog keeps its order by date. */
+const HOME_FIRST: BlogSlug[] = [
+  "cuanto-cuesta-un-chatbot-de-whatsapp-con-ia",
+  "agentes-de-ia-en-produccion",
+  "transformacion-digital",
+];
+export const HOME_BLOG_SLUGS: BlogSlug[] = [
+  ...HOME_FIRST,
+  ...BLOG_SLUGS.filter((slug) => !HOME_FIRST.includes(slug)),
+];
+
 /** La foto de stock de cada entrada vieja. Desde el 2026-10-21 las portadas son PortadaBlog (en
  *  código); solo «ia-en-el-negocio» usa la suya, desenfocada. */
 export const BLOG_IMAGES: Record<BlogSlug, string> = {

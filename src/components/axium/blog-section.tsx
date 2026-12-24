@@ -14,7 +14,7 @@ import {
   CarouselProgress,
   useCarousel,
 } from "~/components/ui/carousel";
-import { BLOG_SLUGS } from "~/data/blog-data";
+import { HOME_BLOG_SLUGS } from "~/data/blog-data";
 import { useTranslation } from "~/hooks/useTranslation";
 
 /**
@@ -118,7 +118,7 @@ export function BlogSection() {
               }
             >
               <CarouselContent className="-ml-3.5 cursor-grab touch-pan-y touch-pinch-zoom select-none active:cursor-grabbing">
-                {BLOG_SLUGS.map((slug) => {
+                {HOME_BLOG_SLUGS.map((slug) => {
                   const oscuro = isDarkCover(slug);
                   return (
                     <CarouselItem
