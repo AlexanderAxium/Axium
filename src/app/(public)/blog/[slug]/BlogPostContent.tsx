@@ -218,7 +218,7 @@ export default function BlogPostContent() {
       <header className="entra-css pt-24 sm:pt-20 md:pt-24 pb-8 md:pb-12">
         <div className="container-section">
           <div className="content-section">
-            <div className="relative min-h-[280px] sm:min-h-[320px] md:min-h-[360px] rounded-2xl overflow-hidden">
+            <div className="relative overflow-hidden rounded-2xl">
               <Image
                 src="/abs3.jpg"
                 alt=""
@@ -227,7 +227,7 @@ export default function BlogPostContent() {
                 priority
                 sizes="(max-width: 1536px) 100vw, 1536px"
               />
-              <div className="absolute inset-0 flex flex-col justify-end p-6 md:p-8 lg:p-10">
+              <div className="relative flex min-h-[280px] flex-col justify-end p-6 sm:min-h-[320px] md:min-h-[360px] md:p-8 lg:p-10">
                 <Link
                   href="/blog"
                   className="mb-2 inline-flex min-h-11 items-center gap-2 self-start text-body-sm text-[#060C20]/80 transition-colors hover:text-[#060C20]"
