@@ -109,9 +109,10 @@ export function BotSwitch({ c }: { c: SwitchCopy }) {
     <section
       ref={section}
       data-nav-theme={off ? "light" : "dark"}
-      className="relative h-[340svh] bg-(--client-night)"
+      // Only the top bar sees this colour: the two layers inside cover the section
+      className={`relative h-[340svh] transition-colors duration-150 ${off ? "bg-(--client-cream)" : "bg-(--client-night)"}`}
     >
-      <div className="sticky top-0 h-svh overflow-clip">
+      <div className="sticky top-0 h-svh overflow-clip bg-(--client-night)">
         {/* The day comes in from the right with the ball: mixing the two colours would go through grey */}
         <span
           aria-hidden="true"

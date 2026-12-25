@@ -192,11 +192,12 @@ export function BlocksOpen({
     <section
       ref={section}
       data-nav-theme={step === 2 && !still ? "dark" : "light"}
-      className={`relative bg-white text-ink ${still ? "" : "h-[320svh]"}`}
+      // Only the top bar sees the dark colour: the white of the inner layer covers the section
+      className={`relative text-ink transition-colors duration-150 ${still ? "" : "h-[320svh]"} ${step === 2 && !still ? "bg-(--client-ink)" : "bg-white"}`}
     >
       <div
         ref={screen}
-        className={`relative overflow-clip ${still ? "py-20" : "sticky top-0 h-svh"}`}
+        className={`relative overflow-clip bg-white ${still ? "py-20" : "sticky top-0 h-svh"}`}
       >
         <div className="container-section h-full">
           <div className="content-section grid h-full content-center items-center gap-12 pt-16 sm:grid-cols-2">
