@@ -230,13 +230,24 @@ export default function GlobalNavbar() {
     const schedule = () => {
       if (!frame) frame = window.requestAnimationFrame(check);
     };
+    // A section can change colour with a click, without any scroll (To Live Again)
+    const recoloured = (event: TransitionEvent) => {
+      if (
+        event.propertyName === "background-color" &&
+        event.target instanceof HTMLElement &&
+        event.target.dataset.navTheme
+      )
+        schedule();
+    };
     check();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
+    document.addEventListener("transitionend", recoloured);
     return () => {
       window.cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
+      document.removeEventListener("transitionend", recoloured);
     };
   }, [pathname]);
 
