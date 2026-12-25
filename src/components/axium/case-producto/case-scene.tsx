@@ -3,6 +3,7 @@
 import { WheelGesturesPlugin } from "embla-carousel-wheel-gestures";
 import {
   motion,
+  transform,
   useInView,
   useMotionValue,
   useReducedMotion,
@@ -31,7 +32,7 @@ import {
 } from "~/components/ui/carousel";
 
 /**
- * Pieces for the case pages with their own script (Rematch, 2026-12-24).
+ * Pieces for the case pages with their own script (Rematch and LumioLearn, 2026-12-24).
  *
  * CaseScene: one task told from left to right. With a mouse and enough room (`pin:` in globals.css) the scene
  * stays on screen and the page scroll moves it sideways; on touch, on short windows and with reduced motion it
@@ -50,12 +51,16 @@ export function CaseScene({
   label,
   title,
   body,
+  counter,
   children,
 }: {
   /** What the row holds, for screen readers and the keyboard. */
   label: string;
   title: string;
   body: string;
+  /** Someone's progress next to the bar. It goes through the `progress` of the steps, each one reached when it
+   *  is in the middle of the window. Swiped, the row has no counter: the steps carry the same figure. */
+  counter?: { label: string; format: (percent: number) => string };
   children: ReactNode;
 }) {
   const section = useRef<HTMLElement>(null);
@@ -69,6 +74,20 @@ export function CaseScene({
   });
   const distance = useMotionValue(0);
   const x = useTransform(() => -scrollYProgress.get() * distance.get());
+  const stops = useRef<{ at: number[]; percent: number[] }>({
+    at: [0, 1],
+    percent: [0, 100],
+  });
+  const percent = useTransform(() => {
+    const moved = scrollYProgress.get() * distance.get();
+    return transform(moved, stops.current.at, stops.current.percent);
+  });
+  const bar = useTransform(() =>
+    counter ? percent.get() / 100 : scrollYProgress.get()
+  );
+  const figure = useTransform(
+    () => counter?.format(Math.round(percent.get())) ?? ""
+  );
 
   // The distance is what does not fit in the window; 0 where the row is swiped instead
   useEffect(() => {
@@ -83,6 +102,18 @@ export function CaseScene({
         ? Math.max(0, row.scrollWidth - box.clientWidth)
         : 0;
       if (pin.matches) box.scrollLeft = 0;
+      const marked = [...row.querySelectorAll<HTMLElement>("[data-progress]")];
+      if (marked.length > 1) {
+        stops.current = {
+          at: marked.map((el) =>
+            Math.max(
+              0,
+              el.offsetLeft + el.offsetWidth / 2 - box.clientWidth / 2
+            )
+          ),
+          percent: marked.map((el) => Number(el.dataset.progress)),
+        };
+      }
       distance.set(next);
       setTravel(next);
     };
@@ -154,11 +185,24 @@ export function CaseScene({
         </section>
         <div className="container-section mt-8">
           <div className="content-section">
-            <div className="hidden h-0.5 overflow-hidden rounded-full bg-white/15 pin:block">
-              <motion.div
-                style={{ scaleX: scrollYProgress }}
-                className="h-full origin-left bg-white"
-              />
+            <div className="hidden items-center gap-8 pin:flex">
+              {counter ? (
+                <p
+                  aria-hidden="true"
+                  className="flex items-baseline gap-4 text-copy-sm text-white/70"
+                >
+                  <motion.span className="titulo-seccion w-[5ch] whitespace-nowrap tabular-nums text-white">
+                    {figure}
+                  </motion.span>
+                  {counter.label}
+                </p>
+              ) : null}
+              <div className="h-0.5 grow overflow-hidden rounded-full bg-white/15">
+                <motion.div
+                  style={{ scaleX: bar }}
+                  className="h-full origin-left bg-white"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -177,22 +221,26 @@ export function SceneText({ title, body }: { title: string; body: string }) {
   );
 }
 
-/** One step: the picture and, under it, the number and what happens. `ratio` is width over height. */
+/** One step: the picture and, under it, the number (or a short mark like «50 %») and what happens. `ratio` is
+ *  width over height; `progress`, the percentage of the counter of the scene when this step is in the middle. */
 export function SceneStep({
   n,
   title,
   body,
   ratio = 0.8,
+  progress,
   children,
 }: {
-  n?: number;
+  n?: number | string;
   title: string;
   body: string;
   ratio?: number;
+  progress?: number;
   children: ReactNode;
 }) {
   return (
     <figure
+      data-progress={progress}
       className="w-[min(calc(var(--scene)*var(--ratio)),82vw)] shrink-0 snap-center"
       style={{ "--ratio": ratio } as CSSProperties}
     >
@@ -201,7 +249,9 @@ export function SceneStep({
       </div>
       <figcaption className="mt-4 flex gap-3 pr-4">
         {n ? (
-          <span className="text-copy tabular-nums text-white/60">{n}</span>
+          <span className="shrink-0 whitespace-nowrap text-copy tabular-nums text-white/60">
+            {n}
+          </span>
         ) : null}
         <span className="block">
           <span className="block text-copy font-medium text-white">
@@ -294,8 +344,11 @@ export function SwapOnView({
 export function CaseStrip({
   label,
   items,
+  tone = "dark",
 }: {
   label: string;
+  /** The background it sits on. */
+  tone?: "dark" | "light";
   items: { src: string; alt: string; title: string; body: string }[];
 }) {
   const plugins = useMemo(() => [WheelGesturesPlugin()], []);
@@ -328,7 +381,9 @@ export function CaseStrip({
                     <span className="block text-copy font-medium">
                       {item.title}
                     </span>
-                    <span className="block text-copy-sm text-white/70">
+                    <span
+                      className={`block text-copy-sm ${tone === "light" ? "text-ink/70" : "text-white/70"}`}
+                    >
                       {item.body}
                     </span>
                   </figcaption>
@@ -342,7 +397,7 @@ export function CaseStrip({
           />
         </CarouselContent>
       </div>
-      <Mandos className="mt-8 flex" />
+      <Mandos tone={tone} className="mt-8 flex" />
     </Carousel>
   );
 }

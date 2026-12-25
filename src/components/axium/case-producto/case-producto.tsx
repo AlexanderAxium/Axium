@@ -491,11 +491,14 @@ const MandosCtx = createContext({
 });
 
 /** Flechas y barra de «cuánto has visto» de una tira (la de Sportt / aurore.com.pe). */
-export function Mandos({ className = "" }: { className?: string }) {
+export function Mandos({
+  className = "",
+  tone = "dark",
+}: { className?: string; tone?: "dark" | "light" }) {
   const { scrollPrev, scrollNext, canScrollPrev, canScrollNext } =
     useCarousel();
   const t = useContext(MandosCtx);
-  const boton = iconButtonClass({ tone: "dark" });
+  const boton = iconButtonClass({ tone });
   return (
     <div className={`items-center gap-5 ${className}`}>
       <div className="flex gap-2">
@@ -519,8 +522,8 @@ export function Mandos({ className = "" }: { className?: string }) {
         </button>
       </div>
       <CarouselProgress
-        className="h-0.5 w-full max-w-[200px] overflow-hidden rounded-full bg-white/15"
-        barClassName="rounded-full bg-white"
+        className={`h-0.5 w-full max-w-[200px] overflow-hidden rounded-full ${tone === "light" ? "bg-ink/15" : "bg-white/15"}`}
+        barClassName={`rounded-full ${tone === "light" ? "bg-ink" : "bg-white"}`}
       />
     </div>
   );
