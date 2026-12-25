@@ -1,12 +1,26 @@
 "use client";
 
+import Image from "next/image";
+import type { CSSProperties, ReactNode } from "react";
 import { CaseContactCTA } from "~/components/axium/case-contact-cta";
 import {
-  type BloqueProducto,
+  Band,
+  Challenge,
+  Heading,
+  Tile,
+} from "~/components/axium/case-producto/case-band";
+import {
+  Aparece,
   CaseProducto,
   type CaseProductoProps,
-  type Medio,
+  VideoBucle,
+  VideoConSonido,
 } from "~/components/axium/case-producto/case-producto";
+import {
+  CaseScene,
+  SceneImage,
+  SceneStep,
+} from "~/components/axium/case-producto/case-scene";
 import {
   CaseMasProyectos,
   STORY_LABELS,
@@ -14,88 +28,105 @@ import {
 } from "~/components/axium/case-story/case-story";
 import { ServiciosDelCaso } from "~/components/axium/servicios-del-caso";
 import { useTranslation } from "~/hooks/useTranslation";
+import { OnePair, type PairStep } from "./OnePair";
 
 /**
- * Ficha de Vendiq al molde de producto (Pixelmatters), 2026-10-06, como la de Rematch.
- * Alexander: «rematch, lumio, vendiq y bookit son productos propios… vendiq tiene algunos
- * buenos diseños pero puedes mejorarlo… Me gusta mucho que hagas animaciones de la web».
+ * Vendiq, third version of the page (2026-12-25). It follows one size of one shoe while it sells online and in
+ * the store out of the same stock. Follows GUIA-WORKS.md (skill portafolio-axium).
  *
- * ── DE DÓNDE SALE CADA COSA (rehecha el 2026-10-21, con la portada clara «cielo») ─────────
- *  Alexander: «vendiq sufrió una actualización, rehaz todo su use case en axium, sus portadas,
- *  imágenes, etc.». Taller: `capturas-saas/vendiq/cielo-2026-10/` (CASO-VENDIQ.md § 15).
- *  · Héroe, tarjeta y destacado: la MISMA imagen clave, el panel del hero de vendiq.pe sobre su
- *    cielo (scripts/clave-vendiq-cielo.py, las dos piezas reales; sin titular).
- *  · Animaciones: las REALES de vendiq.pe, grabadas con el screencast de Chrome
- *    (scripts/grabar-micro.cjs, con `fondoPagina` para la lámina noche): «Vendes una vez» (las
- *    cuatro pestañas, bucle de 20 s) y el asistente con IA (14 s). Los módulos, cada tarjeta
- *    aislada a 3x sobre su papel (capturar-vendiq-cielo.cjs).
- *  · «El reto»: foto de stock real (Unsplash, Rifki Kurniawan; crédito en el taller), para no
- *    repetir personas generadas. El abanico de tiendas de vendiq.pe NO entra: repetiría las
- *    mismas tiendas (y al jugador de ANJ) de los mockups.
- *  · Tiendas: las seis, recapturadas en vivo y montadas sobre el papel de la portada clara
- *    (mockups-tiendas-vendiq.py con MOCK_FONDO/VINETA/LUZ_OP/SOMBRA). Happy Art entra «como las
- *    demás» por decisión de Alexander (2026-10-06), aunque happyart.com.pe sigue en WordPress.
- *  · Panel: capturas del repo local con el inquilino demo (CASO-VENDIQ.md § 8); el panel no
- *    cambió con la web.
- *  · Marca: corta, porque Vendiq NO tiene manual (Alexander: «no exageres con la sección
- *    de branding»): logo, tipografía y paleta tal como están en el código (claro.ts, fuentes.ts).
- *  · Sin cita: no hay testimonio de un comercio que citar, y no se inventa.
- *  · Lo que depende del plan se dice con el plan (punto de venta, SUNAT, envíos e IA desde
- *    Business; varios almacenes en Business Pro).
+ * Where every picture comes from:
+ *  - Interface: real captures of Vendiq running locally with «Pulso», an invented store with invented customers
+ *    and figures (the sample store of vendiq.pe). The sales, the receipt and the stock history add up between
+ *    them. Never a tenant of the real product.
+ *  - The counter: a stock photo (Unsplash) with the real till on its tablet. Nobody in it was retouched.
+ *  - Client stores: captured live on 2026-12-24, untouched.
+ *  - What depends on the plan is said with its plan; payment methods, carriers and prices are not promised here.
+ * Sources, crops and scripts: .claude/skills/portafolio-axium/CASO-VENDIQ.md.
  */
 
 const IMG = "/images/proyects/vendiq";
 
+/** The «night» of vendiq.pe. */
+const NIGHT = "#0B0D12";
+const BLUE = "#1F5BFF";
+const BLUE_ON_NIGHT = `color-mix(in srgb, ${BLUE} 50%, white)`;
+/** Brand colours of Vendiq, with the names of its palette. */
+const CLIENT_COLORS = {
+  "--client-night": NIGHT,
+  "--client-paper": "#F4F6F9",
+  "--client-ice": "#E7EEFC",
+  "--client-blue": BLUE,
+  /** The background of its panel: a capture on this colour shows no edge. */
+  "--client-panel": "color-mix(in srgb, var(--client-ice) 20%, white)",
+} as CSSProperties;
+
+type Text = { title: string; body: string; alt: string };
+type StepKey = "web" | "store" | "receipt" | "shipping";
+type TileKey = "sales" | "channels" | "till" | "stock";
+
 type Copy = {
-  /** El explicativo de 45 s de sus redes (SAAS/videos), con voz: suena sólo si se toca. */
-  video: { texto: string; alt: string; reproducir: string };
   titulo: string;
-  heroeAlt: string;
   meta: CaseProductoProps["meta"];
-  contexto: [string, string];
-  reto: [string, string];
-  enfoque: [string, string];
-  marca: [string, string];
-  modulos: string;
-  etiquetaModulos: string;
-  pies: [string, string, string, string, string, string, string];
-  ia: string;
-  panel: [string, string];
-  tiendas: [string, string];
-  piesTiendas: string[];
-  mandos: { anterior: string; siguiente: string };
-  alt: Record<
-    | "incluido"
-    | "reto"
-    | "como"
-    | "tipografia"
-    | "paleta"
-    | "asistente"
-    | "panel"
-    | "celular"
-    | "envios",
-    string
-  > & {
-    modulos: [string, string, string, string, string, string, string];
-    tiendas: string[];
+  heroeAlt: string;
+  challenge: { title: string; body: string };
+  pair: {
+    title: string;
+    body: string;
+    start: string;
+    steps: Record<StepKey, Text & { state: string }>;
+  };
+  ledger: Text;
+  panel: { title: string; body: string; tiles: Record<TileKey, Text> };
+  stores: {
+    title: string;
+    body: string;
+    label: string;
+    /** «Open aurore.com.pe», the name of each link. */
+    open: string;
+    /** In the order of STORES. */
+    items: { trade: string; alt: string }[];
+  };
+  ai: Text;
+  brand: {
+    title: string;
+    body: string;
+    play: string;
+    alts: Record<"mark" | "type" | "video" | "palette", string>;
   };
   cta: CaseProductoProps["cta"];
   resultado: CaseProductoProps["resultado"];
   nextTagline: string;
 };
 
+/** Wide fronts and narrow ones, like the shops of a street: the narrow ones are seen on a phone. */
+const STORES = [
+  { name: "Aurore", domain: "aurore.com.pe", file: "aurore", wide: true },
+  { name: "Dakota Fit", domain: "dakota.fit", file: "dakota", wide: false },
+  {
+    name: "Daesur Motors",
+    domain: "daesurmotors.com",
+    file: "daesur",
+    wide: true,
+  },
+  {
+    name: "3B Profactory",
+    domain: "3bprofactory.com",
+    file: "3b",
+    wide: false,
+  },
+  { name: "ANJ Sports", domain: "anjsports.com", file: "anj", wide: true },
+  {
+    name: "Capibarelo",
+    domain: "capibarelo.vendiq.pe",
+    file: "capibarelo",
+    wide: false,
+  },
+];
+
 const COPY: Record<StoryLang, Copy> = {
   es: {
-    video: {
-      texto:
-        "Vendiq en 45 segundos, el video que hicimos para sus redes: la tienda demo Pulso vende unas zapatillas por la web y otras en la caja, y el stock, la boleta y el envío se resuelven solos.",
-      alt: "Video de 45 segundos de Vendiq: la venta web y la de caja descuentan el mismo stock, la boleta sale sola y el envío se cobra por distrito",
-      reproducir: "Ver el video (45 s)",
-    },
     titulo:
       "Una plataforma para vender en la web y en el local, con un solo catálogo",
-    heroeAlt:
-      "El panel de Vendiq, «Resumen de hoy» con S/ 12.480 en ventas, sobre el cielo de la portada de vendiq.pe",
     meta: {
       tipologia: ["Tipología", ["Web app", "Tienda online", "Punto de venta"]],
       industria: ["Industria", "Comercio · SaaS propio"],
@@ -123,86 +154,123 @@ const COPY: Record<StoryLang, Copy> = {
       ],
       vivo: ["En vivo", "vendiq.pe", "https://vendiq.pe"],
     },
-    contexto: [
-      "Contexto",
-      "Vendiq es un producto propio de Axium para comercios del Perú que venden por internet y en mostrador: tienda online con su marca, punto de venta, inventario y facturación SUNAT sobre un mismo catálogo.",
-    ],
-    reto: [
-      "El reto",
-      "Un comercio pequeño vende con herramientas sueltas: una web, una caja, una hoja de cálculo para el stock, otro programa para las boletas y el chat para los pedidos. Cada venta se anota varias veces y el stock nunca coincide.",
-    ],
-    enfoque: [
-      "Vendes una vez",
-      "Da igual por dónde entre la venta, por la tienda online o por la caja: el stock baja en la web y en el local, y sale la boleta aceptada por SUNAT. vendiq.pe lo cuenta con un solo pedido, el #1482.",
-    ],
-    marca: [
-      "Claro, con pausas de noche",
-      "El logotipo es la V de dos cintas de luz. Desde octubre de 2026 la web es clara: láminas blancas y de papel con pausas oscuras, un solo azul como acento, Literata en los titulares con un tramo en itálica, Satoshi para el texto y Geist Mono para los datos.",
-    ],
-    modulos:
-      "Siete módulos sobre el mismo catálogo. En vendiq.pe cada tarjeta trae su propio escenario: un trozo de su interfaz dibujado en HTML, con la tienda de ejemplo Pulso.",
-    etiquetaModulos: "Los módulos de Vendiq",
-    pies: [
-      "La tienda online con tu marca, en todos los planes",
-      "Punto de venta, desde el plan Business",
-      "Varios almacenes y sedes, en Business Pro",
-      "Boletas y facturas SUNAT, desde Business",
-      "0 % de comisión de Vendiq, en todos los planes",
-      "Zonas de envío por distrito, desde Business",
-      "El asistente con IA del editor, desde Business",
-    ],
-    ia: "Desde el plan Business, el editor visual trae un asistente con Gemini, con la clave del propio comercio: describe su negocio y el asistente propone una sección o la página entera con sus productos y sus colores.",
-    panel: [
-      "Por dentro",
-      "El panel lleva el catálogo, los pedidos con su envío y su pago, y las zonas de envío por distrito. También se usa desde el celular.",
-    ],
-    tiendas: [
-      "Tiendas que ya venden con Vendiq",
-      "Seis comercios de rubros muy distintos, cada uno con su marca, su dominio y su forma de vender: perfumes de nicho, tenis de mesa, aceites de motor, productos de lavandería, flores y regalos.",
-    ],
-    piesTiendas: [
-      "Aurore · Perfumería de nicho · aurore.com.pe",
-      "ANJ Sports · Tenis de mesa · anjsports.com",
-      "Sportt · Tenis de mesa · sporttperu.com",
-      "Daesur Motors · Aceites y taller · daesurmotors.com",
-      "Clefast · Productos de lavandería · clefast.com.pe",
-      "Happy Art · Flores y regalos · happyart.com.pe",
-    ],
-    mandos: { anterior: "Anterior", siguiente: "Siguiente" },
-    alt: {
-      incluido:
-        "«Lo que ya viene incluido» en vendiq.pe: 0 % de comisión, 1893 distritos para las zonas de envío, 14 días de prueba y 5 idiomas, junto al mapa del Perú hecho de puntos",
-      reto: "Una emprendedora revisa un pedido con el celular, entre la laptop y una pila de cajas por despachar",
-      como: "«Vendes una vez» en vendiq.pe, animado: el pedido #1482 de Pulso pasa por la venta, el stock, la boleta y la etiqueta de envío",
-      tipografia:
-        "Tipografía de Vendiq: Literata en los titulares, Satoshi para el texto y Geist Mono para los datos",
-      paleta:
-        "Paleta de Vendiq: lienzo, papel, hielo, el azul de acento, noche y tinta",
-      asistente:
-        "El asistente con IA del editor, animado: escribe «Vendo zapatillas y ropa de running…», marca sus pasos y arma la vista previa de la tienda",
-      panel:
-        "El panel de Vendiq: el catálogo de productos y el detalle de un pedido con su envío y su pago",
-      celular:
-        "El panel de Vendiq en el celular: la lista de pedidos y el detalle de un pedido",
-      envios:
-        "Envíos en el panel: zonas de Lima y provincias con sus métodos y tarifas",
-      tiendas: [
-        "La tienda de Aurore en un monitor y en el celular: perfumería de casas de autor",
-        "La tienda de ANJ Sports en un monitor y en el celular: tenis de mesa, con un jugador de XIOM",
-        "La tienda de Sportt en un monitor y en el celular: la nueva colección de zapatillas Lezoline",
-        "La tienda de Daesur Motors en un monitor y en el celular: el aceite exacto para tu motor",
-        "La tienda de Clefast en un monitor y en el celular: soluciones de limpieza industrial",
-        "La tienda de Happy Art en un monitor y en el celular: flores y regalos por el Día de las Flores Amarillas",
+    heroeAlt:
+      "La tienda online de Pulso, con las zapatillas Pulso Run en la portada, y delante la caja del local con una venta lista para cobrar, sobre un cielo de amanecer",
+    challenge: {
+      title: "El reto",
+      body: "Un comercio pequeño vende con herramientas sueltas: una web, una caja, una hoja de cálculo para el stock, otro programa para las boletas y el chat para los pedidos. Cada venta se anota varias veces y el stock nunca coincide.",
+    },
+    pair: {
+      title: "Dos ventas, un solo stock",
+      body: "Quedan 18 pares de la talla 42. Uno se vende en la web y otro en el local con veinte minutos de diferencia, y nadie anota nada. Las pantallas son reales, de Pulso, una tienda de ejemplo.",
+      start: "pares de la talla 42",
+      steps: {
+        web: {
+          title: "Uno se vende en la web",
+          body: "Lucía elige la talla 42 desde el celular y compra.",
+          state: "Vendido en la web, 4:18 p. m.",
+          alt: "La ficha de las zapatillas Pulso Run en el celular, a S/ 349, con la talla 42 elegida y los botones Comprar y Agregar al carrito",
+        },
+        store: {
+          title: "Otro se vende en el local",
+          body: "La vendedora busca el modelo y cobra en la tablet. El par sale del mismo stock que usa la web.",
+          state: "Vendido en la caja, 4:39 p. m.",
+          alt: "En el mostrador de una tienda de ropa, una mano toca Cobrar en la caja de Vendiq, abierta en una tablet, frente a una clienta que sonríe",
+        },
+        receipt: {
+          title: "La boleta queda unida al pedido",
+          body: "Del pedido #1482 se pasa a su boleta, aceptada por SUNAT, y a su cobro.",
+          state: "Boleta B001-231 aceptada",
+          alt: "Documentos relacionados del pedido #1482: la boleta B001-231, aceptada por SUNAT, y el cobro de S/ 359",
+        },
+        shipping: {
+          title: "El envío se cobra según el distrito",
+          body: "Miraflores entra en Lima Moderna: S/ 10 y de uno a dos días. Las zonas y las tarifas las arma cada comercio.",
+          state: "Envío a Miraflores, S/ 10",
+          alt: "Dos zonas de envío: Lima Moderna, con cinco distritos a S/ 10, y Lima Sur, con tres distritos a S/ 12",
+        },
+      },
+    },
+    ledger: {
+      title: "Y todo queda escrito",
+      body: "Cada par que entra o sale deja su línea: qué pasó, quién lo hizo y cuántos quedan.",
+      alt: "Historial de stock de las Pulso Run talla 42: entran 20 pares y salen cuatro ventas, hasta un saldo de 16",
+    },
+    panel: {
+      title: "La web y el local, en un mismo panel",
+      body: "El catálogo y los pedidos vienen en todos los planes. La caja, las boletas de SUNAT y los envíos por distrito, desde Business; varios almacenes, en Business Pro.",
+      tiles: {
+        sales: {
+          title: "Cuánto se vendió, sin sumar a mano",
+          body: "Ventas del mes, pedidos, ticket promedio y margen.",
+          alt: "Ventas de los últimos 30 días: S/ 29,234.46 en 147 pedidos, con las ventas netas de cada día en barras",
+        },
+        channels: {
+          title: "De dónde vino cada venta",
+          body: "Cuánto entró por la web, cuánto por la caja y qué se vende más.",
+          alt: "Ventas por canal: 84 pedidos de la tienda online y 63 del punto de venta. Lo más vendido: las zapatillas Pulso Run, con 65 unidades",
+        },
+        till: {
+          title: "La caja cabe en un celular",
+          body: "Se busca por nombre o con el lector, y cada talla dice cuántas quedan.",
+          alt: "El punto de venta en el celular: al buscar Pulso Run salen las tallas 40 a 43 con su stock y su precio",
+        },
+        stock: {
+          title: "Cada talla, en cada local",
+          body: "Dos locales y un almacén en la misma tabla; en naranja, lo que está por acabarse.",
+          alt: "Stock de cada producto y talla de Pulso en el local de Miraflores, el almacén central y el local de San Isidro",
+        },
+      },
+    },
+    stores: {
+      title: "Tiendas que ya venden con Vendiq",
+      body: "Seis comercios, de una perfumería a un taller mecánico. Cada uno tiene su marca, su catálogo y su forma de vender.",
+      label: "Tiendas de clientes hechas con Vendiq",
+      open: "Abrir",
+      items: [
+        {
+          trade: "Perfumería de nicho",
+          alt: "La portada de Aurore, una perfumería de casas de autor",
+        },
+        {
+          trade: "Snacks saludables",
+          alt: "La portada de Dakota Fit en el celular",
+        },
+        {
+          trade: "Taller y aceites de motor",
+          alt: "La portada de Daesur Motors, con sus aceites y su taller",
+        },
+        {
+          trade: "Equipos de protección",
+          alt: "La portada de 3B Profactory en el celular",
+        },
+        {
+          trade: "Tenis de mesa",
+          alt: "La portada de ANJ Sports, con su equipo de tenis de mesa",
+        },
+        {
+          trade: "Perfumes",
+          alt: "La portada de Capibarelo en el celular",
+        },
       ],
-      modulos: [
-        "Tarjeta del módulo Tienda online: la tienda de ejemplo en su subdominio con tres productos y el carrito",
-        "Tarjeta del módulo Punto de venta: la caja 1 de Miraflores con dos productos y el botón Cobrar",
-        "Tarjeta del módulo Inventario por sede: stock en Miraflores, Surco y el almacén, con el kardex",
-        "Tarjeta del módulo Facturación SUNAT: una factura electrónica aceptada por SUNAT",
-        "Tarjeta del módulo Pagos sin comisión: 0 % de comisión, con Mercado Pago, Culqi y PayPal conectadas",
-        "Tarjeta del módulo Envíos: zonas de envío entre los 1893 distritos del Perú, con su tarifa",
-        "Tarjeta del módulo Editor visual con IA: los bloques de la página y la portada con los colores de la marca",
-      ],
+    },
+    ai: {
+      title: "La primera versión de la tienda, escrita con IA",
+      body: "El comercio cuenta qué vende y el editor propone una sección, o la página entera, con sus productos y sus colores. Viene desde el plan Business y usa la clave de Gemini del propio comercio.",
+      alt: "El editor de Vendiq, animado: alguien escribe «Vendo zapatillas y ropa de running…» y el asistente arma la vista previa de la tienda paso a paso",
+    },
+    brand: {
+      title: "Una marca clara, con pausas de noche",
+      body: "La V son dos cintas azules que se cruzan. La acompañan un solo azul, Literata en los titulares, Satoshi en el texto y Geist Mono en los datos.",
+      play: "Ver el video (45 s)",
+      alts: {
+        mark: "La V de Vendiq, dos cintas azules, sobre un cielo de amanecer",
+        type: "Tipografía de Vendiq: Literata en los titulares, Satoshi en el texto y Geist Mono en los datos",
+        video:
+          "Video de 45 segundos de Vendiq: la venta web y la de caja descuentan el mismo stock, la boleta sale sola y el envío se cobra por distrito",
+        palette:
+          "La paleta de Vendiq en una pared de cajas de zapatillas: noche, papel, acento, hielo, lienzo y tinta",
+      },
     },
     cta: {
       titulo: "¿Tienes un producto en mente?",
@@ -221,8 +289,8 @@ const COPY: Record<StoryLang, Copy> = {
           texto: "de comisión de Vendiq por venta, en todos los planes",
         },
         {
-          valor: "6",
-          texto: "tiendas de clientes en producción, de rubros distintos",
+          valor: "9",
+          texto: "tiendas de clientes en producción, cada una con su marca",
         },
         {
           valor: "1",
@@ -235,15 +303,7 @@ const COPY: Record<StoryLang, Copy> = {
       "Una sola plataforma para todo lo que pasa en un centro deportivo",
   },
   en: {
-    video: {
-      texto:
-        "Vendiq in 45 seconds, the video we made for its social channels (in Spanish): the demo store Pulso sells a pair of sneakers online and another at the counter, and stock, receipts and shipping take care of themselves.",
-      alt: "45-second Vendiq video: the online sale and the counter sale draw on the same stock, the receipt is issued on its own and shipping is charged by district",
-      reproducir: "Watch the video (45 s)",
-    },
     titulo: "A platform to sell online and in store, from a single catalog",
-    heroeAlt:
-      "The Vendiq dashboard, “Today's summary” with S/ 12,480 in sales, over the sky of the vendiq.pe homepage",
     meta: {
       tipologia: ["Typology", ["Web app", "Online store", "Point of sale"]],
       industria: ["Industry", "Retail · In-house SaaS"],
@@ -271,86 +331,123 @@ const COPY: Record<StoryLang, Copy> = {
       ],
       vivo: ["Live", "vendiq.pe", "https://vendiq.pe"],
     },
-    contexto: [
-      "Background",
-      "Vendiq is Axium's own product for Peruvian merchants who sell online and over the counter: an online store with their brand, point of sale, inventory and SUNAT invoicing on one shared catalog.",
-    ],
-    reto: [
-      "Challenge",
-      "A small merchant sells with scattered tools: a website, a till, a spreadsheet for stock, another program for receipts and chat for orders. Every sale is entered several times and the stock never matches.",
-    ],
-    enfoque: [
-      "Sell once",
-      "Whether the sale comes in through the online store or the till, stock falls online and in store, and the receipt comes out accepted by SUNAT. vendiq.pe tells it with a single order, #1482.",
-    ],
-    marca: [
-      "Light, with pauses of night",
-      "The logo is the V made of two ribbons of light. Since October 2026 the website is light: white and paper panels with dark pauses, a single blue as the accent, Literata for headlines with one stretch in italics, Satoshi for text and Geist Mono for data.",
-    ],
-    modulos:
-      "Seven modules on the same catalog. On vendiq.pe each card brings its own scene: a piece of its interface drawn in HTML, with Pulso, the sample store.",
-    etiquetaModulos: "Vendiq modules",
-    pies: [
-      "The online store with your brand, on every plan",
-      "Point of sale, from the Business plan",
-      "Multiple warehouses and locations, on Business Pro",
-      "SUNAT receipts and invoices, from Business",
-      "0% Vendiq commission, on every plan",
-      "Shipping zones by district, from Business",
-      "The editor's AI assistant, from Business",
-    ],
-    ia: "From the Business plan, the visual editor has a Gemini assistant, using the merchant's own key: they describe their business and the assistant proposes a section or the whole page with their products and colours.",
-    panel: [
-      "Inside",
-      "The dashboard runs the catalog, orders with their shipping and payment, and shipping zones by district. It also works from the phone.",
-    ],
-    tiendas: [
-      "Stores already selling with Vendiq",
-      "Six merchants from very different trades, each with its own brand, domain and way of selling: niche perfume, table tennis, motor oil, laundry supplies, flowers and gifts.",
-    ],
-    piesTiendas: [
-      "Aurore · Niche perfumery · aurore.com.pe",
-      "ANJ Sports · Table tennis · anjsports.com",
-      "Sportt · Table tennis · sporttperu.com",
-      "Daesur Motors · Motor oil and workshop · daesurmotors.com",
-      "Clefast · Laundry supplies · clefast.com.pe",
-      "Happy Art · Flowers and gifts · happyart.com.pe",
-    ],
-    mandos: { anterior: "Previous", siguiente: "Next" },
-    alt: {
-      incluido:
-        "“What's already included” on vendiq.pe: 0% commission, 1,893 districts for shipping zones, a 14-day trial and 5 languages, next to a map of Peru made of dots",
-      reto: "A young entrepreneur checks an order on her phone, between her laptop and a stack of boxes to ship",
-      como: "“Sell once” on vendiq.pe, animated: Pulso's order #1482 goes through the sale, the stock, the receipt and the shipping label",
-      tipografia:
-        "Vendiq typography: Literata for headlines, Satoshi for text and Geist Mono for data",
-      paleta:
-        "Vendiq palette: canvas, paper, ice, the accent blue, night and ink",
-      asistente:
-        "The editor's AI assistant, animated: it types “I sell running shoes and apparel…”, ticks its steps and builds the store preview",
-      panel:
-        "The Vendiq dashboard: the product catalog and an order's detail with its shipping and payment",
-      celular:
-        "The Vendiq dashboard on mobile: the order list and an order's detail",
-      envios:
-        "Shipping in the dashboard: Lima and province zones with their methods and rates",
-      tiendas: [
-        "Aurore's store on a monitor and a phone: perfume from independent houses",
-        "ANJ Sports' store on a monitor and a phone: table tennis, with a XIOM player",
-        "Sportt's store on a monitor and a phone: the new Lezoline shoe collection",
-        "Daesur Motors' store on a monitor and a phone: the right oil for your engine",
-        "Clefast's store on a monitor and a phone: industrial cleaning solutions",
-        "Happy Art's store on a monitor and a phone: flowers and gifts for Yellow Flowers Day",
+    heroeAlt:
+      "Pulso's online store, with the Pulso Run shoes on its homepage, and in front of it the till of the shop with a sale ready to charge, over a sky at dawn",
+    challenge: {
+      title: "Challenge",
+      body: "A small merchant sells with scattered tools: a website, a till, a spreadsheet for stock, another program for receipts and chat for orders. Every sale is entered several times and the stock never matches.",
+    },
+    pair: {
+      title: "Two sales, one stock",
+      body: "There are 18 pairs left in size 42. One sells online and another in the shop twenty minutes later, and nobody writes anything down. The screens are real, from Pulso, a sample store (in Spanish).",
+      start: "pairs in size 42",
+      steps: {
+        web: {
+          title: "One sells online",
+          body: "Lucía picks size 42 on her phone and buys.",
+          state: "Sold online, 4:18 pm",
+          alt: "The Pulso Run product page on a phone, at S/ 349, with size 42 chosen and the Buy and Add to cart buttons",
+        },
+        store: {
+          title: "Another sells in the shop",
+          body: "The shop assistant looks up the shoe and charges on the tablet. The pair comes out of the same stock the website uses.",
+          state: "Sold at the till, 4:39 pm",
+          alt: "At the counter of a clothing shop, a hand taps Charge on the Vendiq till, open on a tablet, in front of a smiling customer",
+        },
+        receipt: {
+          title: "The receipt stays with the order",
+          body: "Order #1482 leads to its receipt, accepted by SUNAT, the Peruvian tax office, and to its payment.",
+          state: "Receipt B001-231 accepted",
+          alt: "Documents of order #1482: receipt B001-231, accepted by SUNAT, and the payment of S/ 359",
+        },
+        shipping: {
+          title: "Shipping is charged by district",
+          body: "Miraflores belongs to the Lima Moderna zone: S/ 10, one to two days. Each merchant sets its own zones and rates.",
+          state: "Shipping to Miraflores, S/ 10",
+          alt: "Two shipping zones: Lima Moderna, with five districts at S/ 10, and Lima Sur, with three districts at S/ 12",
+        },
+      },
+    },
+    ledger: {
+      title: "And everything is on record",
+      body: "Every pair that comes in or goes out leaves a line: what happened, who did it and how many are left.",
+      alt: "Stock history of the Pulso Run in size 42: 20 pairs come in and four sales go out, down to a balance of 16",
+    },
+    panel: {
+      title: "The website and the shop, on one dashboard",
+      body: "The catalog and the orders come with every plan. The till, SUNAT receipts and shipping by district start at Business; several warehouses, at Business Pro.",
+      tiles: {
+        sales: {
+          title: "What was sold, with no adding up",
+          body: "Sales of the month, orders, average ticket and margin.",
+          alt: "Sales of the last 30 days: S/ 29,234.46 in 147 orders, with the net sales of each day as bars",
+        },
+        channels: {
+          title: "Where each sale came from",
+          body: "How much came in online, how much at the till and what sells best.",
+          alt: "Sales by channel: 84 orders from the online store and 63 from the point of sale. Best seller: the Pulso Run shoes, with 65 units",
+        },
+        till: {
+          title: "The till fits in a phone",
+          body: "Search by name or scan the code, and each size says how many are left.",
+          alt: "The point of sale on a phone: a search for Pulso Run lists sizes 40 to 43 with their stock and price",
+        },
+        stock: {
+          title: "Every size, in every location",
+          body: "Two shops and a warehouse in the same table; in orange, what is about to run out.",
+          alt: "Stock of every product and size of Pulso in the Miraflores shop, the central warehouse and the San Isidro shop",
+        },
+      },
+    },
+    stores: {
+      title: "Stores already selling with Vendiq",
+      body: "Six merchants, from a perfumery to a car workshop. Each has its own brand, its own catalog and its own way of selling.",
+      label: "Client stores built with Vendiq",
+      open: "Open",
+      items: [
+        {
+          trade: "Niche perfumery",
+          alt: "The homepage of Aurore, a perfumery of independent houses",
+        },
+        {
+          trade: "Healthy snacks",
+          alt: "The homepage of Dakota Fit on a phone",
+        },
+        {
+          trade: "Workshop and motor oil",
+          alt: "The homepage of Daesur Motors, with its oils and its workshop",
+        },
+        {
+          trade: "Safety equipment",
+          alt: "The homepage of 3B Profactory on a phone",
+        },
+        {
+          trade: "Table tennis",
+          alt: "The homepage of ANJ Sports, with its table tennis gear",
+        },
+        {
+          trade: "Perfume",
+          alt: "The homepage of Capibarelo on a phone",
+        },
       ],
-      modulos: [
-        "Online store module card: the sample store on its subdomain with three products and the cart",
-        "Point of sale module card: till 1 in Miraflores with two products and the Charge button",
-        "Inventory by location module card: stock in Miraflores, Surco and the warehouse, with the stock ledger",
-        "SUNAT invoicing module card: an electronic invoice accepted by SUNAT",
-        "Commission-free payments module card: 0% commission, with Mercado Pago, Culqi and PayPal connected",
-        "Shipping module card: shipping zones across Peru's 1,893 districts, with their rate",
-        "AI visual editor module card: the page blocks and a homepage in the brand's colours",
-      ],
+    },
+    ai: {
+      title: "The first version of the store, written with AI",
+      body: "The merchant says what they sell and the editor proposes a section, or the whole page, with their products and colours. It starts at the Business plan and uses the merchant's own Gemini key.",
+      alt: "The Vendiq editor, animated: someone types “I sell running shoes and apparel…” and the assistant builds the preview of the store step by step",
+    },
+    brand: {
+      title: "A light brand, with pauses of night",
+      body: "The V is two blue ribbons that cross. With it go a single blue, Literata for headlines, Satoshi for text and Geist Mono for data.",
+      play: "Watch the video (45 s)",
+      alts: {
+        mark: "The Vendiq V, two blue ribbons, over a sky at dawn",
+        type: "Vendiq typography: Literata for headlines, Satoshi for text and Geist Mono for data",
+        video:
+          "45-second Vendiq video: the online sale and the counter sale draw on the same stock, the receipt is issued on its own and shipping is charged by district",
+        palette:
+          "The Vendiq palette as a wall of shoe boxes: night, paper, accent, ice, canvas and ink",
+      },
     },
     cta: {
       titulo: "Have a product in mind?",
@@ -369,8 +466,8 @@ const COPY: Record<StoryLang, Copy> = {
           texto: "Vendiq commission per sale, on every plan",
         },
         {
-          valor: "6",
-          texto: "client stores in production, across different trades",
+          valor: "9",
+          texto: "client stores in production, each under its own brand",
         },
         {
           valor: "1",
@@ -382,15 +479,7 @@ const COPY: Record<StoryLang, Copy> = {
     nextTagline: "One platform for everything that happens at a sports center",
   },
   pt: {
-    video: {
-      texto:
-        "O Vendiq em 45 segundos, o vídeo que fizemos para as suas redes (em espanhol): a loja de exemplo Pulso vende um par de tênis pela web e outro no caixa, e o estoque, a nota e a entrega se resolvem sozinhos.",
-      alt: "Vídeo de 45 segundos do Vendiq: a venda online e a do caixa baixam o mesmo estoque, a nota sai sozinha e a entrega é cobrada por distrito",
-      reproducir: "Ver o vídeo (45 s)",
-    },
     titulo: "Uma plataforma para vender na web e na loja, com um só catálogo",
-    heroeAlt:
-      "O painel do Vendiq, «Resumo de hoje» com S/ 12.480 em vendas, sobre o céu da página inicial do vendiq.pe",
     meta: {
       tipologia: ["Tipologia", ["Web app", "Loja online", "Ponto de venda"]],
       industria: ["Setor", "Comércio · SaaS próprio"],
@@ -418,86 +507,123 @@ const COPY: Record<StoryLang, Copy> = {
       ],
       vivo: ["Ao vivo", "vendiq.pe", "https://vendiq.pe"],
     },
-    contexto: [
-      "Contexto",
-      "O Vendiq é um produto próprio da Axium para comerciantes do Peru que vendem pela internet e no balcão: loja online com a sua marca, ponto de venda, estoque e faturamento SUNAT sobre um mesmo catálogo.",
-    ],
-    reto: [
-      "O desafio",
-      "Um pequeno comércio vende com ferramentas soltas: um site, um caixa, uma planilha para o estoque, outro programa para as notas e o chat para os pedidos. Cada venda é anotada várias vezes e o estoque nunca bate.",
-    ],
-    enfoque: [
-      "Você vende uma vez",
-      "Não importa por onde entra a venda, pela loja online ou pelo caixa: o estoque baixa na web e na loja, e sai a nota aceita pela SUNAT. O vendiq.pe conta isso com um só pedido, o #1482.",
-    ],
-    marca: [
-      "Claro, com pausas de noite",
-      "O logotipo é o V de duas fitas de luz. Desde outubro de 2026 o site é claro: lâminas brancas e de papel com pausas escuras, um só azul como acento, Literata nos títulos com um trecho em itálico, Satoshi para o texto e Geist Mono para os dados.",
-    ],
-    modulos:
-      "Sete módulos sobre o mesmo catálogo. No vendiq.pe cada cartão traz o seu próprio cenário: um pedaço da sua interface desenhado em HTML, com a loja de exemplo Pulso.",
-    etiquetaModulos: "Os módulos do Vendiq",
-    pies: [
-      "A loja online com a sua marca, em todos os planos",
-      "Ponto de venda, a partir do plano Business",
-      "Vários armazéns e lojas, no Business Pro",
-      "Boletas e faturas SUNAT, a partir do Business",
-      "0% de comissão do Vendiq, em todos os planos",
-      "Zonas de entrega por distrito, a partir do Business",
-      "O assistente com IA do editor, a partir do Business",
-    ],
-    ia: "A partir do plano Business, o editor visual traz um assistente com Gemini, com a chave do próprio comerciante: ele descreve o negócio e o assistente propõe uma seção ou a página inteira com seus produtos e suas cores.",
-    panel: [
-      "Por dentro",
-      "O painel cuida do catálogo, dos pedidos com sua entrega e seu pagamento, e das zonas de entrega por distrito. Também funciona no celular.",
-    ],
-    tiendas: [
-      "Lojas que já vendem com o Vendiq",
-      "Seis comércios de ramos muito diferentes, cada um com sua marca, seu domínio e seu jeito de vender: perfumes de nicho, tênis de mesa, óleos de motor, produtos para lavanderia, flores e presentes.",
-    ],
-    piesTiendas: [
-      "Aurore · Perfumaria de nicho · aurore.com.pe",
-      "ANJ Sports · Tênis de mesa · anjsports.com",
-      "Sportt · Tênis de mesa · sporttperu.com",
-      "Daesur Motors · Óleos e oficina · daesurmotors.com",
-      "Clefast · Produtos para lavanderia · clefast.com.pe",
-      "Happy Art · Flores e presentes · happyart.com.pe",
-    ],
-    mandos: { anterior: "Anterior", siguiente: "Próximo" },
-    alt: {
-      incluido:
-        "«O que já vem incluído» no vendiq.pe: 0% de comissão, 1.893 distritos para as zonas de entrega, 14 dias de teste e 5 idiomas, ao lado do mapa do Peru feito de pontos",
-      reto: "Uma empreendedora confere um pedido no celular, entre o notebook e uma pilha de caixas para enviar",
-      como: "«Você vende uma vez» no vendiq.pe, animado: o pedido #1482 da Pulso passa pela venda, pelo estoque, pela nota e pela etiqueta de envio",
-      tipografia:
-        "Tipografia do Vendiq: Literata nos títulos, Satoshi para o texto e Geist Mono para os dados",
-      paleta:
-        "Paleta do Vendiq: tela, papel, gelo, o azul de acento, noite e tinta",
-      asistente:
-        "O assistente com IA do editor, animado: escreve «Vendo tênis e roupas de corrida…», marca seus passos e monta a prévia da loja",
-      panel:
-        "O painel do Vendiq: o catálogo de produtos e o detalhe de um pedido com sua entrega e seu pagamento",
-      celular:
-        "O painel do Vendiq no celular: a lista de pedidos e o detalhe de um pedido",
-      envios:
-        "Entregas no painel: zonas de Lima e das províncias com seus métodos e tarifas",
-      tiendas: [
-        "A loja da Aurore em um monitor e no celular: perfumaria de casas autorais",
-        "A loja da ANJ Sports em um monitor e no celular: tênis de mesa, com um jogador da XIOM",
-        "A loja da Sportt em um monitor e no celular: a nova coleção de tênis Lezoline",
-        "A loja da Daesur Motors em um monitor e no celular: o óleo certo para o seu motor",
-        "A loja da Clefast em um monitor e no celular: soluções de limpeza industrial",
-        "A loja da Happy Art em um monitor e no celular: flores e presentes para o Dia das Flores Amarelas",
+    heroeAlt:
+      "A loja online da Pulso, com os tênis Pulso Run na capa, e na frente o caixa da loja com uma venda pronta para cobrar, sobre um céu de amanhecer",
+    challenge: {
+      title: "O desafio",
+      body: "Um pequeno comércio vende com ferramentas soltas: um site, um caixa, uma planilha para o estoque, outro programa para as notas e o chat para os pedidos. Cada venda é anotada várias vezes e o estoque nunca bate.",
+    },
+    pair: {
+      title: "Duas vendas, um só estoque",
+      body: "Restam 18 pares do número 42. Um é vendido na web e outro na loja, com vinte minutos de diferença, e ninguém anota nada. As telas são reais, da Pulso, uma loja de exemplo (em espanhol).",
+      start: "pares do número 42",
+      steps: {
+        web: {
+          title: "Um é vendido na web",
+          body: "Lucía escolhe o 42 pelo celular e compra.",
+          state: "Vendido na web, 16h18",
+          alt: "A página dos tênis Pulso Run no celular, a S/ 349, com o número 42 escolhido e os botões Comprar e Adicionar ao carrinho",
+        },
+        store: {
+          title: "Outro é vendido na loja",
+          body: "A vendedora busca o modelo e cobra no tablet. O par sai do mesmo estoque que a web usa.",
+          state: "Vendido no caixa, 16h39",
+          alt: "No balcão de uma loja de roupas, uma mão toca em Cobrar no caixa do Vendiq, aberto em um tablet, diante de uma cliente que sorri",
+        },
+        receipt: {
+          title: "A nota fica ligada ao pedido",
+          body: "Do pedido #1482 se chega à sua nota, aceita pela SUNAT, a receita do Peru, e ao seu pagamento.",
+          state: "Nota B001-231 aceita",
+          alt: "Documentos do pedido #1482: a nota B001-231, aceita pela SUNAT, e o pagamento de S/ 359",
+        },
+        shipping: {
+          title: "A entrega é cobrada pelo distrito",
+          body: "Miraflores fica na zona Lima Moderna: S/ 10 e de um a dois dias. Cada comerciante monta as suas zonas e tarifas.",
+          state: "Entrega em Miraflores, S/ 10",
+          alt: "Duas zonas de entrega: Lima Moderna, com cinco distritos a S/ 10, e Lima Sur, com três distritos a S/ 12",
+        },
+      },
+    },
+    ledger: {
+      title: "E tudo fica registrado",
+      body: "Cada par que entra ou sai deixa a sua linha: o que aconteceu, quem fez e quantos restam.",
+      alt: "Histórico de estoque dos Pulso Run número 42: entram 20 pares e saem quatro vendas, até um saldo de 16",
+    },
+    panel: {
+      title: "A web e a loja, em um mesmo painel",
+      body: "O catálogo e os pedidos vêm em todos os planos. O caixa, as notas da SUNAT e a entrega por distrito, a partir do Business; vários armazéns, no Business Pro.",
+      tiles: {
+        sales: {
+          title: "Quanto se vendeu, sem somar à mão",
+          body: "Vendas do mês, pedidos, ticket médio e margem.",
+          alt: "Vendas dos últimos 30 dias: S/ 29,234.46 em 147 pedidos, com as vendas líquidas de cada dia em barras",
+        },
+        channels: {
+          title: "De onde veio cada venda",
+          body: "Quanto entrou pela web, quanto pelo caixa e o que mais se vende.",
+          alt: "Vendas por canal: 84 pedidos da loja online e 63 do ponto de venda. O mais vendido: os tênis Pulso Run, com 65 unidades",
+        },
+        till: {
+          title: "O caixa cabe em um celular",
+          body: "Busca-se pelo nome ou com o leitor, e cada número diz quantos restam.",
+          alt: "O ponto de venda no celular: ao buscar Pulso Run aparecem os números 40 a 43 com o estoque e o preço",
+        },
+        stock: {
+          title: "Cada número, em cada loja",
+          body: "Duas lojas e um armazém na mesma tabela; em laranja, o que está para acabar.",
+          alt: "Estoque de cada produto e número da Pulso na loja de Miraflores, no armazém central e na loja de San Isidro",
+        },
+      },
+    },
+    stores: {
+      title: "Lojas que já vendem com o Vendiq",
+      body: "Seis comércios, de uma perfumaria a uma oficina mecânica. Cada um tem a sua marca, o seu catálogo e o seu jeito de vender.",
+      label: "Lojas de clientes feitas com o Vendiq",
+      open: "Abrir",
+      items: [
+        {
+          trade: "Perfumaria de nicho",
+          alt: "A capa da Aurore, uma perfumaria de casas autorais",
+        },
+        {
+          trade: "Snacks saudáveis",
+          alt: "A capa da Dakota Fit no celular",
+        },
+        {
+          trade: "Oficina e óleos de motor",
+          alt: "A capa da Daesur Motors, com os seus óleos e a sua oficina",
+        },
+        {
+          trade: "Equipamentos de proteção",
+          alt: "A capa da 3B Profactory no celular",
+        },
+        {
+          trade: "Tênis de mesa",
+          alt: "A capa da ANJ Sports, com o seu equipamento de tênis de mesa",
+        },
+        {
+          trade: "Perfumes",
+          alt: "A capa da Capibarelo no celular",
+        },
       ],
-      modulos: [
-        "Cartão do módulo Loja online: a loja de exemplo no seu subdomínio com três produtos e o carrinho",
-        "Cartão do módulo Ponto de venda: o caixa 1 de Miraflores com dois produtos e o botão Cobrar",
-        "Cartão do módulo Estoque por loja: estoque em Miraflores, Surco e no armazém, com o kardex",
-        "Cartão do módulo Faturamento SUNAT: uma fatura eletrônica aceita pela SUNAT",
-        "Cartão do módulo Pagamentos sem comissão: 0% de comissão, com Mercado Pago, Culqi e PayPal conectados",
-        "Cartão do módulo Entregas: zonas de entrega entre os 1.893 distritos do Peru, com sua tarifa",
-        "Cartão do módulo Editor visual com IA: os blocos da página e a capa com as cores da marca",
-      ],
+    },
+    ai: {
+      title: "A primeira versão da loja, escrita com IA",
+      body: "O comerciante conta o que vende e o editor propõe uma seção, ou a página inteira, com os seus produtos e as suas cores. Vem a partir do plano Business e usa a chave do Gemini do próprio comerciante.",
+      alt: "O editor do Vendiq, animado: alguém escreve «Vendo tênis e roupas de corrida…» e o assistente monta a prévia da loja passo a passo",
+    },
+    brand: {
+      title: "Uma marca clara, com pausas de noite",
+      body: "O V são duas fitas azuis que se cruzam. Com ele vão um só azul, Literata nos títulos, Satoshi no texto e Geist Mono nos dados.",
+      play: "Ver o vídeo (45 s)",
+      alts: {
+        mark: "O V do Vendiq, duas fitas azuis, sobre um céu de amanhecer",
+        type: "Tipografia do Vendiq: Literata nos títulos, Satoshi no texto e Geist Mono nos dados",
+        video:
+          "Vídeo de 45 segundos do Vendiq: a venda online e a do caixa baixam o mesmo estoque, a nota sai sozinha e a entrega é cobrada por distrito",
+        palette:
+          "A paleta do Vendiq em uma parede de caixas de tênis: noite, papel, acento, gelo, tela e tinta",
+      },
     },
     cta: {
       titulo: "Tem um produto em mente?",
@@ -516,8 +642,8 @@ const COPY: Record<StoryLang, Copy> = {
           texto: "de comissão do Vendiq por venda, em todos os planos",
         },
         {
-          valor: "6",
-          texto: "lojas de clientes em produção, de ramos diferentes",
+          valor: "9",
+          texto: "lojas de clientes em produção, cada uma com a sua marca",
         },
         {
           valor: "1",
@@ -530,120 +656,382 @@ const COPY: Record<StoryLang, Copy> = {
   },
 };
 
-const img = (src: string, alt: string, srcMovil?: string): Medio => ({
-  tipo: "imagen",
-  src: `${IMG}/${src}`,
+/** A capture of 390 px of width inside a phone. */
+function Phone({
+  src,
   alt,
-  srcMovil: srcMovil ? `${IMG}/${srcMovil}` : undefined,
-});
-const vid = (nombre: string, alt: string): Medio => ({
-  tipo: "video",
-  src: `${IMG}/${nombre}.mp4`,
-  poster: `${IMG}/${nombre}.jpg`,
-  alt,
-});
+  className,
+}: { src: string; alt: string; className: string }) {
+  return (
+    <div
+      className={`overflow-hidden rounded-4xl border-6 border-(--client-night) bg-white shadow-piece ${className}`}
+    >
+      <Image
+        src={`${IMG}/${src}`}
+        alt={alt}
+        width={900}
+        height={1948}
+        quality={90}
+        sizes="(min-width: 1024px) 20rem, 76vw"
+        className="h-auto w-full"
+      />
+    </div>
+  );
+}
 
-const TIENDAS = [
-  "aurore",
-  "anj-sports",
-  "sportt",
-  "daesur-motors",
-  // la segunda diapositiva de su portada; la primera es un vídeo (Alexander, 2026-10-06)
-  "clefast",
-  "happy-art",
-] as const;
-const tienda = (c: Copy, i: number) =>
-  img(`vq-tienda-${TIENDAS[i]}-v3.jpg`, c.alt.tiendas[i] ?? TIENDAS[i] ?? "");
-
-function bloques(c: Copy): BloqueProducto[] {
+function pairSteps(s: Copy["pair"]["steps"]): PairStep[] {
   return [
-    { kind: "texto", lado: "izq", title: c.contexto[0], body: c.contexto[1] },
-    // Lo que trae, en la lámina clara de vendiq.pe: cifras y el mapa del Perú
     {
-      kind: "ancho",
-      medio: img("bv-incluido.jpg", c.alt.incluido),
-      ratio: 2400 / 1472,
-    },
-    { kind: "texto", lado: "der", title: c.reto[0], body: c.reto[1] },
-    // stock real para no repetir caras generadas (Alexander: «usa imágenes de stock para variar»)
-    {
-      kind: "ancho",
-      medio: img("bv-reto.jpg", c.alt.reto),
-      ratio: 2400 / 1357,
-    },
-    // El explicativo de 45 s de sus redes, con voz y subtítulos: suena sólo si se toca (2026-10-23)
-    {
-      kind: "cuadrada-texto",
-      medio: {
-        tipo: "video",
-        src: `${IMG}/vq-video-45s.mp4`,
-        poster: `${IMG}/vq-video-45s.jpg`,
-        alt: c.video.alt,
-        conSonido: {
-          reproducir: c.video.reproducir,
-          subtitulos: `${IMG}/vq-video-45s.vtt`,
-        },
-      },
-      body: c.video.texto,
-    },
-    { kind: "texto", lado: "izq", title: c.enfoque[0], body: c.enfoque[1] },
-    // «Vendes una vez»: las cuatro pestañas de la lámina noche, 20 s en bucle
-    { kind: "ancho", medio: vid("vq-como-v3", c.alt.como), ratio: 2240 / 1400 },
-    // ── Las tiendas, con prioridad (Alexander: «dar un poco más de prioridad a sus tiendas
-    // creadas»): dos tríos de mockups, monitor + celular, con nombre · rubro · dominio ──
-    { kind: "texto", lado: "izq", title: c.tiendas[0], body: c.tiendas[1] },
-    {
-      kind: "trio",
-      medios: [tienda(c, 0), tienda(c, 1), tienda(c, 2)],
-      pies: c.piesTiendas.slice(0, 3),
+      id: "web",
+      ...s.web,
+      frame: "aspect-[3/5] bg-(--client-ice) sm:aspect-[4/5] lg:aspect-[3/5]",
+      picture: (
+        <Phone
+          src="ui-product.webp"
+          alt={s.web.alt}
+          className="absolute top-1/2 left-1/2 w-[76%] -translate-1/2 sm:w-[54%] lg:w-[76%]"
+        />
+      ),
     },
     {
-      kind: "trio",
-      medios: [tienda(c, 3), tienda(c, 4), tienda(c, 5)],
-      pies: c.piesTiendas.slice(3, 6),
-    },
-    // ── La marca, corta: Vendiq no tiene manual ──
-    { kind: "texto", lado: "izq", title: c.marca[0], body: c.marca[1] },
-    {
-      kind: "par",
-      medios: [
-        img("bv-tipografia-v3.jpg", c.alt.tipografia),
-        img("bv-paleta-v3.jpg", c.alt.paleta),
-      ],
-    },
-    // ── El producto: la única tira de la ficha («haz un intermedio») ──
-    {
-      kind: "capitulo",
-      body: c.modulos,
-      etiqueta: c.etiquetaModulos,
-      piezas: c.pies.map((pie, i) => ({
-        medio: img(`vq-modulo-${i + 1}-v3.jpg`, c.alt.modulos[i] ?? pie),
-        // escenario y texto de cada tarjeta de vendiq.pe, sobre su papel (2026-10-21)
-        ratio: 960 / 1257,
-        pie,
-      })),
-    },
-    { kind: "texto", lado: "der", body: c.ia },
-    {
-      kind: "ancho",
-      medio: vid("vq-asistente-v3", c.alt.asistente),
-      ratio: 2240 / 1500,
-    },
-    { kind: "texto", lado: "izq", title: c.panel[0], body: c.panel[1] },
-    {
-      kind: "ancho",
-      medio: img("bv-panel.jpg", c.alt.panel, "bv-panel-movil.jpg"),
-      ratio: 2,
-      ratioMovil: 4 / 3,
+      id: "store",
+      ...s.store,
+      frame: "aspect-[4/5] sm:aspect-[4/3] lg:aspect-[4/5]",
+      picture: (
+        <Image
+          src={`${IMG}/photo-counter.jpg`}
+          alt={s.store.alt}
+          fill
+          quality={90}
+          sizes="(min-width: 1024px) 56vw, 150vw"
+          className="object-cover"
+        />
+      ),
     },
     {
-      kind: "par",
-      medios: [
-        img("bv-celular.jpg", c.alt.celular),
-        img("bv-envios.jpg", c.alt.envios),
-      ],
+      id: "receipt",
+      ...s.receipt,
+      frame:
+        "grid aspect-square place-items-center bg-(--client-blue) sm:aspect-[4/3] lg:aspect-square",
+      picture: (
+        <Image
+          src={`${IMG}/ui-documents.webp`}
+          alt={s.receipt.alt}
+          width={900}
+          height={777}
+          quality={90}
+          sizes="(min-width: 1024px) 26vw, 82vw"
+          className="h-auto w-[86%] rounded-2xl shadow-piece sm:w-[60%] lg:w-[84%]"
+        />
+      ),
+    },
+    {
+      id: "shipping",
+      ...s.shipping,
+      frame: "aspect-[4/5] bg-(--client-ice) sm:aspect-[4/3] lg:aspect-[4/5]",
+      picture: (
+        <Image
+          src={`${IMG}/ui-zones.webp`}
+          alt={s.shipping.alt}
+          width={1082}
+          height={1580}
+          quality={90}
+          sizes="(min-width: 1024px) 26vw, 82vw"
+          className="absolute top-[9%] left-1/2 h-auto w-[84%] -translate-x-1/2 rounded-2xl shadow-piece sm:w-[56%] lg:w-[82%]"
+        />
+      ),
     },
   ];
+}
+
+/** The capture for a computer and the one for a phone: a table of the first does not read on the second. */
+function Capture({
+  wide,
+  narrow,
+  alt,
+  className = "",
+}: {
+  wide: { src: string; width: number; height: number };
+  narrow: { src: string; width: number; height: number };
+  alt: string;
+  className?: string;
+}) {
+  return (
+    <>
+      <Image
+        {...wide}
+        src={`${IMG}/${wide.src}`}
+        alt={alt}
+        quality={90}
+        sizes="(min-width: 1024px) 60vw, 90vw"
+        className={`h-auto w-full max-md:hidden ${className}`}
+      />
+      <Image
+        {...narrow}
+        src={`${IMG}/${narrow.src}`}
+        alt={alt}
+        quality={90}
+        sizes="90vw"
+        className={`h-auto w-full md:hidden ${className}`}
+      />
+    </>
+  );
+}
+
+/** What happened to the size 42, line by line, as the panel shows it. */
+function Ledger({ c }: { c: Copy }) {
+  return (
+    <Aparece className="mt-20 rounded-card bg-(--client-panel) p-6 md:mt-28 md:p-10 lg:mt-0">
+      <div className="grid gap-3 lg:grid-cols-12 lg:gap-6">
+        <h3 className="text-step-title lg:col-span-5">{c.ledger.title}</h3>
+        <p className="text-copy text-ink/75 lg:col-span-6 lg:col-start-7">
+          {c.ledger.body}
+        </p>
+      </div>
+      <div className="mt-8 md:mt-12">
+        <Capture
+          alt={c.ledger.alt}
+          wide={{ src: "ui-ledger.webp", width: 2312, height: 760 }}
+          narrow={{ src: "ui-ledger-phone.webp", width: 1122, height: 1406 }}
+        />
+      </div>
+    </Aparece>
+  );
+}
+
+function Panel({ c }: { c: Copy }) {
+  const t = c.panel.tiles;
+  return (
+    <Band tone="light" className="bg-white">
+      <Heading
+        tone="light"
+        title={c.panel.title}
+        body={c.panel.body}
+        className="max-w-2xl"
+      />
+      <div className="mt-12 grid gap-4 md:mt-16 md:grid-cols-2 md:gap-6 xl:grid-cols-12">
+        <Tile
+          {...t.sales}
+          soft="text-ink/75"
+          className="bg-(--client-ice) md:col-span-2 xl:col-span-8"
+        >
+          <div className="mx-6 mt-auto mb-6 overflow-hidden rounded-xl bg-(--client-panel) md:mx-10 md:mb-10 md:p-4">
+            <Capture
+              alt={t.sales.alt}
+              wide={{ src: "ui-sales.webp", width: 2288, height: 1072 }}
+              narrow={{ src: "ui-sales-phone.webp", width: 1074, height: 873 }}
+            />
+          </div>
+        </Tile>
+        <Tile
+          {...t.channels}
+          soft="text-white"
+          className="bg-(--client-blue) text-white xl:col-span-4"
+        >
+          <div className="mx-6 mt-auto space-y-3 md:mx-10">
+            <Image
+              src={`${IMG}/ui-channels.webp`}
+              alt={t.channels.alt}
+              width={1074}
+              height={504}
+              quality={90}
+              sizes="(min-width: 1024px) 26vw, 84vw"
+              className="h-auto w-full rounded-xl"
+            />
+            <div className="relative aspect-[1074/690] overflow-hidden rounded-t-xl">
+              <Image
+                src={`${IMG}/ui-bestsellers.webp`}
+                alt=""
+                fill
+                quality={90}
+                sizes="(min-width: 1024px) 26vw, 84vw"
+                className="object-cover object-top"
+              />
+            </div>
+          </div>
+        </Tile>
+        <Tile
+          {...t.till}
+          soft="text-white/75"
+          className="bg-(--client-night) text-white xl:col-span-4"
+        >
+          <div className="relative mx-6 h-108 md:mx-10">
+            <Phone
+              src="ui-till.webp"
+              alt={t.till.alt}
+              className="mx-auto max-w-80 ring-1 ring-white/25"
+            />
+          </div>
+        </Tile>
+        <Tile
+          {...t.stock}
+          soft="text-ink/75"
+          className="bg-(--client-paper) md:max-xl:order-last md:max-xl:col-span-2 xl:col-span-8"
+        >
+          {/* The list goes on under the edge of the card */}
+          <div className="relative mx-6 mt-auto h-76 overflow-hidden rounded-t-xl md:mx-10 md:h-108">
+            <Image
+              src={`${IMG}/ui-inventory.webp`}
+              alt={t.stock.alt}
+              fill
+              quality={90}
+              sizes="(min-width: 1024px) 60vw, 90vw"
+              className="object-cover object-top max-md:hidden"
+            />
+            <Image
+              src={`${IMG}/ui-inventory-phone.webp`}
+              alt={t.stock.alt}
+              fill
+              quality={90}
+              sizes="90vw"
+              className="object-cover object-top md:hidden"
+            />
+          </div>
+        </Tile>
+      </div>
+    </Band>
+  );
+}
+
+function Stores({ c }: { c: Copy }) {
+  const phone = "(min-width: 1024px) 20rem, 82vw";
+  return (
+    <div data-nav-theme="dark" className="pt-20 pb-10 md:pt-28 pin:pt-0">
+      <CaseScene
+        label={c.stores.label}
+        title={c.stores.title}
+        body={c.stores.body}
+      >
+        {STORES.map(({ name, domain, file, wide }, i) => {
+          const item = c.stores.items[i];
+          return (
+            <SceneStep
+              key={file}
+              title={name}
+              body={`${item?.trade} · ${domain}`}
+              ratio={wide ? 1.6 : 0.52}
+            >
+              <a
+                href={`https://${domain}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${c.stores.open} ${domain}`}
+                className="absolute inset-0 rounded-card focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-(--client-blue)"
+              >
+                {/* On a small screen a wide capture would be a thumbnail: there, the one of the phone */}
+                {wide ? (
+                  <SceneImage
+                    src={`${IMG}/store-${file}.webp`}
+                    alt={item?.alt ?? name}
+                    sizes="64rem"
+                    className="object-cover object-top max-lg:hidden"
+                  />
+                ) : null}
+                <SceneImage
+                  src={`${IMG}/store-${file}-phone.webp`}
+                  alt={item?.alt ?? name}
+                  sizes={phone}
+                  className={`object-cover object-top ${wide ? "lg:hidden" : ""}`}
+                />
+              </a>
+            </SceneStep>
+          );
+        })}
+      </CaseScene>
+    </div>
+  );
+}
+
+function Assistant({ c }: { c: Copy }) {
+  return (
+    <Band>
+      <div className="grid gap-5 lg:grid-cols-12 lg:gap-6">
+        <Aparece className="lg:col-span-5">
+          <h2 className="titulo-seccion">{c.ai.title}</h2>
+        </Aparece>
+        <Aparece retraso={0.08} className="lg:col-span-6 lg:col-start-7">
+          <p className="text-lead text-white/75">{c.ai.body}</p>
+        </Aparece>
+      </div>
+      <Aparece className="mt-12 md:mt-16">
+        {/* On a phone, the side where the merchant writes; the preview runs off the edge */}
+        <div className="relative aspect-[2/3] overflow-hidden rounded-card sm:aspect-[2240/1500]">
+          <VideoBucle
+            src={`${IMG}/vq-asistente-v3.mp4`}
+            poster={`${IMG}/vq-asistente-v3.jpg`}
+            alt={c.ai.alt}
+            className="object-[7%_50%]"
+          />
+        </div>
+      </Aparece>
+    </Band>
+  );
+}
+
+function Cell({
+  className,
+  children,
+}: { className: string; children: ReactNode }) {
+  return (
+    <div className={`relative overflow-hidden rounded-card ${className}`}>
+      {children}
+    </div>
+  );
+}
+
+function Brand({ c }: { c: Copy }) {
+  const { alts } = c.brand;
+  const piece = (src: string, alt: string, sizes: string) => (
+    <Image
+      src={`${IMG}/${src}`}
+      alt={alt}
+      fill
+      quality={90}
+      sizes={sizes}
+      className="object-cover"
+    />
+  );
+  const third = "(min-width: 768px) 30vw, 92vw";
+  return (
+    <Band tone="light" className="bg-white">
+      <div className="grid gap-5 lg:grid-cols-12 lg:gap-6">
+        <Aparece className="lg:col-span-5">
+          <h2 className="titulo-seccion">{c.brand.title}</h2>
+        </Aparece>
+        <Aparece retraso={0.08} className="lg:col-span-6 lg:col-start-7">
+          <p className="text-lead text-ink/75">{c.brand.body}</p>
+        </Aparece>
+      </div>
+      <div className="mt-12 grid gap-4 md:mt-16 md:grid-cols-3 md:gap-6">
+        <Aparece className="md:col-span-3">
+          <Cell className="aspect-[4/3] md:aspect-[24/11]">
+            {piece("brand-v.webp", alts.mark, "(min-width: 768px) 92vw, 170vw")}
+          </Cell>
+        </Aparece>
+        <Aparece>
+          <Cell className="aspect-square">
+            {piece("bv-tipografia-v3.jpg", alts.type, third)}
+          </Cell>
+        </Aparece>
+        <Aparece retraso={0.08}>
+          <Cell className="aspect-square">
+            <VideoConSonido
+              src={`${IMG}/vq-video-45s.mp4`}
+              poster={`${IMG}/vq-video-45s.jpg`}
+              alt={alts.video}
+              reproducir={c.brand.play}
+              subtitulos={`${IMG}/vq-video-45s.vtt`}
+            />
+          </Cell>
+        </Aparece>
+        <Aparece retraso={0.16}>
+          <Cell className="aspect-square">
+            {piece("brand-boxes.webp", alts.palette, third)}
+          </Cell>
+        </Aparece>
+      </div>
+    </Band>
+  );
 }
 
 export default function VendiqContent() {
@@ -654,9 +1042,7 @@ export default function VendiqContent() {
   return (
     <>
       <CaseProducto
-        // La lámina «noche» de la portada clara de vendiq.pe (claro.ts): el mismo grafito
-        fondo="#0B0D12"
-        mandos={c.mandos}
+        fondo={NIGHT}
         titulo={c.titulo}
         logo={{
           src: "/images/highlights/logos/vendiq-v2.png",
@@ -665,29 +1051,45 @@ export default function VendiqContent() {
           alt: "Vendiq",
         }}
         heroe={{
-          src: `${IMG}/vq-cielo-heroe.jpg`,
-          srcMovil: `${IMG}/vq-cielo-cuadrada.jpg`,
+          src: `${IMG}/hero-windows.jpg`,
+          srcMovil: `${IMG}/hero-windows-phone.jpg`,
           alt: c.heroeAlt,
         }}
         meta={c.meta}
-        bloques={bloques(c)}
         cta={c.cta}
         resultado={c.resultado}
-      />
+      >
+        <div style={CLIENT_COLORS}>
+          <Challenge {...c.challenge} />
+          <OnePair
+            title={c.pair.title}
+            body={c.pair.body}
+            start={c.pair.start}
+            shoe={`${IMG}/shoe.webp`}
+            steps={pairSteps(c.pair.steps)}
+          >
+            <Ledger c={c} />
+          </OnePair>
+          <Panel c={c} />
+          <Stores c={c} />
+          <Assistant c={c} />
+          <Brand c={c} />
+        </div>
+      </CaseProducto>
       <CaseMasProyectos
-        // el azul de acento · su versión sobre oscuro · noche (claro.ts)
-        accent={{ base: "#1F5BFF", dark: "#8FB4FF", deep: "#0B0D12" }}
+        // The accent, its version on dark, and night
+        accent={{ base: BLUE, dark: BLUE_ON_NIGHT, deep: NIGHT }}
         next={{
           name: "Rematch",
           tagline: c.nextTagline,
           href: "/casos-de-exito/rematch",
           image: "/images/proyects/rematch/rematch-cover-court.jpg",
         }}
-        // El caso anónimo «E-commerce & Inventory SaaS» describe el mismo producto
+        // The anonymous case «E-commerce & Inventory SaaS» describes the same product
         hide={["store-saas"]}
         labels={STORY_LABELS[lang]}
       />
-      {/* Sección clara para que el navbar se lea sobre la tarjeta oscura del formulario */}
+      {/* A light section, so that the top bar stays readable over the dark card of the form */}
       <div data-nav-theme="light" className="bg-white">
         <ServiciosDelCaso caso="vendiq" />
         <CaseContactCTA />

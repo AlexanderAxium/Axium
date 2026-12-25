@@ -71,3 +71,31 @@ export function Challenge({ title, body }: { title: string; body: string }) {
     </Band>
   );
 }
+
+/** A card of the panel of a product: what it is, on top, and the capture under it. */
+export function Tile({
+  title,
+  body,
+  className,
+  soft,
+  children,
+}: {
+  title: string;
+  body: string;
+  className: string;
+  /** Colour of the second line. */
+  soft: string;
+  children: ReactNode;
+}) {
+  return (
+    <Aparece
+      className={`flex h-full flex-col overflow-hidden rounded-card ${className}`}
+    >
+      {children}
+      <div className="order-first p-6 md:p-10">
+        <h3 className="text-step-title">{title}</h3>
+        <p className={`mt-3 max-w-sm text-copy ${soft}`}>{body}</p>
+      </div>
+    </Aparece>
+  );
+}

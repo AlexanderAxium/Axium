@@ -1,12 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties } from "react";
 import { CaseContactCTA } from "~/components/axium/case-contact-cta";
 import {
   Band,
   Challenge,
   Heading,
+  Tile,
 } from "~/components/axium/case-producto/case-band";
 import {
   Aparece,
@@ -829,33 +830,8 @@ function hourSteps(s: Copy["hour"]["steps"]): HourStep[] {
   ];
 }
 
-/** A card of the panel: what it is, on top, and the capture running off its bottom edge. */
-function Tile({
-  title,
-  body,
-  className,
-  soft,
-  children,
-}: Omit<Text, "alt"> & {
-  className: string;
-  /** Colour of the second line. */
-  soft: string;
-  children: ReactNode;
-}) {
-  return (
-    <Aparece className={`h-full ${className}`}>
-      {children}
-      <div className="order-first p-6 md:p-10">
-        <h3 className="text-step-title">{title}</h3>
-        <p className={`mt-3 max-w-sm text-copy ${soft}`}>{body}</p>
-      </div>
-    </Aparece>
-  );
-}
-
 function Team({ c }: { c: Copy }) {
   const t = c.team.tiles;
-  const card = "flex flex-col overflow-hidden rounded-card";
   return (
     <Band tone="light" className="bg-(--client-mist)">
       <Heading
@@ -868,7 +844,7 @@ function Team({ c }: { c: Copy }) {
         <Tile
           {...t.week}
           soft="text-ink/75"
-          className={`${card} bg-(--client-mint) md:col-span-2 lg:col-span-12`}
+          className="bg-(--client-mint) md:col-span-2 lg:col-span-12"
         >
           {/* Seven days do not fit on a phone: there, the first three */}
           <Image
@@ -893,7 +869,7 @@ function Team({ c }: { c: Copy }) {
         <Tile
           {...t.record}
           soft="text-white/75"
-          className={`${card} bg-(--client-pine) text-white lg:col-span-4 lg:row-span-2`}
+          className="bg-(--client-pine) text-white lg:col-span-4 lg:row-span-2"
         >
           <div className="relative mx-6 min-h-120 grow overflow-hidden rounded-t-xl md:mx-10">
             <Image
@@ -909,7 +885,7 @@ function Team({ c }: { c: Copy }) {
         <Tile
           {...t.days}
           soft="text-ink/75"
-          className={`${card} bg-white md:max-lg:order-last md:max-lg:col-span-2 lg:col-span-8`}
+          className="bg-white md:max-lg:order-last md:max-lg:col-span-2 lg:col-span-8"
         >
           <Image
             src={`${IMG}/ui-days.webp`}
@@ -933,7 +909,7 @@ function Team({ c }: { c: Copy }) {
         <Tile
           {...t.schedule}
           soft="text-(--client-deep)/85"
-          className={`${card} bg-(--client-sprout) text-(--client-deep) lg:col-span-8 lg:flex-row`}
+          className="bg-(--client-sprout) text-(--client-deep) lg:col-span-8 lg:flex-row"
         >
           <div className="relative mx-6 min-h-96 grow overflow-hidden rounded-t-xl md:mx-10 lg:mt-10 lg:mr-10 lg:ml-auto lg:min-h-80 lg:max-w-104">
             <Image

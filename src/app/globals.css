@@ -629,6 +629,13 @@ body {
     line-height: 0.8;
     letter-spacing: -0.05em;
   }
+  /* the pairs left of one size (Vendiq case, 2026-12-25) */
+  .text-stock {
+    font-family: var(--font-family-heading);
+    font-size: clamp(180px, 58vw, 300px);
+    line-height: 0.8;
+    letter-spacing: -0.06em;
+  }
   .text-cover,
   .text-cover-sm {
     font-family: var(--font-family-heading);
@@ -679,6 +686,9 @@ body {
   @media (min-width: 1024px) {
     .text-clock {
       font-size: clamp(132px, 13vw, 224px);
+    }
+    .text-stock {
+      font-size: clamp(240px, 25vw, 420px);
     }
     .text-step-title {
       font-size: 28px;

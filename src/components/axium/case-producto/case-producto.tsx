@@ -141,7 +141,7 @@ export type CaseProductoProps = {
   };
 };
 
-function VideoBucle({
+export function VideoBucle({
   src,
   poster,
   alt,
