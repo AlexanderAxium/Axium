@@ -6,6 +6,7 @@ import { motion, useReducedMotion } from "motion/react";
 import Image, { getImageProps } from "next/image";
 import {
   type CSSProperties,
+  Fragment,
   type ReactNode,
   createContext,
   useContext,
@@ -826,7 +827,7 @@ export function CaseProducto(p: CaseProductoProps) {
             </Asentar>
           </div>
           <div className="container-section">
-            <dl className="content-section grid grid-cols-2 gap-x-6 gap-y-8 py-10 md:grid-cols-3 md:py-14 lg:grid-cols-6">
+            <dl className="content-section grid grid-cols-2 gap-x-6 gap-y-8 py-10 md:grid-cols-3 md:py-14 xl:grid-cols-6">
               <Aparece className={metaCelda}>
                 <dt className={etiqueta}>{p.meta.tipologia[0]}</dt>
                 <dd className="flex flex-wrap gap-2">
@@ -876,8 +877,16 @@ export function CaseProducto(p: CaseProductoProps) {
                       rel="noreferrer"
                       className={`${valor} inline-flex min-h-6 items-center gap-1 underline decoration-white/30 underline-offset-4 hover:text-white`}
                     >
-                      {p.meta.vivo[1]}
-                      <ArrowUpRight className="size-4" />
+                      {/* A long domain breaks before its dots, never in the middle of a word */}
+                      <span className="min-w-0">
+                        {p.meta.vivo[1].split(/(?=\.)/).map((part, i) => (
+                          <Fragment key={part}>
+                            {i > 0 ? <wbr /> : null}
+                            {part}
+                          </Fragment>
+                        ))}
+                      </span>
+                      <ArrowUpRight className="size-4 shrink-0" />
                     </a>
                   </dd>
                 </Aparece>
