@@ -299,7 +299,7 @@ export function LetterToTruck({
             <div className="grid shrink-0 gap-5 sm:max-lg:landscape:w-64 sm:max-lg:landscape:content-center lg:grid-cols-12 lg:items-end lg:gap-6">
               <div className="lg:col-span-6">
                 <h2 className="titulo-seccion">{title}</h2>
-                <p className="mt-3 max-w-lg text-copy text-white/75 md:mt-4 md:text-lead">
+                <p className="mt-3 max-w-lg text-copy text-white/75 md:mt-4">
                   {body}
                 </p>
               </div>

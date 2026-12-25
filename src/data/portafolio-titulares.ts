@@ -167,9 +167,9 @@ export const TITULARES_PORTAFOLIO: Record<string, Titular> = {
     pt: "Consultoria hoteleira com padrões de qualidade",
   },
   anjsports: {
-    es: "251 productos con stock en vivo sobre Vendiq",
-    en: "251 products with live stock on Vendiq",
-    pt: "251 produtos com estoque ao vivo sobre o Vendiq",
+    es: "Más de 200 productos con stock en vivo sobre Vendiq",
+    en: "More than 200 products with live stock on Vendiq",
+    pt: "Mais de 200 produtos com estoque ao vivo sobre o Vendiq",
   },
   ambientalpe: {
     es: "Web, redes y sistema para el monitoreo ambiental",

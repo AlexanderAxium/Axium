@@ -202,7 +202,8 @@ const COPY: Record<StoryLang, Copy> = {
         { valor: "3", texto: "miradas al mismo gasto: mes, área y sede" },
       ],
     },
-    nextTagline: "Tenis de mesa: 251 productos con stock en vivo sobre Vendiq",
+    nextTagline:
+      "Tenis de mesa: más de 200 productos con stock en vivo sobre Vendiq",
   },
   en: {
     titulo: "A university budget, in one system",
@@ -336,7 +337,8 @@ const COPY: Record<StoryLang, Copy> = {
         },
       ],
     },
-    nextTagline: "Table tennis: 251 products with live stock on Vendiq",
+    nextTagline:
+      "Table tennis: more than 200 products with live stock on Vendiq",
   },
   pt: {
     titulo: "O orçamento de uma universidade, em um só sistema",
@@ -470,7 +472,8 @@ const COPY: Record<StoryLang, Copy> = {
         },
       ],
     },
-    nextTagline: "Tênis de mesa: 251 produtos com estoque ao vivo no Vendiq",
+    nextTagline:
+      "Tênis de mesa: mais de 200 produtos com estoque ao vivo no Vendiq",
   },
 };
 

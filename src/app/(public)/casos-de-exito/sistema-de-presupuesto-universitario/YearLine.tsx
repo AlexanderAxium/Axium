@@ -49,7 +49,7 @@ export function YearLine({ c, alert }: { c: YearCopy; alert: string }) {
             <div aria-hidden="true">
               <div className="relative grid h-96 grid-cols-12 gap-x-1 md:h-120 md:gap-x-4">
                 <div className="absolute top-3/5 left-1/2 h-px w-screen -translate-x-1/2 origin-left scale-x-0 bg-white/70 transition-transform duration-1000 ease-out group-data-[seen=true]:scale-x-100 motion-reduce:transition-none" />
-                <p className="absolute bottom-2/5 left-0 mb-3 max-w-52 text-caption text-white/75 md:max-w-none md:text-copy-sm">
+                <p className="absolute bottom-2/5 left-0 mb-3 max-w-52 text-copy-sm text-white/75 md:max-w-none">
                   {c.line}
                 </p>
                 {c.months.map((month, i) => {
@@ -75,13 +75,13 @@ export function YearLine({ c, alert }: { c: YearCopy; alert: string }) {
                       )}
                       {value === undefined ? null : (
                         <span
-                          className={`absolute inset-x-0 text-center text-caption whitespace-nowrap tabular-nums opacity-0 transition-opacity delay-[calc(var(--wait)+500ms)] duration-500 group-data-[seen=true]:opacity-100 motion-reduce:transition-none md:text-copy-sm ${over ? "bottom-[calc(40%+var(--size)*0.52+0.4rem)] font-medium" : "top-[calc(60%+var(--size)*0.52+0.4rem)] text-white/75"} ${Math.abs(value) === FAR ? "" : "max-md:hidden"}`}
+                          className={`absolute inset-x-0 text-center text-copy-sm whitespace-nowrap tabular-nums opacity-0 transition-opacity delay-[calc(var(--wait)+500ms)] duration-500 group-data-[seen=true]:opacity-100 motion-reduce:transition-none ${over ? "bottom-[calc(40%+var(--size)*0.52+0.4rem)] font-medium" : "top-[calc(60%+var(--size)*0.52+0.4rem)] text-white/75"} ${Math.abs(value) === FAR ? "" : "max-md:hidden"}`}
                         >
                           {over ? "+" : "−"}
                           {Math.abs(value)}
                         </span>
                       )}
-                      <span className="absolute inset-x-0 bottom-0 text-center text-caption text-white/70 md:text-copy-sm">
+                      <span className="absolute inset-x-0 bottom-0 text-center text-copy-sm text-white/70">
                         <span className="md:hidden">{month.slice(0, 1)}</span>
                         <span className="max-md:hidden">{month}</span>
                       </span>

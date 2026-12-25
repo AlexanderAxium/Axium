@@ -216,7 +216,7 @@
           "titulo": "Uma loja com a sua marca",
           "texto": "Design próprio sobre o seu catálogo, não um modelo: a loja tem a cara da sua marca e fica no seu domínio.",
           "ejemplo": {
-            "texto": "Na ANJ Sports: 251 produtos com estoque ao vivo.",
+            "texto": "Na ANJ Sports: mais de 200 produtos com estoque ao vivo.",
             "slug": "anjsports"
           }
         },
@@ -317,7 +317,7 @@
           "titulo": "A loja de cinco marcas de tênis de mesa, com cada borracha por cor e espessura e seu próprio estoque",
           "metricas": [
             {
-              "valor": "251",
+              "valor": "200+",
               "texto": "produtos com estoque ao vivo"
             }
           ],

@@ -216,7 +216,7 @@
           "titulo": "Una tienda con tu marca",
           "texto": "Diseño propio sobre tu catálogo, no una plantilla: la tienda se ve como tu marca y vive en tu dominio.",
           "ejemplo": {
-            "texto": "En ANJ Sports: 251 productos con stock en vivo.",
+            "texto": "En ANJ Sports: más de 200 productos con stock en vivo.",
             "slug": "anjsports"
           }
         },
@@ -317,7 +317,7 @@
           "titulo": "La tienda de cinco marcas de tenis de mesa, con cada goma por color y grosor y su propio stock",
           "metricas": [
             {
-              "valor": "251",
+              "valor": "200+",
               "texto": "productos con stock en vivo"
             }
           ],

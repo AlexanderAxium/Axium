@@ -729,7 +729,7 @@ function Brand({ c }: { c: Copy["brand"] }) {
             {c.palette.map((name, i) => (
               <li
                 key={name}
-                className={`flex grow items-end p-3 text-caption first:grow-3 first:text-white md:p-6 md:text-copy ${PALETTE[i]}`}
+                className={`flex grow items-end p-3 text-caption first:grow-3 first:text-white md:p-6 ${PALETTE[i]}`}
               >
                 {name}
               </li>

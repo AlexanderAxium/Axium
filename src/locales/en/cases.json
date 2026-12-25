@@ -554,8 +554,8 @@
   "anjsports": {
     "title": "ANJ Sports",
     "industry": "E-commerce · Table tennis",
-    "description": "A custom storefront for ANJ Sports on Vendiq: 251 products from five brands, variants by colour and thickness, live stock and checkout inside anjsports.com.",
-    "problem": "A table tennis rubber is not one product: it is a matrix of colour by thickness, and every cell has its own price and its own stock. With 251 products, five brands distributed, apparel collections by size and a sports identity that changes colour with the brand on show, an off-the-shelf store template forces you to choose between the catalogue and the brand.",
+    "description": "A custom storefront for ANJ Sports on Vendiq: more than 200 products from five brands, variants by colour and thickness, live stock and checkout inside anjsports.com.",
+    "problem": "A table tennis rubber is not one product: it is a matrix of colour by thickness, and every cell has its own price and its own stock. With more than 200 products, five brands distributed, apparel collections by size and a sports identity that changes colour with the brand on show, an off-the-shelf store template forces you to choose between the catalogue and the brand.",
     "solution": "We built the custom storefront in Next.js with the App Router (black, wide display type, the carousel that changes colour with the brand) and put it on Vendiq, Axium's commerce product. Vendiq holds the catalogue, the variants with their SKUs, the stock and the orders; the storefront exposes that API on its own domain, so the filtered catalogue, the product page with its variants, the cart and the four-step checkout all happen without leaving anjsports.com.",
     "projectDescription": "ANJ Sports has distributed XIOM, Butterfly, VICTAS, SANWEI and Dr. Neubauer in Peru since 2010, and sponsors the players who compete. Their brand already existed: the job was the store and the engine behind it.",
     "secondaryIndustry": "Table tennis",

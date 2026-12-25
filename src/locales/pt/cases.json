@@ -554,8 +554,8 @@
   "anjsports": {
     "title": "ANJ Sports",
     "industry": "E-commerce · Tênis de mesa",
-    "description": "Loja sob medida da ANJ Sports sobre o Vendiq: 251 produtos de cinco marcas, variantes por cor e espessura, estoque ao vivo e a cobrança dentro de anjsports.com.",
-    "problem": "Uma borracha de tênis de mesa não é um produto: é uma matriz de cor por espessura, e cada casa tem seu próprio preço e seu próprio estoque. Com 251 produtos, cinco marcas distribuídas, coleções de roupa por tamanho e uma identidade esportiva que muda de cor conforme a marca que mostra, um tema de loja pronto obriga a escolher entre o catálogo e a marca.",
+    "description": "Loja sob medida da ANJ Sports sobre o Vendiq: mais de 200 produtos de cinco marcas, variantes por cor e espessura, estoque ao vivo e a cobrança dentro de anjsports.com.",
+    "problem": "Uma borracha de tênis de mesa não é um produto: é uma matriz de cor por espessura, e cada casa tem seu próprio preço e seu próprio estoque. Com mais de 200 produtos, cinco marcas distribuídas, coleções de roupa por tamanho e uma identidade esportiva que muda de cor conforme a marca que mostra, um tema de loja pronto obriga a escolher entre o catálogo e a marca.",
     "solution": "Construímos o storefront sob medida em Next.js com App Router (preto, tipografia larga, o carrossel que muda de cor com a marca) e o montamos sobre o Vendiq, o produto de comércio da Axium. O Vendiq guarda o catálogo, as variantes com seu SKU, o estoque e os pedidos; a loja expõe essa API no seu próprio domínio, então o catálogo com filtros, a página de produto com suas variantes, o carrinho e o checkout de quatro passos acontecem sem sair de anjsports.com.",
     "projectDescription": "A ANJ Sports distribui XIOM, Butterfly, VICTAS, SANWEI e Dr. Neubauer no Peru desde 2010 e patrocina os jogadores que competem. A marca deles já existia: o trabalho foi a loja e o motor que a sustenta.",
     "secondaryIndustry": "Tênis de mesa",

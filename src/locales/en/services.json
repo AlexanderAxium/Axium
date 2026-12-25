@@ -216,7 +216,7 @@
           "titulo": "A store with your brand",
           "texto": "Custom design on top of your catalog, not a template: the store looks like your brand and lives on your domain.",
           "ejemplo": {
-            "texto": "At ANJ Sports: 251 products with live stock.",
+            "texto": "At ANJ Sports: more than 200 products with live stock.",
             "slug": "anjsports"
           }
         },
@@ -317,7 +317,7 @@
           "titulo": "The store for five table tennis brands, with every rubber by color and thickness and its own stock",
           "metricas": [
             {
-              "valor": "251",
+              "valor": "200+",
               "texto": "products with live stock"
             }
           ],

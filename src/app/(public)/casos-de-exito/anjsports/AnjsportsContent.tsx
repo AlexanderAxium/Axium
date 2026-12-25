@@ -1,12 +1,19 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import { CaseContactCTA } from "~/components/axium/case-contact-cta";
 import {
-  type BloqueProducto,
+  Band,
+  Challenge,
+  Heading,
+} from "~/components/axium/case-producto/case-band";
+import {
+  Aparece,
   CaseProducto,
   type CaseProductoProps,
-  type Medio,
+  VideoBucle,
 } from "~/components/axium/case-producto/case-producto";
+import { CaseStrip } from "~/components/axium/case-producto/case-scene";
 import {
   CaseMasProyectos,
   STORY_LABELS,
@@ -14,74 +21,68 @@ import {
 } from "~/components/axium/case-story/case-story";
 import { ServiciosDelCaso } from "~/components/axium/servicios-del-caso";
 import { useTranslation } from "~/hooks/useTranslation";
+import { type RallyCopy, TableRally } from "./TableRally";
 
 /**
- * Ficha de ANJ Sports (anjsports.com), REHECHA el 2026-10-07 al molde de producto con Rematch
- * como referencia. Alexander: «dale el mismo estilo a ANJ», y enseguida, «bueno no tan igual,
- * como rematch sería mejor referencia, es tu mejor trabajo hasta ahora». Antes era una ficha
- * de Brand Vision (CaseStory) con piezas compuestas y un diagrama de la integración.
+ * ANJ Sports (anjsports.com), third version (2026-12-25). It follows one rubber: the four versions it is sold in
+ * are the four courts of a table, and each bounce of the ball shows the stock of one. Follows GUIA-WORKS.md
+ * (skill portafolio-axium).
  *
- * ── EL RITMO DE REMATCH, ADAPTADO A UNA TIENDA ──────────────────────────────────────
- *  · Foto de vida a sangre: el celular con anjsports.com sobre una mesa de tenis de mesa, como
- *    el de Rematch sobre la cancha.
- *  · La web real MOVIÉNDOSE: el carrusel del héroe pasando del cian de XIOM al magenta de
- *    Butterfly, en la ventana y en el celular a la vez, y el fondo con el color de la marca.
- *  · Trío de vida: la tienda en el mostrador de una tienda especializada, un jugador real con
- *    la tarjeta real de un producto al lado y la ficha en la mano, en el club.
- *  · El producto por partes: eligiendo variantes (el stock cambia en cada una), la tira de
- *    tarjetas con su estado de stock y los filtros, el celular y los deportistas en vídeo.
- *  · Cita textual de los testimonios de anjsports.com. Nada de diagramas: el de la integración
- *    se cayó (en Feniz, Alexander: «innecesario, cámbialo por algo más genial»).
- *
- * ── DE DÓNDE SALE CADA COSA ────────────────────────────────────────────────────────
- *  · Interfaz: TODA real, de anjsports.com en vivo el 2026-10-07 (capturas a 2x y 3x, tarjetas
- *    aisladas con alfa, grabaciones en tiempo real del carrusel y de los deportistas, los clics
- *    en las variantes). Las tarjetas llevan detrás el blanco de la propia página.
- *  · Escenas: tres de OpenAI (gpt-image-2.5-flare) con las pantallas APAGADAS y la captura
- *    compuesta encima con las esquinas medidas a mano. Sin logotipos de marcas en las escenas.
- *  · El jugador es una foto de STOCK (Unsplash, Nathanaël Desmeules, licencia Unsplash), elegida
- *    porque no enseña marcas de la competencia. Créditos en el taller, stock/CREDITOS.md.
- *  · Las marcas del catálogo (XIOM, Butterfly, VICTAS, SANWEI, Dr. Neubauer) salen solo dentro
- *    de capturas de la tienda: hay permiso para enseñarlas y son medio argumento de la tienda.
- *  · Cifras: «251 productos» es el contador de /productos el 2026-10-07; el stock de cada
- *    variante, el que mostraba la ficha ese día.
- *  Taller: portafolio-axium/capturas-clientes/anjsports/rematch-2026-10/ (COMPOSITOR.md,
- *  decimosexta generación).
- *
- * ── EL DATO FALSO QUE SE CORRIGIÓ (2026-09-30) ──────────────────────────────────────
- * El caso publicaba WordPress y WooCommerce. Medido contra anjsports.com: Next.js con App
- * Router, imágenes en R2 y la API propia en anjsports.com/api/z/*. El stack es el medido.
+ * Every screen is the live store: the variant panels and the five cards were captured on 2026-12-25, the two
+ * videos on 2026-10-07 (the home page was the same on 2026-12-25). The player of the videos and the athletes are
+ * those that ANJ publishes on its own site. "200+" products: the catalogue counted 240 on 2026-12-25 and 251 in
+ * October, so the exact figure is not written anywhere.
  */
 
 const IMG = "/images/proyects/anjsports";
 
-type PieTira = "ultimas" | "disponibles" | "sinstock" | "filtros";
+const CYAN = "rgb(43 232 200)";
+const CLIENT_COLORS = {
+  "--client-black": "rgb(20 20 24)",
+  "--client-red": "rgb(196 28 44)",
+  "--client-cyan": CYAN,
+  "--client-floor": "color-mix(in srgb, rgb(20 60 120) 9%, white)",
+} as CSSProperties;
+
+const BRANDS = [
+  { key: "xiom", name: "XIOM", product: "Jekyll & Hyde C52.5", type: "rubber" },
+  {
+    key: "butterfly",
+    name: "Butterfly",
+    product: "Viscaria Super ALC",
+    type: "blade",
+  },
+  { key: "victas", name: "VICTAS", product: "VO > 103", type: "rubber" },
+  {
+    key: "sanwei",
+    name: "SANWEI",
+    product: "Bravo Bee Carbon",
+    type: "racket",
+  },
+  {
+    key: "neubauer",
+    name: "Dr. Neubauer",
+    product: "ABS 3 Pro",
+    type: "rubber",
+  },
+] as const;
+
+type Block = { title: string; body: string };
 
 type Copy = {
   titulo: string;
   heroeAlt: string;
   meta: CaseProductoProps["meta"];
-  contexto: [string, string];
-  reto: [string, string];
-  variantes: [string, string];
-  tira: string;
-  etiquetaTira: string;
-  pies: Record<PieTira, string>;
-  movil: [string, string];
-  deportistas: [string, string];
-  mandos: { anterior: string; siguiente: string };
-  alt: Record<
-    | "web"
-    | "tienda"
-    | "jugador"
-    | "mano"
-    | "variantes"
-    | PieTira
-    | "moviles"
-    | "deportistas",
-    string
-  >;
-  cita: NonNullable<CaseProductoProps["cita"]>;
+  challenge: Block;
+  rally: RallyCopy;
+  colour: Block & { alt: string };
+  brands: Block & {
+    card: string;
+    types: Record<(typeof BRANDS)[number]["type"], string>;
+    /** What the chip of each card says, in the order of BRANDS. */
+    stock: string[];
+  };
+  athletes: Block & { alt: string };
   cta: CaseProductoProps["cta"];
   resultado: CaseProductoProps["resultado"];
   nextTagline: string;
@@ -89,8 +90,7 @@ type Copy = {
 
 const COPY: Record<StoryLang, Copy> = {
   es: {
-    titulo:
-      "La tienda de tenis de mesa de ANJ, hecha a medida y montada sobre Vendiq",
+    titulo: "La tienda donde cada goma lleva su propio stock",
     heroeAlt:
       "Un celular sobre una mesa de tenis de mesa, junto a la pelota y la paleta, con la portada de anjsports.com",
     meta: {
@@ -119,90 +119,70 @@ const COPY: Record<StoryLang, Copy> = {
       ],
       vivo: ["En vivo", "anjsports.com", "https://anjsports.com"],
     },
-    contexto: [
-      "Contexto",
-      "ANJ Sports distribuye XIOM, Butterfly, VICTAS, SANWEI y Dr. Neubauer en el Perú desde 2010 y patrocina a los jugadores que compiten. Su marca ya existía, negra y con la Druk Wide: el encargo fue la tienda y el motor que la sostiene.",
-    ],
-    reto: [
-      "El reto",
-      "Una goma de tenis de mesa no es un producto: es una matriz de color por grosor, y cada casilla tiene su precio y su stock. Con 251 productos y cinco marcas, una plantilla de tienda obliga a elegir entre el catálogo y la marca.",
-    ],
-    variantes: [
-      "Cada combinación, su stock",
-      "Vendiq guarda el catálogo, las variantes con su SKU, el stock y los pedidos; la tienda los lee de su propia API, en su dominio. Por eso cada combinación de color y grosor enseña su stock, y lo que no hay no se puede comprar.",
-    ],
-    tira: "El mismo dato llega a la tarjeta del catálogo sin que nadie lo toque: «Últimas 1 unidad», «16 unidades disponibles» o «Sin stock». Y los filtros son los de una tienda de tenis de mesa.",
-    etiquetaTira: "El stock, en el catálogo",
-    pies: {
-      ultimas: "«Últimas 1 unidad», en naranja",
-      disponibles: "«16 unidades disponibles», en verde",
-      sinstock: "«Sin stock»: el producto sigue a la vista",
-      filtros: "Categoría, marca, colección, talla y precio",
+    challenge: {
+      title: "El reto",
+      body: "Una goma de tenis de mesa no es un solo producto: se vende en dos colores y en varios grosores, y cada combinación tiene su propio stock. ANJ distribuye cinco marcas desde 2010 y necesitaba una tienda que llevara esa cuenta sin perder su cara deportiva.",
     },
-    movil: [
-      "En el celular",
-      "El celular tiene su propia navegación: la colección de ropa que se compra por talla, el catálogo de dos en dos con su cajón de filtros y la ficha con las opciones a mano del pulgar.",
-    ],
-    deportistas: [
-      "La portada también es de los jugadores",
-      "ANJ patrocina a los jugadores que compiten, y eso vive en su portada, no en una página escondida: un carrusel de deportistas que se recorre con las flechas.",
-    ],
-    mandos: { anterior: "Anterior", siguiente: "Siguiente" },
-    alt: {
-      web: "La portada de anjsports.com en una ventana y en un celular, animada: el carrusel pasa del magenta de Butterfly al cian de XIOM y el fondo cambia de color con él",
-      tienda:
-        "Una laptop en el mostrador de una tienda de tenis de mesa, con el catálogo de anjsports.com y una pared de gomas y paletas detrás",
-      jugador:
-        "Un jugador de tenis de mesa a punto de golpear la pelota; flota a su lado la tarjeta real de la goma XIOM Jekyll & Hyde C52.5 en anjsports.com, con 25 unidades disponibles",
-      mano: "Una mano sostiene un celular en un club de tenis de mesa, con la ficha de una goma en anjsports.com: las opciones Black / Max y Red / Max, el precio y el stock",
-      variantes:
-        "La ficha de la goma XIOM Omega VII Asia en anjsports.com, animada: al elegir Black / MAX, Black / 2.0, Red / MAX o Red / 2.0, el stock pasa de 9 unidades a sin stock y a 8 unidades",
-      ultimas:
-        "Tarjeta real de la goma Butterfly Dignics 09C en anjsports.com, con la etiqueta «Últimas 1 unidad»",
-      disponibles:
-        "Tarjeta real de la goma XIOM Jekyll & Hyde C55.0 en anjsports.com, con la etiqueta «16 unidades disponibles»",
-      sinstock:
-        "Tarjeta real de la paleta Butterfly Timo Boll Spirit en anjsports.com, con la etiqueta «Sin stock»",
-      filtros:
-        "El panel de filtros del catálogo de anjsports.com: categorías, marcas, colecciones, tallas y rango de precio",
-      moviles:
-        "Tres celulares con anjsports.com: la colección de ropa XIOM 2026, el catálogo con sus filtros y la ficha de una goma",
-      deportistas:
-        "La sección de deportistas de anjsports.com, animada: el carrusel de jugadores patrocinados avanza con las flechas",
+    rally: {
+      title: "Cada combinación, su propio stock",
+      body: "Dos colores por dos grosores: los cuatro cuadros de la mesa. La pelota pregunta y la tienda responde. Toca un cuadro para probar.",
+      versions: [
+        { color: "Negra", thickness: "MAX" },
+        { color: "Roja", thickness: "MAX" },
+        { color: "Negra", thickness: "2.0" },
+        { color: "Roja", thickness: "2.0" },
+      ],
+      units: "unidades",
+      soldOut: "agotada",
+      product: "XIOM Omega VII Asia",
+      note: "Ficha real de anjsports.com, el 25 de diciembre de 2026",
+      panelAlt:
+        "La ficha de la goma XIOM Omega VII Asia en anjsports.com con la opción elegida, su precio y su stock:",
     },
-    cita: {
-      texto:
-        "«Respuesta inmediata a las consultas y pedidos, atención personalizada, productos variados y de calidad. ¡Lo recomiendo!»",
-      nombre: "Silvana Aparicio",
-      cargo: "Clienta de ANJ Sports · testimonio publicado en anjsports.com",
-      iniciales: "SA",
+    colour: {
+      title: "Cambia de color con la marca",
+      body: "La tienda es negra para que el color lo ponga cada marca: cian cuando entra XIOM, magenta cuando entra Butterfly.",
+      alt: "La portada de anjsports.com en una ventana y en un celular, animada: el carrusel pasa del magenta de Butterfly al cian de XIOM y el fondo cambia de color con él",
+    },
+    brands: {
+      title: "Cinco marcas en una sola tienda",
+      body: "El stock se ve desde el catálogo: en verde si hay, en naranja si quedan las últimas.",
+      card: "Tarjeta del catálogo de anjsports.com:",
+      types: { rubber: "Goma", blade: "Madera", racket: "Raqueta armada" },
+      stock: [
+        "18 unidades disponibles",
+        "últimas 1 unidad",
+        "últimas 2 unidades",
+        "7 unidades disponibles",
+        "7 unidades disponibles",
+      ],
+    },
+    athletes: {
+      title: "Los jugadores, en la portada",
+      body: "ANJ patrocina a jugadores que compiten, y la tienda los lleva en su página de inicio.",
+      alt: "La sección de deportistas de anjsports.com, animada: el carrusel de jugadores patrocinados avanza con las flechas",
     },
     cta: {
-      titulo: "¿Tu tienda necesita algo más que una plantilla?",
+      titulo: "¿Tu producto tiene más de una versión?",
       texto:
-        "La diseñamos y la construimos a medida sobre Vendiq, como hicimos con ANJ Sports.",
+        "Hacemos la tienda a la medida de cómo se vende lo tuyo, con el stock de cada versión en vivo.",
       boton: "Hablemos",
       href: "#contacto",
     },
     resultado: {
       titulo: "El resultado",
       texto:
-        "anjsports.com está en producción: la tienda a medida de ANJ, con su catálogo, sus variantes con stock en vivo y el cobro con tarjeta o transferencia dentro de su dominio. No publicamos cifras de venta: no tenemos su analítica.",
+        "anjsports.com está en línea. El catálogo, el stock y los pedidos se manejan en Vendiq, y el cliente paga sin salir de la tienda.",
       cifras: [
-        { valor: "251", texto: "productos en el catálogo, con sus variantes" },
-        {
-          valor: "5",
-          texto: "marcas que ANJ distribuye, cada una con su color",
-        },
-        { valor: "4", texto: "pasos de checkout, sin salir de anjsports.com" },
+        { valor: "200+", texto: "productos en el catálogo" },
+        { valor: "5", texto: "marcas de tenis de mesa" },
+        { valor: "4", texto: "pasos para pagar, sin salir de anjsports.com" },
       ],
     },
-    nextTagline:
-      "Tienda online, punto de venta, inventario y facturación SUNAT en un solo sistema",
+    nextTagline: "Una marca entera y el sitio donde vive",
   },
-
   en: {
-    titulo: "ANJ's table tennis store, built to measure and running on Vendiq",
+    titulo: "The store where every rubber keeps its own stock",
     heroeAlt:
       "A phone on a table tennis table, next to the ball and the paddle, showing the anjsports.com home page",
     meta: {
@@ -231,94 +211,70 @@ const COPY: Record<StoryLang, Copy> = {
       ],
       vivo: ["Live", "anjsports.com", "https://anjsports.com"],
     },
-    contexto: [
-      "Context",
-      "ANJ Sports has distributed XIOM, Butterfly, VICTAS, SANWEI and Dr. Neubauer in Peru since 2010 and sponsors the players who compete. Their brand already existed, black and set in Druk Wide: the job was the store and the engine behind it.",
-    ],
-    reto: [
-      "The challenge",
-      "A table tennis rubber is not one product: it is a matrix of colour by thickness, and every cell has its own price and stock. With 251 products and five brands, an off-the-shelf store makes you choose between the catalogue and the brand.",
-    ],
-    variantes: [
-      "Every combination, its own stock",
-      "Vendiq holds the catalogue, the variants with their SKUs, the stock and the orders; the store reads them from its own API, on its own domain. So every colour and thickness shows its own stock, and what is not there cannot be bought.",
-    ],
-    tira: "The same figure reaches the catalogue card with nobody touching it: “Last 1 unit”, “16 units available” or “Out of stock”. And the filters are those of a table tennis shop.",
-    etiquetaTira: "Stock, in the catalogue",
-    pies: {
-      ultimas: "“Last 1 unit”, in orange",
-      disponibles: "“16 units available”, in green",
-      sinstock: "“Out of stock”: the product stays in sight",
-      filtros: "Category, brand, collection, size and price",
+    challenge: {
+      title: "The challenge",
+      body: "A table tennis rubber is not one product: it is sold in two colours and several thicknesses, and every combination has its own stock. ANJ has distributed five brands since 2010 and needed a store that kept that count without losing its sporting look.",
     },
-    movil: [
-      "On the phone",
-      "The phone has navigation of its own: the apparel collection bought by size, the catalogue two by two with its filter drawer and the product page with the options within thumb's reach.",
-    ],
-    deportistas: [
-      "The home page belongs to the players too",
-      "ANJ sponsors the players who compete, and that lives on its home page, not on a hidden page: a carousel of athletes you move through with the arrows.",
-    ],
-    mandos: { anterior: "Previous", siguiente: "Next" },
-    alt: {
-      web: "The anjsports.com home page in a browser window and on a phone, animated: the carousel goes from Butterfly magenta to XIOM cyan and the background changes colour with it",
-      tienda:
-        "A laptop on the counter of a table tennis shop, showing the anjsports.com catalogue, with a wall of rubbers and blades behind",
-      jugador:
-        "A table tennis player about to hit the ball; floating beside him, the real anjsports.com card for the XIOM Jekyll & Hyde C52.5 rubber, with 25 units available",
-      mano: "A hand holds a phone in a table tennis club, showing a rubber's page on anjsports.com: the Black / Max and Red / Max options, the price and the stock",
-      variantes:
-        "The XIOM Omega VII Asia rubber page on anjsports.com, animated: picking Black / MAX, Black / 2.0, Red / MAX or Red / 2.0 takes the stock from 9 units to out of stock and to 8 units",
-      ultimas:
-        "Real anjsports.com card for the Butterfly Dignics 09C rubber, labelled “Últimas 1 unidad” (last 1 unit)",
-      disponibles:
-        "Real anjsports.com card for the XIOM Jekyll & Hyde C55.0 rubber, labelled “16 unidades disponibles” (16 units available)",
-      sinstock:
-        "Real anjsports.com card for the Butterfly Timo Boll Spirit blade, labelled “Sin stock” (out of stock)",
-      filtros:
-        "The anjsports.com catalogue filter panel: categories, brands, collections, sizes and price range",
-      moviles:
-        "Three phones showing anjsports.com: the XIOM 2026 apparel collection, the catalogue with its filters and a rubber's product page",
-      deportistas:
-        "The athletes section of anjsports.com, animated: the carousel of sponsored players moves on with the arrows",
+    rally: {
+      title: "Every combination, its own stock",
+      body: "Two colours by two thicknesses: the four courts of the table. The ball asks and the store answers. Touch a court to try it.",
+      versions: [
+        { color: "Black", thickness: "MAX" },
+        { color: "Red", thickness: "MAX" },
+        { color: "Black", thickness: "2.0" },
+        { color: "Red", thickness: "2.0" },
+      ],
+      units: "units",
+      soldOut: "sold out",
+      product: "XIOM Omega VII Asia",
+      note: "Real product page of anjsports.com, on 25 December 2026",
+      panelAlt:
+        "The page of the XIOM Omega VII Asia rubber on anjsports.com with the chosen option, its price and its stock:",
     },
-    cita: {
-      texto:
-        "“Quick answers to questions and orders, personal service, a varied range of quality products. I recommend it!”",
-      nombre: "Silvana Aparicio",
-      cargo: "ANJ Sports customer · testimonial published on anjsports.com",
-      iniciales: "SA",
+    colour: {
+      title: "It changes colour with the brand",
+      body: "The store is black so that each brand brings the colour: cyan when XIOM comes in, magenta when Butterfly does.",
+      alt: "The anjsports.com home page in a browser window and on a phone, animated: the carousel goes from Butterfly magenta to XIOM cyan and the background changes colour with it",
+    },
+    brands: {
+      title: "Five brands in one store",
+      body: "Stock shows from the catalogue: green when there is, orange when the last ones are left.",
+      card: "Card of the anjsports.com catalogue:",
+      types: { rubber: "Rubber", blade: "Blade", racket: "Ready-made racket" },
+      stock: [
+        "18 units available",
+        "last unit",
+        "last 2 units",
+        "7 units available",
+        "7 units available",
+      ],
+    },
+    athletes: {
+      title: "The players, on the home page",
+      body: "ANJ sponsors players who compete, and the store carries them on its home page.",
+      alt: "The athletes section of anjsports.com, animated: the carousel of sponsored players moves on with the arrows",
     },
     cta: {
-      titulo: "Does your store need more than a template?",
+      titulo: "Does your product come in more than one version?",
       texto:
-        "We design it and build it to measure on Vendiq, as we did with ANJ Sports.",
+        "We build the store around how you sell, with live stock for every version.",
       boton: "Let's talk",
       href: "#contacto",
     },
     resultado: {
       titulo: "The result",
       texto:
-        "anjsports.com is in production: ANJ's custom store, with its catalogue, its variants with live stock and card or bank-transfer payment inside its own domain. We publish no sales figures: their analytics are not ours.",
+        "anjsports.com is live. The catalogue, the stock and the orders are run in Vendiq, and customers pay without leaving the store.",
       cifras: [
-        {
-          valor: "251",
-          texto: "products in the catalogue, with their variants",
-        },
-        {
-          valor: "5",
-          texto: "brands ANJ distributes, each with its own colour",
-        },
-        { valor: "4", texto: "checkout steps, without leaving anjsports.com" },
+        { valor: "200+", texto: "products in the catalogue" },
+        { valor: "5", texto: "table tennis brands" },
+        { valor: "4", texto: "steps to pay, without leaving anjsports.com" },
       ],
     },
-    nextTagline:
-      "Online store, point of sale, inventory and SUNAT invoicing in one system",
+    nextTagline: "A whole brand and the site where it lives",
   },
-
   pt: {
-    titulo:
-      "A loja de tênis de mesa da ANJ, feita sob medida e montada sobre o Vendiq",
+    titulo: "A loja onde cada borracha tem o seu próprio estoque",
     heroeAlt:
       "Um celular sobre uma mesa de tênis de mesa, ao lado da bola e da raquete, com a capa de anjsports.com",
     meta: {
@@ -347,181 +303,73 @@ const COPY: Record<StoryLang, Copy> = {
       ],
       vivo: ["No ar", "anjsports.com", "https://anjsports.com"],
     },
-    contexto: [
-      "Contexto",
-      "A ANJ Sports distribui XIOM, Butterfly, VICTAS, SANWEI e Dr. Neubauer no Peru desde 2010 e patrocina os jogadores que competem. A marca já existia, preta e com a Druk Wide: o trabalho foi a loja e o motor que a sustenta.",
-    ],
-    reto: [
-      "O desafio",
-      "Uma borracha de tênis de mesa não é um produto: é uma matriz de cor por espessura, e cada casa tem seu preço e seu estoque. Com 251 produtos e cinco marcas, um modelo de loja pronto obriga a escolher entre o catálogo e a marca.",
-    ],
-    variantes: [
-      "Cada combinação, seu estoque",
-      "O Vendiq guarda o catálogo, as variantes com seu SKU, o estoque e os pedidos; a loja os lê da sua própria API, no seu domínio. Por isso cada combinação de cor e espessura mostra seu estoque, e o que não há não se pode comprar.",
-    ],
-    tira: "O mesmo dado chega ao cartão do catálogo sem ninguém mexer: «Últimas 1 unidad», «16 unidades disponibles» ou «Sin stock». E os filtros são os de uma loja de tênis de mesa.",
-    etiquetaTira: "O estoque, no catálogo",
-    pies: {
-      ultimas: "«Últimas 1 unidad» (última unidade), em laranja",
-      disponibles: "«16 unidades disponibles», em verde",
-      sinstock: "«Sin stock»: o produto continua à vista",
-      filtros: "Categoria, marca, coleção, tamanho e preço",
+    challenge: {
+      title: "O desafio",
+      body: "Uma borracha de tênis de mesa não é um só produto: é vendida em duas cores e em várias espessuras, e cada combinação tem o seu próprio estoque. A ANJ distribui cinco marcas desde 2010 e precisava de uma loja que levasse essa conta sem perder a sua cara esportiva.",
     },
-    movil: [
-      "No celular",
-      "O celular tem sua própria navegação: a coleção de roupa comprada por tamanho, o catálogo de dois em dois com sua gaveta de filtros e a página do produto com as opções ao alcance do polegar.",
-    ],
-    deportistas: [
-      "A capa também é dos jogadores",
-      "A ANJ patrocina os jogadores que competem, e isso vive na sua capa, não numa página escondida: um carrossel de atletas que se percorre com as setas.",
-    ],
-    mandos: { anterior: "Anterior", siguiente: "Próximo" },
-    alt: {
-      web: "A capa de anjsports.com em uma janela e em um celular, animada: o carrossel passa do magenta da Butterfly ao ciano da XIOM e o fundo muda de cor com ele",
-      tienda:
-        "Um laptop no balcão de uma loja de tênis de mesa, com o catálogo de anjsports.com e uma parede de borrachas e raquetes atrás",
-      jugador:
-        "Um jogador de tênis de mesa prestes a golpear a bola; flutua ao seu lado o cartão real da borracha XIOM Jekyll & Hyde C52.5 em anjsports.com, com 25 unidades disponíveis",
-      mano: "Uma mão segura um celular em um clube de tênis de mesa, com a página de uma borracha em anjsports.com: as opções Black / Max e Red / Max, o preço e o estoque",
-      variantes:
-        "A página da borracha XIOM Omega VII Asia em anjsports.com, animada: ao escolher Black / MAX, Black / 2.0, Red / MAX ou Red / 2.0, o estoque passa de 9 unidades a sem estoque e a 8 unidades",
-      ultimas:
-        "Cartão real da borracha Butterfly Dignics 09C em anjsports.com, com a etiqueta «Últimas 1 unidad»",
-      disponibles:
-        "Cartão real da borracha XIOM Jekyll & Hyde C55.0 em anjsports.com, com a etiqueta «16 unidades disponibles»",
-      sinstock:
-        "Cartão real da raquete Butterfly Timo Boll Spirit em anjsports.com, com a etiqueta «Sin stock»",
-      filtros:
-        "O painel de filtros do catálogo de anjsports.com: categorias, marcas, coleções, tamanhos e faixa de preço",
-      moviles:
-        "Três celulares com anjsports.com: a coleção de roupa XIOM 2026, o catálogo com seus filtros e a página de uma borracha",
-      deportistas:
-        "A seção de atletas de anjsports.com, animada: o carrossel de jogadores patrocinados avança com as setas",
+    rally: {
+      title: "Cada combinação, o seu próprio estoque",
+      body: "Duas cores por duas espessuras: os quatro quadros da mesa. A bola pergunta e a loja responde. Toque em um quadro para testar.",
+      versions: [
+        { color: "Preta", thickness: "MAX" },
+        { color: "Vermelha", thickness: "MAX" },
+        { color: "Preta", thickness: "2.0" },
+        { color: "Vermelha", thickness: "2.0" },
+      ],
+      units: "unidades",
+      soldOut: "esgotada",
+      product: "XIOM Omega VII Asia",
+      note: "Página real de anjsports.com, em 25 de dezembro de 2026",
+      panelAlt:
+        "A página da borracha XIOM Omega VII Asia em anjsports.com com a opção escolhida, o preço e o estoque:",
     },
-    cita: {
-      texto:
-        "«Resposta imediata às perguntas e aos pedidos, atendimento personalizado, produtos variados e de qualidade. Recomendo!»",
-      nombre: "Silvana Aparicio",
-      cargo: "Cliente da ANJ Sports · depoimento publicado em anjsports.com",
-      iniciales: "SA",
+    colour: {
+      title: "Muda de cor com a marca",
+      body: "A loja é preta para que cada marca traga a cor: ciano quando entra a XIOM, magenta quando entra a Butterfly.",
+      alt: "A capa de anjsports.com em uma janela e em um celular, animada: o carrossel passa do magenta da Butterfly ao ciano da XIOM e o fundo muda de cor com ele",
+    },
+    brands: {
+      title: "Cinco marcas em uma só loja",
+      body: "O estoque aparece desde o catálogo: em verde se há, em laranja se restam os últimos.",
+      card: "Cartão do catálogo de anjsports.com:",
+      types: {
+        rubber: "Borracha",
+        blade: "Madeira",
+        racket: "Raquete montada",
+      },
+      stock: [
+        "18 unidades disponíveis",
+        "última unidade",
+        "últimas 2 unidades",
+        "7 unidades disponíveis",
+        "7 unidades disponíveis",
+      ],
+    },
+    athletes: {
+      title: "Os jogadores, na página inicial",
+      body: "A ANJ patrocina jogadores que competem, e a loja os leva na sua página inicial.",
+      alt: "A seção de atletas de anjsports.com, animada: o carrossel de jogadores patrocinados avança com as setas",
     },
     cta: {
-      titulo: "A sua loja precisa de mais do que um modelo pronto?",
+      titulo: "O seu produto tem mais de uma versão?",
       texto:
-        "Nós a desenhamos e a construímos sob medida sobre o Vendiq, como fizemos com a ANJ Sports.",
+        "Fazemos a loja sob medida para como você vende, com o estoque de cada versão ao vivo.",
       boton: "Vamos conversar",
       href: "#contacto",
     },
     resultado: {
       titulo: "O resultado",
       texto:
-        "anjsports.com está em produção: a loja sob medida da ANJ, com seu catálogo, suas variantes com estoque ao vivo e o pagamento com cartão ou transferência dentro do seu domínio. Não publicamos números de venda: a analítica deles não é nossa.",
+        "anjsports.com está no ar. O catálogo, o estoque e os pedidos são geridos no Vendiq, e o cliente paga sem sair da loja.",
       cifras: [
-        { valor: "251", texto: "produtos no catálogo, com suas variantes" },
-        {
-          valor: "5",
-          texto: "marcas que a ANJ distribui, cada uma com sua cor",
-        },
-        { valor: "4", texto: "passos de checkout, sem sair de anjsports.com" },
+        { valor: "200+", texto: "produtos no catálogo" },
+        { valor: "5", texto: "marcas de tênis de mesa" },
+        { valor: "4", texto: "passos para pagar, sem sair de anjsports.com" },
       ],
     },
-    nextTagline:
-      "Loja online, ponto de venda, estoque e faturamento SUNAT em um só sistema",
+    nextTagline: "Uma marca inteira e o site onde ela vive",
   },
 };
-
-const img = (src: string, alt: string, srcMovil?: string): Medio => ({
-  tipo: "imagen",
-  src: `${IMG}/${src}`,
-  alt,
-  ...(srcMovil ? { srcMovil: `${IMG}/${srcMovil}` } : {}),
-});
-const vid = (nombre: string, alt: string): Medio => ({
-  tipo: "video",
-  src: `${IMG}/${nombre}.mp4`,
-  poster: `${IMG}/${nombre}.jpg`,
-  alt,
-});
-
-/** El ritmo de Rematch: texto, pieza; vídeos a todo el ancho; una sola tira. */
-function bloques(c: Copy): BloqueProducto[] {
-  const pieza = (k: PieTira, archivo: string) => ({
-    medio: img(archivo, c.alt[k]),
-    pie: c.pies[k],
-  });
-  return [
-    { kind: "texto", lado: "izq", title: c.contexto[0], body: c.contexto[1] },
-    // La web real moviéndose: el carrusel cambia de marca y el fondo toma su color
-    {
-      kind: "ancho",
-      // en el celular, solo el teléfono: la ventana a 390 px no se lee
-      medio: {
-        ...vid("anj-web", c.alt.web),
-        srcMovil: `${IMG}/anj-web-movil.mp4`,
-        posterMovil: `${IMG}/anj-web-movil.jpg`,
-      } as Medio,
-      ratio: 16 / 9,
-      ratioMovil: 4 / 5,
-      inset: true,
-    },
-    { kind: "texto", lado: "der", title: c.reto[0], body: c.reto[1] },
-    // Trío de vida: la tienda física, un jugador real (stock) y la ficha en la mano
-    {
-      kind: "trio",
-      medios: [
-        img("anj-tienda.jpg", c.alt.tienda),
-        img("anj-jugador.jpg", c.alt.jugador),
-        img("anj-mano.jpg", c.alt.mano),
-      ],
-    },
-    {
-      kind: "texto",
-      lado: "izq",
-      title: c.variantes[0],
-      body: c.variantes[1],
-    },
-    {
-      kind: "ancho",
-      medio: {
-        ...vid("anj-variantes", c.alt.variantes),
-        srcMovil: `${IMG}/anj-variantes-movil.mp4`,
-        posterMovil: `${IMG}/anj-variantes-movil.jpg`,
-      } as Medio,
-      ratio: 2240 / 1400,
-      ratioMovil: 4 / 5,
-    },
-    // La única tira: el stock de Vendiq en las tarjetas del catálogo, y los filtros
-    {
-      kind: "capitulo",
-      body: c.tira,
-      etiqueta: c.etiquetaTira,
-      piezas: [
-        pieza("ultimas", "anj-c-ultimas.jpg"),
-        pieza("disponibles", "anj-c-disponibles.jpg"),
-        pieza("sinstock", "anj-c-sinstock.jpg"),
-        pieza("filtros", "anj-c-filtros.jpg"),
-      ],
-    },
-    { kind: "texto", lado: "der", title: c.movil[0], body: c.movil[1] },
-    {
-      kind: "ancho",
-      medio: img("anj-moviles.jpg", c.alt.moviles, "anj-moviles-movil.jpg"),
-      ratio: 2688 / 1934,
-      ratioMovil: 4 / 5,
-    },
-    {
-      kind: "texto",
-      lado: "izq",
-      title: c.deportistas[0],
-      body: c.deportistas[1],
-    },
-    {
-      kind: "ancho",
-      medio: vid("anj-deportistas", c.alt.deportistas),
-      ratio: 1440 / 734,
-    },
-  ];
-}
 
 export default function AnjsportsContent() {
   const { locale } = useTranslation("landing");
@@ -531,9 +379,8 @@ export default function AnjsportsContent() {
   return (
     <>
       <CaseProducto
-        // El negro de anjsports.com: la tienda es negra y deja el color a cada marca
+        // The black of anjsports.com: the store is black and leaves the colour to each brand
         fondo="#08080B"
-        mandos={c.mandos}
         titulo={c.titulo}
         logo={{
           src: `${IMG}/anj-logo-blanco.png`,
@@ -547,23 +394,73 @@ export default function AnjsportsContent() {
           alt: c.heroeAlt,
         }}
         meta={c.meta}
-        bloques={bloques(c)}
-        cita={c.cita}
         cta={c.cta}
         resultado={c.resultado}
-      />
+      >
+        <div style={CLIENT_COLORS}>
+          <Challenge {...c.challenge} />
+          <TableRally c={c.rally} img={`${IMG}/case`} />
+          <Band>
+            <Heading {...c.colour} className="max-w-2xl" />
+            <Aparece className="relative mt-12 aspect-4/5 overflow-hidden rounded-card md:mt-16 md:aspect-video">
+              <VideoBucle
+                src={`${IMG}/anj-web.mp4`}
+                poster={`${IMG}/anj-web.jpg`}
+                alt={c.colour.alt}
+                media="(min-width: 768px)"
+                className="max-md:hidden"
+              />
+              <VideoBucle
+                src={`${IMG}/anj-web-movil.mp4`}
+                poster={`${IMG}/anj-web-movil.jpg`}
+                alt={c.colour.alt}
+                media="(max-width: 767px)"
+                className="md:hidden"
+              />
+            </Aparece>
+          </Band>
+          <Band tone="light" className="overflow-clip bg-white">
+            <Heading
+              tone="light"
+              title={c.brands.title}
+              body={c.brands.body}
+              className="mb-12 max-w-2xl md:mb-16"
+            />
+            <CaseStrip
+              tone="light"
+              label={c.brands.title}
+              items={BRANDS.map((b, i) => ({
+                src: `${IMG}/case/brand-${b.key}.webp`,
+                alt: `${c.brands.card} ${b.name} ${b.product}, ${c.brands.stock[i]}`,
+                title: b.name,
+                body: c.brands.types[b.type],
+              }))}
+            />
+          </Band>
+          <Band>
+            <Heading {...c.athletes} className="max-w-2xl" />
+            <Aparece className="relative mt-12 aspect-square overflow-hidden md:aspect-[1440/734] rounded-card md:mt-16">
+              <VideoBucle
+                src={`${IMG}/anj-deportistas.mp4`}
+                poster={`${IMG}/anj-deportistas.jpg`}
+                alt={c.athletes.alt}
+              />
+            </Aparece>
+          </Band>
+        </div>
+      </CaseProducto>
       <CaseMasProyectos
-        // El cian de XIOM, su neón: llevado a la sombra sobre blanco (5,24:1) y exacto sobre tinta
+        // The neon cyan of XIOM: exact on the dark ground, taken to the shade on white (5.24:1)
         accent={{ base: "#0B7A6A", dark: "#2BE8C8", deep: "#04211D" }}
         next={{
-          name: "Vendiq",
+          name: "MainTech",
           tagline: c.nextTagline,
-          href: "/casos-de-exito/vendiq",
-          image: "/images/proyects/vendiq/vendiq-portada-laptop.jpg",
+          href: "/casos-de-exito/maintech",
+          image: "/images/proyects/maintech/mt-portada-panel-v2.jpg",
         }}
         labels={STORY_LABELS[lang]}
       />
-      {/* Sección clara para que el navbar se lea sobre la tarjeta oscura del formulario */}
+      {/* A light section, so that the top bar stays readable over the dark card of the form */}
       <div data-nav-theme="light" className="bg-white">
         <ServiciosDelCaso caso="anjsports" />
         <CaseContactCTA />
