@@ -1,12 +1,23 @@
 "use client";
 
+import Image from "next/image";
+import type { CSSProperties, ReactNode } from "react";
 import { CaseContactCTA } from "~/components/axium/case-contact-cta";
 import {
-  type BloqueProducto,
+  Aparece,
   CaseProducto,
   type CaseProductoProps,
-  type Medio,
+  VideoConSonido,
 } from "~/components/axium/case-producto/case-producto";
+import {
+  CaseScene,
+  CaseStrip,
+  PageTour,
+  SceneImage,
+  SceneStep,
+  SceneText,
+  SwapOnView,
+} from "~/components/axium/case-producto/case-scene";
 import {
   CaseMasProyectos,
   STORY_LABELS,
@@ -16,99 +27,60 @@ import { ServiciosDelCaso } from "~/components/axium/servicios-del-caso";
 import { useTranslation } from "~/hooks/useTranslation";
 
 /**
- * Ficha de Rematch al modelo Pixelmatters (pixelmatters.com/work/amigo), 2026-10-06.
- * Alexander: «intenta hacer uno así para rematch… actualiza las portadas larga y
- * cuadrada y todo el use case».
+ * Rematch, second version of the page (2026-12-24). It tells one booking from start to end instead of listing
+ * the product, following GUIA-WORKS.md (skill portafolio-axium). About half as long as the first version.
  *
- * ── DE DÓNDE SALE CADA COSA ────────────────────────────────────────────────────────
- *  · Interfaz: TODA real. rematch.pe y live.rematch.pe capturados en vivo con
- *    Playwright el 2026-10-06 (viewports reales, componentes a 3x); el panel, de las
- *    capturas del repo en local con el inquilino de demostración «Equipo Axium»
- *    (el panel no cambió con el rediseño de las webs). Ni un píxel de UI generado.
- *  · Vídeos: fotogramas reales de las webs en vivo; la agenda, con el screencast de
- *    Chrome (la anima motion/react en tiempo real).
- *  · Fotos: escenas de OpenAI (gpt-image-2.5-flare) con las pantallas APAGADAS; la
- *    captura real se compone encima por homografía. Personas, todas distintas.
- *  · Marca: el brief (nombre y personalidad) de docs/MARKETING_AND_BRAND_GUIDE.md del repo y,
- *    todo lo demás, del MANUAL DE MARCA entregado (Descargas/ENTREGA FINAL-REMATCH-ABRIL-2026):
- *    páginas recortadas, la paleta y los mockups tal cual (scripts/manual-rematch.py). Alexander,
- *    2026-10-06: «usa eso para el manual de marca, no inventes taaanto».
- *  · Cita: textual, de la sección de testimonios de rematch.pe.
- *  · Cifras: medidas en el código (prisma/schema.prisma): 8 formatos en
- *    `TournamentFormat`, 5 modelos de marcador por deporte, y `FieldOccupancy` como
- *    única fuente de verdad del calendario.
- * Taller y receta: .claude/skills/portafolio-axium/CASO-REMATCH.md § 14.
+ * Where every picture comes from:
+ *  - Interface: real captures. The two websites, live; the panel, the bookings and the tournament, from the
+ *    repository running locally with an invented club, players and phone numbers. Nothing here is a real client.
+ *  - People and places: stock photos (Unsplash), never generated and never presented as clients. Alexander,
+ *    2026-12-24: «no me gusta que nuestros mockups se vean como IA… a veces es mejor usar fotos de stock».
+ *  - Brand: the manual that was delivered (April 2026), as it is.
+ *  - Quote: word for word from the testimonials of rematch.pe.
+ *  - Figures: counted in the code (prisma/schema.prisma): 8 values in `TournamentFormat`, 5 scoreboards by
+ *    sport, and `FieldOccupancy` as the only calendar.
+ * Sources, crops and scripts: .claude/skills/portafolio-axium/CASO-REMATCH.md.
  */
 
 const IMG = "/images/proyects/rematch";
 
-type PieClave =
-  | "manualLogo"
-  | "manualColor"
-  | "manualTipografia"
-  | "manualPaleta"
-  | "glosario"
-  | "iconos"
-  | "torneo"
-  | "asistente"
-  | "precio"
-  | "liga";
+/** Colours of the client's manual, only for the pieces of its brand. The page itself sits on its ink, darker. */
+const NIGHT = "#000E17";
+const CLIENT_COLORS = {
+  "--client-accent": "#B4DF00",
+  "--client-ink": "#001D30",
+} as CSSProperties;
 
-type Copy = {
-  /** El explicativo de 45 s de sus redes (SAAS/videos), con voz: suena sólo si se toca. */
-  video: { texto: string; alt: string; reproducir: string };
-  titulo: string;
+type Step = { title: string; body: string; alt: string };
+type StepKey = "pick" | "confirm" | "calendar" | "payment" | "cash" | "video";
+
+type Copy = Pick<CaseProductoProps, "titulo" | "meta" | "cta" | "resultado"> & {
   heroeAlt: string;
-  meta: CaseProductoProps["meta"];
-  contexto: [string, string];
-  reto: [string, string];
-  enfoque: string;
-  marca: [string, string];
-  valores: { titulo: string; texto: string }[];
-  identidadTexto: string;
-  lineaTexto: string;
-  /** Pie de cada pieza de las tiras (segunda vuelta: el relato va pegado a la pieza). */
-  pies: Record<PieClave, string>;
-  etiquetaManual: string;
-  mandos: { anterior: string; siguiente: string };
-  pasosTexto: string;
-  celular: string;
-  puertas: [string, string];
-  sistemas: string;
-  codigo: [string, string];
-  carrusel: string;
-  alt: Record<
-    | "web"
-    | "recepcion"
-    | "banca"
-    | "entrenadora"
-    | "movil"
-    | "torneo"
-    | "asistente"
-    | "precio"
-    | "liga"
-    | "moviles"
-    | "duenio"
-    | "componentes"
-    | "agenda"
-    | "fachada"
-    | "manualLogo"
-    | "manualColor"
-    | "manualTipografia"
-    | "manualPaleta"
-    | "glosario"
-    | "redes"
-    | "taza"
-    | "credencial"
-    | "papeleria"
-    | "iconos"
-    | "jugadores"
-    | "pasos",
-    string
-  >;
-  cita: CaseProductoProps["cita"];
-  cta: CaseProductoProps["cta"];
-  resultado: CaseProductoProps["resultado"];
+  challenge: { title: string; body: string };
+  scene: {
+    label: string;
+    title: string;
+    body: string;
+    clubTitle: string;
+    clubBody: string;
+    steps: Record<StepKey, Step>;
+    play: string;
+  };
+  doors: { title: string; body: string; club: Step; player: Step };
+  tournaments: {
+    title: string;
+    body: string;
+    liveAlts: [string, string, string];
+    stripLabel: string;
+    formats: [Step, Step, Step, Step];
+  };
+  academy: { title: string; body: string; photoAlt: string; listAlt: string };
+  brand: {
+    title: string;
+    body: string;
+    alts: Record<"building" | "mug" | "logo" | "social", string>;
+  };
+  cita: NonNullable<CaseProductoProps["cita"]>;
   nextTagline: string;
 };
 
@@ -119,12 +91,6 @@ const CITA = {
 
 const COPY: Record<StoryLang, Copy> = {
   es: {
-    video: {
-      texto:
-        "Rematch en 45 segundos, el video que hicimos para sus redes: en el club demo Brisa Pádel, una jugadora reserva la Cancha 2 desde el celular, esa hora sale tachada para los demás, el club verifica el pago y los 80 soles entran a la caja del día.",
-      alt: "Video de 45 segundos de Rematch: una reserva de cancha desde el celular, la hora que se tacha para los demás, el pago verificado y la caja del día",
-      reproducir: "Ver el video (45 s)",
-    },
     titulo: "Una plataforma para clubes deportivos, construida desde cero",
     heroeAlt:
       "Un celular con rematch.pe apoyado en el césped azul de una pista de pádel, con la sombra de la reja al atardecer",
@@ -156,118 +122,115 @@ const COPY: Record<StoryLang, Copy> = {
       ],
       vivo: ["En vivo", "rematch.pe", "https://rematch.pe"],
     },
-    contexto: [
-      "Contexto",
-      "Los clubes llevaban las reservas por WhatsApp, las clases en hojas de cálculo y los torneos en papel. Rematch nació en Axium para ordenar todo eso en un solo sistema, con pagos en línea y resultados en vivo.",
-    ],
-    reto: [
-      "El reto",
-      "Que el dueño de un club lo maneje sin capacitación y que el jugador reserve y pague desde el celular, con el mismo calendario detrás para los dos.",
-    ],
-    enfoque:
-      "Lo construimos por módulos sobre una sola base de canchas, clientes y cobros. Reservas, academias, ligas, torneos y tienda salieron a producción uno por uno, y cada uno se ajustó con los clubes que ya lo usaban.",
-    marca: [
-      "Una marca que habla del juego",
-      "Se llamaba Reservo, que nombraba el trámite. Lo rebautizamos Rematch (la revancha, el partido que se juega otra vez) y escribimos el brief de su personalidad: eficiente, accesible y activa.",
-    ],
-    valores: [
-      {
-        titulo: "Eficiente.",
-        texto:
-          "Una herramienta que te ahorra tiempo, no una que te lo complica.",
-      },
-      {
-        titulo: "Accesible.",
-        texto:
-          "El dueño de un complejo familiar no debe sentir que usa software de empresa.",
-      },
-      {
-        titulo: "Activa.",
-        texto: "Le habla a quien ama el deporte, no solo a quien administra.",
-      },
-    ],
-    identidadTexto:
-      "Con ese brief diseñamos la identidad y su manual de marca: logotipo principal, secundario e ícono, sus versiones de color, el área de respeto y los usos incorrectos.",
-    lineaTexto:
-      "La línea gráfica lleva la marca a las redes, a la publicidad y al propio club: posts, credenciales, papelería, señalética y merchandising.",
-    pies: {
-      manualLogo: "Logotipo principal, secundario e ícono",
-      manualColor: "Versiones de color, sobre fondos claros y oscuros",
-      manualTipografia:
-        "Loos Condensed para los titulares y Halyard Display para el texto",
-      manualPaleta: "Cinco colores, con su código para pantalla e imprenta",
-      glosario:
-        "La voz: «Match confirmado. Cancha 4, 20:00 hrs.» Y un glosario: jugador, no cliente; aliado, no dueño; slot, no hueco",
-      iconos: "29 íconos propios para el producto, en SVG",
-      torneo: "La tarjeta de un torneo publicado en live.rematch.pe",
-      asistente: "El asistente que arma un torneo paso a paso",
-      precio: "El plan Profesional, en soles",
-      liga: "La tabla de una liga: resultados cruzados, quién sube y quién baja",
+    challenge: {
+      title: "El reto",
+      body: "Los clubes llevaban las reservas por WhatsApp, las clases en hojas de cálculo y los torneos en papel. Había que juntar todo en un solo calendario: que el dueño lo maneje sin capacitación y que el jugador reserve y pague desde el celular.",
     },
-    etiquetaManual: "Piezas del manual de marca",
-    mandos: { anterior: "Anterior", siguiente: "Siguiente" },
-    pasosTexto:
-      "Empezar no pide instalar nada: el club elige lo que usa, carga sus canchas y comparte su enlace. Las ilustraciones de rematch.pe repiten en bucle exactamente eso.",
-    celular:
-      "Todo funciona desde el navegador del celular: el jugador no instala nada para reservar, inscribirse en un torneo o pagar su mensualidad.",
-    puertas: [
-      "Dos puertas, un mismo sistema",
-      "rematch.pe es la puerta del club: agenda, cobros, academia, torneos y tienda. live.rematch.pe es la del jugador: busca canchas, entra a una academia, se inscribe en torneos y sigue cada marcador en vivo.",
-    ],
-    sistemas:
-      "El panel tiene su propio sistema de diseño, pensado para quien pasa el día operando el club; las webs públicas usan el de la marca. Los dos comparten el mismo código y los mismos componentes de base.",
-    codigo: [
-      "Diseño y código en el mismo equipo",
-      "Axium diseñó el producto y lo programó con Next.js, tRPC, Prisma y PostgreSQL, con pagos de Mercado Pago y marcadores en tiempo real. Quien dibuja una pantalla es quien la lleva a producción y la mantiene.",
-    ],
-    carrusel: "Piezas de Rematch: torneo, asistente, precios y liga",
-    alt: {
-      fachada:
-        "Maqueta del logotipo de Rematch en relieve sobre la fachada de vidrio de un edificio",
-      manualLogo:
-        "Página del manual de marca: el logotipo principal, el secundario y el ícono sobre lima",
-      manualColor:
-        "Versiones de color del logotipo: sobre lima, azul prusia, azul marino, blanco, lima oscuro y negro",
-      manualTipografia:
-        "Las tipografías de marca en el manual: Loos Condensed para titulares y Halyard Display para textos",
-      manualPaleta:
-        "La paleta de Rematch: lima limón, azul prusia, azul marino, blanco y lima oscuro, con sus códigos HEX, RGB y CMYK",
-      glosario:
-        "El glosario del manual de marca: qué palabras usa Rematch, cuáles evita y por qué",
-      redes:
-        "Tres posts de Instagram de la línea gráfica de Rematch, con deportistas y la marca en lima",
-      taza: "Maqueta de una taza con el logotipo secundario de Rematch",
-      credencial:
-        "Maqueta de la credencial de un gestor de reservas con la cinta lima de Rematch",
-      papeleria:
-        "Maqueta de la papelería de Rematch: hoja membretada, tarjetas, carpeta y una tableta con la web",
-      iconos:
-        "Los 29 íconos propios de Rematch, sobre fondo claro y sobre la tinta",
-      jugadores:
-        "En live.rematch.pe el marcador de una mesa se carga set por set, con la llave, el grupo y la liga alrededor",
-      pasos:
-        "Los tres pasos de rematch.pe, animados: elegir los módulos, cargar las canchas y recibir la primera reserva pagada",
-      web: "rematch.pe en un navegador: la portada y el panel con sus pestañas de agenda, cobros, academia, torneos y tienda",
-      recepcion:
-        "Un portátil en la recepción de un club de pádel con el calendario de reservas del panel de Rematch",
-      banca:
-        "Un celular de pie sobre una mesa del café del club con la página de academias de rematch.pe",
-      entrenadora:
-        "Una entrenadora revisa su celular; al lado, la lista de alumnos de la academia con su plan al día",
-      movil:
-        "rematch.pe en el celular, recorriendo la agenda del día, el panel y los tres pasos para empezar",
-      torneo: "La tarjeta de un torneo publicado en live.rematch.pe",
-      asistente: "El asistente del panel: ¿qué tipo de torneo vas a organizar?",
-      precio: "El plan Profesional de rematch.pe: S/ 58 al mes",
-      liga: "La tabla de la División 1 de una liga, con los resultados cruzados y quién sube y quién baja",
-      moviles:
-        "Tres pantallas móviles: torneos y ligas en rematch.pe, cómo quieres jugar en live.rematch.pe y los precios en soles",
-      duenio:
-        "El dueño de un club al teléfono; al lado, la cobranza de la academia: catorce alumnos al día y la deuda pendiente",
-      componentes:
-        "Componentes reales de Rematch: buscador, píldora de novedades, botones, reservas pagadas y nuevas, horarios y deportes",
-      agenda:
-        "El jugador elige un horario y paga en el celular, y la reserva aparece en la agenda del club como nueva",
+    scene: {
+      label: "Una reserva en cinco pasos, del celular a la caja del club",
+      title: "Una reserva, de punta a punta",
+      body: "Lucía quiere jugar el martes a las siete. Esto pasa desde que elige la hora hasta que el club cierra su caja, con las pantallas reales y un club de demostración.",
+      clubTitle: "Del otro lado, el club",
+      clubBody: "Nadie copia nada a mano: la reserva ya está en el panel.",
+      steps: {
+        pick: {
+          title: "Elige la hora",
+          body: "Ve qué está libre y toca las 19:00.",
+          alt: "live.rematch.pe en el celular: las horas de la Cancha 2 para el martes 29, con las 19:00 elegidas y las ocupadas tachadas",
+        },
+        confirm: {
+          title: "Confirma",
+          body: "Cuándo, dónde y cuánto, antes de reservar.",
+          alt: "El resumen del pedido: Cancha 2, 29 de diciembre de 19:00 a 20:00, total S/ 80.00 y el botón Confirmar y reservar",
+        },
+        calendar: {
+          title: "Aparece en la agenda",
+          body: "Entra como pendiente y queda confirmada con el pago.",
+          alt: "La agenda del club por canchas y horas, con la reserva de Lucía Ferrer confirmada en la Cancha 2",
+        },
+        payment: {
+          title: "El club verifica el pago",
+          body: "Un toque y pasa de pendiente a pagado.",
+          alt: "La lista de pagos del panel, con los S/ 80.00 de Lucía Ferrer como pagados",
+        },
+        cash: {
+          title: "La caja se actualiza sola",
+          body: "Los S/ 80 de la cancha ya suman en el día.",
+          alt: "La caja del día en el panel, con S/ 1200.00 de entradas",
+        },
+        video: {
+          title: "Todo el recorrido en 45 segundos",
+          body: "El video que hicimos para sus redes, con voz.",
+          alt: "Video de 45 segundos de Rematch: una reserva de cancha desde el celular, la hora que se tacha para los demás, el pago verificado y la caja del día",
+        },
+      },
+      play: "Ver el video",
+    },
+    doors: {
+      title: "Dos puertas, un mismo sistema",
+      body: "El club y el jugador entran por webs distintas, cada una con lo suyo. Detrás están el mismo código y el mismo calendario.",
+      club: {
+        title: "rematch.pe, para el club",
+        body: "Agenda, cobros, academia, torneos y tienda.",
+        alt: "La portada de rematch.pe y sus secciones, recorriéndose de arriba abajo",
+      },
+      player: {
+        title: "live.rematch.pe, para el jugador",
+        body: "Busca cancha, se inscribe y sigue su partido.",
+        alt: "La portada de live.rematch.pe en el celular, recorriéndose de arriba abajo",
+      },
+    },
+    tournaments: {
+      title: "Ocho formatos de torneo y un marcador en vivo",
+      body: "El organizador elige cómo se juega y el sistema arma las llaves, los grupos y la tabla. El marcador se carga desde la mesa y el público lo sigue desde el celular.",
+      liveAlts: [
+        "Marcador en vivo: Benavides y Ortiz, un set por lado, tercer set 9 a 7",
+        "Marcador en vivo: Olaya gana 2 sets a 1 a Rosales, cuarto set 6 a 8",
+        "Marcador en vivo de dobles mixto: segundo set 4 a 3",
+      ],
+      stripLabel: "Cuatro de los ocho formatos de torneo",
+      formats: [
+        {
+          title: "Llave directa",
+          body: "Pierdes y sales. Los pases libres se asignan solos.",
+          alt: "Cuadro de eliminación directa con la prellave y los cuartos de final",
+        },
+        {
+          title: "Doble eliminación",
+          body: "Quien pierde una vez sigue en la llave de perdedores.",
+          alt: "Cuadro de doble eliminación: la llave de ganadores y la de perdedores",
+        },
+        {
+          title: "Grupos y llave",
+          body: "Todos juegan en su serie y los mejores pasan a la llave.",
+          alt: "Tres series con sus resultados cruzados, puntos y posiciones",
+        },
+        {
+          title: "Sistema suizo",
+          body: "Cada ronda cruza a rivales con puntaje parecido.",
+          alt: "La tabla del sistema suizo con doce jugadores",
+        },
+      ],
+    },
+    academy: {
+      title: "La academia, en el mismo lugar",
+      body: "Cada alumno con su plan, sus clases y su próximo pago.",
+      photoAlt:
+        "Un profesor de tenis, de espaldas, dirige la práctica de una alumna junto a un cesto de pelotas",
+      listAlt:
+        "La lista de alumnos de la academia, con su plan y su pago al día",
+    },
+    brand: {
+      title: "Una marca que habla del juego",
+      body: "Se llamaba Reservo, que nombraba el trámite. Lo rebautizamos Rematch: la revancha, el partido que se juega otra vez. Diseñamos el logotipo, la paleta, 29 íconos y el manual que lleva la marca del celular a la fachada.",
+      alts: {
+        building:
+          "Maqueta del logotipo de Rematch en relieve sobre la fachada de vidrio de un edificio",
+        mug: "Maqueta de una taza con el logotipo secundario de Rematch",
+        logo: "Página del manual de marca: el logotipo principal, el secundario y el ícono sobre lima",
+        social:
+          "Tres posts de Instagram de la línea gráfica de Rematch, con deportistas y la marca en lima",
+      },
     },
     cita: {
       ...CITA,
@@ -305,12 +268,6 @@ const COPY: Record<StoryLang, Copy> = {
     nextTagline: "La plataforma de cursos para academias e instituciones",
   },
   en: {
-    video: {
-      texto:
-        "Rematch in 45 seconds, the video we made for its social channels (in Spanish): at the demo club Brisa Pádel, a player books Court 2 from her phone, that hour shows as taken for everyone else, the club verifies the payment and the 80 soles land in the day's cash book.",
-      alt: "45-second Rematch video: a court booking from a phone, the hour marked as taken for everyone else, the verified payment and the day's cash book",
-      reproducir: "Watch the video (45 s)",
-    },
     titulo: "A platform for sports clubs, built from the ground up",
     heroeAlt:
       "A phone showing rematch.pe resting on the blue turf of a padel court, with the fence shadow at sunset",
@@ -342,118 +299,116 @@ const COPY: Record<StoryLang, Copy> = {
       ],
       vivo: ["Live", "rematch.pe", "https://rematch.pe"],
     },
-    contexto: [
-      "Background",
-      "Clubs ran bookings over WhatsApp, classes in spreadsheets and tournaments on paper. Rematch was born at Axium to bring all of it into one system, with online payments and live results.",
-    ],
-    reto: [
-      "Challenge",
-      "A club owner should run it without training, and a player should book and pay from their phone, with the same calendar behind both.",
-    ],
-    enfoque:
-      "We built it in modules on a single base of courts, customers and payments. Bookings, academies, leagues, tournaments and the shop shipped one at a time, each one refined with the clubs already using it.",
-    marca: [
-      "A brand that speaks about the game",
-      "It was called Reservo, which named the chore. We renamed it Rematch (the second match, the game played again) and wrote the brief for its personality: efficient, approachable and active.",
-    ],
-    valores: [
-      {
-        titulo: "Efficient.",
-        texto: "A tool that saves you time, not one that makes it harder.",
-      },
-      {
-        titulo: "Approachable.",
-        texto:
-          "The owner of a family-run complex shouldn't feel they're using enterprise software.",
-      },
-      {
-        titulo: "Active.",
-        texto:
-          "It speaks to people who love sport, not only to the ones who manage it.",
-      },
-    ],
-    identidadTexto:
-      "From that brief we designed the identity and its brand manual: primary logo, secondary logo and symbol, their colour versions, clear space and misuse.",
-    lineaTexto:
-      "The graphic line takes the brand to social media, advertising and the club itself: posts, badges, stationery, signage and merchandise.",
-    pies: {
-      manualLogo: "Primary logo, secondary logo and symbol",
-      manualColor: "Colour versions, on light and dark backgrounds",
-      manualTipografia:
-        "Loos Condensed for headlines and Halyard Display for text",
-      manualPaleta: "Five colours, with their codes for screen and print",
-      glosario:
-        "The voice: “Match confirmed. Court 4, 8 pm.” And a glossary: player, not customer; partner, not owner; slot, not gap",
-      iconos: "29 custom icons for the product, in SVG",
-      torneo: "A tournament card published on live.rematch.pe",
-      asistente: "The wizard that sets up a tournament step by step",
-      precio: "The Professional plan, in soles",
-      liga: "A league table: head-to-head results, who goes up and who goes down",
+    challenge: {
+      title: "The challenge",
+      body: "Clubs ran bookings over WhatsApp, classes in spreadsheets and tournaments on paper. It all had to live in one calendar: easy enough for an owner to run without training, and for a player to book and pay from a phone.",
     },
-    etiquetaManual: "Brand manual pieces",
-    mandos: { anterior: "Previous", siguiente: "Next" },
-    pasosTexto:
-      "Getting started takes no install: the club picks what it uses, loads its courts and shares its link. The illustrations on rematch.pe loop exactly that.",
-    celular:
-      "Everything runs in the phone's browser: players install nothing to book a court, enter a tournament or pay their monthly fee.",
-    puertas: [
-      "Two doors, one system",
-      "rematch.pe is the club's door: schedule, payments, academy, tournaments and shop. live.rematch.pe is the player's: find courts, join an academy, enter tournaments and follow every score live.",
-    ],
-    sistemas:
-      "The panel has its own design system, made for people who run the club all day; the public sites use the brand's. Both share the same codebase and the same base components.",
-    codigo: [
-      "Design and code in one team",
-      "Axium designed the product and built it with Next.js, tRPC, Prisma and PostgreSQL, with Mercado Pago payments and real-time scores. Whoever draws a screen ships it to production and maintains it.",
-    ],
-    carrusel: "Rematch pieces: tournament, wizard, pricing and league",
-    alt: {
-      fachada:
-        "Mockup of the Rematch logo in relief on a building's glass façade",
-      manualLogo:
-        "Brand manual page: the primary logo, the secondary logo and the symbol on lime",
-      manualColor:
-        "Colour versions of the logo: on lime, Prussian blue, navy, white, dark lime and black",
-      manualTipografia:
-        "The brand typefaces in the manual: Loos Condensed for headlines and Halyard Display for text",
-      manualPaleta:
-        "The Rematch palette: lime, Prussian blue, navy, white and dark lime, with their HEX, RGB and CMYK codes",
-      glosario:
-        "The brand manual glossary: which words Rematch uses, which it avoids and why",
-      redes:
-        "Three Instagram posts from Rematch's graphic line, with athletes and the brand in lime",
-      taza: "Mockup of a mug with Rematch's secondary logo",
-      credencial:
-        "Mockup of a booking manager's ID badge on Rematch's lime lanyard",
-      papeleria:
-        "Mockup of Rematch stationery: letterhead, cards, folder and a tablet showing the website",
-      iconos: "Rematch's 29 custom icons, on a light background and on ink",
-      jugadores:
-        "On live.rematch.pe a table's score loads set by set, with the bracket, the group and the league around it",
-      pasos:
-        "The three steps on rematch.pe, animated: picking modules, loading courts and receiving the first paid booking",
-      web: "rematch.pe in a browser: the homepage and the panel with its schedule, payments, academy, tournaments and shop tabs",
-      recepcion:
-        "A laptop at the front desk of a padel club showing the booking calendar of the Rematch panel",
-      banca:
-        "A phone standing on a table in the club lounge showing the academies page of rematch.pe",
-      entrenadora:
-        "A coach checks her phone; beside her, the academy's student list with their plans up to date",
-      movil:
-        "rematch.pe on a phone, scrolling through today's schedule, the panel and the three steps to get started",
-      torneo: "The card of a tournament published on live.rematch.pe",
-      asistente:
-        "The panel wizard: what kind of tournament are you organising?",
-      precio: "The Professional plan on rematch.pe: S/ 58 a month",
-      liga: "A league's Division 1 table, with head-to-head results and who moves up and down",
-      moviles:
-        "Three mobile screens: tournaments and leagues on rematch.pe, how you want to play on live.rematch.pe and pricing in soles",
-      duenio:
-        "A club owner on the phone; beside him, the academy's collections: fourteen students up to date and the pending balance",
-      componentes:
-        "Real Rematch components: search, news pill, buttons, paid and new bookings, time slots and sports",
-      agenda:
-        "The player picks a time and pays on their phone, and the booking appears in the club's schedule as new",
+    scene: {
+      label: "A booking in five steps, from the phone to the club's cash book",
+      title: "One booking, end to end",
+      body: "Lucía wants to play on Tuesday at seven. This is what happens between picking the hour and the club closing its day, with the real screens (in Spanish) and a demo club.",
+      clubTitle: "On the other side, the club",
+      clubBody:
+        "Nobody copies anything by hand: the booking is already in the panel.",
+      steps: {
+        pick: {
+          title: "She picks the hour",
+          body: "She sees what is free and taps 19:00.",
+          alt: "live.rematch.pe on a phone: the hours of Court 2 for Tuesday 29, with 19:00 selected and the taken ones crossed out",
+        },
+        confirm: {
+          title: "She confirms",
+          body: "When, where and how much, before booking.",
+          alt: "The order summary: Court 2, December 29 from 19:00 to 20:00, total S/ 80.00 and the confirm button",
+        },
+        calendar: {
+          title: "It shows up in the calendar",
+          body: "It comes in as pending and is confirmed with the payment.",
+          alt: "The club's calendar by court and hour, with Lucía Ferrer's booking confirmed on Court 2",
+        },
+        payment: {
+          title: "The club verifies the payment",
+          body: "One tap takes it from pending to paid.",
+          alt: "The payments list in the panel, with Lucía Ferrer's S/ 80.00 marked as paid",
+        },
+        cash: {
+          title: "The cash book updates itself",
+          body: "The court's 80 soles already count in the day.",
+          alt: "The day's cash book in the panel, with S/ 1200.00 in",
+        },
+        video: {
+          title: "The whole trip in 45 seconds",
+          body: "The video we made for its social channels, in Spanish.",
+          alt: "45-second Rematch video: a court booking from a phone, the hour marked as taken for everyone else, the verified payment and the day's cash book",
+        },
+      },
+      play: "Watch the video",
+    },
+    doors: {
+      title: "Two doors, one system",
+      body: "Clubs and players come in through different websites, each with what they need. Behind both sit the same code and the same calendar.",
+      club: {
+        title: "rematch.pe, for the club",
+        body: "Calendar, payments, academy, tournaments and shop.",
+        alt: "The rematch.pe home page and its sections, scrolling from top to bottom",
+      },
+      player: {
+        title: "live.rematch.pe, for the player",
+        body: "Find a court, sign up and follow a match.",
+        alt: "The live.rematch.pe home page on a phone, scrolling from top to bottom",
+      },
+    },
+    tournaments: {
+      title: "Eight tournament formats and a live scoreboard",
+      body: "The organizer chooses how it is played and the system builds the brackets, the groups and the standings. Scores are entered at the table and the crowd follows them from their phones.",
+      liveAlts: [
+        "Live score: Benavides and Ortiz, one set each, third set 9 to 7",
+        "Live score: Olaya leads Rosales 2 sets to 1, fourth set 6 to 8",
+        "Live score in mixed doubles: second set 4 to 3",
+      ],
+      stripLabel: "Four of the eight tournament formats",
+      formats: [
+        {
+          title: "Single elimination",
+          body: "Lose and you are out. Byes are assigned automatically.",
+          alt: "Single elimination bracket with the first round and the quarterfinals",
+        },
+        {
+          title: "Double elimination",
+          body: "Lose once and you carry on in the losers' bracket.",
+          alt: "Double elimination: the winners' bracket and the losers' bracket",
+        },
+        {
+          title: "Groups and bracket",
+          body: "Everyone plays in a group and the best move on.",
+          alt: "Three groups with their crossed results, points and positions",
+        },
+        {
+          title: "Swiss system",
+          body: "Each round pairs rivals with similar scores.",
+          alt: "The Swiss system table with twelve players",
+        },
+      ],
+    },
+    academy: {
+      title: "The academy, in the same place",
+      body: "Every student with their plan, their classes and their next payment.",
+      photoAlt:
+        "A tennis coach, seen from behind, leads a student's practice next to a basket of balls",
+      listAlt:
+        "The academy's student list, with each plan and its payment status",
+    },
+    brand: {
+      title: "A brand that speaks about the game",
+      body: "It was called Reservo, which named the chore. We renamed it Rematch: the second match, the game played again. We designed the logo, the palette, 29 icons and the manual that takes the brand from the phone to the building.",
+      alts: {
+        building:
+          "Mockup of the Rematch logo in relief on the glass front of a building",
+        mug: "Mockup of a mug with the secondary Rematch logo",
+        logo: "Brand manual page: the primary logo, the secondary logo and the icon on lime",
+        social:
+          "Three Instagram posts from Rematch's graphic line, with athletes and the brand in lime",
+      },
     },
     cita: {
       ...CITA,
@@ -492,12 +447,6 @@ const COPY: Record<StoryLang, Copy> = {
     nextTagline: "The course platform for academies and institutions",
   },
   pt: {
-    video: {
-      texto:
-        "O Rematch em 45 segundos, o vídeo que fizemos para as suas redes (em espanhol): no clube de exemplo Brisa Pádel, uma jogadora reserva a Quadra 2 pelo celular, esse horário aparece riscado para os demais, o clube confirma o pagamento e os 80 soles entram no caixa do dia.",
-      alt: "Vídeo de 45 segundos do Rematch: uma reserva de quadra pelo celular, o horário riscado para os demais, o pagamento confirmado e o caixa do dia",
-      reproducir: "Ver o vídeo (45 s)",
-    },
     titulo: "Uma plataforma para clubes esportivos, construída do zero",
     heroeAlt:
       "Um celular com o rematch.pe apoiado na grama azul de uma quadra de padel, com a sombra da grade ao entardecer",
@@ -529,118 +478,115 @@ const COPY: Record<StoryLang, Copy> = {
       ],
       vivo: ["Ao vivo", "rematch.pe", "https://rematch.pe"],
     },
-    contexto: [
-      "Contexto",
-      "Os clubes faziam as reservas pelo WhatsApp, as aulas em planilhas e os torneios no papel. O Rematch nasceu na Axium para organizar tudo isso em um só sistema, com pagamentos online e resultados ao vivo.",
-    ],
-    reto: [
-      "O desafio",
-      "Que o dono de um clube o use sem treinamento e que o jogador reserve e pague pelo celular, com o mesmo calendário por trás para os dois.",
-    ],
-    enfoque:
-      "Construímos por módulos sobre uma só base de quadras, clientes e cobranças. Reservas, academias, ligas, torneios e loja entraram em produção um a um, e cada um foi ajustado com os clubes que já o usavam.",
-    marca: [
-      "Uma marca que fala do jogo",
-      "Chamava-se Reservo, que nomeava o trâmite. Rebatizamos como Rematch (a revanche, a partida que se joga outra vez) e escrevemos o briefing da sua personalidade: eficiente, acessível e ativa.",
-    ],
-    valores: [
-      {
-        titulo: "Eficiente.",
-        texto: "Uma ferramenta que economiza seu tempo, não uma que complica.",
-      },
-      {
-        titulo: "Acessível.",
-        texto:
-          "O dono de um complexo familiar não deve sentir que usa software de empresa.",
-      },
-      {
-        titulo: "Ativa.",
-        texto: "Fala com quem ama o esporte, não só com quem administra.",
-      },
-    ],
-    identidadTexto:
-      "Com esse briefing desenhamos a identidade e o seu manual de marca: logotipo principal, secundário e ícone, as versões de cor, a área de proteção e os usos incorretos.",
-    lineaTexto:
-      "A linha gráfica leva a marca às redes, à publicidade e ao próprio clube: posts, crachás, papelaria, sinalização e brindes.",
-    pies: {
-      manualLogo: "Logotipo principal, secundário e ícone",
-      manualColor: "Versões de cor, sobre fundos claros e escuros",
-      manualTipografia:
-        "Loos Condensed para os títulos e Halyard Display para o texto",
-      manualPaleta: "Cinco cores, com seus códigos para tela e impressão",
-      glosario:
-        "A voz: «Match confirmado. Quadra 4, 20h.» E um glossário: jogador, não cliente; parceiro, não dono; slot, não brecha",
-      iconos: "29 ícones próprios para o produto, em SVG",
-      torneo: "O cartão de um torneio publicado no live.rematch.pe",
-      asistente: "O assistente que monta um torneio passo a passo",
-      precio: "O plano Profissional, em soles",
-      liga: "A tabela de uma liga: resultados cruzados, quem sobe e quem desce",
+    challenge: {
+      title: "O desafio",
+      body: "Os clubes faziam as reservas pelo WhatsApp, as aulas em planilhas e os torneios no papel. Era preciso juntar tudo em um só calendário: que o dono usasse sem treinamento e que o jogador reservasse e pagasse pelo celular.",
     },
-    etiquetaManual: "Peças do manual de marca",
-    mandos: { anterior: "Anterior", siguiente: "Próximo" },
-    pasosTexto:
-      "Começar não exige instalar nada: o clube escolhe o que usa, carrega suas quadras e compartilha seu link. As ilustrações do rematch.pe repetem em loop exatamente isso.",
-    celular:
-      "Tudo funciona no navegador do celular: o jogador não instala nada para reservar, se inscrever em um torneio ou pagar a mensalidade.",
-    puertas: [
-      "Duas portas, um mesmo sistema",
-      "rematch.pe é a porta do clube: agenda, cobranças, academia, torneios e loja. live.rematch.pe é a do jogador: busca quadras, entra em uma academia, se inscreve em torneios e acompanha cada placar ao vivo.",
-    ],
-    sistemas:
-      "O painel tem seu próprio sistema de design, pensado para quem passa o dia operando o clube; os sites públicos usam o da marca. Os dois compartilham o mesmo código e os mesmos componentes de base.",
-    codigo: [
-      "Design e código na mesma equipe",
-      "A Axium desenhou o produto e o programou com Next.js, tRPC, Prisma e PostgreSQL, com pagamentos do Mercado Pago e placares em tempo real. Quem desenha uma tela é quem a leva à produção e a mantém.",
-    ],
-    carrusel: "Peças do Rematch: torneio, assistente, preços e liga",
-    alt: {
-      fachada:
-        "Mockup do logotipo do Rematch em relevo na fachada de vidro de um prédio",
-      manualLogo:
-        "Página do manual de marca: o logotipo principal, o secundário e o ícone sobre lima",
-      manualColor:
-        "Versões de cor do logotipo: sobre lima, azul-da-prússia, azul-marinho, branco, lima escuro e preto",
-      manualTipografia:
-        "As tipografias da marca no manual: Loos Condensed para títulos e Halyard Display para textos",
-      manualPaleta:
-        "A paleta do Rematch: lima, azul-da-prússia, azul-marinho, branco e lima escuro, com seus códigos HEX, RGB e CMYK",
-      glosario:
-        "O glossário do manual de marca: que palavras o Rematch usa, quais evita e por quê",
-      redes:
-        "Três posts de Instagram da linha gráfica do Rematch, com atletas e a marca em lima",
-      taza: "Mockup de uma caneca com o logotipo secundário do Rematch",
-      credencial:
-        "Mockup do crachá de um gestor de reservas com a fita lima do Rematch",
-      papeleria:
-        "Mockup da papelaria do Rematch: papel timbrado, cartões, pasta e um tablet com o site",
-      iconos:
-        "Os 29 ícones próprios do Rematch, sobre fundo claro e sobre a tinta",
-      jugadores:
-        "No live.rematch.pe o placar de uma mesa é carregado set a set, com a chave, o grupo e a liga ao redor",
-      pasos:
-        "Os três passos do rematch.pe, animados: escolher os módulos, carregar as quadras e receber a primeira reserva paga",
-      web: "rematch.pe em um navegador: a página inicial e o painel com as abas de agenda, cobranças, academia, torneios e loja",
-      recepcion:
-        "Um notebook na recepção de um clube de padel com o calendário de reservas do painel do Rematch",
-      banca:
-        "Um celular em pé sobre uma mesa do café do clube com a página de academias do rematch.pe",
-      entrenadora:
-        "Uma treinadora olha o celular; ao lado, a lista de alunos da academia com o plano em dia",
-      movil:
-        "rematch.pe no celular, percorrendo a agenda do dia, o painel e os três passos para começar",
-      torneo: "O cartão de um torneio publicado no live.rematch.pe",
-      asistente:
-        "O assistente do painel: que tipo de torneio você vai organizar?",
-      precio: "O plano Profissional do rematch.pe: S/ 58 por mês",
-      liga: "A tabela da Divisão 1 de uma liga, com os resultados cruzados e quem sobe e quem desce",
-      moviles:
-        "Três telas móveis: torneios e ligas no rematch.pe, como você quer jogar no live.rematch.pe e os preços em soles",
-      duenio:
-        "O dono de um clube ao telefone; ao lado, a cobrança da academia: catorze alunos em dia e a dívida pendente",
-      componentes:
-        "Componentes reais do Rematch: busca, pílula de novidades, botões, reservas pagas e novas, horários e esportes",
-      agenda:
-        "O jogador escolhe um horário e paga no celular, e a reserva aparece na agenda do clube como nova",
+    scene: {
+      label: "Uma reserva em cinco passos, do celular ao caixa do clube",
+      title: "Uma reserva, de ponta a ponta",
+      body: "Lucía quer jogar na terça às sete. É isto que acontece desde a escolha do horário até o clube fechar o caixa, com as telas reais (em espanhol) e um clube de demonstração.",
+      clubTitle: "Do outro lado, o clube",
+      clubBody: "Ninguém copia nada à mão: a reserva já está no painel.",
+      steps: {
+        pick: {
+          title: "Escolhe o horário",
+          body: "Vê o que está livre e toca nas 19:00.",
+          alt: "live.rematch.pe no celular: os horários da Quadra 2 para terça, dia 29, com as 19:00 escolhidas e os ocupados riscados",
+        },
+        confirm: {
+          title: "Confirma",
+          body: "Quando, onde e quanto, antes de reservar.",
+          alt: "O resumo do pedido: Quadra 2, 29 de dezembro das 19:00 às 20:00, total S/ 80.00 e o botão de confirmar",
+        },
+        calendar: {
+          title: "Aparece na agenda",
+          body: "Entra como pendente e é confirmada com o pagamento.",
+          alt: "A agenda do clube por quadras e horários, com a reserva de Lucía Ferrer confirmada na Quadra 2",
+        },
+        payment: {
+          title: "O clube verifica o pagamento",
+          body: "Um toque e passa de pendente a pago.",
+          alt: "A lista de pagamentos do painel, com os S/ 80.00 de Lucía Ferrer como pagos",
+        },
+        cash: {
+          title: "O caixa se atualiza sozinho",
+          body: "Os 80 soles da quadra já somam no dia.",
+          alt: "O caixa do dia no painel, com S/ 1200.00 de entradas",
+        },
+        video: {
+          title: "Todo o percurso em 45 segundos",
+          body: "O vídeo que fizemos para as suas redes, em espanhol.",
+          alt: "Vídeo de 45 segundos do Rematch: uma reserva de quadra pelo celular, o horário riscado para os demais, o pagamento confirmado e o caixa do dia",
+        },
+      },
+      play: "Ver o vídeo",
+    },
+    doors: {
+      title: "Duas portas, um mesmo sistema",
+      body: "O clube e o jogador entram por sites diferentes, cada um com o que precisa. Por trás estão o mesmo código e o mesmo calendário.",
+      club: {
+        title: "rematch.pe, para o clube",
+        body: "Agenda, cobranças, academia, torneios e loja.",
+        alt: "A página inicial do rematch.pe e suas seções, rolando de cima a baixo",
+      },
+      player: {
+        title: "live.rematch.pe, para o jogador",
+        body: "Busca quadra, se inscreve e acompanha a partida.",
+        alt: "A página inicial do live.rematch.pe no celular, rolando de cima a baixo",
+      },
+    },
+    tournaments: {
+      title: "Oito formatos de torneio e um placar ao vivo",
+      body: "O organizador escolhe como se joga e o sistema monta as chaves, os grupos e a tabela. O placar é lançado na mesa e o público acompanha pelo celular.",
+      liveAlts: [
+        "Placar ao vivo: Benavides e Ortiz, um set para cada, terceiro set 9 a 7",
+        "Placar ao vivo: Olaya vence Rosales por 2 sets a 1, quarto set 6 a 8",
+        "Placar ao vivo de duplas mistas: segundo set 4 a 3",
+      ],
+      stripLabel: "Quatro dos oito formatos de torneio",
+      formats: [
+        {
+          title: "Eliminação direta",
+          body: "Perdeu, saiu. As folgas são definidas automaticamente.",
+          alt: "Chave de eliminação direta com a primeira fase e as quartas de final",
+        },
+        {
+          title: "Dupla eliminação",
+          body: "Quem perde uma vez segue na chave de perdedores.",
+          alt: "Dupla eliminação: a chave de vencedores e a de perdedores",
+        },
+        {
+          title: "Grupos e chave",
+          body: "Todos jogam no seu grupo e os melhores avançam.",
+          alt: "Três grupos com seus resultados cruzados, pontos e posições",
+        },
+        {
+          title: "Sistema suíço",
+          body: "Cada rodada cruza rivais com pontuação parecida.",
+          alt: "A tabela do sistema suíço com doze jogadores",
+        },
+      ],
+    },
+    academy: {
+      title: "A academia, no mesmo lugar",
+      body: "Cada aluno com seu plano, suas aulas e seu próximo pagamento.",
+      photoAlt:
+        "Um professor de tênis, de costas, conduz o treino de uma aluna ao lado de um cesto de bolas",
+      listAlt:
+        "A lista de alunos da academia, com seu plano e seu pagamento em dia",
+    },
+    brand: {
+      title: "Uma marca que fala do jogo",
+      body: "Chamava-se Reservo, que nomeava a burocracia. Nós a rebatizamos de Rematch: a revanche, a partida que se joga outra vez. Criamos o logotipo, a paleta, 29 ícones e o manual que leva a marca do celular à fachada.",
+      alts: {
+        building:
+          "Maquete do logotipo do Rematch em relevo na fachada de vidro de um edifício",
+        mug: "Maquete de uma caneca com o logotipo secundário do Rematch",
+        logo: "Página do manual de marca: o logotipo principal, o secundário e o ícone sobre lima",
+        social:
+          "Três posts de Instagram da linha gráfica do Rematch, com atletas e a marca em lima",
+      },
     },
     cita: {
       ...CITA,
@@ -679,140 +625,396 @@ const COPY: Record<StoryLang, Copy> = {
   },
 };
 
-const img = (src: string, alt: string, srcMovil?: string): Medio => ({
-  tipo: "imagen",
-  src: `${IMG}/${src}`,
-  alt,
-  srcMovil: srcMovil ? `${IMG}/${srcMovil}` : undefined,
-});
-const vid = (nombre: string, alt: string): Medio => ({
-  tipo: "video",
-  src: `${IMG}/${nombre}.mp4`,
-  poster: `${IMG}/${nombre}.jpg`,
-  alt,
-});
+/** A section with its own background. `tone` tells the top bar which version of itself to use. */
+function Band({
+  tone = "dark",
+  className = "",
+  backdrop,
+  children,
+}: {
+  tone?: "dark" | "light";
+  className?: string;
+  /** A picture that goes from edge to edge behind the content. */
+  backdrop?: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <section
+      data-nav-theme={tone}
+      className={`relative py-20 md:py-28 ${tone === "light" ? "text-ink" : "text-white"} ${className}`}
+    >
+      {backdrop}
+      <div className="container-section relative">
+        <div className="content-section">{children}</div>
+      </div>
+    </section>
+  );
+}
 
-function bloques(c: Copy): BloqueProducto[] {
-  const pie = (k: PieClave, medio: Medio, ratio?: number) => ({
-    medio,
-    ratio,
-    pie: c.pies[k],
-  });
-  return [
-    { kind: "texto", lado: "izq", title: c.contexto[0], body: c.contexto[1] },
-    {
-      kind: "ancho",
-      medio: vid("rm-web", c.alt.web),
-      ratio: 16 / 9,
-      inset: true,
-    },
-    // Segunda vuelta (2026-10-06): dos tiras en toda la ficha (manual y pantallas); el
-    // resto, rejillas y vídeos a todo el ancho, con aire («haz un intermedio»).
-    { kind: "texto", lado: "der", title: c.reto[0], body: c.reto[1] },
-    {
-      kind: "trio",
-      medios: [
-        img("rm-recepcion-v3.jpg", c.alt.recepcion),
-        img("rm-mesa-v2.jpg", c.alt.banca),
-        img("rm-entrenadora.jpg", c.alt.entrenadora),
-      ],
-    },
-    // El explicativo de 45 s de sus redes, con voz y subtítulos: suena sólo si se toca (2026-10-23)
-    {
-      kind: "cuadrada-texto",
-      medio: {
-        tipo: "video",
-        src: `${IMG}/rm-video-45s.mp4`,
-        poster: `${IMG}/rm-video-45s.jpg`,
-        alt: c.video.alt,
-        conSonido: {
-          reproducir: c.video.reproducir,
-          subtitulos: `${IMG}/rm-video-45s.vtt`,
-        },
-      },
-      body: c.video.texto,
-    },
-    // ── La marca: del brief del repo y del MANUAL DE MARCA entregado (nada dibujado aquí) ──
-    { kind: "texto", lado: "izq", title: c.marca[0], body: c.marca[1] },
-    { kind: "valores", items: c.valores },
-    {
-      kind: "capitulo",
-      body: c.identidadTexto,
-      etiqueta: c.etiquetaManual,
-      piezas: [
-        pie("manualLogo", img("rm-manual-logo.jpg", c.alt.manualLogo)),
-        pie("manualColor", img("rm-manual-color.jpg", c.alt.manualColor)),
-        pie(
-          "manualTipografia",
-          img("rm-manual-tipografia.jpg", c.alt.manualTipografia)
-        ),
-        pie("manualPaleta", img("rm-manual-paleta.jpg", c.alt.manualPaleta)),
-        pie("glosario", img("rm-manual-glosario.jpg", c.alt.glosario), 16 / 9),
-        pie("iconos", img("rm-marca-iconos.jpg", c.alt.iconos), 1.75),
-      ],
-    },
-    { kind: "texto", lado: "der", body: c.lineaTexto },
-    {
-      kind: "ancho",
-      medio: img("rm-apl-fachada.jpg", c.alt.fachada),
-      ratio: 1.75,
-    },
-    {
-      kind: "trio",
-      medios: [
-        img("rm-apl-taza.jpg", c.alt.taza),
-        img("rm-apl-credencial.jpg", c.alt.credencial),
-        img("rm-apl-papeleria.jpg", c.alt.papeleria),
-      ],
-    },
-    {
-      kind: "ancho",
-      medio: img("rm-manual-redes.jpg", c.alt.redes),
-      ratio: 2,
-    },
-    // ── El producto ──
-    { kind: "texto", lado: "izq", body: c.enfoque },
-    { kind: "ancho", medio: vid("rm-movil", c.alt.movil), ratio: 2240 / 1612 },
-    {
-      kind: "capitulo",
-      body: c.celular,
-      etiqueta: c.carrusel,
-      piezas: [
-        pie("torneo", img("rm-c-torneo-v2.jpg", c.alt.torneo)),
-        pie("asistente", img("rm-c-asistente-v2.jpg", c.alt.asistente)),
-        pie("precio", img("rm-c-precio-v2.jpg", c.alt.precio)),
-        pie("liga", img("rm-c-liga-v2.jpg", c.alt.liga)),
-      ],
-    },
-    { kind: "texto", lado: "izq", title: c.puertas[0], body: c.puertas[1] },
-    {
-      kind: "ancho",
-      medio: vid("rm-jugadores", c.alt.jugadores),
-      ratio: 2240 / 1612,
-    },
-    {
-      kind: "ancho",
-      medio: img("rm-moviles.jpg", c.alt.moviles, "rm-moviles-movil.jpg"),
-      ratio: 2688 / 1934,
-      ratioMovil: 4 / 5,
-    },
-    { kind: "texto", lado: "der", body: c.sistemas },
-    {
-      kind: "par",
-      medios: [
-        img("rm-duenio.jpg", c.alt.duenio),
-        img("rm-componentes-v2.jpg", c.alt.componentes),
-      ],
-    },
-    { kind: "texto", lado: "der-estrecho", body: c.pasosTexto },
-    { kind: "ancho", medio: vid("rm-pasos", c.alt.pasos), ratio: 2240 / 1040 },
-    { kind: "texto", lado: "izq", title: c.codigo[0], body: c.codigo[1] },
-    {
-      kind: "ancho",
-      medio: vid("rm-agenda", c.alt.agenda),
-      ratio: 2240 / 1612,
-    },
-  ];
+function Heading({
+  title,
+  body,
+  tone = "dark",
+  className = "",
+}: {
+  title: string;
+  body: string;
+  tone?: "dark" | "light";
+  className?: string;
+}) {
+  return (
+    <div className={className}>
+      <Aparece>
+        <h2 className="titulo-seccion">{title}</h2>
+      </Aparece>
+      <Aparece retraso={0.08}>
+        <p
+          className={`mt-5 text-lead ${tone === "light" ? "text-ink/75" : "text-white/75"}`}
+        >
+          {body}
+        </p>
+      </Aparece>
+    </div>
+  );
+}
+
+function Challenge({ c }: { c: Copy }) {
+  return (
+    <Band className="md:pt-16">
+      <div className="grid gap-6 lg:grid-cols-12">
+        <Aparece className="lg:col-span-4">
+          <h2 className="titulo-seccion">{c.challenge.title}</h2>
+        </Aparece>
+        <Aparece retraso={0.08} className="lg:col-span-7 lg:col-start-6">
+          <p className="text-prose-lead text-white/85">{c.challenge.body}</p>
+        </Aparece>
+      </div>
+    </Band>
+  );
+}
+
+/** Sizes of the pictures of the scene: a card is 82 % of a phone and about a third of a desktop. */
+const CARD = "(min-width: 1024px) 34vw, 82vw";
+const WIDE_CARD = "(min-width: 1024px) 56vw, 110vw";
+
+function Booking({ c }: { c: Copy }) {
+  const s = c.scene;
+  return (
+    <CaseScene label={s.label} title={s.title} body={s.body}>
+      <SceneStep
+        n={1}
+        title={s.steps.pick.title}
+        body={s.steps.pick.body}
+        ratio={0.82}
+      >
+        <SceneImage src={`${IMG}/photo-players.jpg`} alt="" sizes={WIDE_CARD} />
+        <div className="absolute inset-x-[14%] top-[9%] aspect-[390/844] overflow-hidden rounded-t-4xl shadow-piece">
+          <SceneImage
+            src={`${IMG}/ui-phone-pick.webp`}
+            alt={s.steps.pick.alt}
+            sizes={CARD}
+          />
+        </div>
+      </SceneStep>
+
+      <SceneStep
+        n={2}
+        title={s.steps.confirm.title}
+        body={s.steps.confirm.body}
+        ratio={0.82}
+      >
+        <div className="absolute inset-0 grid place-items-center bg-(--client-accent)">
+          <div className="relative aspect-[1074/1431] w-[84%] overflow-hidden rounded-2xl shadow-piece sm:w-[78%]">
+            <SceneImage
+              src={`${IMG}/ui-summary.webp`}
+              alt={s.steps.confirm.alt}
+              sizes={CARD}
+            />
+          </div>
+        </div>
+      </SceneStep>
+
+      <SceneText title={s.clubTitle} body={s.clubBody} />
+
+      <SceneStep
+        n={3}
+        title={s.steps.calendar.title}
+        body={s.steps.calendar.body}
+        ratio={1.3}
+      >
+        <SceneImage src={`${IMG}/photo-lines.jpg`} alt="" sizes={WIDE_CARD} />
+        <SwapOnView
+          before={`${IMG}/ui-calendar-pending.webp`}
+          after={`${IMG}/ui-calendar.webp`}
+          alt={s.steps.calendar.alt}
+          sizes={WIDE_CARD}
+          // On a phone only the right half fits at a readable size: the hours where the booking is
+          className="absolute inset-0 m-auto aspect-square w-[86%] overflow-hidden rounded-2xl shadow-piece sm:aspect-[1800/1074] sm:w-[88%]"
+          crop="object-right"
+        />
+      </SceneStep>
+
+      <SceneStep
+        n={4}
+        title={s.steps.payment.title}
+        body={s.steps.payment.body}
+        ratio={1}
+      >
+        <SceneImage src={`${IMG}/photo-manager.jpg`} alt="" sizes={WIDE_CARD} />
+        <SwapOnView
+          before={`${IMG}/ui-payment-pending.webp`}
+          after={`${IMG}/ui-payment.webp`}
+          alt={s.steps.payment.alt}
+          sizes={CARD}
+          className="absolute bottom-[6%] left-[6%] aspect-[1200/742] w-[88%] overflow-hidden rounded-2xl shadow-piece sm:w-[70%]"
+        />
+      </SceneStep>
+
+      <SceneStep
+        n={5}
+        title={s.steps.cash.title}
+        body={s.steps.cash.body}
+        ratio={0.82}
+      >
+        <SceneImage
+          src={`${IMG}/photo-rackets.jpg`}
+          alt=""
+          sizes={CARD}
+          className="object-cover object-top"
+        />
+        <SwapOnView
+          before={`${IMG}/ui-cash-before.webp`}
+          after={`${IMG}/ui-cash.webp`}
+          alt={s.steps.cash.alt}
+          sizes={CARD}
+          className="absolute inset-x-[8%] bottom-[6%] aspect-[378/292] overflow-hidden rounded-2xl shadow-piece"
+        />
+      </SceneStep>
+
+      <SceneStep
+        title={s.steps.video.title}
+        body={s.steps.video.body}
+        ratio={1}
+      >
+        {/* The video is square: on a phone it sits in the middle of the card */}
+        <div className="absolute inset-0 grid place-items-center bg-(--client-ink)">
+          <div className="relative aspect-square w-full">
+            <VideoConSonido
+              src={`${IMG}/rm-video-45s.mp4`}
+              poster={`${IMG}/video-poster.jpg`}
+              alt={s.steps.video.alt}
+              reproducir={s.play}
+              subtitulos={`${IMG}/rm-video-45s.vtt`}
+            />
+          </div>
+        </div>
+      </SceneStep>
+    </CaseScene>
+  );
+}
+
+function Doors({ c }: { c: Copy }) {
+  const caption = (d: Step) => (
+    <figcaption className="mt-4">
+      <span className="block text-copy font-medium">{d.title}</span>
+      <span className="block text-copy-sm text-ink/70">{d.body}</span>
+    </figcaption>
+  );
+  return (
+    <Band tone="light" className="bg-canvas-soft">
+      <Heading
+        tone="light"
+        title={c.doors.title}
+        body={c.doors.body}
+        className="max-w-2xl"
+      />
+      <div className="mt-12 grid gap-10 md:mt-16 md:grid-cols-12 md:gap-6">
+        <Aparece className="md:col-span-8">
+          <figure>
+            <div className="relative h-88 overflow-hidden rounded-card bg-(--client-accent) px-4 pt-6 sm:h-112 md:h-144 md:px-12 md:pt-14">
+              <PageTour
+                src={`${IMG}/web-club.webp`}
+                alt={c.doors.club.alt}
+                width={1600}
+                height={4500}
+                sizes="(min-width: 768px) 60vw, 92vw"
+                className="h-full rounded-t-xl shadow-piece"
+              />
+            </div>
+            {caption(c.doors.club)}
+          </figure>
+        </Aparece>
+        <Aparece retraso={0.1} className="md:col-span-4">
+          <figure>
+            <div className="relative h-112 overflow-hidden rounded-card bg-(--client-ink) px-14 pt-10 sm:px-40 md:h-144 md:px-8 md:pt-14 xl:px-14">
+              <PageTour
+                src={`${IMG}/web-player.webp`}
+                alt={c.doors.player.alt}
+                width={780}
+                height={5800}
+                sizes="(min-width: 768px) 28vw, 70vw"
+                className="h-full rounded-t-4xl shadow-piece"
+              />
+            </div>
+            {caption(c.doors.player)}
+          </figure>
+        </Aparece>
+      </div>
+    </Band>
+  );
+}
+
+function Tournaments({ c }: { c: Copy }) {
+  const t = c.tournaments;
+  const files = ["ui-bracket", "ui-double", "ui-groups", "ui-swiss"];
+  return (
+    <Band
+      className="overflow-hidden md:pb-32 lg:pt-40"
+      backdrop={
+        <div className="absolute inset-x-0 top-0 h-160 [mask-image:linear-gradient(to_bottom,black_55%,transparent)] md:h-200">
+          <Image
+            src={`${IMG}/photo-paddle.jpg`}
+            alt=""
+            fill
+            quality={90}
+            sizes="100vw"
+            className="object-cover object-right-top"
+          />
+        </div>
+      }
+    >
+      <Heading
+        title={t.title}
+        body={t.body}
+        className="max-w-lg max-md:pt-72 md:max-lg:pt-88"
+      />
+      <ul className="mt-12 grid gap-4 md:mt-14 md:grid-cols-3 md:gap-6 lg:mt-24">
+        {t.liveAlts.map((alt, i) => (
+          <Aparece
+            como="li"
+            key={alt}
+            retraso={i * 0.08}
+            className={i > 1 ? "max-md:hidden" : ""}
+          >
+            <Image
+              src={`${IMG}/ui-live-${i + 1}.webp`}
+              alt={alt}
+              width={1284}
+              height={581}
+              quality={90}
+              sizes="(min-width: 768px) 32vw, 92vw"
+              className="h-auto w-full rounded-2xl shadow-piece"
+            />
+          </Aparece>
+        ))}
+      </ul>
+      <div className="mt-16 md:mt-24">
+        <CaseStrip
+          label={t.stripLabel}
+          items={t.formats.map((f, i) => ({
+            ...f,
+            src: `${IMG}/${files[i]}.webp`,
+          }))}
+        />
+      </div>
+    </Band>
+  );
+}
+
+function Academy({ c }: { c: Copy }) {
+  return (
+    <Band tone="light" className="bg-white">
+      <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-6">
+        <Aparece className="lg:col-span-7">
+          <div className="relative pb-24 sm:pb-0">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-card sm:aspect-[4/3]">
+              <Image
+                src={`${IMG}/photo-coach.jpg`}
+                alt={c.academy.photoAlt}
+                fill
+                quality={90}
+                sizes="(min-width: 1024px) 56vw, 92vw"
+                className="object-cover object-[62%_50%]"
+              />
+            </div>
+            <Image
+              src={`${IMG}/ui-students.webp`}
+              alt={c.academy.listAlt}
+              width={1065}
+              height={1086}
+              quality={90}
+              sizes="(min-width: 640px) 22rem, 70vw"
+              className="absolute right-4 bottom-0 h-auto w-[74%] rounded-2xl shadow-piece sm:right-6 sm:-bottom-10 sm:w-80 lg:-right-8"
+            />
+          </div>
+        </Aparece>
+        <div className="sm:mt-10 lg:col-span-4 lg:col-start-9 lg:mt-0">
+          <Heading tone="light" title={c.academy.title} body={c.academy.body} />
+          <Aparece retraso={0.12}>
+            <figure className="mt-10 border-t border-ink/15 pt-8">
+              <blockquote className="text-prose-lead">
+                {c.cita.texto}
+              </blockquote>
+              <figcaption className="mt-6 text-copy-sm">
+                <span className="block font-medium">{c.cita.nombre}</span>
+                <span className="block text-ink/70">{c.cita.cargo}</span>
+              </figcaption>
+            </figure>
+          </Aparece>
+        </div>
+      </div>
+    </Band>
+  );
+}
+
+function Brand({ c }: { c: Copy }) {
+  const piece = (src: string, alt: string, sizes: string) => (
+    <Image
+      src={`${IMG}/${src}`}
+      alt={alt}
+      fill
+      quality={90}
+      sizes={sizes}
+      className="object-cover"
+    />
+  );
+  const cell = "relative overflow-hidden rounded-card";
+  const wide = "(min-width: 768px) 62vw, 92vw";
+  const small = "(min-width: 768px) 31vw, 46vw";
+  return (
+    <Band tone="light" className="bg-(--client-accent)">
+      <div className="grid gap-5 lg:grid-cols-12 lg:gap-6">
+        <Aparece className="lg:col-span-5">
+          <h2 className="titulo-seccion">{c.brand.title}</h2>
+        </Aparece>
+        <Aparece retraso={0.08} className="lg:col-span-6 lg:col-start-7">
+          <p className="text-lead text-ink/80">{c.brand.body}</p>
+        </Aparece>
+      </div>
+      <div className="mt-12 grid grid-cols-2 gap-4 md:mt-16 md:grid-cols-12 md:gap-6">
+        <Aparece className="col-span-2 md:col-span-8">
+          <div className={`${cell} aspect-[7/4]`}>
+            {piece("rm-apl-fachada.jpg", c.brand.alts.building, wide)}
+          </div>
+        </Aparece>
+        <Aparece retraso={0.08} className="md:col-span-4">
+          <div className={`${cell} aspect-square md:aspect-auto md:h-full`}>
+            {piece("rm-apl-taza.jpg", c.brand.alts.mug, small)}
+          </div>
+        </Aparece>
+        <Aparece className="md:col-span-4">
+          <div className={`${cell} aspect-square md:aspect-auto md:h-full`}>
+            {piece("rm-manual-logo.jpg", c.brand.alts.logo, small)}
+          </div>
+        </Aparece>
+        <Aparece retraso={0.08} className="col-span-2 md:col-span-8">
+          <div className={`${cell} aspect-[2/1]`}>
+            {piece("rm-manual-redes.jpg", c.brand.alts.social, wide)}
+          </div>
+        </Aparece>
+      </div>
+    </Band>
+  );
 }
 
 export default function RematchContent() {
@@ -823,9 +1025,7 @@ export default function RematchContent() {
   return (
     <>
       <CaseProducto
-        // La tinta de Rematch (#001D30) hundida: las piezas sobre tinta se separan del lienzo
-        fondo="#000E17"
-        mandos={c.mandos}
+        fondo={NIGHT}
         titulo={c.titulo}
         logo={{
           src: "/images/highlights/logos/rematch.png",
@@ -839,11 +1039,18 @@ export default function RematchContent() {
           alt: c.heroeAlt,
         }}
         meta={c.meta}
-        bloques={bloques(c)}
-        cita={c.cita}
         cta={c.cta}
         resultado={c.resultado}
-      />
+      >
+        <div style={CLIENT_COLORS}>
+          <Challenge c={c} />
+          <Booking c={c} />
+          <Doors c={c} />
+          <Tournaments c={c} />
+          <Academy c={c} />
+          <Brand c={c} />
+        </div>
+      </CaseProducto>
       <CaseMasProyectos
         accent={{ base: "#5C7000", dark: "#B4DF00", deep: "#001D30" }}
         next={{
@@ -854,7 +1061,7 @@ export default function RematchContent() {
         }}
         labels={STORY_LABELS[lang]}
       />
-      {/* Sección clara para que el navbar se lea sobre la tarjeta oscura del formulario */}
+      {/* A light section, so that the top bar stays readable over the dark card of the form */}
       <div data-nav-theme="light" className="bg-white">
         <ServiciosDelCaso caso="rematch" />
         <CaseContactCTA />

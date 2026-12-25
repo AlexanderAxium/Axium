@@ -16,4 +16,6 @@
   --radius-thumb: 14px;
   --radius-tile: 18px;
   --radius-card: 20px;
+  /* Shadows */
+  --shadow-piece: 0 36px 62px -12px rgb(6 12 32 / 0.4), 0 6px 18px -6px rgb(6 12 32 / 0.22);
 }

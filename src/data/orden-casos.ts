@@ -1,56 +1,49 @@
 /**
  * The order of the portfolio (Alexander's priority between his projects). A plain data module, so a server
  * component can read it without pulling the case content, which lives in a client module.
- *
- * Orden de casos en la lista (fintrace = 13º, justo delante de ambientalpe).
  */
 export const CASE_ORDER: string[] = [
-  // Productos propios (también son los highlights del home)
+  // Own products (also the highlights of the home page)
   "rematch",
   "lumiolearn",
   "bookit",
   "vendiq",
-  // Clientes: Aurore primero, por pedido de Alexander; Alyer detrás, el único
-  // caso de identidad pura (marca, manual, merch y brochure, sin pantallas).
+  // Clients: Aurore first, at Alexander's request; Alyer after it, the only pure identity case
   "aurore",
   "alyer",
+  // University budgeting system as the 7th project (Alexander, 2026-12-24): no client name, no link to the system
+  "sistema-de-presupuesto-universitario",
   "anjsports",
   "maintech",
-  // Dialo y Villacer intercambiados (Alexander, 2026-12-16)
   "dialo",
   "fenalsa",
   "3bprofactory",
-  // Dakota Fit, nuevo (2026-12-16), junto a las tiendas
   "dakotafit",
   "toliveagain",
   "fintrace",
-  "villacer",
-  // Sportt y AmbientalPE intercambiados (Alexander, 2026-10-07: «sportt intercambia con
-  // ambientalpe»)
-  "sportt",
-  "innersoulbright",
-  "clefast",
-  "happyart",
+  // Swapped with Villacer (Alexander, 2026-12-24)
   "redesvip",
-  "ambientalpe",
-  // Daesur y Luján intercambiados (Alexander, 2026-10-21: «daesur sufrió un refactoring, ponlo
-  // en la página principal, cámbialo por vitivinícola»): Daesur sube a la página 1
+  // Capptura, César Acosta and Q-Control go right after Sportt (Alexander, 2026-12-24)
+  "sportt",
+  "capptura",
+  "cesaracosta",
+  "qcontrol",
+  // Swapped with Inner Soul Bright (Alexander, 2026-12-24)
+  "happyart",
+  // Swapped with Clefast (Alexander, 2026-12-24)
   "daesurmotors",
-  // JCP y Huarmis suben a la página 1; Rumi, Decibeles y Ventanas Antiruido bajan a la 2 (Alexander, 2026-11-19)
+  "innersoulbright",
+  "villacer",
+  "ambientalpe",
+  "clefast",
+  // JCP and Huarmis above Rumi, Decibeles and Ventanas Antiruido (Alexander, 2026-11-19)
   "jcpingenieros",
   "huarmis",
-  "cesaracosta",
-  // Q-Control al medio y Estrategia GS entre los últimos (Alexander, 2026-12-22)
-  "qcontrol",
-  // Capptura y Feniz intercambiados y VitalChain en el lugar de Villacer (Alexander, 2026-11-19)
-  "capptura",
   "transportesrumi",
   "antiruidopvc",
   "ventanasantiruido",
   "vitalchain",
   "feniz",
-  // University budgeting system, new (Alexander, 2026-12-22): no client name and no link to the system
-  "sistema-de-presupuesto-universitario",
   "blendet",
   "firstautomation",
   "volveravivir",

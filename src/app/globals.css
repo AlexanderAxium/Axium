@@ -50,6 +50,10 @@
   font-display: swap;
 }
 
+/* pin: a scene that stays on screen while the page scrolls (case-scene.tsx). Only with a mouse or trackpad,
+   with room for it and without reduced motion; everywhere else the same scene is swiped sideways. */
+@custom-variant pin (@media (min-width: 1024px) and (min-height: 640px) and (hover: hover) and (prefers-reduced-motion: no-preference));
+
 @theme {
   --font-family-sans: "Gilroy", "sans-serif";
   --font-family-heading: "GuarujaTitle", "sans-serif";
@@ -897,5 +901,29 @@ html.carga-abre:not(.carga-vista) [data-hero] {
   .plate-stage[data-state="closed"] .plate,
   .plate-stage[data-state="closed"] .plate-content {
     animation: plate-fade-out 200ms linear both;
+  }
+}
+
+/* PageTour (case-scene.tsx): a full page goes down and up inside its window. It rests at both ends, stops when
+   it is off screen or under the pointer, and stays still at the top with reduced motion. */
+.page-tour {
+  container-type: size;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page-tour > img {
+    animation: page-tour 34s ease-in-out infinite alternate paused;
+  }
+  .page-tour[data-playing="true"]:not(:hover) > img {
+    animation-play-state: running;
+  }
+}
+@keyframes page-tour {
+  0%,
+  8% {
+    transform: translateY(0);
+  }
+  92%,
+  100% {
+    transform: translateY(calc(-100% + 100cqh));
   }
 }

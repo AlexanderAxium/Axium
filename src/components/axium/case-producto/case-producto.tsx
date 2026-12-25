@@ -128,7 +128,9 @@ export type CaseProductoProps = {
     entregables?: [string, string[]];
     vivo?: [string, string, string];
   };
-  bloques: BloqueProducto[];
+  bloques?: BloqueProducto[];
+  /** A page with its own script (Rematch, 2026-12): it goes under the header instead of `bloques`. */
+  children?: ReactNode;
   /** Textual, de una fuente del cliente. Sin testimonio real no hay cita (Vendiq): queda la CTA sola. */
   cita?: { texto: string; nombre: string; cargo: string; iniciales: string };
   cta: { titulo: string; texto: string; boton: string; href: string };
@@ -198,7 +200,7 @@ function VideoBucle({
  * "none" y sin src), y entonces suena con los controles del navegador. Nada en bucle ni
  * automático: es lo que hace que no sea invasivo.
  */
-function VideoConSonido({
+export function VideoConSonido({
   src,
   poster,
   alt,
@@ -352,7 +354,7 @@ const CURVA = [0.22, 1, 0.36, 1] as const;
  *  · «useReducedMotion() dentro de initial rompe la hidratación»: el estado inicial es el
  *    mismo en el servidor y en el navegador; «reducir movimiento» solo quita la duración.
  */
-function Aparece({
+export function Aparece({
   children,
   className,
   retraso = 0,
@@ -489,7 +491,7 @@ const MandosCtx = createContext({
 });
 
 /** Flechas y barra de «cuánto has visto» de una tira (la de Sportt / aurore.com.pe). */
-function Mandos({ className = "" }: { className?: string }) {
+export function Mandos({ className = "" }: { className?: string }) {
   const { scrollPrev, scrollNext, canScrollPrev, canScrollNext } =
     useCarousel();
   const t = useContext(MandosCtx);
@@ -770,6 +772,7 @@ export function CaseProducto(p: CaseProductoProps) {
   const metaCelda = "flex flex-col gap-2";
   const etiqueta = "text-[17px] font-medium text-white md:text-[19px]";
   const valor = "text-[15px] leading-[1.5] text-white/75 md:text-[17px]";
+  const bloques = p.bloques ?? [];
   return (
     <div
       data-nav-theme="dark"
@@ -873,21 +876,24 @@ export function CaseProducto(p: CaseProductoProps) {
         </section>
 
         {/* ── El cuerpo: texto que alterna de lado y piezas ── */}
-        <section className="pt-10 pb-24 md:pt-16 md:pb-36">
-          <div className="container-section">
-            <div className="content-section">
-              {p.bloques.map((b, i) => (
-                <div
-                  // biome-ignore lint/suspicious/noArrayIndexKey: el orden de los bloques es fijo
-                  key={i}
-                  className={`${espacio(p.bloques[i - 1], b)}${b.kind === "ancho" && b.soloEscritorio ? " max-md:hidden" : ""}`}
-                >
-                  <Bloque b={b} />
-                </div>
-              ))}
+        {bloques.length > 0 ? (
+          <section className="pt-10 pb-24 md:pt-16 md:pb-36">
+            <div className="container-section">
+              <div className="content-section">
+                {bloques.map((b, i) => (
+                  <div
+                    // biome-ignore lint/suspicious/noArrayIndexKey: el orden de los bloques es fijo
+                    key={i}
+                    className={`${espacio(bloques[i - 1], b)}${b.kind === "ancho" && b.soloEscritorio ? " max-md:hidden" : ""}`}
+                  >
+                    <Bloque b={b} />
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        ) : null}
+        {p.children}
 
         {/* ── Cita del cliente y llamada a trabajar juntos ── */}
         <section className="border-y border-white/15">
@@ -925,18 +931,28 @@ export function CaseProducto(p: CaseProductoProps) {
                     : "py-12 md:py-16"
                 }
               >
-                <Aparece retraso={p.cita ? 0.12 : 0}>
-                  <p className="text-[18px] font-medium text-white md:text-[20px]">
-                    {p.cta.titulo}
-                  </p>
-                  <p className="mt-3 max-w-[30rem] text-[16px] leading-[1.6] text-white/75 md:text-[18px]">
-                    {p.cta.texto}
-                  </p>
+                <Aparece
+                  retraso={p.cita ? 0.12 : 0}
+                  // With its own script the quote lives higher up: the call takes the whole row
+                  className={
+                    p.children
+                      ? "md:flex md:items-center md:justify-between md:gap-12"
+                      : undefined
+                  }
+                >
+                  <div>
+                    <p className="text-[18px] font-medium text-white md:text-[20px]">
+                      {p.cta.titulo}
+                    </p>
+                    <p className="mt-3 max-w-[30rem] text-[16px] leading-[1.6] text-white/75 md:text-[18px]">
+                      {p.cta.texto}
+                    </p>
+                  </div>
                   <ButtonLink
                     href={p.cta.href}
                     variant="outline"
                     tone="dark"
-                    className="mt-8"
+                    className={p.children ? "mt-8 md:mt-0" : "mt-8"}
                   >
                     {p.cta.boton}
                   </ButtonLink>

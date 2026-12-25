@@ -662,16 +662,16 @@
             "portada": "/images/proyects/sportt/sportt-portada-celular.jpg"
           },
           {
-            "nombre": "Clefast",
-            "texto": "Detergentes para lavandería industrial: 35 productos en once categorías con 205 presentaciones, checkout propio de cuatro pasos y envío cotizado.",
-            "slug": "clefast",
-            "portada": "/images/proyects/clefast/cf-portada-producto.jpg"
-          },
-          {
             "nombre": "Happy Art",
             "texto": "Tienda de regalos personalizados en Arequipa, con categorías por ocasión, delivery y asesoría por WhatsApp.",
             "slug": "happyart",
             "portada": "/images/proyects/happyart/happyart-portada.jpg"
+          },
+          {
+            "nombre": "Clefast",
+            "texto": "Detergentes para lavandería industrial: 35 productos en once categorías con 205 presentaciones, checkout propio de cuatro pasos y envío cotizado.",
+            "slug": "clefast",
+            "portada": "/images/proyects/clefast/cf-portada-producto.jpg"
           }
         ]
       }
@@ -1340,16 +1340,16 @@
             "portada": "/images/proyects/3bprofactory/3b-portada-tablet.jpg"
           },
           {
-            "nombre": "Clefast",
-            "texto": "Fabricante de detergentes ecológicos para lavanderías, hoteles y clínicas. Rehicimos su tienda sin perder catálogo ni enlaces: 35 productos con 205 presentaciones, de 100 ml a 200 kg, y un checkout propio de cuatro pasos que cotiza el envío con el departamento y el distrito del comprador.",
-            "slug": "clefast",
-            "portada": "/images/proyects/clefast/cf-portada-producto.jpg"
-          },
-          {
             "nombre": "AmbientalPE",
             "texto": "Empresa de monitoreo ambiental y ocupacional. Además de su web con el catálogo de equipos, construimos su sistema de gestión: clientes con línea de crédito, proveedores, equipos con inventario, calibración y estado, cotizaciones y órdenes.",
             "slug": "ambientalpe",
             "portada": "/images/proyects/ambientalpe/ambientalpe-portada-celular.jpg"
+          },
+          {
+            "nombre": "Clefast",
+            "texto": "Fabricante de detergentes ecológicos para lavanderías, hoteles y clínicas. Rehicimos su tienda sin perder catálogo ni enlaces: 35 productos con 205 presentaciones, de 100 ml a 200 kg, y un checkout propio de cuatro pasos que cotiza el envío con el departamento y el distrito del comprador.",
+            "slug": "clefast",
+            "portada": "/images/proyects/clefast/cf-portada-producto.jpg"
           },
           {
             "nombre": "First Automation",

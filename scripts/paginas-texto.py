@@ -15,7 +15,7 @@ import re
 ORIGEN = os.path.expanduser("~/Documents/AXIUM-SAC/01-marca/seo/paginas/")
 DESTINO = os.path.join(os.path.dirname(__file__), "..", "src", "data", "paginas-texto.json")
 CASOS = os.path.join(os.path.dirname(__file__), "..", "src", "data", "cases")
-ORDEN = os.path.join(os.path.dirname(__file__), "..", "src", "lib", "case-translations.ts")
+ORDEN = os.path.join(os.path.dirname(__file__), "..", "src", "data", "orden-casos.ts")
 
 ARCHIVOS = [
     "automatizacion-de-procesos",
@@ -75,7 +75,7 @@ def bloques(texto):
 
 
 def orden_casos():
-    """CASE_ORDER de case-translations.ts: los casos se muestran siempre en ese orden (prioridad de Alexander)."""
+    """CASE_ORDER de orden-casos.ts: los casos se muestran siempre en ese orden (prioridad de Alexander)."""
     t = open(ORDEN).read()
     bloque = t[t.index("const CASE_ORDER") :]
     bloque = bloque[: bloque.index("];")]

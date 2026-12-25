@@ -45,7 +45,7 @@ export const IMAGENES_CUERPO: Record<string, [number, number]> = {
   "/images/proyects/anjsports/anj-portada-celulares.jpg": [2400, 1600],
   "/images/proyects/3bprofactory/3b-portada-tablet.jpg": [2400, 1600],
   "/images/proyects/clefast/cf-tienda.jpg": [4200, 2100],
-  "/images/proyects/rematch/rematch-portada-noche-v2.jpg": [2400, 1800],
+  "/images/proyects/rematch/rematch-cover-court.jpg": [2400, 1600],
   "/images/proyects/bookit/bk-celular-silla.jpg": [2400, 1600],
   "/images/proyects/capptura/capptura-portada-horizontal.jpg": [2400, 1600],
   "/images/proyects/blendet/blendet-portada-celular.jpg": [2400, 1600],

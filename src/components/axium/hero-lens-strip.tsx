@@ -33,7 +33,7 @@ const CASES: Case[] = [
     slug: "rematch",
     name: "Rematch",
     tag: "SaaS · Deportes",
-    src: "/images/proyects/rematch/rematch-portada-noche-v2.jpg",
+    src: "/images/proyects/rematch/rematch-cover-court.jpg",
   },
   {
     slug: "capptura",

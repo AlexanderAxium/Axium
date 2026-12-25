@@ -1,5 +1,8 @@
 [
-  { "slug": "rematch" },
+  {
+    "slug": "rematch",
+    "image": "/images/proyects/rematch/rematch-cover-court-square.jpg"
+  },
   {
     "slug": "lumiolearn",
     "image": "/images/proyects/lumiolearn/lumio-cover-square.jpg"
@@ -8,6 +11,11 @@
   { "slug": "vendiq" },
   { "slug": "aurore" },
   { "slug": "alyer" },
+  {
+    "slug": "sistema-de-presupuesto-universitario",
+    "name": "Presupuesto universitario",
+    "position": "44% 50%"
+  },
   { "slug": "anjsports" },
   { "slug": "maintech", "position": "62% 50%" }
 ]

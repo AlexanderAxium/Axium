@@ -18,6 +18,8 @@ rounded:
   thumb: 14px
   tile: 18px
   card: 20px
+shadows:
+  piece: "0 36px 62px -12px rgb(6 12 32 / 0.4), 0 6px 18px -6px rgb(6 12 32 / 0.22)"
 typeRoles:
   # Responsive role classes defined in src/app/globals.css (Tailwind tokens cannot carry breakpoints).
   # Sizes: base / sm 640 / md 768 / lg 1024 / xl 1280. Only the steps that change are listed.
@@ -120,6 +122,9 @@ pantalla y un token de Tailwind no lleva breakpoints. La tabla completa está en
 
 Plana. La profundidad viene de la foto y del contraste de bandas (blanco, `canvas-soft`, `ink`), no de
 sombras ni de brillos: el CTA del héroe perdió su luz en el borde el 2026-12-12 (Alexander: «que sea simple»).
+
+La única sombra es `shadow-piece` (2026-12-24): va debajo de una captura real puesta sobre una foto o un color de la
+marca del cliente, dentro de una ficha de caso. Nunca en tarjetas, botones ni secciones de la interfaz.
 
 ## Formas
 

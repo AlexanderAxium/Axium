@@ -8,6 +8,7 @@ import bookit from "~/data/cases/bookit.json";
 import lumiolearn from "~/data/cases/lumiolearn.json";
 import maintech from "~/data/cases/maintech.json";
 import rematch from "~/data/cases/rematch.json";
+import universityBudget from "~/data/cases/sistema-de-presupuesto-universitario.json";
 import vendiq from "~/data/cases/vendiq.json";
 import cards from "~/data/home-carousel.json";
 import { CASE_ORDER } from "~/data/orden-casos";
@@ -16,7 +17,7 @@ import { titularDe } from "~/data/portafolio-titulares";
 /**
  * Server-side data for PortafolioCarrusel. Import it only from server components: the full case content
  * (src/lib/case-translations.ts, a client module) is about 90 KB compressed in the browser, and the
- * carousel needs a name, a cover, a sector and a one-line headline for eight cases. The JSON is read here
+ * carousel needs a name, a cover, a sector and a one-line headline for each card. The JSON is read here
  * on the server and only those fields reach the page.
  */
 
@@ -30,6 +31,7 @@ const BASES: Record<string, Base> = {
   vendiq,
   aurore,
   alyer,
+  "sistema-de-presupuesto-universitario": universityBudget,
   anjsports,
   maintech,
 };
@@ -38,9 +40,15 @@ const BASES: Record<string, Base> = {
  * Which cases the carousel shows, and in which order, lives in src/data/home-carousel.json, shared with
  * scripts/bake-carousel-glass.mjs. The covers are 3:2 and the cards are square: only the covers whose
  * wording would be cut by the centred crop say something else there. `image` is a square version of the
- * cover, `position` moves the crop sideways. After changing any of them, run that script again.
+ * cover, `position` moves the crop sideways. After changing any of them, run that script again. `name` is a
+ * shorter title for a card whose full one takes two lines and lands on the device of the cover.
  */
-type Card = { slug: string; image?: string; position?: string };
+type Card = {
+  slug: string;
+  name?: string;
+  image?: string;
+  position?: string;
+};
 const GLASS = "/images/inicio/carrusel-vidrio";
 const glassOf = (cover: string) =>
   `${GLASS}/${cover.replace(/^.*\//, "").replace(/\.\w+$/, "")}.webp`;
@@ -64,7 +72,7 @@ export type CasoCarrusel = {
 };
 
 export function casosCarrusel(): CasoCarrusel[] {
-  return (cards as Card[]).flatMap(({ slug, image, position }) => {
+  return (cards as Card[]).flatMap(({ slug, name, image, position }) => {
     const base = BASES[slug];
     if (!base) return [];
     const textos = Object.fromEntries(
@@ -79,7 +87,7 @@ export function casosCarrusel(): CasoCarrusel[] {
         ];
       })
     ) as CasoCarrusel["textos"];
-    const nombre = TRADUCCIONES.es[slug]?.title ?? base.title;
+    const nombre = name ?? TRADUCCIONES.es[slug]?.title ?? base.title;
     const imagen = image ?? base.image;
     return { slug, nombre, imagen, vidrio: glassOf(imagen), position, textos };
   });
