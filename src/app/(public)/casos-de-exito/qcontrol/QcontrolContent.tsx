@@ -1,342 +1,197 @@
 "use client";
 
+import { motion } from "motion/react";
+import Image from "next/image";
+import type { CSSProperties } from "react";
 import { CaseContactCTA } from "~/components/axium/case-contact-cta";
 import {
-  CaseStory,
+  Band,
+  Challenge,
+  Heading,
+} from "~/components/axium/case-producto/case-band";
+import {
+  Aparece,
+  CaseProducto,
+} from "~/components/axium/case-producto/case-producto";
+import {
+  CaseMasProyectos,
   STORY_LABELS,
-  type StoryBlock,
   type StoryLang,
 } from "~/components/axium/case-story/case-story";
 import { ServiciosDelCaso } from "~/components/axium/servicios-del-caso";
-import data from "~/data/cases/qcontrol.json";
 import { useTranslation } from "~/hooks/useTranslation";
+import { MonthBar } from "./MonthBar";
+import { COPY, type Copy, type StepId } from "./copy";
 
 /**
- * Q-Control: personal finance web app by Qinti Tec (landing, three-step flow without an account, summary). Hero and the summary pair are photo mockups (lilac leather wallet, hard raking light) with the real app composed on the screen; the other pieces are crops of the live app with sample data. Steps 1 to 3 have missing accents in their titles (Cuentanos, Cuales, Que gastaste, gastaras, limite): those lines are kept out of every piece until the product fixes them.
+ * Q-Control (qcontrol.qintitec.com.pe), second version (2026-12-25). Follows GUIA-WORKS.md (skill portafolio-axium).
  *
- * The accent (the client's brand) lives in the case JSON, not here: the design probe keeps hex out
- * of the components.
+ * The app is public and works without an account: its three steps were walked with sample figures on 2026-12-25, with
+ * every write request blocked. All the figures of the page come from that single example: S/ 3,200 of income, S/ 1,238
+ * of fixed expenses and S/ 88 spent today.
  */
 
 const IMG = "/images/proyects/qcontrol";
+const DEEP = "rgb(42 22 117)";
 
-type Piece = { alt: string; caption: string; lead?: string };
+const CLIENT_COLORS = {
+  "--client-deep": DEEP,
+  "--client-violet": "rgb(109 69 249)",
+  "--client-lilac": "rgb(167 150 255)",
+  "--client-mist": "rgb(240 237 255)",
+  "--client-paper": "rgb(250 250 250)",
+  "--client-alert": "rgb(255 143 130)",
+} as CSSProperties;
 
-type Copy = {
-  tagline: string;
-  meta: [string, string][];
-  statement: string;
-  context: string;
-  highlightsTitle: [string, string];
-  highlights: { lead: string; text: string }[];
-  challengeTitle: string;
-  challenge: string;
-  outcomesTitle: string;
-  outcomes: string;
-  stackTitle: string;
-  stack: string[];
-  heroAlt: string;
-  pieces: [Piece, Piece, Piece, Piece, Piece];
-  nextTagline: string;
-};
+const STEPS: { id: StepId; drop: string }[] = [
+  { id: "income", drop: "lg:mt-48" },
+  { id: "fixed", drop: "lg:mt-24" },
+  { id: "today", drop: "" },
+];
 
-const COPY: Record<StoryLang, Copy> = {
-  es: {
-    tagline:
-      "App de finanzas personales para saber en qué se va el dinero, sin crear cuenta",
-    meta: [
-      ["Estado", "En producción"],
-      ["Entregables", "Landing, registro en tres pasos y resumen financiero"],
-      ["Industria", "Finanzas personales"],
-      ["Plataforma", "App web instalable (Next.js)"],
-    ],
-    statement:
-      "En unos minutos y sin crear cuenta, una persona ve cuánto le queda al mes y cuándo llega a su meta.",
-    context:
-      "Q-Control es la app de finanzas personales de Qinti Tec. La diseñamos y construimos para que una persona ordene su dinero en tres pasos desde el celular y cree una cuenta solo al final, si quiere guardar su plan.",
-    highlightsTitle: ["Lo que", "hicimos"],
-    highlights: [
-      {
-        lead: "Empezar sin cuenta",
-        text: "la landing promete cinco minutos sin registro, y el flujo pide la cuenta recién al final, para guardar el plan.",
-      },
-      {
-        lead: "De dónde viene el dinero",
-        text: "ingreso del mes, saldo actual y las cuentas que usa, del BCP a Yape o efectivo.",
-      },
-      {
-        lead: "Lo que se paga sí o sí",
-        text: "alquiler, luz o internet se agregan con un toque, y la app dice cuánto queda.",
-      },
-      {
-        lead: "El gasto del día",
-        text: "cada gasto va con su categoría y su cuenta, y si el ritmo de la semana pasa el límite, la app avisa.",
-      },
-      {
-        lead: "Un resumen que se entiende",
-        text: "disponible del mes, ahorro posible, meses para la meta y en qué se fue el dinero.",
-      },
-    ],
-    challengeTitle: "Reto",
-    challenge:
-      "Llevar un presupuesto suele empezar con un formulario largo y una cuenta. Q-Control tenía que dar una respuesta útil en minutos a quien nunca hizo uno, solo con lo que esa persona sabe de memoria.",
-    outcomesTitle: "Lo entregado",
-    outcomes:
-      "La app está en línea en q-control.lumiolearn.com desde abril de 2026, en el celular y en la computadora. No publicamos cifras de uso: las pantallas llevan datos de ejemplo cargados para estas imágenes.",
-    stackTitle: "Disciplinas y tecnología",
-    stack: [
-      "Diseño UX/UI",
-      "Desarrollo de producto",
-      "Next.js",
-      "TypeScript",
-      "tRPC",
-      "App instalable (PWA)",
-    ],
-    heroAlt:
-      "Un celular con la sección ¿Cómo funciona? de Q-Control sobre una billetera de cuero lila abierta, con luz dura y sombra larga",
-    pieces: [
-      {
-        alt: "Dos pasos del registro de Q-Control: la elección de cuentas (BCP, Interbank, Yape, Plin y efectivo) y los gastos fijos en botones con el total y lo que queda, con datos de ejemplo",
-        caption:
-          "Paso 1, las cuentas que usa; paso 2, los gastos fijos y lo que queda. Datos de ejemplo.",
-        lead: "Primero de dónde viene el dinero y después lo que se paga sí o sí: dos pasos, con botones en vez de formularios.",
-      },
-      {
-        alt: "El paso 3 de Q-Control: las categorías de gasto, la cuenta BCP o Yape y la lista Gastos de hoy con comida, transporte y supermercado, con datos de ejemplo",
-        caption: "Paso 3: el gasto del día, con su categoría y su cuenta.",
-      },
-      {
-        alt: "El desglose por categoría del resumen de Q-Control (supermercado, comida y transporte con monto, porcentaje y barra de color) y el cierre Con tu plan tendrás con el botón Crear cuenta y guardar mi plan, con datos de ejemplo",
-        caption:
-          "En qué se fue el dinero y, al final, la cuenta solo para guardar el plan.",
-      },
-      {
-        alt: "Un celular sobre una billetera de cuero lila muestra el resumen de Q-Control, Tu situación financiera, con disponible del mes, ahorro por mes y meses a la meta, con datos de ejemplo",
-        caption:
-          "El resumen: disponible del mes, ahorro posible y meses para la meta.",
-      },
-      {
-        alt: "Las preguntas frecuentes de la landing de Q-Control en el celular: si hace falta crear una cuenta, si es gratis y si los datos están seguros",
-        caption: "Las dudas antes de empezar, respondidas en la misma página.",
-      },
-    ],
-    nextTagline:
-      "La web de una fintech que atiende a personas y a empresas financieras",
-  },
-  en: {
-    tagline:
-      "A personal finance app to see where the money goes, no account needed",
-    meta: [
-      ["Status", "Live"],
-      ["Deliverables", "Landing page, three-step flow and financial summary"],
-      ["Industry", "Personal finance"],
-      ["Platform", "Installable web app (Next.js)"],
-    ],
-    statement:
-      "In a few minutes and without an account, a person sees what is left each month and when they will reach their goal.",
-    context:
-      "Q-Control is the personal finance app of Qinti Tec. We designed and built it so a person can sort their money in three steps from their phone, and create an account only at the end, if they want to save their plan.",
-    highlightsTitle: ["What we", "did"],
-    highlights: [
-      {
-        lead: "Start without an account",
-        text: "the landing page promises five minutes without signing up, and the flow only asks for an account at the end, to save the plan.",
-      },
-      {
-        lead: "Where the money comes from",
-        text: "monthly income, current balance and the accounts in use, from BCP to Yape or cash.",
-      },
-      {
-        lead: "What has to be paid",
-        text: "rent, power or internet are added in one tap, and the app shows what is left.",
-      },
-      {
-        lead: "The day's spending",
-        text: "each expense goes with its category and account, and if the week's pace goes over the limit, the app warns.",
-      },
-      {
-        lead: "A summary that reads at a glance",
-        text: "money available this month, possible savings, months to the goal and where the money went.",
-      },
-    ],
-    challengeTitle: "Challenge",
-    challenge:
-      "Keeping a budget usually starts with a long form and an account. Q-Control had to give a useful answer in minutes to someone who never kept one, using only what that person knows by heart.",
-    outcomesTitle: "What we delivered",
-    outcomes:
-      "The app has been live at q-control.lumiolearn.com since April 2026, on phone and computer. We do not publish usage figures: the screens show sample data entered for these images.",
-    stackTitle: "Disciplines and technology",
-    stack: [
-      "UX/UI design",
-      "Product development",
-      "Next.js",
-      "TypeScript",
-      "tRPC",
-      "Installable app (PWA)",
-    ],
-    heroAlt:
-      "A phone showing the Q-Control How it works section on an open lilac leather wallet, under hard light with a long shadow",
-    pieces: [
-      {
-        alt: "Two steps of the Q-Control flow: choosing accounts (BCP, Interbank, Yape, Plin and cash) and fixed expenses as buttons with the total and what is left, with sample data",
-        caption:
-          "Step 1, the accounts in use; step 2, fixed expenses and what is left. Sample data.",
-        lead: "First where the money comes from, then what has to be paid no matter what: two steps, with buttons instead of forms.",
-      },
-      {
-        alt: "Step 3 of Q-Control: spending categories, the BCP or Yape account and the Today's expenses list with food, transport and groceries, with sample data",
-        caption: "Step 3: the day's spending, with its category and account.",
-      },
-      {
-        alt: "The Q-Control summary breakdown by category (groceries, food and transport with amount, percentage and a coloured bar) and the closing With your plan you get block with the Create account and save my plan button, with sample data",
-        caption:
-          "Where the money went and, at the end, an account only to save the plan.",
-      },
-      {
-        alt: "A phone on a lilac leather wallet shows the Q-Control summary, Your financial situation, with monthly available money, savings per month and months to the goal, with sample data",
-        caption:
-          "The summary: money available this month, possible savings and months to the goal.",
-      },
-      {
-        alt: "The FAQ of the Q-Control landing on mobile: whether an account is needed, whether it is free and whether the data is safe",
-        caption:
-          "The questions people have before starting, answered on the same page.",
-      },
-    ],
-    nextTagline:
-      "The website of a fintech that serves people and financial companies",
-  },
-  pt: {
-    tagline:
-      "App de finanças pessoais para saber para onde vai o dinheiro, sem criar conta",
-    meta: [
-      ["Status", "Em produção"],
-      ["Entregas", "Landing, cadastro em três passos e resumo financeiro"],
-      ["Setor", "Finanças pessoais"],
-      ["Plataforma", "App web instalável (Next.js)"],
-    ],
-    statement:
-      "Em poucos minutos e sem criar conta, a pessoa vê quanto sobra no mês e quando chega à sua meta.",
-    context:
-      "Q-Control é o app de finanças pessoais da Qinti Tec. Desenhamos e construímos o app para que a pessoa organize seu dinheiro em três passos pelo celular e crie uma conta só no fim, se quiser salvar o plano.",
-    highlightsTitle: ["O que", "fizemos"],
-    highlights: [
-      {
-        lead: "Começar sem conta",
-        text: "a landing promete cinco minutos sem cadastro, e o fluxo só pede a conta no fim, para salvar o plano.",
-      },
-      {
-        lead: "De onde vem o dinheiro",
-        text: "renda do mês, saldo atual e as contas que usa, do BCP ao Yape ou dinheiro.",
-      },
-      {
-        lead: "O que se paga de qualquer jeito",
-        text: "aluguel, luz ou internet entram com um toque, e o app mostra quanto sobra.",
-      },
-      {
-        lead: "O gasto do dia",
-        text: "cada gasto vai com sua categoria e sua conta, e se o ritmo da semana passa do limite, o app avisa.",
-      },
-      {
-        lead: "Um resumo que se entende",
-        text: "disponível do mês, economia possível, meses até a meta e para onde foi o dinheiro.",
-      },
-    ],
-    challengeTitle: "Desafio",
-    challenge:
-      "Manter um orçamento costuma começar com um formulário longo e uma conta. O Q-Control precisava dar uma resposta útil em minutos a quem nunca fez um, só com o que essa pessoa sabe de cor.",
-    outcomesTitle: "O que entregamos",
-    outcomes:
-      "O app está no ar em q-control.lumiolearn.com desde abril de 2026, no celular e no computador. Não publicamos números de uso: as telas mostram dados de exemplo inseridos para estas imagens.",
-    stackTitle: "Disciplinas e tecnologia",
-    stack: [
-      "Design UX/UI",
-      "Desenvolvimento de produto",
-      "Next.js",
-      "TypeScript",
-      "tRPC",
-      "App instalável (PWA)",
-    ],
-    heroAlt:
-      "Um celular com a seção Como funciona do Q-Control sobre uma carteira de couro lilás aberta, com luz dura e sombra longa",
-    pieces: [
-      {
-        alt: "Dois passos do cadastro do Q-Control: a escolha de contas (BCP, Interbank, Yape, Plin e dinheiro) e os gastos fixos em botões com o total e o que sobra, com dados de exemplo",
-        caption:
-          "Passo 1, as contas que usa; passo 2, os gastos fixos e o que sobra. Dados de exemplo.",
-        lead: "Primeiro de onde vem o dinheiro e depois o que se paga de qualquer jeito: dois passos, com botões em vez de formulários.",
-      },
-      {
-        alt: "O passo 3 do Q-Control: as categorias de gasto, a conta BCP ou Yape e a lista Gastos de hoje com comida, transporte e supermercado, com dados de exemplo",
-        caption: "Passo 3: o gasto do dia, com categoria e conta.",
-      },
-      {
-        alt: "O detalhamento por categoria do resumo do Q-Control (supermercado, comida e transporte com valor, porcentagem e barra colorida) e o fechamento Com seu plano você terá com o botão Criar conta e salvar meu plano, com dados de exemplo",
-        caption:
-          "Para onde foi o dinheiro e, no fim, a conta só para salvar o plano.",
-      },
-      {
-        alt: "Um celular sobre uma carteira de couro lilás mostra o resumo do Q-Control, Sua situação financeira, com disponível do mês, economia por mês e meses até a meta, com dados de exemplo",
-        caption:
-          "O resumo: disponível do mês, economia possível e meses até a meta.",
-      },
-      {
-        alt: "As perguntas frequentes da landing do Q-Control no celular: se é preciso criar uma conta, se é grátis e se os dados estão seguros",
-        caption: "As dúvidas antes de começar, respondidas na mesma página.",
-      },
-    ],
-    nextTagline:
-      "O site de uma fintech que atende pessoas e empresas financeiras",
-  },
-};
+/** The three real steps, climbing to the right like the line of its logo. */
+function Steps({ c }: { c: Copy["steps"] }) {
+  return (
+    <Band className="overflow-hidden bg-(--client-violet)">
+      <Heading title={c.title} body={c.body} className="max-w-xl" />
+      <ol className="-mx-(--sangria) mt-12 flex snap-x gap-4 overflow-x-auto px-(--sangria) [scroll-padding-inline:var(--sangria)] [scrollbar-width:none] md:mx-0 md:mt-16 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 lg:-mt-10">
+        {STEPS.map(({ id, drop }, i) => (
+          <li
+            key={id}
+            className={`w-[82%] shrink-0 snap-start sm:w-[46%] md:w-auto ${drop}`}
+          >
+            <Aparece retraso={i * 0.08}>
+              <div className="relative aspect-[4/5] overflow-hidden rounded-card bg-white">
+                <Image
+                  src={`${IMG}/case/step-${id}.webp`}
+                  alt={c.items[id].alt}
+                  fill
+                  quality={90}
+                  sizes="(min-width: 1280px) 400px, (min-width: 768px) 30vw, 82vw"
+                  className="object-cover object-top"
+                />
+              </div>
+              <h3 className="mt-5 text-step-title">{c.items[id].title}</h3>
+              <p className="mt-2 text-copy text-white/85">{c.items[id].body}</p>
+            </Aparece>
+          </li>
+        ))}
+      </ol>
+    </Band>
+  );
+}
 
-function bloques(c: Copy): StoryBlock[] {
-  return [
-    {
-      kind: "wide",
-      lead: c.pieces[0].lead,
-      image: {
-        src: `${IMG}/qc-pasos.jpg`,
-        alt: c.pieces[0].alt,
-        caption: c.pieces[0].caption,
-        mobileSrc: `${IMG}/qc-pasos-movil.jpg`,
-      },
-    },
-    { kind: "highlights", title: c.highlightsTitle, items: c.highlights },
-    {
-      kind: "pair",
-      images: [
-        {
-          src: `${IMG}/qc-hoy.jpg`,
-          alt: c.pieces[1].alt,
-          caption: c.pieces[1].caption,
-        },
-        {
-          src: `${IMG}/qc-desglose.jpg`,
-          alt: c.pieces[2].alt,
-          caption: c.pieces[2].caption,
-        },
-      ],
-    },
-    { kind: "text", title: c.challengeTitle, body: c.challenge },
-    {
-      kind: "pair",
-      images: [
-        {
-          src: `${IMG}/qc-resumen.jpg`,
-          alt: c.pieces[3].alt,
-          caption: c.pieces[3].caption,
-        },
-        {
-          src: `${IMG}/qc-preguntas.jpg`,
-          alt: c.pieces[4].alt,
-          caption: c.pieces[4].caption,
-        },
-      ],
-    },
-    { kind: "text", id: "resultado", title: c.outcomesTitle, body: c.outcomes },
-    { kind: "tags", title: c.stackTitle, items: c.stack },
-  ];
+const TODAY = 88;
+const DAYS = 7;
+const LIMIT = 453;
+
+/** One day of spending repeated seven times, against the limit of the week. */
+function Week({ c }: { c: Copy["week"] }) {
+  const limitAt = (LIMIT / (TODAY * DAYS)) * 100;
+  return (
+    <Band className="overflow-hidden bg-(--client-deep)">
+      <Heading title={c.title} body={c.body} className="max-w-2xl" />
+      <div className="mt-24 md:mt-28">
+        <div className="relative" role="img" aria-label={c.chart}>
+          <div aria-hidden className="grid grid-cols-7 gap-1 md:gap-2">
+            {Array.from({ length: DAYS }, (_, i) => {
+              const over = TODAY * (i + 1) > LIMIT;
+              return (
+                <motion.div
+                  // biome-ignore lint/suspicious/noArrayIndexKey: seven equal days in a fixed order
+                  key={i}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.4 }}
+                  transition={{
+                    duration: 0.4,
+                    delay: i * 0.09,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className={`flex h-32 flex-col items-center justify-between rounded-xl py-3 text-ink md:h-56 md:rounded-card md:py-6 ${over ? "bg-(--client-alert)" : "bg-(--client-lilac)"}`}
+                >
+                  <span className="text-caption md:text-copy">{i + 1}</span>
+                  <span className="font-semibold text-small md:hidden">
+                    {TODAY}
+                  </span>
+                  <span className="text-step-title max-md:hidden">{TODAY}</span>
+                </motion.div>
+              );
+            })}
+          </div>
+          <div
+            aria-hidden
+            style={{ left: `${limitAt}%` }}
+            className="absolute -top-10 bottom-0 w-0.5 bg-white"
+          >
+            <span className="absolute top-0 right-3 whitespace-nowrap font-medium text-copy">
+              {c.limit}
+            </span>
+          </div>
+        </div>
+        <div className="mt-10 grid gap-6 lg:grid-cols-12 lg:items-center">
+          <Aparece className="rounded-card bg-(--client-paper) p-3 lg:col-span-5">
+            <Image
+              src={`${IMG}/case/warning.webp`}
+              alt={c.alt}
+              width={1102}
+              height={332}
+              quality={90}
+              sizes="(min-width: 1024px) 40vw, 90vw"
+              className="h-auto w-full"
+            />
+          </Aparece>
+          <p className="text-prose-lead text-white/85 lg:col-span-6 lg:col-start-7">
+            {c.after}
+          </p>
+        </div>
+      </div>
+    </Band>
+  );
+}
+
+/** The summary comes first; the account is the last button. */
+function Summary({ c }: { c: Copy["summary"] }) {
+  return (
+    <Band tone="light" className="bg-white">
+      <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-6">
+        <Aparece className="lg:col-span-6">
+          <Image
+            src={`${IMG}/qc-resumen.jpg`}
+            alt={c.alt}
+            width={1600}
+            height={1600}
+            quality={90}
+            sizes="(min-width: 1024px) 48vw, 92vw"
+            className="h-auto w-full rounded-card"
+          />
+        </Aparece>
+        <div className="lg:col-span-5 lg:col-start-8">
+          <Heading tone="light" title={c.title} body={c.body} />
+          <Aparece retraso={0.1}>
+            <Image
+              src={`${IMG}/case/breakdown.webp`}
+              alt={c.breakdown}
+              width={1130}
+              height={550}
+              quality={90}
+              sizes="(min-width: 1024px) 38vw, 92vw"
+              className="mt-8 h-auto w-full rounded-card border border-ink/10"
+            />
+            <Image
+              src={`${IMG}/case/save.webp`}
+              alt={c.save}
+              width={1130}
+              height={380}
+              quality={90}
+              sizes="(min-width: 1024px) 38vw, 92vw"
+              className="mt-4 h-auto w-full rounded-card border border-ink/10"
+            />
+          </Aparece>
+        </div>
+      </div>
+    </Band>
+  );
 }
 
 export default function QcontrolContent() {
@@ -346,28 +201,47 @@ export default function QcontrolContent() {
 
   return (
     <>
-      <CaseStory
-        accent={data.accent}
-        name={data.title}
-        tagline={c.tagline}
-        heroImage={`${IMG}/qc-hero.jpg`}
-        heroAlt={c.heroAlt}
-        heroPosition="86% 50%"
-        heroPositionMobile="59% 50%"
-        logo={{ src: `${IMG}/qc-logo.png`, width: 524, height: 144 }}
-        liveUrl={data.liveUrl}
+      <CaseProducto
+        fondo={DEEP}
+        titulo={c.titulo}
+        logo={{
+          src: `${IMG}/case/logo-white.png`,
+          width: 1047,
+          height: 288,
+          alt: "Q-Control",
+        }}
+        heroe={{
+          src: `${IMG}/case/cover-wide.jpg`,
+          srcMovil: `${IMG}/case/cover-phone.jpg`,
+          alt: c.heroeAlt,
+        }}
         meta={c.meta}
-        statement={c.statement}
-        context={c.context}
-        blocks={bloques(c)}
+        cta={c.cta}
+        resultado={c.resultado}
+      >
+        <div style={CLIENT_COLORS}>
+          <Challenge {...c.challenge} />
+          <MonthBar c={c.month} />
+          <Steps c={c.steps} />
+          <Week c={c.week} />
+          <Summary c={c.summary} />
+        </div>
+      </CaseProducto>
+      <CaseMasProyectos
+        accent={{
+          base: "rgb(109 69 249)",
+          dark: "rgb(167 150 255)",
+          deep: DEEP,
+        }}
         next={{
-          name: "Qintitec",
+          name: "Happy Art",
           tagline: c.nextTagline,
-          href: "/casos-de-exito/qintitec",
-          image: "/images/proyects/qintitec/qintitec-cover-plumage.jpg",
+          href: "/casos-de-exito/happyart",
+          image: "/images/proyects/happyart/happyart-portada.jpg",
         }}
         labels={STORY_LABELS[lang]}
       />
+      {/* A light section, so that the top bar stays readable over the dark card of the form */}
       <div data-nav-theme="light" className="bg-white">
         <ServiciosDelCaso caso="qcontrol" />
         <CaseContactCTA />
