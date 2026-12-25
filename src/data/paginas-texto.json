@@ -847,7 +847,7 @@
           },
           {
             "nombre": "Deporte",
-            "texto": "Academias y clubes con grupos, cupos y canchas. *Academia César Acosta*: los grupos, los cupos, los horarios y la tienda de una academia de tenis con dos sedes, en vivo en su web.",
+            "texto": "Academias y clubes con grupos, cupos y canchas. *Academia César Acosta*: los grupos, los horarios, los precios y la tienda de una academia de tenis con dos sedes, siempre al día en su web.",
             "slug": "cesaracosta",
             "portada": "/images/proyects/cesaracosta/cesaracosta-portada-pantalla-navy.jpg"
           }

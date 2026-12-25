@@ -4,7 +4,7 @@
   "image": "/images/proyects/cesaracosta/cesaracosta-portada-pantalla-navy.jpg",
   "location": "Lima, Perú",
   "platform": "Web, sobre la API de Rematch",
-  "duration": "Construido, a la espera de publicarse",
+  "duration": "En producción",
   "client": "Academia César Acosta",
   "technologyStack": [
     "Next.js",
@@ -13,19 +13,20 @@
     "Tailwind CSS",
     "API de Rematch"
   ],
+  "liveUrl": "https://academiacesaracosta.com",
   "secondaryIndustry": "Formación de tenis para niños y adultos",
-  "forWhom": "Academia deportiva con varias sedes que necesita mostrar, grupo por grupo, los cupos que de verdad quedan",
+  "forWhom": "Academia deportiva con varias sedes que necesita mostrar los horarios y los precios de cada grupo sin actualizarlos dos veces",
   "services": [
     "Diseño web",
     "Diseño UX/UI",
     "Desarrollo web",
     "Integración con API"
   ],
-  "description": "Sitio para la Academia César Acosta, una academia de tenis de Lima con dos sedes: los grupos, los cupos, los horarios y la tienda salen en vivo de la API de Rematch, la plataforma con la que la academia ya opera.",
-  "problem": "Las academias de tenis se presentan con un horario en PDF y un número de WhatsApp. El padre que quiere inscribir a su hijo no sabe si el grupo de su edad sigue abierto, en qué sede está ni a qué hora entrena, así que escribe para preguntar lo básico y la academia contesta lo mismo veinte veces. Y cuando un grupo se llena, la página sigue diciendo «inscríbete».",
-  "solution": "Construimos el sitio encima de la API v1 de Rematch: los grupos abiertos llegan con el cupo que de verdad les queda, se filtran por sede y por edad, y cada programa lleva su horario de la semana y sus planes con precio; la tienda, las clases particulares y las inscripciones también salen de ahí, con la llave viviendo solo del lado del servidor. Sobre ese dato montamos el sistema de diseño de la web (Barlow con un contraste de escala fuerte, navy como tinta de todos los títulos y como velo sobre cada foto, un lima escaso reservado a la acción, esquinas casi rectas), pensado primero para el celular, que es donde el padre mira. La identidad del club ya existía y no se tocó.",
+  "description": "Sitio para la Academia César Acosta, una academia de tenis de Lima con dos sedes: los grupos, los horarios, los precios y la tienda salen de Rematch, la plataforma con la que la academia ya opera.",
+  "problem": "Las academias de tenis se presentan con un horario en PDF y un número de WhatsApp. Quien quiere empezar no sabe qué grupo le toca por su edad, en qué sede está ni a qué hora entrena, así que escribe para preguntar lo básico y la academia contesta lo mismo veinte veces. Y cuando un horario cambia, la página sigue mostrando el anterior.",
+  "solution": "Construimos el sitio sobre la API de Rematch: cada grupo tiene su página con la edad, la sede, la semana de clases y cinco planes con precio, y se filtran por sede. Las clases particulares muestran su tarifa por hora, y la tienda, sus productos con precio y stock. Todo lo que la academia cambia en su panel cambia en la web. El diseño se pensó primero para el celular, y cada página termina en el botón de WhatsApp. La identidad del club ya existía y no se tocó.",
   "results": [],
-  "projectDescription": "La Academia César Acosta enseña tenis en dos clubes de Lima, desde baby tenis de tres años hasta adultos que quieren competir, siempre en grupos reducidos. Su argumento no es el eslogan: es el método, las canchas y el cupo. El sitio se construyó alrededor de esas tres cosas, encima de la plataforma con la que la academia ya administra sus grupos y su tienda, y hoy está terminado, a la espera de que la academia lo publique.",
+  "projectDescription": "La Academia César Acosta enseña tenis en dos clubes de Lima, desde baby tenis de tres años hasta adultos que quieren competir, en grupos de hasta seis. Su web está en línea en academiacesaracosta.com y toma los grupos, los horarios, los planes y la tienda de la misma plataforma con la que la academia trabaja.",
   "publishedDate": "2026",
   "slug": "cesaracosta"
 }

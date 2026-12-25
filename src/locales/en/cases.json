@@ -804,12 +804,12 @@
   "cesaracosta": {
     "title": "Academia César Acosta",
     "industry": "Sport / Tennis academy",
-    "description": "A website for Academia César Acosta, a tennis academy in Lima with two venues: the groups, the places left, the timetables and the store come live from the Rematch API, the platform the academy already runs on.",
-    "problem": "Tennis academies introduce themselves with a PDF timetable and a WhatsApp number. A parent who wants to enrol a child cannot tell whether the group for that age is still open, which venue it runs at or at what time, so they write in to ask the basics and the academy answers the same thing twenty times over. And when a group fills up, the page still says “sign up”.",
-    "solution": "We built the site on top of the Rematch v1 API: open groups arrive with the places they actually have left, they filter by venue and by age, and every programme carries its weekly timetable and its priced plans; the store, the private lessons and the enrolments come from there too, with the key living only on the server side. On top of that data we built the web design system (Barlow with a hard contrast of scale, navy as the ink of every heading and as a veil over every photo, a scarce lime reserved for action, corners kept almost square) designed for the phone first, which is where the parent looks. The club's identity already existed and was left untouched.",
-    "projectDescription": "Academia César Acosta teaches tennis at two clubs in Lima, from baby tennis at three years old to adults who want to compete, always in small groups. Its argument is not the slogan: it is the method, the courts and the places left. The site was built around those three things and is now finished, waiting for the academy to publish it.",
+    "description": "A website for Academia César Acosta, a tennis academy in Lima with two venues: the groups, the timetables, the prices and the store come from Rematch, the platform the academy already runs on.",
+    "problem": "Tennis academies introduce themselves with a PDF timetable and a WhatsApp number. People who want to start cannot tell which group matches their age, which venue it runs at or at what time, so they write in to ask the basics and the academy answers the same thing twenty times over. And when a timetable changes, the page still shows the old one.",
+    "solution": "We built the site on top of the Rematch API: every group has its own page with the age, the venue, the week of classes and five priced plans, and groups filter by venue. Private lessons show their hourly rate, and the store its products with price and stock. Whatever the academy changes in its panel changes on the site. The design was made for the phone first, and every page ends in the WhatsApp button. The club's identity already existed and was left untouched.",
+    "projectDescription": "Academia César Acosta teaches tennis at two clubs in Lima, from baby tennis at three years old to adults who want to compete, in groups of up to six. Its website is live at academiacesaracosta.com and takes its groups, timetables, plans and store from the same platform the academy works in.",
     "secondaryIndustry": "Tennis coaching for children and adults",
-    "forWhom": "A multi-venue sports academy that needs to show, group by group, the places it actually has left",
+    "forWhom": "A multi-venue sports academy that needs to show the timetable and prices of every group without updating them twice",
     "services": [
       "Web design",
       "UX/UI design",

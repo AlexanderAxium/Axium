@@ -875,18 +875,21 @@ export function CaseProducto(p: CaseProductoProps) {
                       href={p.meta.vivo[2]}
                       target="_blank"
                       rel="noreferrer"
-                      className={`${valor} inline-flex min-h-6 items-center gap-1 underline decoration-white/30 underline-offset-4 hover:text-white`}
+                      className={`${valor} inline-block min-h-6 underline decoration-white/30 underline-offset-4 hover:text-white`}
                     >
-                      {/* A long domain breaks before its dots, never in the middle of a word */}
-                      <span className="min-w-0">
-                        {p.meta.vivo[1].split(/(?=\.)/).map((part, i) => (
-                          <Fragment key={part}>
-                            {i > 0 ? <wbr /> : null}
+                      {/* A long domain breaks before its dots, never in the middle of a word, and the arrow goes
+                          with its last part */}
+                      {p.meta.vivo[1].split(/(?=\.)/).map((part, i, all) => (
+                        <Fragment key={part}>
+                          {i > 0 ? <wbr /> : null}
+                          <span className="whitespace-nowrap">
                             {part}
-                          </Fragment>
-                        ))}
-                      </span>
-                      <ArrowUpRight className="size-4 shrink-0" />
+                            {i === all.length - 1 ? (
+                              <ArrowUpRight className="ml-1 inline size-4 align-[-0.15em]" />
+                            ) : null}
+                          </span>
+                        </Fragment>
+                      ))}
                     </a>
                   </dd>
                 </Aparece>
