@@ -117,7 +117,7 @@ export const COPY: Record<StoryLang, Copy> = {
         { valor: "1", texto: "carrito para todo lo que se compra en la web" },
       ],
     },
-    nextTagline: "Un taller y sus repuestos, a un clic",
+    nextTagline: "Un taller ordenado por síntomas",
   },
   en: {
     titulo: "Six gift brands in a single\u00a0store",
@@ -219,7 +219,7 @@ export const COPY: Record<StoryLang, Copy> = {
         { valor: "1", texto: "cart for everything bought on the site" },
       ],
     },
-    nextTagline: "A car workshop and its spare parts, one click away",
+    nextTagline: "A car workshop sorted by symptoms",
   },
   pt: {
     titulo: "Seis marcas de presentes em uma só\u00a0loja",
@@ -320,6 +320,6 @@ export const COPY: Record<StoryLang, Copy> = {
         { valor: "1", texto: "carrinho para tudo o que se compra no site" },
       ],
     },
-    nextTagline: "Uma oficina e suas peças, a um clique",
+    nextTagline: "Uma oficina organizada por sintomas",
   },
 };

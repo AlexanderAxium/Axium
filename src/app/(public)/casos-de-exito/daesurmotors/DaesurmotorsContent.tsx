@@ -1,114 +1,130 @@
 "use client";
 
-import { Clock, Globe, Monitor } from "lucide-react";
-import {
-  CaseArticle,
-  CaseArticleText,
-  CaseArticleWide,
-  CaseHeroSplit,
-  CaseImages,
-  CaseNextProject,
-} from "~/components/axium/case-blocks";
+import type { CSSProperties } from "react";
 import { CaseContactCTA } from "~/components/axium/case-contact-cta";
+import {
+  Band,
+  Challenge,
+  Heading,
+} from "~/components/axium/case-producto/case-band";
+import {
+  Aparece,
+  CaseProducto,
+} from "~/components/axium/case-producto/case-producto";
+import {
+  CaseMasProyectos,
+  STORY_LABELS,
+  type StoryLang,
+} from "~/components/axium/case-story/case-story";
 import { ServiciosDelCaso } from "~/components/axium/servicios-del-caso";
 import { useTranslation } from "~/hooks/useTranslation";
-import { useCaseContent } from "~/lib/case-translations";
+import { Dashboard } from "./Dashboard";
+import { OilShelf } from "./OilShelf";
+import { COPY } from "./copy";
+
+/**
+ * Daesur Motors (daesurmotors.com), second version (2026-12-25). Compact case, GUIA-WORKS.md § 5 (skill
+ * portafolio-axium).
+ *
+ * Services, times, oils and addresses were read in the live site on 2026-12-25. Its photos of the workshops show
+ * licence plates of customers, so they are not used here.
+ */
+
+const IMG = "/images/proyects/daesurmotors/case";
+const GROUND = "rgb(12 12 14)";
+
+const CLIENT_COLORS = {
+  "--client-red": "rgb(208 10 18)",
+  "--client-lamp-red": "rgb(255 59 48)",
+  "--client-lamp-amber": "rgb(255 176 32)",
+  "--client-lamp-off": "rgb(78 78 84)",
+  "--client-lamp-hover": "rgb(130 130 138)",
+  "--client-panel": "rgb(22 22 26)",
+  "--client-paper": "rgb(243 244 246)",
+} as CSSProperties;
+
+const SHOPS = [
+  { name: "Ate", address: "Av. Santa Rosa 570" },
+  { name: "Villa María Central", address: "Av. 27 de Diciembre 553" },
+  { name: "Villa María Sucursal", address: "Av. 27 de Diciembre 557" },
+  { name: "Boulevard de Asia", address: "Av. Óscar Benavides Mz. S Lt. 11" },
+];
 
 export default function DaesurmotorsContent() {
-  const data = useCaseContent("daesurmotors");
-  const { t } = useTranslation("landing");
-
-  if (!data) return null;
+  const { locale } = useTranslation("landing");
+  const lang: StoryLang = locale === "en" || locale === "pt" ? locale : "es";
+  const c = COPY[lang];
 
   return (
-    <div className="min-h-screen">
-      <CaseHeroSplit
-        title={data.title}
-        description={data.description}
-        image={data.image}
-        industry={data.industry}
-        location={data.location}
-        gradient="linear-gradient(180deg, #080a0e 0%, #0c1018 50%, #101520 100%)"
-        blurOrbs={["rgba(30,50,80,0.12)", "rgba(40,60,95,0.08)"]}
-        services={data.services}
-        technologies={data.technologyStack}
-        liveUrl={data.liveUrl}
+    <>
+      <CaseProducto
+        fondo={GROUND}
+        titulo={c.titulo}
+        logo={{
+          src: `${IMG}/logo.webp`,
+          width: 837,
+          height: 233,
+          alt: "Daesur Motors",
+        }}
+        heroe={{
+          src: `${IMG}/cover-wide.jpg`,
+          srcMovil: `${IMG}/cover-phone.jpg`,
+          alt: c.heroeAlt,
+        }}
+        meta={c.meta}
+        cta={c.cta}
+        resultado={c.resultado}
+      >
+        <div style={CLIENT_COLORS}>
+          <Challenge {...c.challenge} />
+          <Dashboard c={c.dashboard} img={IMG} />
+          <OilShelf c={c.oils} img={IMG} />
+          <Band className="bg-(--client-red)">
+            <div className="grid gap-12 lg:grid-cols-12">
+              <Heading
+                title={c.shops.title}
+                body={c.shops.body}
+                className="lg:col-span-5"
+              />
+              <ul className="lg:col-span-6 lg:col-start-7">
+                {SHOPS.map(({ name, address }, i) => (
+                  <li key={name}>
+                    <Aparece
+                      retraso={i * 0.05}
+                      className="border-white/35 border-t py-5 md:flex md:items-baseline md:justify-between md:gap-6"
+                    >
+                      <h3 className="text-step-title">{name}</h3>
+                      <p className="text-copy text-white/90 max-md:mt-1 md:text-right">
+                        {address}
+                      </p>
+                    </Aparece>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Band>
+        </div>
+      </CaseProducto>
+      <CaseMasProyectos
+        accent={{
+          base: "rgb(208 10 18)",
+          dark: "rgb(255 110 100)",
+          deep: GROUND,
+        }}
+        next={{
+          name: "Inner Soul Bright",
+          tagline: c.nextTagline,
+          href: "/casos-de-exito/innersoulbright",
+          image:
+            "/images/proyects/innersoulbright/innersoulbright-portada-laptop.jpg",
+        }}
+        labels={STORY_LABELS[lang]}
       />
-
-      <CaseArticle>
-        <CaseArticleText>
-          <p className="text-overline mb-4 text-[#0072CF]">
-            {t("caseDetail.aboutProject")}
-          </p>
-
-          <p className="text-body-lg mb-6 leading-relaxed text-[#334155]">
-            {data.projectDescription}
-          </p>
-
-          <p className="text-body mb-8 leading-relaxed text-[#334155]">
-            {data.solution}
-          </p>
-
-          <div className="flex flex-wrap items-center gap-3 mb-12 lg:mb-16">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#e2e8f0] bg-[#f1f5f9] px-3.5 py-1.5">
-              <Monitor className="h-3.5 w-3.5 text-[#0072CF]" />
-              <span className="text-pill text-[#5b6b82]">
-                {t("caseDetail.platform")}:
-              </span>
-              <span className="text-pill font-semibold text-[#0f172a]">
-                {data.platform}
-              </span>
-            </span>
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#e2e8f0] bg-[#f1f5f9] px-3.5 py-1.5">
-              <Clock className="h-3.5 w-3.5 text-[#0072CF]" />
-              <span className="text-pill text-[#5b6b82]">
-                {t("caseDetail.duration")}:
-              </span>
-              <span className="text-pill font-semibold text-[#0f172a]">
-                {data.duration}
-              </span>
-            </span>
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#e2e8f0] bg-[#f1f5f9] px-3.5 py-1.5">
-              <Globe className="h-3.5 w-3.5 text-[#0072CF]" />
-              <span className="text-pill text-[#5b6b82]">
-                {t("caseDetail.client")}:
-              </span>
-              <span className="text-pill font-semibold text-[#0f172a]">
-                {data.client}
-              </span>
-            </span>
-          </div>
-        </CaseArticleText>
-
-        <CaseArticleWide>
-          <div className="mb-12 lg:mb-16">
-            <CaseImages
-              images={[
-                {
-                  src: "/images/proyects/daesurmotors/daesurmotors-home.jpg",
-                  alt: "Daesur Motors: vista principal del sitio",
-                },
-                {
-                  src: "/images/proyects/daesurmotors/daesurmotors-servicios.jpg",
-                  alt: "Daesur Motors: sección de servicios",
-                },
-              ]}
-              columns={2}
-            />
-          </div>
-        </CaseArticleWide>
-
-        <CaseArticleText>
-          <p className="text-body-lg leading-relaxed text-[#334155]">
-            {data.description}
-          </p>
-        </CaseArticleText>
-      </CaseArticle>
-
-      <CaseNextProject excludeSlug="daesurmotors" />
-
-      <ServiciosDelCaso caso="daesurmotors" />
-      <CaseContactCTA />
-    </div>
+      {/* A light section, so that the top bar stays readable over the dark card of the form */}
+      <div data-nav-theme="light" className="bg-white">
+        <ServiciosDelCaso caso="daesurmotors" />
+        <CaseContactCTA />
+      </div>
+    </>
   );
 }

@@ -315,18 +315,17 @@
   "daesurmotors": {
     "title": "Daesur Motors",
     "industry": "Automotivo / Oficina",
-    "description": "Website informativo para Daesur Motors: oficina de reparação e venda de peças de veículos em VMT. Serviços (motor, freios, transmissão, funilaria, pintura, SOAT), depoimentos, processo de atendimento e formulário de orçamento.",
-    "problem": "Daesur Motors precisava de um website que apresentasse seus serviços de reparação e peças, mostrasse seu processo e facilitasse o contato para orçamentos de Villa María del Triunfo e áreas vizinhas.",
-    "solution": "Desenvolvemos daesurmotors.com com WordPress: hero com proposta de valor, sobre nós, catálogo de serviços (manutenção, freios, motor, transmissão, peças, diagnóstico, funilaria, pintura, SOAT, assistência mecânica), depoimentos, integração Facebook e formulário de orçamento.",
-    "projectDescription": "Website informativo para Daesur Motors EIRL, especialistas em reparação e peças de veículos em VMT. Inclui serviços completos, depoimentos e formulário de orçamento.",
+    "description": "Site e loja da Daesur Motors, uma oficina automotiva com quatro unidades em Lima: doze serviços organizados por sintoma, com o tempo aproximado, e 33 peças e lubrificantes com preço.",
+    "problem": "Quem leva o carro à oficina sabe o que sente ao dirigir, não qual peça falta. A Daesur Motors tinha quatro oficinas, doze serviços e peças para vender, e precisava de um site que falasse como fala o motorista.",
+    "solution": "Fizemos daesurmotors.com com uma página por serviço: começa pelos sintomas, diz quanto demora e leva ao WhatsApp. A loja vende óleos, aditivos, fluidos de arrefecimento e graxas com preço à vista, e cada oficina tem o seu endereço e como chegar.",
+    "projectDescription": "Site e loja da Daesur Motors EIRL, oficina multimarca em Ate, Villa María del Triunfo e Asia. Cada serviço parte do que o motorista nota, e os óleos são escolhidos pela viscosidade.",
     "secondaryIndustry": "Reparação e peças de veículos",
-    "forWhom": "Proprietários de veículos no cone sul de Lima que buscam reparação, manutenção, peças e serviços automotivos confiáveis",
+    "forWhom": "Motoristas de Lima que buscam reparo, manutenção ou peças e sabem o sintoma antes do nome da falha",
     "services": [
-      "Website informativo",
-      "Catálogo de serviços",
-      "Formulário de orçamento",
-      "Depoimentos",
-      "Integração Facebook"
+      "Design web",
+      "Desenvolvimento web",
+      "Loja virtual",
+      "Uma página por serviço"
     ],
     "results": []
   },

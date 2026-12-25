@@ -24,7 +24,7 @@ export const SERVICIOS_DEL_CASO = {
   clefast: ["tiendas"],
   comunicarte: ["web"],
   "sistema-de-presupuesto-universitario": ["empresariales", "sistemasWeb"],
-  daesurmotors: ["web"],
+  daesurmotors: ["web", "tiendas"],
   dakotafit: ["tiendas", "web"],
   dialo: ["software", "ia"],
   "3bprofactory": ["tiendas"],

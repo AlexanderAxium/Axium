@@ -315,18 +315,17 @@
   "daesurmotors": {
     "title": "Daesur Motors",
     "industry": "Automotive / Workshop",
-    "description": "Informative website for Daesur Motors: repair shop and vehicle parts sales in VMT. Services (engine, brakes, transmission, bodywork, paint, SOAT), testimonials, service process and quote form.",
-    "problem": "Daesur Motors needed a website to present their repair and parts services, show their process and facilitate contact for quotes from Villa María del Triunfo and surrounding areas.",
-    "solution": "We developed daesurmotors.com with WordPress: hero with value proposition, about us, service catalog (maintenance, brakes, engine, transmission, parts, diagnostics, bodywork, paint, SOAT, mechanical assistance), testimonials, Facebook integration and quote form.",
-    "projectDescription": "Informative website for Daesur Motors EIRL, specialists in vehicle repair and parts in VMT. Includes full services, testimonials and quote form.",
+    "description": "Website and store for Daesur Motors, a car workshop with four locations in Lima: twelve services sorted by symptom, with their approximate time, and 33 parts and lubricants with a price.",
+    "problem": "People who take their car to a workshop know what they feel at the wheel, not which part is missing. Daesur Motors had four workshops, twelve services and parts to sell, and needed a site that spoke the way drivers do.",
+    "solution": "We built daesurmotors.com with one page per service: it starts with the symptoms, says how long it takes and leads to WhatsApp. The store sells oils, additives, coolants and greases with prices in view, and each workshop has its address and directions.",
+    "projectDescription": "Website and store for Daesur Motors EIRL, a multi-brand car workshop in Ate, Villa María del Triunfo and Asia. Each service starts from what the driver notices, and oils are chosen by viscosity.",
     "secondaryIndustry": "Vehicle repair and parts",
-    "forWhom": "Vehicle owners in southern Lima seeking repair, maintenance, parts and reliable automotive services",
+    "forWhom": "Drivers in Lima who need repairs, maintenance or parts and know the symptom before the name of the fault",
     "services": [
-      "Informative website",
-      "Service catalog",
-      "Quote form",
-      "Testimonials",
-      "Facebook integration"
+      "Web design",
+      "Web development",
+      "Online store",
+      "A page per service"
     ],
     "results": []
   },

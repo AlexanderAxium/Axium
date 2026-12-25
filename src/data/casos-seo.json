@@ -52,8 +52,8 @@
     "descripcion": "Sistema web de presupuesto y control de gasto para una universidad de Lima: cada unidad formula, Planificación aprueba y cada mes se compara el gasto real."
   },
   "daesurmotors": {
-    "titulo": "Caso Daesur Motors: web de taller con cotización",
-    "descripcion": "Web de un taller mecánico de Villa María del Triunfo: diez servicios, de frenos a diagnóstico electrónico, testimonios y formulario de cotización."
+    "titulo": "Caso Daesur Motors: web y tienda de un taller",
+    "descripcion": "Web y tienda de un taller automotriz con cuatro locales en Lima: doce servicios ordenados por síntoma, con su demora, y 33 productos con precio."
   },
   "dakotafit": {
     "titulo": "Caso Dakota Fit: tienda online de snickers veganos",

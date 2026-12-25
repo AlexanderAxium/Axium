@@ -107,9 +107,9 @@ export const TITULARES_PORTAFOLIO: Record<string, Titular> = {
     pt: "EPI para mineração cotado pelo WhatsApp",
   },
   daesurmotors: {
-    es: "Un taller y sus repuestos, a un clic",
-    en: "A car workshop and its spare parts, one click away",
-    pt: "Uma oficina e suas peças, a um clique",
+    es: "Un taller ordenado por síntomas",
+    en: "A car workshop sorted by symptoms",
+    pt: "Uma oficina organizada por sintomas",
   },
   firstautomation: {
     es: "La web de un partner AVEVA que digitaliza plantas",

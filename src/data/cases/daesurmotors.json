@@ -2,31 +2,36 @@
   "title": "Daesur Motors",
   "industry": "Automotriz / Taller",
   "image": "/images/proyects/daesurmotors/daesur-portada-monitor.jpg",
-  "location": "Villa María del Triunfo, Lima",
+  "location": "Lima, Perú",
   "platform": "Web",
-  "duration": "2024",
+  "duration": "2026",
   "client": "Daesur Motors EIRL",
-  "technologyStack": ["WordPress"],
+  "technologyStack": [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Tailwind CSS",
+    "Vendiq"
+  ],
   "secondaryIndustry": "Reparación y repuestos vehiculares",
-  "forWhom": "Propietarios de vehículos en el cono sur de Lima que buscan reparación, mantenimiento, repuestos y servicios automotrices confiables",
+  "forWhom": "Conductores de Lima que buscan reparación, mantenimiento o repuestos y saben el síntoma antes que el nombre de la falla",
   "services": [
-    "Web informativa",
-    "Catálogo de servicios",
-    "Formulario de cotización",
-    "Testimonios",
-    "Integración Facebook"
+    "Diseño web",
+    "Desarrollo web",
+    "Tienda virtual",
+    "Páginas por servicio"
   ],
-  "description": "Web informativa para Daesur Motors: taller de reparación y venta de repuestos vehiculares en VMT. Servicios (motor, frenos, transmisión, planchado, pintura, SOAT), testimonios, proceso de atención y formulario de cotización.",
-  "problem": "Daesur Motors necesitaba una web que presentara sus servicios de reparación y repuestos, mostrara su proceso (diagnóstico, propuesta, reparación, entrega) y facilitara el contacto para cotizaciones desde Villa María del Triunfo y zonas aledañas.",
-  "solution": "Desarrollamos daesurmotors.com con WordPress: hero con propuesta de valor, sobre nosotros (misión, visión, valores), catálogo de servicios (mantenimiento, frenos, motor, transmisión, repuestos, diagnóstico electrónico, planchado, pintura, SOAT, asistencia mecánica), testimonios, integración con Facebook y formulario de cotización.",
+  "description": "Web y tienda de Daesur Motors, un taller automotriz con cuatro locales en Lima: doce servicios ordenados por síntoma, con su demora aproximada, y 33 repuestos y lubricantes con precio.",
+  "problem": "Quien lleva su auto al taller sabe lo que siente al manejar, no qué pieza le falta. Daesur Motors tenía cuatro talleres, doce servicios y repuestos para vender, y necesitaba una web que hablara como habla el conductor.",
+  "solution": "Hicimos daesurmotors.com con una página por servicio: empieza por los síntomas («Cuando el freno avisa», «Cuando no arranca»), dice cuánto demora y lleva a WhatsApp. La tienda vende aceites, aditivos, refrigerantes y grasas con precio a la vista, y cada taller tiene su dirección y cómo llegar.",
   "results": [],
-  "projectDescription": "Web informativa para Daesur Motors EIRL, especialistas en reparación y repuestos vehiculares en Villa María del Triunfo. Incluye servicios completos (mantenimiento preventivo, frenos, motor, transmisión, planchado, pintura, venta de repuestos, diagnóstico electrónico, SOAT, asistencia en grúa), testimonios y formulario de cotización.",
+  "projectDescription": "Web y tienda de Daesur Motors EIRL, taller automotriz multimarca con locales en Ate, Villa María del Triunfo y Asia. Cada servicio parte de lo que el conductor nota y los aceites se eligen por viscosidad.",
   "skillsAndDeliverables": [
-    "WordPress",
-    "Diseño responsive",
-    "Formulario de cotización",
-    "Integración Facebook"
+    "Doce páginas de servicio",
+    "Tienda con carrito",
+    "Libro de reclamaciones",
+    "Contacto por WhatsApp"
   ],
-  "publishedDate": "2024",
+  "publishedDate": "2026",
   "liveUrl": "https://daesurmotors.com"
 }
