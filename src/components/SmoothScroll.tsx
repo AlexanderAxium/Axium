@@ -31,6 +31,10 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
     // 4. **En pantallas táctiles no hace nada** (el scroll con el dedo es el nativo) y su bucle de
     //    requestAnimationFrame corría igual en cada cuadro, por eso ahí no se monta (2026-10-23)
     if (window.matchMedia("(pointer: coarse)").matches) return;
+    // Safari scrolls by itself at the rate of the screen (120 Hz on a MacBook Pro) but runs the code of a page
+    //    at 60: with Lenis the page showed half of the positions, with jumps of up to 118 ms. Measured with the
+    //    system WebKit on 2026-12-25: a new position every 16.7 ms with it, every 8.5 without it.
+    if (navigator.vendor.startsWith("Apple")) return;
 
     const lenis = new Lenis({
       duration: 1.2,

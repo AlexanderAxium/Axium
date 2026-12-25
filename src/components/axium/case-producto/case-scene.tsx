@@ -402,20 +402,24 @@ export function CaseStrip({
   );
 }
 
-/** A whole page inside its window that goes down and up by itself while it is on screen (GUIA-WORKS, R37). */
+/** A whole page inside its window that goes down and up by itself while it is on screen (GUIA-WORKS, R37).
+ *  `unoptimized` on purpose: these captures are very long (up to 7 megapixels) and the optimiser turns them into
+ *  AVIF, which Safari decodes in the frame in which they come into view (up to 72 ms, 2026-12-25). The WebP file
+ *  itself, already made at its size, has no such jump. */
 export function PageTour({
   src,
   alt,
   width,
   height,
-  sizes,
+  up,
   className = "",
 }: {
   src: string;
   alt: string;
   width: number;
   height: number;
-  sizes: string;
+  /** Starts half way and goes up: for one of every two in a row of them. */
+  up?: boolean;
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -425,14 +429,14 @@ export function PageTour({
       ref={ref}
       className={`page-tour overflow-hidden ${className}`}
       data-playing={seen}
+      data-up={up}
     >
       <Image
         src={src}
         alt={alt}
         width={width}
         height={height}
-        quality={90}
-        sizes={sizes}
+        unoptimized
         className="h-auto w-full"
       />
     </div>

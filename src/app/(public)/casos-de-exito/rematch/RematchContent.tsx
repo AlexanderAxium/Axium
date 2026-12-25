@@ -774,7 +774,6 @@ function Doors({ c }: { c: Copy }) {
                 alt={c.doors.club.alt}
                 width={1600}
                 height={4500}
-                sizes="(min-width: 768px) 60vw, 92vw"
                 className="h-full rounded-t-xl shadow-piece"
               />
             </div>
@@ -789,7 +788,6 @@ function Doors({ c }: { c: Copy }) {
                 alt={c.doors.player.alt}
                 width={780}
                 height={5800}
-                sizes="(min-width: 768px) 28vw, 70vw"
                 className="h-full rounded-t-4xl shadow-piece"
               />
             </div>
