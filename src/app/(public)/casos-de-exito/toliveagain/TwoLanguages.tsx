@@ -1,9 +1,10 @@
 "use client";
 
-import { useInView, useReducedMotion } from "motion/react";
+import { useInView } from "motion/react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Band, Heading } from "~/components/axium/case-producto/case-band";
+import { useStill } from "~/hooks/useStill";
 
 /**
  * The same page in both languages, one over the other. Nothing moves but the words: the second capture is uncovered by
@@ -29,7 +30,7 @@ export function TwoLanguages({
 }) {
   const picture = useRef<HTMLDivElement>(null);
   const visible = useInView(picture, { amount: 0.5 });
-  const still = useReducedMotion();
+  const still = useStill();
   const [active, setActive] = useState<"es" | "en">("es");
   const [chosen, setChosen] = useState(false);
   const isEnglish = active === "en";

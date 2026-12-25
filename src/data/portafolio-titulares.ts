@@ -187,9 +187,9 @@ export const TITULARES_PORTAFOLIO: Record<string, Titular> = {
     pt: "Dados da web estruturados com IA",
   },
   fintrace: {
-    es: "Contabilidad que empieza donde termina el facturador",
-    en: "Accounting that starts where invoicing ends",
-    pt: "Contabilidade que começa onde termina o faturador",
+    es: "Cobranzas que empiezan donde termina el facturador",
+    en: "Collections that start where invoicing ends",
+    pt: "Cobrança que começa onde termina o faturador",
   },
   "feedback-management": {
     es: "El feedback de los clientes, medido y ordenado",

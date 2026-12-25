@@ -115,7 +115,7 @@ export const COPY: Record<StoryLang, Copy> = {
         { valor: "2", texto: "idiomas en todas las páginas" },
       ],
     },
-    nextTagline: "Contabilidad que empieza donde termina el facturador",
+    nextTagline: "Cobranzas que empiezan donde termina el facturador",
   },
   en: {
     titulo: "A website with two\u00a0doors",
@@ -208,7 +208,7 @@ export const COPY: Record<StoryLang, Copy> = {
         { valor: "2", texto: "languages on every page" },
       ],
     },
-    nextTagline: "Accounting that starts where invoicing ends",
+    nextTagline: "Collections that start where invoicing ends",
   },
   pt: {
     titulo: "Um site com duas\u00a0portas",
@@ -301,6 +301,6 @@ export const COPY: Record<StoryLang, Copy> = {
         { valor: "2", texto: "idiomas em todas as páginas" },
       ],
     },
-    nextTagline: "Contabilidade que começa onde termina o faturador",
+    nextTagline: "Cobrança que começa onde termina o faturador",
   },
 };

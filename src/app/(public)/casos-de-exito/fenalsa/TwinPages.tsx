@@ -3,13 +3,13 @@
 import {
   type MotionValue,
   motion,
-  useReducedMotion,
   useScroll,
   useTransform,
 } from "motion/react";
 import Image from "next/image";
 import { useRef } from "react";
 import { Tile } from "~/components/axium/case-producto/case-band";
+import { useStill } from "~/hooks/useStill";
 
 export type TwinCopy = { title: string; body: string; alt: string };
 
@@ -63,7 +63,7 @@ export function TwinPages({
   img: string;
 }) {
   const row = useRef<HTMLDivElement>(null);
-  const still = useReducedMotion();
+  const still = useStill();
   const { scrollYProgress } = useScroll({
     target: row,
     offset: ["start end", "end start"],

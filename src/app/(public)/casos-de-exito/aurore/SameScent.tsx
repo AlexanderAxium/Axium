@@ -6,13 +6,13 @@ import {
   useInView,
   useMotionValue,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
   useTransform,
 } from "motion/react";
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { States } from "~/components/axium/case-producto/case-follow";
+import { useStill } from "~/hooks/useStill";
 
 /**
  * The signature of the Aurore case: the screen is the bottle, at its real scale. The perfume rises from the 2 ml
@@ -50,7 +50,7 @@ export function SameScent({
   alt: string;
 }) {
   const ref = useRef<HTMLElement>(null);
-  const still = useReducedMotion();
+  const still = useStill();
   const seen = useInView(ref);
   const [active, setActive] = useState(0);
   const { scrollYProgress } = useScroll({

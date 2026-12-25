@@ -3,12 +3,12 @@
 import {
   motion,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
   useTransform,
 } from "motion/react";
 import Image from "next/image";
 import { useRef, useState } from "react";
+import { useStill } from "~/hooks/useStill";
 
 /**
  * The signature of the page: one plate, two businesses. While the section is pinned an edge crosses the plate from
@@ -74,7 +74,7 @@ function Side({
 
 export function PlateSplit({ c, img }: { c: PlateCopy; img: string }) {
   const section = useRef<HTMLElement>(null);
-  const still = useReducedMotion();
+  const still = useStill();
   const [washed, setWashed] = useState(false);
   const { scrollYProgress } = useScroll({
     target: section,

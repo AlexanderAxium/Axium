@@ -1,8 +1,9 @@
 "use client";
 
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { motion, useInView } from "motion/react";
 import Image from "next/image";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
+import { useStill } from "~/hooks/useStill";
 
 const IMG = "/images/proyects/lumiolearn";
 
@@ -32,7 +33,7 @@ export function AcademyBrands({
 }) {
   const stage = useRef<HTMLDivElement>(null);
   const seen = useInView(stage, { amount: 0.5 });
-  const reduce = useReducedMotion();
+  const reduce = useStill();
   const [active, setActive] = useState(0);
   const [turns, setTurns] = useState(0);
   const [stopped, setStopped] = useState(false);

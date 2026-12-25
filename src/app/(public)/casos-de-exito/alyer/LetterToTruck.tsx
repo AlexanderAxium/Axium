@@ -7,13 +7,13 @@ import {
   transform,
   useMotionValue,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
   useTransform,
 } from "motion/react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { States } from "~/components/axium/case-producto/case-follow";
+import { useStill } from "~/hooks/useStill";
 
 /**
  * The signature of the Alyer case: the letter A leans, is mirrored and becomes the two blocks of the symbol, and
@@ -254,7 +254,7 @@ export function LetterToTruck({
   colors: { first: string[]; second: string[] };
 }) {
   const ref = useRef<HTMLElement>(null);
-  const still = useReducedMotion();
+  const still = useStill();
   const [active, setActive] = useState(0);
   const t = useMotionValue(0);
   const { scrollYProgress } = useScroll({

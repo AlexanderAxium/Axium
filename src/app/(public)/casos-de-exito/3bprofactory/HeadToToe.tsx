@@ -4,12 +4,12 @@ import {
   easeInOut,
   motion,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
   useTransform,
 } from "motion/react";
 import Image from "next/image";
 import { useRef, useState } from "react";
+import { useStill } from "~/hooks/useStill";
 
 /**
  * The signature of the page: a worker made only of what the shop sells. The camera goes down from the helmet to the
@@ -72,7 +72,7 @@ const twice = <T,>(of: (stop: (typeof STOPS)[number]) => T) =>
 
 export function HeadToToe({ c, img }: { c: HeadToToeCopy; img: string }) {
   const section = useRef<HTMLElement>(null);
-  const still = useReducedMotion();
+  const still = useStill();
   const [stop, setStop] = useState(0);
   const { scrollYProgress } = useScroll({
     target: section,

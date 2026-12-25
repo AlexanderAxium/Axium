@@ -1,9 +1,10 @@
 "use client";
 
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { motion, useInView } from "motion/react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Heading } from "~/components/axium/case-producto/case-band";
+import { useStill } from "~/hooks/useStill";
 
 /**
  * The signature of the page: a rubber has four versions (two colours by two thicknesses) and a table seen from
@@ -43,7 +44,7 @@ export type RallyCopy = {
 export function TableRally({ c, img }: { c: RallyCopy; img: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const seen = useInView(ref, { amount: 0.8 });
-  const still = useReducedMotion();
+  const still = useStill();
   const [hit, setHit] = useState({ court: 0, from: 0, step: 0 });
   const [touched, setTouched] = useState(false);
   const { court, from, step } = hit;

@@ -620,10 +620,10 @@
   "fintrace": {
     "title": "Fintrace",
     "industry": "SaaS financeiro · Cobranças e contabilidade",
-    "description": "Um SaaS contábil que começa onde o emissor de notas termina: pega o XML que a empresa já emite e cuida de tudo o que vem depois, a retenção, as parcelas, o extrato do banco e o arquivo que o contador importa sem redigitar.",
+    "description": "Um SaaS de cobranças que começa onde o emissor de notas termina: pega o XML que a empresa já emite e cuida do que vem depois, a retenção, as parcelas, os avisos de cobrança e o extrato do banco.",
     "problem": "Entre o emissor eletrônico e o software do contador não há nada. Uma planilha que três pessoas editam, o comprovante de retenção baixado do banco, o extrato sem conciliar e os lançamentos do mês num e-mail sem resposta. Cada dado copiado à mão é uma diferença que alguém procura depois.",
-    "solution": "Construímos a plataforma inteira sobre Next.js, tRPC e Prisma, multiempresa e com permissões por recurso. Lê o comprovante UBL 2.1 da SUNAT e monta o documento com seu cliente, seu imposto e sua retenção; lê o extrato do banco em PDF, XLSX e CSV e cruza por número de operação; e entrega o lançamento com seu centro de custo, pronto para o Concar.",
-    "projectDescription": "Fintrace é o controle financeiro de uma empresa peruana, documento por documento. Lê o XML já emitido, separa a retenção desde que a nota é registrada, programa as parcelas de cobrança, cruza o extrato do banco com os documentos e entrega ao contador o lançamento com seu centro de custo. Foi construído inteiro: o site público, a autenticação, o painel multiempresa e a exportação.",
+    "solution": "Construímos a plataforma inteira sobre Next.js, tRPC e Prisma, multiempresa e com permissões por recurso. Lê o comprovante UBL 2.1 da SUNAT e monta o documento com seu cliente, seu imposto e sua retenção; lê o extrato do banco em PDF, XLSX e CSV e cruza por número de operação; e deixa cada compra com a sua conta contábil e o seu centro de custo.",
+    "projectDescription": "Fintrace é o controle financeiro de uma empresa peruana, documento por documento. Lê o XML já emitido, separa a retenção desde que a nota é registrada, programa as parcelas de cobrança, cruza o extrato do banco com as compras e deixa cada uma com o seu centro de custo. Foi construído inteiro: o site público, a autenticação e o painel multiempresa.",
     "secondaryIndustry": "Empresas peruanas com contador externo",
     "forWhom": "Empresas peruanas com várias obras ou centros de custo, retenções todos os meses e um contador externo esperando a planilha do fechamento",
     "services": [
@@ -631,7 +631,7 @@
       "Leitura do comprovante UBL 2.1 da SUNAT",
       "Retenções e planos de cobrança",
       "Conciliação com o extrato do banco",
-      "Lançamentos contábeis e exportação para Concar",
+      "Contas contábeis e centros de custo",
       "Multiempresa, perfis e permissões"
     ],
     "results": []

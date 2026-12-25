@@ -620,10 +620,10 @@
   "fintrace": {
     "title": "Fintrace",
     "industry": "Financial SaaS · Collections and accounting",
-    "description": "An accounting SaaS that starts where the invoicing system ends: it takes the XML the company already issues and handles everything that comes after, the withholding, the instalments, the bank statement and the file the accountant imports without retyping.",
+    "description": "A collections SaaS that starts where the invoicing system ends: it takes the XML the company already issues and handles what comes after, the withholding, the instalments, the payment reminders and the bank statement.",
     "problem": "Between the e-invoicing system and the accountant's software there is nothing. A spreadsheet three people edit, the withholding receipt downloaded from the bank, an unreconciled statement and the month's journal entries sitting in an unanswered email. Every figure copied by hand is a discrepancy someone chases later.",
-    "solution": "We built the whole platform on Next.js, tRPC and Prisma, multi-tenant and with per-resource permissions. It reads the SUNAT UBL 2.1 document and builds the record with its client, its VAT and its withholding; it reads the bank statement in PDF, XLSX and CSV and matches it by operation number; and it hands over the journal entry with its cost centre, ready for Concar.",
-    "projectDescription": "Fintrace is the financial control of a Peruvian company, document by document. It reads the XML already issued, sets the withholding aside the moment the invoice is registered, schedules the collection instalments, matches the bank statement against the documents and hands the accountant the journal entry with its cost centre. It was built whole: the public site, authentication, the multi-tenant panel and the export.",
+    "solution": "We built the whole platform on Next.js, tRPC and Prisma, multi-tenant and with per-resource permissions. It reads the SUNAT UBL 2.1 document and builds the record with its client, its VAT and its withholding; it reads the bank statement in PDF, XLSX and CSV and matches it by operation number; and it leaves every purchase with its ledger account and its cost centre.",
+    "projectDescription": "Fintrace is the financial control of a Peruvian company, document by document. It reads the XML already issued, sets the withholding aside the moment the invoice is registered, schedules the collection instalments, matches the bank statement against the purchases and leaves each one with its cost centre. It was built whole: the public site, authentication and the multi-tenant panel.",
     "secondaryIndustry": "Peruvian companies with an external accountant",
     "forWhom": "Peruvian companies with several sites or cost centres, monthly withholdings and an external accountant waiting for the closing spreadsheet",
     "services": [
@@ -631,7 +631,7 @@
       "SUNAT UBL 2.1 document reading",
       "Withholdings and collection plans",
       "Reconciliation against the bank statement",
-      "Journal entries and Concar export",
+      "Ledger accounts and cost centres",
       "Multi-tenant, roles and permissions"
     ],
     "results": []

@@ -3,12 +3,12 @@
 import {
   motion,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
   useTransform,
 } from "motion/react";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useStill } from "~/hooks/useStill";
 
 /**
  * The signature of the page: the symbol of MainTech is six blocks, and the blocks are windows. While the section
@@ -125,7 +125,7 @@ export function BlocksOpen({
   const symbol = useRef<HTMLDivElement>(null);
   const [box, setBox] = useState<Box | null>(null);
   const [step, setStep] = useState(0);
-  const still = useReducedMotion();
+  const still = useStill();
   const { scrollYProgress } = useScroll({
     target: section,
     offset: ["start start", "end end"],
