@@ -299,8 +299,7 @@ const COPY: Record<StoryLang, Copy> = {
         },
       ],
     },
-    nextTagline:
-      "Una sola plataforma para todo lo que pasa en un centro deportivo",
+    nextTagline: "Una perfumería donde se prueba antes de comprar el frasco",
   },
   en: {
     titulo: "A platform to sell online and in store, from a single catalog",
@@ -476,7 +475,7 @@ const COPY: Record<StoryLang, Copy> = {
         },
       ],
     },
-    nextTagline: "One platform for everything that happens at a sports center",
+    nextTagline: "A perfume shop where you try it before buying the bottle",
   },
   pt: {
     titulo: "Uma plataforma para vender na web e na loja, com um só catálogo",
@@ -651,8 +650,7 @@ const COPY: Record<StoryLang, Copy> = {
         },
       ],
     },
-    nextTagline:
-      "Uma só plataforma para tudo o que acontece em um centro esportivo",
+    nextTagline: "Uma perfumaria onde se experimenta antes de comprar o frasco",
   },
 };
 
@@ -1080,10 +1078,10 @@ export default function VendiqContent() {
         // The accent, its version on dark, and night
         accent={{ base: BLUE, dark: BLUE_ON_NIGHT, deep: NIGHT }}
         next={{
-          name: "Rematch",
+          name: "Aurore",
           tagline: c.nextTagline,
-          href: "/casos-de-exito/rematch",
-          image: "/images/proyects/rematch/rematch-cover-court.jpg",
+          href: "/casos-de-exito/aurore",
+          image: "/images/proyects/aurore/case/hero-argos.jpg",
         }}
         // The anonymous case «E-commerce & Inventory SaaS» describes the same product
         hide={["store-saas"]}

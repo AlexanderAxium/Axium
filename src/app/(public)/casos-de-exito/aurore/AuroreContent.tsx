@@ -271,7 +271,7 @@ const COPY: Record<StoryLang, Copy> = {
       ],
     },
     nextTagline:
-      "La plataforma donde corre Aurore: tienda online, caja, stock y facturación SUNAT",
+      "La marca de una flota: la letra A que termina siendo la franja de un camión",
   },
   en: {
     titulo: "A perfume shop where you try it before buying the bottle",
@@ -413,7 +413,7 @@ const COPY: Record<StoryLang, Copy> = {
       ],
     },
     nextTagline:
-      "The platform Aurore runs on: online store, till, stock and SUNAT invoicing",
+      "A fleet's brand: the letter A that ends up as the stripes of a truck",
   },
   pt: {
     titulo: "Uma perfumaria onde se experimenta antes de comprar o frasco",
@@ -560,7 +560,7 @@ const COPY: Record<StoryLang, Copy> = {
       ],
     },
     nextTagline:
-      "A plataforma onde a Aurore funciona: loja online, caixa, estoque e notas SUNAT",
+      "A marca de uma frota: a letra A que termina sendo a faixa de um caminhão",
   },
 };
 
@@ -796,10 +796,10 @@ export default function AuroreContent() {
           deep: INK,
         }}
         next={{
-          name: "Vendiq",
+          name: "Alyer",
           tagline: c.nextTagline,
-          href: "/casos-de-exito/vendiq",
-          image: "/images/proyects/vendiq/hero-windows.jpg",
+          href: "/casos-de-exito/alyer",
+          image: "/images/proyects/alyer/case/truck.jpg",
         }}
         labels={STORY_LABELS[lang]}
       />

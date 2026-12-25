@@ -345,10 +345,13 @@ export function CaseStrip({
   label,
   items,
   tone = "dark",
+  shape = "portrait",
 }: {
   label: string;
   /** The background it sits on. */
   tone?: "dark" | "light";
+  /** `sheet`: landscape pages (a brand manual, a presentation), shown whole. */
+  shape?: "portrait" | "sheet";
   items: { src: string; alt: string; title: string; body: string }[];
 }) {
   const plugins = useMemo(() => [WheelGesturesPlugin()], []);
@@ -363,17 +366,23 @@ export function CaseStrip({
           {items.map((item, i) => (
             <CarouselItem
               key={item.src}
-              className="basis-[82%] pl-4 sm:basis-[46%] md:pl-5 lg:basis-[30%] 2xl:basis-[24%]"
+              className={`pl-4 md:pl-5 ${shape === "sheet" ? "basis-[90%] sm:basis-[72%] lg:basis-[56%]" : "basis-[82%] sm:basis-[46%] lg:basis-[30%] 2xl:basis-[24%]"}`}
             >
               <Aparece retraso={Math.min(i, 3) * 0.08}>
                 <figure>
-                  <div className="relative aspect-[4/5] overflow-hidden rounded-card bg-white/5">
+                  <div
+                    className={`relative overflow-hidden rounded-card bg-white/5 ${shape === "sheet" ? "aspect-[1500/1060]" : "aspect-[4/5]"}`}
+                  >
                     <Image
                       src={item.src}
                       alt={item.alt}
                       fill
                       quality={90}
-                      sizes="(min-width: 1536px) 24vw, (min-width: 1024px) 30vw, (min-width: 640px) 46vw, 82vw"
+                      sizes={
+                        shape === "sheet"
+                          ? "(min-width: 1024px) 54vw, (min-width: 640px) 72vw, 90vw"
+                          : "(min-width: 1536px) 24vw, (min-width: 1024px) 30vw, (min-width: 640px) 46vw, 82vw"
+                      }
                       className="object-cover object-top"
                     />
                   </div>
