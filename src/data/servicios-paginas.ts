@@ -215,12 +215,12 @@ export const PAGINAS_SERVICIO: Record<IdServicio, PaginaServicioDatos> = {
           },
         },
         {
-          src: "/images/proyects/aurore/av-probar-movil.jpg",
+          src: "/images/proyects/aurore/case/photo-wrist.jpg",
           ancho: 1,
           alt: {
-            es: "Elegir entre el frasco y el decant en la tienda de Aurore",
-            en: "Choosing between the bottle and the decant in the Aurore store",
-            pt: "Escolher entre o frasco e o decant na loja Aurore",
+            es: "Una persona se prueba en la muñeca una muestra de perfume",
+            en: "Someone tries a perfume sample on their wrist",
+            pt: "Uma pessoa experimenta uma amostra de perfume no pulso",
           },
         },
         {

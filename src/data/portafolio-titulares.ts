@@ -197,9 +197,9 @@ export const TITULARES_PORTAFOLIO: Record<string, Titular> = {
     pt: "O feedback dos clientes, medido e organizado",
   },
   aurore: {
-    es: "Marca y tienda para 278 fragancias",
-    en: "Brand and store for 278 fragrances",
-    pt: "Marca e loja para 278 fragrâncias",
+    es: "Una perfumería donde se prueba antes del frasco",
+    en: "A perfume shop where you try before the bottle",
+    pt: "Uma perfumaria onde se prova antes do frasco",
   },
   alyer: {
     es: "La marca de una flota, del símbolo al camión",

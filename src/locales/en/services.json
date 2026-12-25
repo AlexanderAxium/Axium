@@ -354,7 +354,7 @@
           "UX/UI design",
           "Web development",
           "Online store",
-          "278 fragrances"
+          "More than 200 perfumes"
         ]
       },
       "stack": {
@@ -1369,7 +1369,7 @@
           "titulo": "A perfume house's brand, created from scratch, and its online store",
           "metricas": [
             {
-              "valor": "278",
+              "valor": "+200",
               "texto": "fragrances by house, note and occasion"
             }
           ],
@@ -1506,7 +1506,7 @@
           },
           "items": {
             "maintech": "A symbol built from a grid of blocks in indigo, cyan and pink, locked up with the wordmark and its descriptor.",
-            "aurore": "Monogram, type pairing (Sainte Colombe and Avenir) and a five-colour palette, plus four editorial colours for its catalogue.",
+            "aurore": "Logo, monogram and a five-colour palette, plus twelve covers with a scene for each house.",
             "villacer": "Its logo and identity, with the tagline that goes with it: «Equipamos tu visión, construimos tu futuro».",
             "happyart": "Its brand identity: the one-line butterfly over the name Happy Art."
           }

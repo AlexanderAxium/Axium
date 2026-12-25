@@ -952,3 +952,30 @@ html.carga-abre:not(.carga-vista) [data-hero] {
     transform: translateY(calc(-100% + 100cqh));
   }
 }
+
+/* SameScent.tsx (Aurore case): the surface of the perfume. Each wave is two windows wide and slides one of them. */
+/* The label rides on it (--ml, from 2 to 100) and stops before the top bar. */
+.scent-tag {
+  transform: translate3d(
+    0,
+    calc(max(var(--ml) * -1svh, 140px - 100svh) - 20px),
+    0
+  );
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scent-liquid > svg {
+    animation: scent-wave 11s linear infinite paused;
+  }
+  .scent-liquid > svg + svg {
+    animation-duration: 7s;
+    animation-direction: reverse;
+  }
+  .scent-liquid[data-playing="true"] > svg {
+    animation-play-state: running;
+  }
+}
+@keyframes scent-wave {
+  to {
+    transform: translateX(-50%);
+  }
+}

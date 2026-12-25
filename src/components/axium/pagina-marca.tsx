@@ -338,7 +338,7 @@ export function PaginaMarca() {
 
       {/* 2 · El problema y la prueba: la marca se ve en todas partes; cuatro marcas que hicimos, una fila
           grande por marca, alternando imagen y texto (al modo de Superside) */}
-      <Seccion id="marca" fondo="#FFFFFF">
+      <Seccion id="marca" fondo="white">
         <Encabezado
           titulo={t(`${V}.marca.titulo`)}
           texto={t(`${V}.marca.texto`)}
@@ -490,7 +490,7 @@ export function PaginaMarca() {
 
       {/* 4 · Por dónde empezar, según tu caso: cada situación con su botón (y así trabajamos: nos cuentas
           dónde está tu negocio y te recomendamos por dónde empezar) */}
-      <Seccion id="empezar" fondo="#FFFFFF">
+      <Seccion id="empezar" fondo="white">
         <Encabezado
           titulo={t(`${V}.casos.titulo`)}
           texto={t(`${V}.casos.texto`)}

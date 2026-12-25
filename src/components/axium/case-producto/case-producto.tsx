@@ -990,7 +990,7 @@ export function CaseProducto(p: CaseProductoProps) {
                     como="li"
                     retraso={i * 0.1}
                     key={c.valor + c.texto}
-                    className={`grid grid-cols-[88px_1fr] items-baseline gap-6 py-6 md:grid-cols-[132px_1fr] md:py-8 ${
+                    className={`grid grid-cols-[7.5rem_1fr] items-baseline gap-6 py-6 md:grid-cols-[10rem_1fr] md:py-8 ${
                       i > 0 ? "border-t border-white/15" : ""
                     }`}
                   >

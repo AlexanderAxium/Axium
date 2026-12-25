@@ -48,7 +48,7 @@ const TEXTOS: Texto[] = [
     marca: "02 — Proyectos · 2/4",
     titulo: "Aurore",
     texto:
-      "Marca y tienda de perfumería desde cero: identidad, tipografía y 278 fragancias en línea.",
+      "Marca y tienda de perfumería desde cero: identidad, portadas y más de 200 perfumes en línea.",
     etiqueta: "Marca · E-commerce",
     lado: "izq",
   },
