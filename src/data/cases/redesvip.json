@@ -1,12 +1,12 @@
 {
   "title": "Redes VIP",
   "industry": "Telecomunicaciones",
-  "image": "/images/proyects/redesvip/redesvip-home.jpg",
+  "image": "/images/proyects/redesvip/redesvip-portada-plan.jpg",
   "location": "Ventanilla, Callao, Perú",
   "platform": "Web",
   "duration": "Ene '26",
   "client": "Redes VIP Telecomunicaciones",
-  "technologyStack": ["Next.js", "TypeScript", "Tailwind CSS", "Motion"],
+  "technologyStack": ["WordPress", "Elementor"],
   "secondaryIndustry": "ISP / Fibra Óptica",
   "forWhom": "Hogares y empresas en Ventanilla-Callao que buscan internet por fibra óptica con velocidad simétrica, precio justo y soporte especializado",
   "services": [
@@ -19,15 +19,13 @@
   "problem": "Redes VIP necesitaba una web que transmitiera confianza, mostrara sus planes de internet de forma clara y facilitara el contacto con clientes residenciales y corporativos en Ventanilla-Callao.",
   "solution": "Desarrollamos la web informativa redesvip.com con diseño moderno y estética tecnológica. Incluye hero con propuesta de valor, planes de internet, servicios VIP TV, soluciones corporativas, testimonios e integración con WhatsApp para contacto directo.",
   "results": [],
-  "projectDescription": "Desarrollamos la web informativa para Redes VIP, proveedor de internet 100% fibra óptica en Ventanilla-Callao, Perú. La web presenta planes residenciales (Hogar 200 Mbps, Duos VIP 400 Mbps, Gamer 300 Mbps), servicios VIP TV con +80 canales Full HD, soluciones corporativas, testimonios de clientes y contacto por WhatsApp.",
+  "projectDescription": "Desarrollamos la web informativa para Redes VIP, proveedor de internet 100% fibra óptica en Ventanilla-Callao, Perú. La web presenta planes residenciales (Internet Hogar de 400 a 2000 Mbps, Duos VIP de 300 a 1000 Mbps con TV y Gamer de 1000 Mbps con IP fija), servicios VIP TV con +80 canales Full HD, soluciones corporativas, testimonios de clientes y contacto por WhatsApp.",
   "skillsAndDeliverables": [
-    "Next.js",
-    "TypeScript",
-    "Tailwind CSS",
-    "Motion",
-    "UI/UX Design",
-    "Responsive Design",
-    "Integración WhatsApp"
+    "Diseño UX/UI",
+    "Desarrollo web",
+    "WordPress",
+    "Diseño para celular",
+    "Pedidos por WhatsApp"
   ],
   "publishedDate": "Ene 2026",
   "liveUrl": "https://redesvip.com"

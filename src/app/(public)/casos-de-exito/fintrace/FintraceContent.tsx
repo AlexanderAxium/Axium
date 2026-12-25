@@ -196,7 +196,7 @@ export default function FintraceContent() {
           name: "Redes VIP",
           tagline: c.nextTagline,
           href: "/casos-de-exito/redesvip",
-          image: "/images/proyects/redesvip/redesvip-home.jpg",
+          image: "/images/proyects/redesvip/redesvip-portada-plan.jpg",
         }}
         labels={STORY_LABELS[lang]}
       />

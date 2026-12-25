@@ -1,144 +1,131 @@
 "use client";
 
-import { Clock, Globe, Monitor } from "lucide-react";
-import {
-  CaseArticle,
-  CaseArticleText,
-  CaseArticleWide,
-  CaseHeroFullImage,
-  CaseImages,
-  CaseNextProject,
-  CaseScopeList,
-} from "~/components/axium/case-blocks";
+import Image from "next/image";
+import type { CSSProperties } from "react";
 import { CaseContactCTA } from "~/components/axium/case-contact-cta";
+import {
+  Band,
+  Challenge,
+  Heading,
+} from "~/components/axium/case-producto/case-band";
+import {
+  Aparece,
+  CaseProducto,
+} from "~/components/axium/case-producto/case-producto";
+import {
+  CaseMasProyectos,
+  STORY_LABELS,
+  type StoryLang,
+} from "~/components/axium/case-story/case-story";
 import { ServiciosDelCaso } from "~/components/axium/servicios-del-caso";
 import { useTranslation } from "~/hooks/useTranslation";
-import { useCaseContent } from "~/lib/case-translations";
+import { PlanToMessage } from "./PlanToMessage";
+import { COPY, type Copy, type PieceId } from "./copy";
+
+/**
+ * Redes VIP (redesvip.com), second version (2026-12-25). Compact case, GUIA-WORKS.md § 5 (skill portafolio-axium).
+ *
+ * The plan cards and the phone are captures of the live site taken in December 2026. The people of the cover and of the
+ * Gamer plan come from stock photos: nobody here is presented as a client.
+ */
+
+const IMG = "/images/proyects/redesvip/case";
+const GROUND = "rgb(28 10 66)";
+
+const CLIENT_COLORS = {
+  "--client-cyan": "rgb(0 254 250)",
+  "--client-magenta": "rgb(222 70 223)",
+  "--client-violet": "rgb(109 51 203)",
+  "--client-chat": "rgb(217 253 211)",
+} as CSSProperties;
+
+const PIECES: { id: PieceId; src: string }[] = [
+  { id: "phone", src: "first-screen.jpg" },
+  { id: "gamer", src: "gamer-plan.jpg" },
+];
+
+/** The promise of the client, on the first screen and inside each plan. */
+function Pledge({ c }: { c: Copy["pledge"] }) {
+  return (
+    <Band>
+      <Heading title={c.title} body={c.body} className="max-w-2xl" />
+      <div className="mt-12 grid gap-10 md:mt-16 md:grid-cols-2 md:gap-6">
+        {PIECES.map(({ id, src }, i) => (
+          <Aparece key={id} retraso={i * 0.1}>
+            <figure>
+              <Image
+                src={`${IMG}/${src}`}
+                alt={c.items[id].alt}
+                width={1600}
+                height={1600}
+                quality={90}
+                sizes="(min-width: 768px) 48vw, 100vw"
+                className="h-auto w-full rounded-card"
+              />
+              <figcaption className="mt-5">
+                <h3 className="text-step-title">{c.items[id].title}</h3>
+                <p className="mt-2 max-w-md text-copy text-white/75">
+                  {c.items[id].body}
+                </p>
+              </figcaption>
+            </figure>
+          </Aparece>
+        ))}
+      </div>
+    </Band>
+  );
+}
 
 export default function RedesVipContent() {
-  const data = useCaseContent("redesvip");
-  const { t } = useTranslation("landing");
-
-  if (!data) return null;
+  const { locale } = useTranslation("landing");
+  const lang: StoryLang = locale === "en" || locale === "pt" ? locale : "es";
+  const c = COPY[lang];
 
   return (
-    <div className="min-h-screen">
-      <CaseHeroFullImage
-        title={data.title}
-        description={data.description}
-        image={data.image}
-        industry={data.industry}
-        location={data.location}
-        overlayOpacity={0.7}
-        services={data.services}
-        technologies={data.technologyStack}
-        fullHeight
-        liveUrl={data.liveUrl}
+    <>
+      <CaseProducto
+        fondo={GROUND}
+        titulo={c.titulo}
+        logo={{
+          src: `${IMG}/logo-white.png`,
+          width: 720,
+          height: 331,
+          alt: "Redes VIP",
+        }}
+        heroe={{
+          src: `${IMG}/cover-wide.jpg`,
+          srcMovil: `${IMG}/cover-phone.jpg`,
+          alt: c.heroeAlt,
+        }}
+        meta={c.meta}
+        cta={c.cta}
+        resultado={c.resultado}
+      >
+        <div style={CLIENT_COLORS}>
+          <Challenge {...c.challenge} />
+          <PlanToMessage c={c.plans} img={IMG} />
+          <Pledge c={c.pledge} />
+        </div>
+      </CaseProducto>
+      <CaseMasProyectos
+        accent={{
+          base: "rgb(109 51 203)",
+          dark: "rgb(201 166 255)",
+          deep: GROUND,
+        }}
+        next={{
+          name: "Sportt",
+          tagline: c.nextTagline,
+          href: "/casos-de-exito/sportt",
+          image: "/images/proyects/sportt/sportt-portada-celular.jpg",
+        }}
+        labels={STORY_LABELS[lang]}
       />
-
-      <CaseArticle>
-        <CaseArticleText>
-          <p className="text-overline mb-4 text-[#0072CF]">
-            {t("caseDetail.aboutProject")}
-          </p>
-
-          <p className="text-body-lg mb-6 leading-relaxed text-[#334155]">
-            {data.projectDescription}
-          </p>
-
-          <p className="text-body mb-8 leading-relaxed text-[#334155]">
-            {data.solution}
-          </p>
-
-          <div className="flex flex-wrap items-center gap-3 mb-12 lg:mb-16">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#e2e8f0] bg-[#f1f5f9] px-3.5 py-1.5">
-              <Monitor className="h-3.5 w-3.5 text-[#0072CF]" />
-              <span className="text-pill text-[#5b6b82]">
-                {t("caseDetail.platform")}:
-              </span>
-              <span className="text-pill font-semibold text-[#0f172a]">
-                {data.platform}
-              </span>
-            </span>
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#e2e8f0] bg-[#f1f5f9] px-3.5 py-1.5">
-              <Clock className="h-3.5 w-3.5 text-[#0072CF]" />
-              <span className="text-pill text-[#5b6b82]">
-                {t("caseDetail.duration")}:
-              </span>
-              <span className="text-pill font-semibold text-[#0f172a]">
-                {data.duration}
-              </span>
-            </span>
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#e2e8f0] bg-[#f1f5f9] px-3.5 py-1.5">
-              <Globe className="h-3.5 w-3.5 text-[#0072CF]" />
-              <span className="text-pill text-[#5b6b82]">
-                {t("caseDetail.client")}:
-              </span>
-              <span className="text-pill font-semibold text-[#0f172a]">
-                {data.client}
-              </span>
-            </span>
-          </div>
-        </CaseArticleText>
-
-        <CaseArticleWide>
-          <div className="mb-12 lg:mb-16">
-            <CaseImages
-              images={[
-                {
-                  src: "/images/proyects/redesvip/redesvip-flyer.jpg",
-                  alt: "Redes VIP: flyer publicitario",
-                  aspect: "square",
-                },
-                {
-                  src: "/images/proyects/redesvip/redesvip-mobile.jpg",
-                  alt: "Redes VIP: vista móvil del sitio",
-                  aspect: "square",
-                },
-              ]}
-              columns={2}
-            />
-          </div>
-        </CaseArticleWide>
-
-        <CaseScopeList
-          items={[
-            "Hero con propuesta de valor (velocidad simétrica, precio justo, soporte especializado)",
-            "Planes de internet: Hogar 200 Mbps, Duos VIP 400 Mbps, Gamer 300 Mbps",
-            "Servicios VIP TV: +80 canales Full HD",
-            "Sección de soluciones corporativas para empresas",
-            "Testimonios de clientes",
-            "Integración de contacto por WhatsApp",
-            "Diseño responsive con estética tecnológica",
-          ]}
-        />
-
-        <CaseArticleWide>
-          <div className="mb-12 lg:mb-16">
-            <CaseImages
-              images={[
-                {
-                  src: "/images/proyects/redesvip/redesvip-web.jpg",
-                  alt: "Redes VIP: vista web del sitio",
-                  aspect: "full",
-                },
-              ]}
-              columns={2}
-            />
-          </div>
-        </CaseArticleWide>
-
-        <CaseArticleText>
-          <p className="text-body-lg leading-relaxed text-[#334155]">
-            {data.description}
-          </p>
-        </CaseArticleText>
-      </CaseArticle>
-
-      <CaseNextProject excludeSlug="redesvip" />
-
-      <ServiciosDelCaso caso="redesvip" />
-      <CaseContactCTA />
-    </div>
+      {/* A light section, so that the top bar stays readable over the dark card of the form */}
+      <div data-nav-theme="light" className="bg-white">
+        <ServiciosDelCaso caso="redesvip" />
+        <CaseContactCTA />
+      </div>
+    </>
   );
 }
