@@ -622,6 +622,13 @@ body {
     line-height: 0.9;
     letter-spacing: -0.04em;
   }
+  /* one hour followed from start to end (Bookit case, 2026-12-24) */
+  .text-clock {
+    font-family: var(--font-family-heading);
+    font-size: clamp(96px, 30vw, 144px);
+    line-height: 0.8;
+    letter-spacing: -0.05em;
+  }
   .text-cover,
   .text-cover-sm {
     font-family: var(--font-family-heading);
@@ -670,6 +677,9 @@ body {
     }
   }
   @media (min-width: 1024px) {
+    .text-clock {
+      font-size: clamp(132px, 13vw, 224px);
+    }
     .text-step-title {
       font-size: 28px;
     }
@@ -912,6 +922,11 @@ html.carga-abre:not(.carga-vista) [data-hero] {
 @media (prefers-reduced-motion: no-preference) {
   .page-tour > img {
     animation: page-tour 34s ease-in-out infinite alternate paused;
+  }
+  /* next to others: it starts half way and goes up, so that they do not all move together */
+  .page-tour[data-up="true"] > img {
+    animation-direction: alternate-reverse;
+    animation-delay: -12s;
   }
   .page-tour[data-playing="true"]:not(:hover) > img {
     animation-play-state: running;

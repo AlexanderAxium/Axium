@@ -45,6 +45,7 @@ typeRoles:
   text-prose: { size: "17 / md 18", lineHeight: 1.65 }
   text-prose-lead: { size: "20 / md 24", lineHeight: 1.45, tracking: -0.01em }
   text-metric: { family: heading, size: "56 / sm 80", lineHeight: 0.9, tracking: -0.04em }
+  text-clock: { family: heading, size: "clamp(96px,30vw,144px) / lg clamp(132px,13vw,224px)", lineHeight: 0.8, tracking: -0.05em }
   text-cover: { family: heading, size: 6.4cqw, lineHeight: 1.02, tracking: -0.035em }
   text-cover-sm: { family: heading, size: 5.8cqw, lineHeight: 1.02, tracking: -0.035em }
   legacy: "text-display, text-heading-1/2/3, text-overline, text-body(-lg/-sm), text-label, text-pill: the older scale, still used across the site"
