@@ -224,12 +224,12 @@
   "sportt": {
     "title": "Sportt Perú",
     "industry": "E-commerce / Deportes",
-    "description": "Rediseño de la tienda de tenis de mesa: 149 productos en ocho familias de juego, servicio de pegado con vídeo dentro de la propia tienda, y carrito con recojo en mostrador o entrega coordinada.",
-    "problem": "La tienda anterior ordenaba el catálogo como un comercio general y dejaba fuera lo que distingue a Sportt: el criterio técnico con el que un jugador elige su jebe, y el servicio de taller que presta al pegarlo.",
+    "description": "Rediseño de la tienda de tenis de mesa: maderas, jebes lisos y jebes con cocos por separado, ficha con color, espesor y stock, y carrito con recojo en tienda o entrega coordinada.",
+    "problem": "La tienda anterior ordenaba el catálogo como un comercio general y dejaba fuera lo que distingue a Sportt: el criterio técnico con el que un jugador elige su madera y sus jebes.",
     "solution": "Rediseño completo sobre Vendiq: portada por bloques, catálogo cortado en ocho familias de juego con filtro por categoría y precio, ficha con variantes, stock, consulta por WhatsApp y medios de pago peruanos, y carrito con recojo en tienda o entrega coordinada.",
-    "projectDescription": "Rehicimos sporttperu.com entera. El catálogo, 149 productos en trece categorías, se cortó por criterio de juego: maderas, jebes lisos, jebes con cocos, raquetas, zapatillas, pelotitas, estuches y accesorios, con filtro por familia y por rango de precio. La ficha de producto declara variante, stock, consulta por WhatsApp y los medios de pago peruanos. El servicio de pegado gratuito vive en la portada con su vídeo de un minuto, y el carrito ofrece recojo en el mostrador o entrega coordinada.",
+    "projectDescription": "Rehicimos sporttperu.com entera. El catálogo, 166 productos en diciembre de 2026, se ordena por criterio de juego: maderas, jebes lisos, jebes con cocos, raquetas, zapatillas, pelotitas, estuches y accesorios, con filtro por familia y por rango de precio. La ficha de producto declara variante, stock, consulta por WhatsApp y los medios de pago peruanos, y el carrito ofrece recojo en tienda o entrega coordinada.",
     "secondaryIndustry": "Tenis de Mesa",
-    "forWhom": "Jugadores, clubes y colegios que eligen madera y jebe por criterio técnico y necesitan que se los peguen",
+    "forWhom": "Jugadores, clubes y colegios que eligen madera y jebe por criterio técnico",
     "services": [
       "Rediseño web",
       "Tienda virtual",

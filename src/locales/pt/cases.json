@@ -224,12 +224,12 @@
   "sportt": {
     "title": "Sportt Perú",
     "industry": "E-commerce / Esportes",
-    "description": "Redesenho da loja de tênis de mesa: 149 produtos em oito famílias de jogo, serviço de colagem com vídeo dentro da própria loja, e carrinho com retirada no balcão ou entrega combinada.",
-    "problem": "A loja anterior organizava o catálogo como um comércio geral e deixava de fora o que distingue a Sportt: o critério técnico com que um jogador escolhe a borracha, e o serviço de oficina que a cola.",
+    "description": "Redesenho da loja de tênis de mesa: madeiras, borrachas lisas e borrachas com pinos separadas, página de produto com cor, espessura e estoque, e carrinho com retirada na loja ou entrega combinada.",
+    "problem": "A loja anterior organizava o catálogo como um comércio geral e deixava de fora o que distingue a Sportt: o critério técnico com que um jogador escolhe a madeira e as borrachas.",
     "solution": "Redesenho completo sobre Vendiq: capa por blocos, catálogo cortado em oito famílias de jogo com filtro por categoria e preço, página de produto com variantes, estoque, consulta por WhatsApp e meios de pagamento peruanos, e carrinho com retirada na loja ou entrega combinada.",
-    "projectDescription": "Refizemos o sporttperu.com inteiro. O catálogo, 149 produtos em treze categorias, foi cortado pelo critério de jogo: madeiras, borrachas lisas, borrachas com pinos, raquetes, tênis, bolas, capas e acessórios, com filtro por família e por faixa de preço. A página de produto declara a variante, o estoque, a consulta por WhatsApp e os meios de pagamento peruanos. O serviço de colagem grátis vive na capa com o seu vídeo de um minuto, e o carrinho oferece retirada no balcão ou entrega combinada.",
+    "projectDescription": "Refizemos o sporttperu.com inteiro. O catálogo, 166 produtos em dezembro de 2026, é organizado pelo critério de jogo: madeiras, borrachas lisas, borrachas com pinos, raquetes, tênis, bolas, capas e acessórios, com filtro por família e por faixa de preço. A página de produto declara a variante, o estoque, a consulta por WhatsApp e os meios de pagamento peruanos, e o carrinho oferece retirada na loja ou entrega combinada.",
     "secondaryIndustry": "Tênis de Mesa",
-    "forWhom": "Jogadores, clubes e escolas que escolhem madeira e borracha por critério técnico e precisam que sejam coladas",
+    "forWhom": "Jogadores, clubes e escolas que escolhem madeira e borracha por critério técnico",
     "services": [
       "Redesenho web",
       "Loja virtual",

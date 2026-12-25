@@ -252,7 +252,7 @@
           "titulo": "Retirada e serviços próprios",
           "texto": "Além de produtos, a loja pode oferecer retirada no local, entregas combinadas ou os serviços do seu negócio.",
           "ejemplo": {
-            "texto": "Na Sportt: o serviço de colagem de borrachas, com vídeo, dentro da loja.",
+            "texto": "Na Sportt: retirada na loja ou entrega combinada, escolhidas no carrinho.",
             "slug": "sportt"
           }
         }
@@ -330,11 +330,11 @@
         },
         {
           "categoria": "Tênis de mesa",
-          "titulo": "Uma loja refeita por famílias de jogo, com o serviço de colagem e seu vídeo dentro da loja",
+          "titulo": "Uma loja onde a raquete se monta por partes: madeiras e borrachas separadas",
           "metricas": [
             {
-              "valor": "149",
-              "texto": "produtos em oito famílias de jogo"
+              "valor": "166",
+              "texto": "produtos publicados na loja"
             }
           ],
           "incluyo": [

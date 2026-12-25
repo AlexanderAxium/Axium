@@ -67,9 +67,9 @@ export const TITULARES_PORTAFOLIO: Record<string, Titular> = {
     pt: "Planos de fibra óptica escolhidos num relance",
   },
   sportt: {
-    es: "149 productos de tenis de mesa, ordenados por juego",
-    en: "149 table tennis products, sorted by playing style",
-    pt: "149 produtos de tênis de mesa, organizados por estilo",
+    es: "Una tienda donde la raqueta se arma por partes",
+    en: "A store where the racket is built part by part",
+    pt: "Uma loja onde a raquete se monta por partes",
   },
   ventanasantiruido: {
     es: "El catálogo de ventanas antiruido de PVC en Lima",

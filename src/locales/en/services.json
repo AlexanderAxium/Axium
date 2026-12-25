@@ -252,7 +252,7 @@
           "titulo": "Pickup and your own services",
           "texto": "Besides products, the store can offer in-store pickup, arranged deliveries or your business's services.",
           "ejemplo": {
-            "texto": "At Sportt: the rubber gluing service, with video, inside the store.",
+            "texto": "At Sportt: store pickup or arranged delivery, chosen in the cart.",
             "slug": "sportt"
           }
         }
@@ -330,11 +330,11 @@
         },
         {
           "categoria": "Table tennis",
-          "titulo": "A store rebuilt around families of play, with the gluing service and its video inside the store",
+          "titulo": "A store where the racket is built part by part: blades and rubbers kept apart",
           "metricas": [
             {
-              "valor": "149",
-              "texto": "products in eight families of play"
+              "valor": "166",
+              "texto": "products published in the store"
             }
           ],
           "incluyo": [

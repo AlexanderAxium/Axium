@@ -91,7 +91,7 @@ export const COPY: Record<StoryLang, Copy> = {
         { valor: "4", texto: "beneficios explicados antes de los planes" },
       ],
     },
-    nextTagline: "149 productos de tenis de mesa, ordenados por juego",
+    nextTagline: "Una tienda donde la raqueta se arma por partes",
   },
   en: {
     titulo: "Three plans you can pick at a\u00a0glance",
@@ -166,7 +166,7 @@ export const COPY: Record<StoryLang, Copy> = {
         { valor: "4", texto: "benefits explained before the plans" },
       ],
     },
-    nextTagline: "149 table tennis products, sorted by playing style",
+    nextTagline: "A store where the racket is built part by part",
   },
   pt: {
     titulo: "Três planos escolhidos num\u00a0relance",
@@ -241,6 +241,6 @@ export const COPY: Record<StoryLang, Copy> = {
         { valor: "4", texto: "benefícios explicados antes dos planos" },
       ],
     },
-    nextTagline: "149 produtos de tênis de mesa, organizados por estilo",
+    nextTagline: "Uma loja onde a raquete se monta por partes",
   },
 };

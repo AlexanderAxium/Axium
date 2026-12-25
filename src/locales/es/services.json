@@ -252,7 +252,7 @@
           "titulo": "Recojo y servicios propios",
           "texto": "Además de productos, la tienda puede ofrecer recojo en el local, entregas coordinadas o los servicios de tu negocio.",
           "ejemplo": {
-            "texto": "En Sportt: el servicio de pegado de gomas, con vídeo, dentro de la tienda.",
+            "texto": "En Sportt: recojo en tienda o entrega coordinada, elegidos en el carrito.",
             "slug": "sportt"
           }
         }
@@ -330,11 +330,11 @@
         },
         {
           "categoria": "Tenis de mesa",
-          "titulo": "Una tienda rehecha por familias de juego, con el servicio de pegado y su video dentro de la tienda",
+          "titulo": "Una tienda donde la raqueta se arma por partes: maderas y jebes por separado",
           "metricas": [
             {
-              "valor": "149",
-              "texto": "productos en ocho familias de juego"
+              "valor": "166",
+              "texto": "productos publicados en la tienda"
             }
           ],
           "incluyo": [

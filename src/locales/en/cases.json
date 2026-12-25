@@ -224,12 +224,12 @@
   "sportt": {
     "title": "Sportt Perú",
     "industry": "E-commerce / Sports",
-    "description": "Redesign of the table tennis store: 149 products across eight families of play, a gluing service with its video inside the store, and a cart with counter pickup or arranged delivery.",
-    "problem": "The previous store sorted the catalogue like a general shop and left out what makes Sportt different: the technical criteria a player uses to choose a rubber, and the workshop service that glues it on.",
+    "description": "Redesign of the table tennis store: blades, smooth rubbers and pimpled rubbers kept apart, a product page with colour, thickness and stock, and a cart with store pickup or arranged delivery.",
+    "problem": "The previous store sorted the catalogue like a general shop and left out what makes Sportt different: the technical criteria a player uses to choose a blade and its rubbers.",
     "solution": "Full redesign on Vendiq: a block-built home page, a catalogue cut into eight families of play with filters by category and price, a product page with variants, stock, a WhatsApp enquiry and Peruvian payment methods, and a cart with store pickup or arranged delivery.",
-    "projectDescription": "We rebuilt sporttperu.com from scratch. The catalogue, 149 products across thirteen categories, was cut by how the game is played: blades, smooth rubbers, pimpled rubbers, bats, shoes, balls, cases and accessories, filterable by family and by price range. The product page states the variant, the stock, a WhatsApp enquiry and the Peruvian payment methods. The free gluing service lives on the home page with its one-minute video, and the cart offers counter pickup or arranged delivery.",
+    "projectDescription": "We rebuilt sporttperu.com from scratch. The catalogue, 166 products in December 2026, is sorted by how the game is played: blades, smooth rubbers, pimpled rubbers, bats, shoes, balls, cases and accessories, filterable by family and by price range. The product page states the variant, the stock, a WhatsApp enquiry and the Peruvian payment methods, and the cart offers store pickup or arranged delivery.",
     "secondaryIndustry": "Table Tennis",
-    "forWhom": "Players, clubs and schools that choose blade and rubber on technical criteria and need them glued together",
+    "forWhom": "Players, clubs and schools that choose blade and rubber on technical criteria",
     "services": [
       "Web redesign",
       "Online store",
