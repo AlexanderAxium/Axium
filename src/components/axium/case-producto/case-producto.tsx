@@ -117,7 +117,8 @@ export type CaseProductoProps = {
   /** Nombres accesibles de las flechas de las tiras, en el idioma de la ficha. */
   mandos?: { anterior: string; siguiente: string };
   titulo: string;
-  logo: { src: string; width: number; height: number; alt: string };
+  /** Without it when the name of the client is not published. */
+  logo?: { src: string; width: number; height: number; alt: string };
   heroe: { src: string; srcMovil: string; alt: string };
   meta: {
     tipologia: [string, string[]];
@@ -799,16 +800,23 @@ export function CaseProducto(p: CaseProductoProps) {
                   {p.titulo}
                 </h1>
               </Aparece>
-              <Aparece alCargar retraso={0.15} desde={16} className="shrink-0">
-                <Image
-                  src={p.logo.src}
-                  alt={p.logo.alt}
-                  width={p.logo.width}
-                  height={p.logo.height}
-                  className="h-auto w-[180px] md:w-[240px]"
-                  priority
-                />
-              </Aparece>
+              {p.logo ? (
+                <Aparece
+                  alCargar
+                  retraso={0.15}
+                  desde={16}
+                  className="shrink-0"
+                >
+                  <Image
+                    src={p.logo.src}
+                    alt={p.logo.alt}
+                    width={p.logo.width}
+                    height={p.logo.height}
+                    className="h-auto w-[180px] md:w-[240px]"
+                    priority
+                  />
+                </Aparece>
+              ) : null}
             </div>
           </div>
           <div className="relative mt-12 aspect-square w-full overflow-hidden sm:aspect-[16/10] md:mt-20 lg:aspect-[1.8/1]">

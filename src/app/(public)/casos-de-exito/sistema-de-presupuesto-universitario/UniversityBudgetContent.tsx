@@ -1,412 +1,555 @@
 "use client";
 
+import Image from "next/image";
+import type { CSSProperties } from "react";
 import { CaseContactCTA } from "~/components/axium/case-contact-cta";
 import {
-  CaseStory,
+  Band,
+  Challenge,
+  Heading,
+  Tile,
+} from "~/components/axium/case-producto/case-band";
+import {
+  CaseProducto,
+  type CaseProductoProps,
+} from "~/components/axium/case-producto/case-producto";
+import {
+  CaseScene,
+  SceneImage,
+  SceneStep,
+} from "~/components/axium/case-producto/case-scene";
+import {
+  CaseMasProyectos,
   STORY_LABELS,
-  type StoryBlock,
   type StoryLang,
 } from "~/components/axium/case-story/case-story";
 import { ServiciosDelCaso } from "~/components/axium/servicios-del-caso";
 import data from "~/data/cases/sistema-de-presupuesto-universitario.json";
 import { useTranslation } from "~/hooks/useTranslation";
+import { type YearCopy, YearLine } from "./YearLine";
 
 /**
- * Budgeting and spending control system for a private university in Lima (confidential client). It is named by
- * what it does: the product has no public name (Alexander, 2026-12-24).
- * No live URL, no client name, logo, initials, campuses or people; the screens come from a demo database with
- * made up figures and generic names. Hero: tablet with the Month by month screen on petrol blue microcement
- * blocks, sibling of the cover; on phones the crop falls on the wall (heroPositionMobile).
+ * Budgeting and spending control system for a private university in Lima, second version (2026-12-25). It follows
+ * the budget of one faculty: it is drafted, returned with a reason, approved, and then compared every month.
+ * Follows GUIA-WORKS.md (skill portafolio-axium).
  *
- * The accent (the client's brand) lives in the case JSON, not here: the design probe keeps hex out
- * of the components.
+ * Confidential client: no name, logo, campuses, offices, people, link or real figures, and the system is named
+ * by what it does (Alexander, 2026-12-24). Every screen comes from a local demo database with invented figures
+ * that add up: the round trip of the budget was done in the system itself, step by step.
  */
 
-const IMG = "/images/proyects/presupuesto-universitario";
+const IMG = "/images/proyects/presupuesto-universitario/case";
 
-type Piece = { alt: string; caption: string; lead?: string };
+const { base: PETROL, dark: SKY, deep: DEEP } = data.accent;
+const CLIENT_COLORS = {
+  "--client-petrol": PETROL,
+  "--client-sky": SKY,
+  "--client-deep": DEEP,
+  "--client-mist": `color-mix(in srgb, ${SKY} 22%, white)`,
+  "--client-alert": "rgb(255 138 101)",
+} as CSSProperties;
+
+const STEPS = ["draft", "presented", "returned", "justified", "approved"];
+
+type Step = { title: string; body: string; alt: string };
 
 type Copy = {
-  /** What the system does: it has no public name */
-  name: string;
-  tagline: string;
-  meta: [string, string][];
-  statement: string;
-  context: string;
-  highlightsTitle: [string, string];
-  highlights: { lead: string; text: string }[];
-  challengeTitle: string;
-  challenge: string;
-  outcomesTitle: string;
-  outcomes: string;
-  stackTitle: string;
-  stack: string[];
-  heroAlt: string;
-  pieces: [Piece, Piece, Piece, Piece, Piece, Piece];
+  titulo: string;
+  meta: CaseProductoProps["meta"];
+  heroeAlt: string;
+  challenge: { title: string; body: string };
+  trip: { title: string; body: string; label: string; steps: Step[] };
+  year: YearCopy;
+  control: {
+    title: string;
+    body: string;
+    close: Step;
+    area: Step;
+    campus: Step;
+  };
+  cta: CaseProductoProps["cta"];
+  resultado: CaseProductoProps["resultado"];
   nextTagline: string;
 };
 
 const COPY: Record<StoryLang, Copy> = {
   es: {
-    name: "Sistema de presupuesto universitario",
-    tagline:
-      "Software especializado para formular, aprobar y controlar el presupuesto de una universidad privada de Lima",
-    meta: [
-      ["Estado", "En producción"],
-      ["Entregables", "Formulación, aprobación, ejecución mensual y reportes"],
-      ["Industria", "Educación superior"],
-      ["Plataforma", "Sistema web con acceso por roles"],
-    ],
-    statement:
-      "Cada unidad formula su presupuesto, Planificación lo revisa y lo aprueba, y cada mes el gasto real se compara con lo planificado: todo en un solo sistema.",
-    context:
-      "Es el sistema de presupuesto y control de gasto que diseñamos y construimos para una universidad privada de Lima. Sigue la forma en que una universidad piensa su presupuesto: por unidad, por sede y por dirección, con el gasto real del sistema contable.",
-    highlightsTitle: ["Lo que", "hicimos"],
-    highlights: [
-      {
-        lead: "El presupuesto, por unidad",
-        text: "cada facultad u oficina lo formula en pestañas, con la tendencia de cierre del año como referencia.",
+    titulo: "El presupuesto de una universidad, en un solo sistema",
+    meta: {
+      tipologia: ["Tipología", ["Software a medida"]],
+      industria: ["Industria", "Educación superior"],
+      anio: ["Año", "2026"],
+      servicios: [
+        "Servicios",
+        [
+          "Análisis del proceso",
+          "Diseño UX/UI",
+          "Desarrollo web",
+          "Importación contable",
+        ],
+      ],
+      entregables: [
+        "Entregables",
+        [
+          "Formulación del presupuesto",
+          "Flujo de aprobación",
+          "Cierre mensual",
+          "Alertas y reportes",
+        ],
+      ],
+    },
+    heroeAlt:
+      "Una tablet con el inicio del sistema: resultado del año, ingresos y gastos por mes y los pendientes",
+    challenge: {
+      title: "El reto",
+      body: "El presupuesto de una universidad se reparte entre sedes, facultades y oficinas, depende de cuántos alumnos entran y pasa por varias manos antes de aprobarse. Después, cada mes, hay que compararlo con lo que de verdad se gastó.",
+    },
+    trip: {
+      title: "Un presupuesto, de ida y vuelta",
+      body: "El de una facultad, desde el borrador hasta que queda aprobado. Cada paso guarda quién lo dio, cuándo y por qué.",
+      label: "Las cinco etapas del presupuesto de una facultad",
+      steps: [
+        {
+          title: "La facultad lo arma",
+          body: "Cada gasto, junto a cómo va a cerrar este año",
+          alt: "Los gastos de la Facultad de Empresariales: la tendencia de cierre de 2026 y el presupuesto 2027 de cada grupo",
+        },
+        {
+          title: "Lo presenta",
+          body: "Desde ese momento ya no se edita",
+          alt: "El presupuesto 2027 de la facultad en estado Presentado, con S/ 7,028,300 de ingresos",
+        },
+        {
+          title: "Planificación lo devuelve",
+          body: "Siempre con el motivo escrito",
+          alt: "La ventana para devolver el presupuesto, con el motivo: Falta sustentar el aumento en suministros",
+        },
+        {
+          title: "La facultad lo sustenta",
+          body: "Suministros sube 22.3 %: son dos laboratorios nuevos",
+          alt: "La cuenta de suministros con S/ 236,000 para 2027, la justificación «Dos laboratorios nuevos» y la variación de 22.3 %",
+        },
+        {
+          title: "Queda aprobado",
+          body: "Y se cierra para que nadie lo cambie",
+          alt: "El inicio de la facultad con el presupuesto 2027 en estado Aprobado",
+        },
+      ],
+    },
+    year: {
+      title: "El año, contra lo planeado",
+      body: "La línea es el presupuesto. Cada mes cuelga de ella si se gastó menos y la cruza si se gastó más.",
+      line: "Presupuesto de cada mes: S/ 1,554,297",
+      less: "Miles de soles por debajo de lo planeado",
+      more: "Miles de soles por encima",
+      alert: {
+        text: "En setiembre el gasto cruza la línea y el sistema dice dónde mirar.",
+        alt: "Alerta del sistema: el gasto académico de una facultad va 11 % por encima de lo esperado, S/ 127,287.29 de diferencia",
       },
-      {
-        lead: "Presentar, observar, aprobar",
-        text: "cada presupuesto pasa por estados y guarda quién lo presentó, quién lo devolvió y por qué.",
+      months: [
+        "Ene",
+        "Feb",
+        "Mar",
+        "Abr",
+        "May",
+        "Jun",
+        "Jul",
+        "Ago",
+        "Set",
+        "Oct",
+        "Nov",
+        "Dic",
+      ],
+      summary:
+        "De enero a setiembre, siete meses gastaron menos de lo planeado, junio pasó por 15 mil soles y setiembre por 136 mil.",
+    },
+    control: {
+      title: "Las cifras, por donde se las mire",
+      body: "El gasto real entra una vez, desde el archivo de contabilidad, y se lee por mes, por área y por sede.",
+      close: {
+        title: "Cierre mensual",
+        body: "Un mes solo se cierra cuando pasa cinco controles.",
+        alt: "El cierre mensual: los doce meses con su estado y los cinco controles de noviembre cumplidos",
       },
-      {
-        lead: "El gasto real, cada mes",
-        text: "se carga el archivo del sistema contable y el mes pasa cinco controles antes de cerrarse.",
+      area: {
+        title: "Por área",
+        body: "Cada facultad y oficina, con lo que lleva gastado.",
+        alt: "El reporte de gastos por dirección: facultades y oficinas con su monto gastado",
       },
-      {
-        lead: "Alertas con criterio",
-        text: "marcan lo que se aparta de lo esperado según el ritmo del año anterior y piden una explicación.",
+      campus: {
+        title: "Por sede",
+        body: "Cada sede, con su parte de los gastos comunes.",
+        alt: "El gasto de cada facultad separado por sede: central, norte y sur, con el total de las facultades",
       },
-      {
-        lead: "Reportes por dirección",
-        text: "cada dirección suma sus oficinas; también por sede y por facultad, con descarga en Excel.",
-      },
-      {
-        lead: "Permisos por rol",
-        text: "cada persona ve y edita lo que le toca, y cada cambio queda en la auditoría.",
-      },
-    ],
-    challengeTitle: "Reto",
-    challenge:
-      "El presupuesto de una universidad no se parece al de una empresa: se reparte entre sedes, facultades y oficinas, depende de cuántos alumnos entran y pasa por varias manos antes de aprobarse. El sistema tenía que seguir esa lógica, no simplificarla.",
-    outcomesTitle: "Lo entregado",
-    outcomes:
-      "El sistema está en producción. No publicamos el nombre ni las cifras del cliente: las imágenes salen de una base de demostración con datos inventados y nombres genéricos.",
-    stackTitle: "Disciplinas y tecnología",
-    stack: [
-      "Sistema a medida",
-      "Diseño UX/UI",
-      "Modelado de datos",
-      "Importación contable",
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "tRPC",
-      "Prisma",
-      "PostgreSQL",
-      "Better Auth",
-    ],
-    heroAlt:
-      "Una tablet con la pantalla Mes a mes del sistema apoyada sobre dos bloques de microcemento azul petróleo, con luz rasante desde la derecha",
-    pieces: [
-      {
-        alt: "La aprobación del presupuesto en el sistema: los presentados, observados y aprobados, y la tabla con un presupuesto devuelto con el motivo de la observación y otro en borrador",
-        caption:
-          "Aprobación del presupuesto: cuántos hay en cada estado y un presupuesto devuelto con su motivo.",
-        lead: "Cada unidad presenta su presupuesto y Planificación lo aprueba o lo devuelve, con el motivo a la vista.",
-      },
-      {
-        alt: "El presupuesto de una facultad en el sistema: ingresos, gastos, las pestañas del formulario y la tendencia de cierre al lado de cada gasto",
-        caption:
-          "El presupuesto de una facultad, con la tendencia de cierre al lado de cada gasto.",
-      },
-      {
-        alt: "El cierre mensual del sistema: los meses de 2025 con su estado, el total y los movimientos de noviembre, y cinco de cinco controles cumplidos con el botón para cerrar el mes",
-        caption:
-          "El cierre del mes: el año de un vistazo y los controles cumplidos antes de cerrarlo.",
-      },
-      {
-        alt: "La tabla de ejecución por sede y facultad del sistema: alumnos, ingresos, becas, gastos y resultado neto por sede, con lo ejecutado a setiembre, la proyección a diciembre y el presupuesto del año",
-        caption:
-          "Ejecución por sede y facultad: alumnos, ingresos, becas, gastos y resultado neto en una sola tabla.",
-        lead: "Lo ejecutado por sede, al lado de la proyección a diciembre y del presupuesto del año.",
-      },
-      {
-        alt: "Filas de alertas del sistema: una alerta por gasto encima de lo esperado, una cerca del límite y una en rango",
-        caption:
-          "Alertas: una fila por estado, de la alerta a lo que va en rango.",
-      },
-      {
-        alt: "El reporte de gastos por dirección, con facultades y oficinas, su presupuesto, lo gastado, el saldo y el porcentaje de ejecución",
-        caption:
-          "Gastos por dirección: cada dirección con sus oficinas y su porcentaje de ejecución.",
-      },
-    ],
-    nextTagline:
-      "El SaaS contable que empieza donde termina el facturador electrónico",
+    },
+    cta: {
+      titulo: "¿Tu presupuesto vive en muchos archivos?",
+      texto:
+        "Hacemos el sistema a la medida de cómo tu institución aprueba y controla el gasto.",
+      boton: "Hablemos",
+      href: "#contacto",
+    },
+    resultado: {
+      titulo: "El resultado",
+      texto:
+        "El sistema está en producción. El nombre del cliente es confidencial, y las pantallas de esta página usan cifras y nombres inventados.",
+      cifras: [
+        {
+          valor: "4",
+          texto: "estados, del borrador al aprobado, con su historial",
+        },
+        { valor: "5", texto: "controles antes de cerrar cada mes" },
+        { valor: "3", texto: "miradas al mismo gasto: mes, área y sede" },
+      ],
+    },
+    nextTagline: "Tenis de mesa: 251 productos con stock en vivo sobre Vendiq",
   },
   en: {
-    name: "University budgeting system",
-    tagline:
-      "Specialized software to draft, approve and track the budget of a private university in Lima",
-    meta: [
-      ["Status", "In production"],
-      ["Deliverables", "Drafting, approval, monthly tracking and reports"],
-      ["Industry", "Higher education"],
-      ["Platform", "Web system with role based access"],
-    ],
-    statement:
-      "Each unit drafts its budget, Planning reviews and approves it, and every month actual spending is compared with the plan: all in one system.",
-    context:
-      "It is the budgeting and spending control system we designed and built for a private university in Lima. It follows the way a university thinks about its budget: by unit, by campus and by division, with actual spending from the accounting system.",
-    highlightsTitle: ["What we", "built"],
-    highlights: [
-      {
-        lead: "The budget, by unit",
-        text: "each faculty or office drafts it in tabs, with the year's closing trend as a reference.",
+    titulo: "A university budget, in one system",
+    meta: {
+      tipologia: ["Typology", ["Custom software"]],
+      industria: ["Industry", "Higher education"],
+      anio: ["Year", "2026"],
+      servicios: [
+        "Services",
+        [
+          "Process analysis",
+          "UX/UI design",
+          "Web development",
+          "Accounting import",
+        ],
+      ],
+      entregables: [
+        "Deliverables",
+        [
+          "Budget drafting",
+          "Approval flow",
+          "Monthly closing",
+          "Alerts and reports",
+        ],
+      ],
+    },
+    heroeAlt:
+      "A tablet with the home of the system: the result of the year, income and spending by month and the pending tasks",
+    challenge: {
+      title: "The challenge",
+      body: "The budget of a university is split among campuses, faculties and offices, depends on how many students enroll and goes through several hands before it is approved. After that, every month, it has to be compared with what was really spent.",
+    },
+    trip: {
+      title: "One budget, there and back",
+      body: "The one of a faculty, from the draft until it is approved. Every step keeps who took it, when and why.",
+      label: "The five stages of the budget of a faculty",
+      steps: [
+        {
+          title: "The faculty drafts it",
+          body: "Every expense, next to how this year will close",
+          alt: "The expenses of the business faculty: the 2026 closing trend and the 2027 budget of each group",
+        },
+        {
+          title: "It is submitted",
+          body: "From then on it cannot be edited",
+          alt: "The 2027 budget of the faculty, submitted, with S/ 7,028,300 of income",
+        },
+        {
+          title: "Planning sends it back",
+          body: "Always with the reason in writing",
+          alt: "The window to return the budget, with the reason: the increase in supplies has to be justified",
+        },
+        {
+          title: "The faculty justifies it",
+          body: "Supplies go up 22.3%: two new laboratories",
+          alt: "The supplies account with S/ 236,000 for 2027, the reason «two new laboratories» and the 22.3% change",
+        },
+        {
+          title: "It is approved",
+          body: "And closed, so that nobody changes it",
+          alt: "The home of the faculty with the 2027 budget approved",
+        },
+      ],
+    },
+    year: {
+      title: "The year, against the plan",
+      body: "The line is the budget. Each month hangs from it if less was spent, and crosses it if more was.",
+      line: "Budget of each month: S/ 1,554,297",
+      less: "Thousands of soles under the plan",
+      more: "Thousands of soles over it",
+      alert: {
+        text: "In September the spending crosses the line, and the system says where to look.",
+        alt: "An alert of the system: the academic spending of a faculty is 11% over what was expected, S/ 127,287.29 of difference",
       },
-      {
-        lead: "Submit, review, approve",
-        text: "every budget moves through statuses and keeps who submitted it, who sent it back and why.",
+      months: [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec",
+      ],
+      summary:
+        "From January to September, seven months spent less than planned, June went over by 15 thousand soles and September by 136 thousand.",
+    },
+    control: {
+      title: "The figures, from every side",
+      body: "The real spending comes in once, from the accounting file, and is read by month, by area and by campus.",
+      close: {
+        title: "Monthly closing",
+        body: "A month only closes when it passes five checks.",
+        alt: "The monthly closing: the twelve months with their state and the five checks of November passed",
       },
-      {
-        lead: "Actual spending, every month",
-        text: "the accounting file is loaded and the month runs five checks before it closes.",
+      area: {
+        title: "By area",
+        body: "Every faculty and office, with what it has spent.",
+        alt: "The report of spending by area: faculties and offices with the amount spent",
       },
-      {
-        lead: "Alerts with judgment",
-        text: "they flag whatever drifts from what was expected, based on last year's pace, and ask for an explanation.",
+      campus: {
+        title: "By campus",
+        body: "Every campus, with its share of the common expenses.",
+        alt: "The spending of each faculty split by campus: central, north and south, with the total of the faculties",
       },
-      {
-        lead: "Reports by division",
-        text: "each division adds up its offices; also by campus and by faculty, with an Excel download.",
-      },
-      {
-        lead: "Role based permissions",
-        text: "each person sees and edits what is theirs, and every change goes to the audit log.",
-      },
-    ],
-    challengeTitle: "Challenge",
-    challenge:
-      "A university budget is not like a company budget: it is split across campuses, faculties and offices, depends on how many students enroll and goes through several hands before approval. The system had to follow that logic, not simplify it.",
-    outcomesTitle: "What we delivered",
-    outcomes:
-      "The system is in production. We do not publish the client's name or figures: the images come from a demo database with made up data and generic names.",
-    stackTitle: "Disciplines and technology",
-    stack: [
-      "Custom system",
-      "UX/UI design",
-      "Data modeling",
-      "Accounting import",
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "tRPC",
-      "Prisma",
-      "PostgreSQL",
-      "Better Auth",
-    ],
-    heroAlt:
-      "A tablet showing the system's Month by month screen resting on two petrol blue microcement blocks, under raking light from the right",
-    pieces: [
-      {
-        alt: "Budget approval in the system: the submitted, returned and approved counts, and the table with one budget sent back with the reason and another still a draft",
-        caption:
-          "Budget approval: how many are in each status and a budget sent back with its reason.",
-        lead: "Each unit submits its budget and Planning approves it or sends it back, with the reason in plain sight.",
-      },
-      {
-        alt: "A faculty budget in the system: income, expenses, the form tabs and the closing trend next to each expense",
-        caption:
-          "A faculty budget, with the closing trend next to every expense.",
-      },
-      {
-        alt: "The monthly close: the months of 2025 with their status, November's total and entries, and five of five checks passed with the button to close the month",
-        caption:
-          "The monthly close: the year at a glance and the checks passed before closing it.",
-      },
-      {
-        alt: "The execution table by campus and faculty: students, income, scholarships, expenses and net result per campus, with spending to September, the December projection and the year's budget",
-        caption:
-          "Execution by campus and faculty: students, income, scholarships, expenses and net result in one table.",
-        lead: "What was spent by campus, next to the December projection and the year's budget.",
-      },
-      {
-        alt: "Alert rows: an expense above what was expected, one near the limit and one on track",
-        caption: "Alerts: one row per status, from an alert to on track.",
-      },
-      {
-        alt: "The spending by division report with faculties and offices, their budget, spending, balance and execution rate",
-        caption:
-          "Spending by division: each division with its offices and execution rate.",
-      },
-    ],
-    nextTagline:
-      "The accounting SaaS that starts where the e-invoicing system ends",
+    },
+    cta: {
+      titulo: "Does your budget live in many files?",
+      texto:
+        "We build the system around how your institution approves and controls its spending.",
+      boton: "Let's talk",
+      href: "#contacto",
+    },
+    resultado: {
+      titulo: "The result",
+      texto:
+        "The system is in production. The name of the client is confidential, and the screens on this page use invented figures and names.",
+      cifras: [
+        {
+          valor: "4",
+          texto: "states, from draft to approved, with their history",
+        },
+        { valor: "5", texto: "checks before closing each month" },
+        {
+          valor: "3",
+          texto: "views of the same spending: month, area and campus",
+        },
+      ],
+    },
+    nextTagline: "Table tennis: 251 products with live stock on Vendiq",
   },
   pt: {
-    name: "Sistema de orçamento universitário",
-    tagline:
-      "Software especializado para elaborar, aprovar e controlar o orçamento de uma universidade privada de Lima",
-    meta: [
-      ["Status", "Em produção"],
-      ["Entregas", "Elaboração, aprovação, execução mensal e relatórios"],
-      ["Setor", "Ensino superior"],
-      ["Plataforma", "Sistema web com acesso por perfil"],
-    ],
-    statement:
-      "Cada unidade elabora seu orçamento, o Planejamento revisa e aprova, e todo mês o gasto real é comparado com o planejado: tudo em um só sistema.",
-    context:
-      "É o sistema de orçamento e controle de gastos que desenhamos e construímos para uma universidade privada de Lima. Segue o jeito como uma universidade pensa o orçamento: por unidade, por sede e por diretoria, com o gasto real do sistema contábil.",
-    highlightsTitle: ["O que", "fizemos"],
-    highlights: [
-      {
-        lead: "O orçamento, por unidade",
-        text: "cada faculdade ou escritório o elabora em abas, com a tendência de fechamento do ano como referência.",
+    titulo: "O orçamento de uma universidade, em um só sistema",
+    meta: {
+      tipologia: ["Tipologia", ["Software sob medida"]],
+      industria: ["Setor", "Educação superior"],
+      anio: ["Ano", "2026"],
+      servicios: [
+        "Serviços",
+        [
+          "Análise do processo",
+          "Design UX/UI",
+          "Desenvolvimento web",
+          "Importação contábil",
+        ],
+      ],
+      entregables: [
+        "Entregáveis",
+        [
+          "Elaboração do orçamento",
+          "Fluxo de aprovação",
+          "Fechamento mensal",
+          "Alertas e relatórios",
+        ],
+      ],
+    },
+    heroeAlt:
+      "Um tablet com o início do sistema: resultado do ano, receitas e gastos por mês e as pendências",
+    challenge: {
+      title: "O desafio",
+      body: "O orçamento de uma universidade se divide entre unidades, faculdades e escritórios, depende de quantos alunos entram e passa por várias mãos antes de ser aprovado. Depois, todo mês, é preciso compará-lo com o que de fato se gastou.",
+    },
+    trip: {
+      title: "Um orçamento, de ida e volta",
+      body: "O de uma faculdade, do rascunho até ficar aprovado. Cada passo guarda quem o deu, quando e por quê.",
+      label: "As cinco etapas do orçamento de uma faculdade",
+      steps: [
+        {
+          title: "A faculdade o monta",
+          body: "Cada gasto, ao lado de como o ano vai fechar",
+          alt: "Os gastos da faculdade de negócios: a tendência de fechamento de 2026 e o orçamento 2027 de cada grupo",
+        },
+        {
+          title: "Ela o apresenta",
+          body: "A partir daí já não se edita",
+          alt: "O orçamento 2027 da faculdade no estado Apresentado, com S/ 7,028,300 de receitas",
+        },
+        {
+          title: "O planejamento o devolve",
+          body: "Sempre com o motivo por escrito",
+          alt: "A janela para devolver o orçamento, com o motivo: falta justificar o aumento em suprimentos",
+        },
+        {
+          title: "A faculdade o justifica",
+          body: "Suprimentos sobe 22,3 %: são dois laboratórios novos",
+          alt: "A conta de suprimentos com S/ 236,000 para 2027, a justificativa «dois laboratórios novos» e a variação de 22,3 %",
+        },
+        {
+          title: "Fica aprovado",
+          body: "E se fecha para que ninguém o mude",
+          alt: "O início da faculdade com o orçamento 2027 no estado Aprovado",
+        },
+      ],
+    },
+    year: {
+      title: "O ano, contra o planejado",
+      body: "A linha é o orçamento. Cada mês pende dela se gastou menos e a cruza se gastou mais.",
+      line: "Orçamento de cada mês: S/ 1,554,297",
+      less: "Milhares de soles abaixo do planejado",
+      more: "Milhares de soles acima",
+      alert: {
+        text: "Em setembro o gasto cruza a linha e o sistema diz onde olhar.",
+        alt: "Alerta do sistema: o gasto acadêmico de uma faculdade está 11 % acima do esperado, S/ 127,287.29 de diferença",
       },
-      {
-        lead: "Enviar, observar, aprovar",
-        text: "cada orçamento passa por status e guarda quem o enviou, quem o devolveu e por quê.",
+      months: [
+        "Jan",
+        "Fev",
+        "Mar",
+        "Abr",
+        "Mai",
+        "Jun",
+        "Jul",
+        "Ago",
+        "Set",
+        "Out",
+        "Nov",
+        "Dez",
+      ],
+      summary:
+        "De janeiro a setembro, sete meses gastaram menos do que o planejado, junho passou por 15 mil soles e setembro por 136 mil.",
+    },
+    control: {
+      title: "Os números, por todos os lados",
+      body: "O gasto real entra uma vez, do arquivo da contabilidade, e se lê por mês, por área e por unidade.",
+      close: {
+        title: "Fechamento mensal",
+        body: "Um mês só se fecha quando passa por cinco controles.",
+        alt: "O fechamento mensal: os doze meses com o seu estado e os cinco controles de novembro cumpridos",
       },
-      {
-        lead: "O gasto real, todo mês",
-        text: "o arquivo do sistema contábil é carregado e o mês passa por cinco controles antes de fechar.",
+      area: {
+        title: "Por área",
+        body: "Cada faculdade e escritório, com o que já gastou.",
+        alt: "O relatório de gastos por direção: faculdades e escritórios com o valor gasto",
       },
-      {
-        lead: "Alertas com critério",
-        text: "marcam o que se afasta do esperado pelo ritmo do ano anterior e pedem uma explicação.",
+      campus: {
+        title: "Por unidade",
+        body: "Cada unidade, com a sua parte dos gastos comuns.",
+        alt: "O gasto de cada faculdade separado por unidade: central, norte e sul, com o total das faculdades",
       },
-      {
-        lead: "Relatórios por diretoria",
-        text: "cada diretoria soma seus escritórios; também por sede e por faculdade, com download em Excel.",
-      },
-      {
-        lead: "Permissões por perfil",
-        text: "cada pessoa vê e edita o que lhe cabe, e cada mudança fica na auditoria.",
-      },
-    ],
-    challengeTitle: "Desafio",
-    challenge:
-      "O orçamento de uma universidade não se parece com o de uma empresa: divide-se entre sedes, faculdades e escritórios, depende de quantos alunos entram e passa por várias mãos antes de ser aprovado. O sistema tinha que seguir essa lógica, não simplificá-la.",
-    outcomesTitle: "O que entregamos",
-    outcomes:
-      "O sistema está em produção. Não publicamos o nome nem os números do cliente: as imagens saem de uma base de demonstração com dados inventados e nomes genéricos.",
-    stackTitle: "Disciplinas e tecnologia",
-    stack: [
-      "Sistema sob medida",
-      "Design UX/UI",
-      "Modelagem de dados",
-      "Importação contábil",
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "tRPC",
-      "Prisma",
-      "PostgreSQL",
-      "Better Auth",
-    ],
-    heroAlt:
-      "Um tablet com a tela Mês a mês do sistema apoiado sobre dois blocos de microcimento azul petróleo, com luz rasante vinda da direita",
-    pieces: [
-      {
-        alt: "A aprovação do orçamento no sistema: os enviados, observados e aprovados, e a tabela com um orçamento devolvido com o motivo da observação e outro em rascunho",
-        caption:
-          "Aprovação do orçamento: quantos há em cada status e um orçamento devolvido com o motivo.",
-        lead: "Cada unidade envia seu orçamento e o Planejamento aprova ou devolve, com o motivo à vista.",
-      },
-      {
-        alt: "O orçamento de uma faculdade no sistema: receitas, gastos, as abas do formulário e a tendência de fechamento ao lado de cada gasto",
-        caption:
-          "O orçamento de uma faculdade, com a tendência de fechamento ao lado de cada gasto.",
-      },
-      {
-        alt: "O fechamento mensal do sistema: os meses de 2025 com seu status, o total e os lançamentos de novembro, e cinco de cinco controles cumpridos com o botão para fechar o mês",
-        caption:
-          "O fechamento do mês: o ano de relance e os controles cumpridos antes de fechá-lo.",
-      },
-      {
-        alt: "A tabela de execução por sede e faculdade do sistema: alunos, receitas, bolsas, gastos e resultado líquido por sede, com o executado até setembro, a projeção para dezembro e o orçamento do ano",
-        caption:
-          "Execução por sede e faculdade: alunos, receitas, bolsas, gastos e resultado líquido em uma só tabela.",
-        lead: "O executado por sede, ao lado da projeção para dezembro e do orçamento do ano.",
-      },
-      {
-        alt: "Linhas de alertas do sistema: um gasto acima do esperado, um perto do limite e um dentro do esperado",
-        caption:
-          "Alertas: uma linha por status, do alerta ao que está dentro do esperado.",
-      },
-      {
-        alt: "O relatório de gastos por diretoria, com faculdades e escritórios, orçamento, gasto, saldo e percentual de execução",
-        caption:
-          "Gastos por diretoria: cada diretoria com seus escritórios e o percentual de execução.",
-      },
-    ],
-    nextTagline: "O SaaS contábil que começa onde o emissor eletrônico termina",
+    },
+    cta: {
+      titulo: "O seu orçamento vive em muitos arquivos?",
+      texto:
+        "Fazemos o sistema sob medida para como a sua instituição aprova e controla os gastos.",
+      boton: "Vamos conversar",
+      href: "#contacto",
+    },
+    resultado: {
+      titulo: "O resultado",
+      texto:
+        "O sistema está em produção. O nome do cliente é confidencial, e as telas desta página usam números e nomes inventados.",
+      cifras: [
+        {
+          valor: "4",
+          texto: "estados, do rascunho ao aprovado, com o seu histórico",
+        },
+        { valor: "5", texto: "controles antes de fechar cada mês" },
+        {
+          valor: "3",
+          texto: "olhares sobre o mesmo gasto: mês, área e unidade",
+        },
+      ],
+    },
+    nextTagline: "Tênis de mesa: 251 produtos com estoque ao vivo no Vendiq",
   },
 };
 
-function bloques(c: Copy): StoryBlock[] {
-  return [
+function Control({ c }: { c: Copy["control"] }) {
+  const tables = [
     {
-      kind: "wide",
-      lead: c.pieces[0].lead,
-      image: {
-        src: `${IMG}/cu-aprobacion.jpg`,
-        alt: c.pieces[0].alt,
-        caption: c.pieces[0].caption,
-        mobileSrc: `${IMG}/cu-aprobacion-movil.jpg`,
-      },
+      ...c.area,
+      src: "by-area",
+      tile: "bg-white ring-1 ring-ink/10 ring-inset",
+      soft: "text-ink/75",
     },
-    { kind: "highlights", title: c.highlightsTitle, items: c.highlights },
     {
-      kind: "pair",
-      images: [
-        {
-          src: `${IMG}/cu-presupuesto.jpg`,
-          alt: c.pieces[1].alt,
-          caption: c.pieces[1].caption,
-        },
-        {
-          src: `${IMG}/cu-cierre.jpg`,
-          alt: c.pieces[2].alt,
-          caption: c.pieces[2].caption,
-        },
-      ],
+      ...c.campus,
+      src: "by-campus-faculty",
+      tile: "bg-(--client-petrol) text-white",
+      soft: "text-white/80",
     },
-    { kind: "text", title: c.challengeTitle, body: c.challenge },
-    {
-      kind: "wide",
-      lead: c.pieces[3].lead,
-      image: {
-        src: `${IMG}/cu-ejecucion.jpg`,
-        alt: c.pieces[3].alt,
-        caption: c.pieces[3].caption,
-        mobileSrc: `${IMG}/cu-ejecucion-movil.jpg`,
-      },
-    },
-    { kind: "text", id: "resultado", title: c.outcomesTitle, body: c.outcomes },
-    {
-      kind: "pair",
-      images: [
-        {
-          src: `${IMG}/cu-alertas.jpg`,
-          alt: c.pieces[4].alt,
-          caption: c.pieces[4].caption,
-        },
-        {
-          src: `${IMG}/cu-direccion.jpg`,
-          alt: c.pieces[5].alt,
-          caption: c.pieces[5].caption,
-        },
-      ],
-    },
-    { kind: "tags", title: c.stackTitle, items: c.stack },
   ];
+  return (
+    <Band tone="light" className="bg-white">
+      <Heading
+        tone="light"
+        title={c.title}
+        body={c.body}
+        className="max-w-2xl"
+      />
+      <div className="mt-12 grid gap-4 md:mt-16 md:grid-cols-2 md:gap-6">
+        <Tile
+          title={c.close.title}
+          body={c.close.body}
+          soft="text-ink/75"
+          className="bg-(--client-mist) md:col-span-2"
+        >
+          <div className="mx-6 md:mx-10">
+            <Image
+              src={`${IMG}/close-month.webp`}
+              alt={c.close.alt}
+              width={2368}
+              height={1219}
+              quality={90}
+              sizes="(min-width: 768px) 86vw, 10vw"
+              className="h-auto w-full rounded-t-xl shadow-piece max-md:hidden"
+            />
+            <Image
+              src={`${IMG}/close-month-phone.webp`}
+              alt={c.close.alt}
+              width={1200}
+              height={2160}
+              quality={90}
+              sizes="(min-width: 768px) 10vw, 80vw"
+              className="mx-auto h-auto w-full max-w-88 rounded-t-4xl shadow-piece md:hidden"
+            />
+          </div>
+        </Tile>
+        {tables.map(({ src, tile, soft, title, body, alt }) => (
+          <Tile
+            key={src}
+            title={title}
+            body={body}
+            soft={soft}
+            className={tile}
+          >
+            <div className="mt-auto px-6">
+              <div className="relative mx-auto aspect-5/8 max-w-88 overflow-hidden rounded-t-4xl shadow-piece">
+                <Image
+                  src={`${IMG}/${src}.webp`}
+                  alt={alt}
+                  fill
+                  quality={90}
+                  sizes="22rem"
+                  className="object-cover object-top"
+                />
+              </div>
+            </div>
+          </Tile>
+        ))}
+      </div>
+    </Band>
+  );
 }
 
 export default function UniversityBudgetContent() {
@@ -416,26 +559,60 @@ export default function UniversityBudgetContent() {
 
   return (
     <>
-      <CaseStory
-        accent={data.accent}
-        name={c.name}
-        tagline={c.tagline}
-        heroImage={`${IMG}/cu-hero.jpg`}
-        heroAlt={c.heroAlt}
-        heroPosition="80% 50%"
-        heroPositionMobile="34% 50%"
+      <CaseProducto
+        fondo={DEEP}
+        titulo={c.titulo}
+        heroe={{
+          src: `${IMG}/hero-tablet.jpg`,
+          srcMovil: `${IMG}/hero-tablet-phone.jpg`,
+          alt: c.heroeAlt,
+        }}
         meta={c.meta}
-        statement={c.statement}
-        context={c.context}
-        blocks={bloques(c)}
+        cta={c.cta}
+        resultado={c.resultado}
+      >
+        <div style={CLIENT_COLORS}>
+          <Challenge {...c.challenge} />
+          <div
+            data-nav-theme="dark"
+            className="bg-(--client-petrol) max-lg:py-20 pin:py-0"
+          >
+            <CaseScene
+              label={c.trip.label}
+              title={c.trip.title}
+              body={c.trip.body}
+            >
+              {c.trip.steps.map((step, i) => (
+                <SceneStep
+                  key={step.title}
+                  n={i + 1}
+                  title={step.title}
+                  body={step.body}
+                >
+                  <SceneImage
+                    src={`${IMG}/budget-${STEPS[i]}.webp`}
+                    alt={step.alt}
+                    sizes="(min-width: 1024px) 32rem, 82vw"
+                  />
+                </SceneStep>
+              ))}
+            </CaseScene>
+          </div>
+          <YearLine c={c.year} alert={`${IMG}/alert.webp`} />
+          <Control c={c.control} />
+        </div>
+      </CaseProducto>
+      <CaseMasProyectos
+        accent={data.accent}
         next={{
-          name: "Fintrace",
+          name: "ANJ Sports",
           tagline: c.nextTagline,
-          href: "/casos-de-exito/fintrace",
-          image: "/images/proyects/fintrace/fintrace-portada-hoja.jpg",
+          href: "/casos-de-exito/anjsports",
+          image: "/images/proyects/anjsports/anj-portada-celulares.jpg",
         }}
         labels={STORY_LABELS[lang]}
       />
+      {/* A light section, so that the top bar stays readable over the dark card of the form */}
       <div data-nav-theme="light" className="bg-white">
         <ServiciosDelCaso caso="sistema-de-presupuesto-universitario" />
         <CaseContactCTA />
